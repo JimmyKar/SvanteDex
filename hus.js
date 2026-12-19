@@ -14,6 +14,7 @@
     h.pets = Array.isArray(h.pets) ? h.pets : [];
     h.happy = h.happy && typeof h.happy === 'object' ? h.happy : {};
     h.wall = h.wall || DEF.wall; h.floor = h.floor || DEF.floor;
+    h.petPos = h.petPos && typeof h.petPos === 'object' ? h.petPos : {};
     return h;
   };
   let house = readHouse(KEY);
@@ -67,8 +68,8 @@
       <span class="hus-wall"></span><span class="hus-floor"></span>
       <span class="hus-window"><span></span></span>
       ${h.items.filter((it) => F[it.id]).map((it, i) => `<span class="hus-item${edit ? ' drag' : ''}" data-i="${i}" style="left:${it.x}%;top:${it.y}%;width:${furn(it.id)[0]}%">${svgOf(it.id)}</span>`).join('')}
-      ${pets.map((m, k) => `<button type="button" class="hus-pet" data-uid="${m.uid}" style="left:${30 + k * 22}%;top:${86 - (k % 2) * 6}%" ${edit ? '' : 'disabled'}>
-        <img src="${img(m.id)}" alt="${esc(BY_ID.get(m.id).name)}"><span class="hus-hearts">${'♥'.repeat(happyOf(h, m.uid))}${'♡'.repeat(5 - happyOf(h, m.uid))}</span></button>`).join('')}
+      ${pets.map((m, k) => { const pp = h.petPos[m.uid] || [30 + k * 22, 86 - (k % 2) * 6]; return `<button type="button" class="hus-pet${edit ? ' drag' : ''}" data-uid="${m.uid}" style="left:${pp[0]}%;top:${pp[1]}%" ${edit ? '' : 'disabled'}>
+        <img src="${img(m.id)}" alt="${esc(BY_ID.get(m.id).name)}"><span class="hus-hearts">${'♥'.repeat(happyOf(h, m.uid))}${'♡'.repeat(5 - happyOf(h, m.uid))}</span></button>`; }).join('')}
     </div>`;
 
   const petsOf = (h, adv) => {
@@ -89,10 +90,11 @@
     view.innerHTML = `
       <div class="bar"><a class="btn" href="#">${I.back}Hem</a>
         <div class="adv-foot-btns">${others.map((p) => `<button type="button" class="btn" data-visit="${esc(String(p.id))}">${PR.face(p.look, 30)}Hälsa på ${esc(p.name)}</button>`).join('')}
-        <a class="btn" href="#byn">${SD.coinIcon(24)}Byn</a></div></div>
+        <a class="btn" href="#byn">${SD.coinIcon(24)}${PR.wallet().coins} mynt</a></div></div>
       <div class="hus-head"><h1>${esc(PR.genitive(ME.name))} hus</h1>
         <button type="button" class="btn round" id="sayH" aria-label="Läs upp">${I.speaker}</button></div>
       ${roomHtml(house, pets, true)}
+      <p class="hus-tip">Dra möblerna och Pokémon dit du vill. Tryck på en Pokémon för att ta hand om den.</p>
       <div class="hus-tools">
         <div class="hus-row" id="selRow" ${sel === null ? 'hidden' : ''}><span>Vald möbel</span><button type="button" class="btn" id="putAway">Lägg undan</button><button type="button" class="btn" id="unsel">Klar</button></div>
         <div class="hus-row"><span>Möbler</span><div class="hus-inv">${free.length ? free.map((it) => `<button type="button" class="hus-inv-btn" data-add="${it.id}">${svgOf(it.id)}<b>${esc(it.name)}</b></button>`).join('') : '<p class="hint">Alla dina möbler står i rummet. Köp fler under Hem i byarna!</p>'}</div></div>
@@ -116,9 +118,35 @@
     $('#choosePets', view).addEventListener('click', () => renderPetPicker(adv));
     if ($('#putAway', view)) $('#putAway', view).addEventListener('click', () => { if (sel !== null) house.items.splice(sel, 1); sel = null; save(); render(); });
     if ($('#unsel', view)) $('#unsel', view).addEventListener('click', () => { sel = null; render(); });
-    view.querySelectorAll('.hus-pet').forEach((b) => b.addEventListener('click', () => renderCare(pets.find((m) => String(m.uid) === b.dataset.uid))));
+    view.querySelectorAll('.hus-pet.drag').forEach((b) => bindPet(b, pets.find((m) => String(m.uid) === b.dataset.uid)));
     if (sel !== null) { const el = view.querySelector(`.hus-item[data-i="${sel}"]`); if (el) el.classList.add('sel'); }
     bindDrag();
+  };
+
+  // Pokémon går också att dra. Ett kort tryck öppnar omsorgen.
+  const bindPet = (el, m) => {
+    const room = $('#room', view);
+    el.addEventListener('click', (e) => e.preventDefault());
+    el.addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      const r = room.getBoundingClientRect(), sx = e.clientX, sy = e.clientY;
+      const ox = parseFloat(el.style.left), oy = parseFloat(el.style.top);
+      let moved = false;
+      el.setPointerCapture(e.pointerId);
+      const move = (ev) => {
+        const dx = ev.clientX - sx, dy = ev.clientY - sy;
+        if (Math.abs(dx) + Math.abs(dy) > 6) moved = true;
+        if (!moved) return;
+        el.style.left = Math.max(5, Math.min(95, ox + dx / r.width * 100)) + '%';
+        el.style.top = Math.max(40, Math.min(100, oy + dy / r.height * 100)) + '%';
+      };
+      const up = () => {
+        el.removeEventListener('pointermove', move); el.removeEventListener('pointerup', up); el.removeEventListener('pointercancel', up);
+        if (moved) { house.petPos[m.uid] = [Math.round(parseFloat(el.style.left) * 10) / 10, Math.round(parseFloat(el.style.top) * 10) / 10]; save(); }
+        else renderCare(m);
+      };
+      el.addEventListener('pointermove', move); el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
+    });
   };
 
   // Dra möbler med fingret. Ett kort tryck väljer möbeln.

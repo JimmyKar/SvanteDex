@@ -351,7 +351,7 @@ svg { flex: none; }
 /* ---------- Mitt hus ---------- */
 .hus-head { display: flex; align-items: center; gap: 12px; margin: 4px 0 10px; }
 .hus-head h1 { margin: 0; font-size: 40px; }
-.hus-room { position: relative; width: 100%; aspect-ratio: 16 / 9; max-height: 56vh; border-radius: 28px; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; }
+.hus-room { position: relative; width: 100%; aspect-ratio: 16 / 9; max-height: 56vh; border-radius: 28px; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 .hus-wall { position: absolute; inset: 0 0 32% 0; background: var(--wall); }
 .hus-floor { position: absolute; inset: 68% 0 0 0; background: var(--floor); box-shadow: inset 0 6px 0 rgba(0,0,0,.08); }
 .hus-window { position: absolute; left: 62%; top: 10%; width: 18%; height: 30%; border: 6px solid #fff; border-radius: 10px; background: linear-gradient(#9CD3F0, #E6F4FC); box-shadow: 0 3px 0 rgba(0,0,0,.08); }
@@ -361,7 +361,7 @@ svg { flex: none; }
 .hus-item.drag { cursor: grab; }
 .hus-item.moving { cursor: grabbing; filter: drop-shadow(0 8px 6px rgba(0,0,0,.25)); z-index: 5; }
 .hus-item.sel { outline: 3px dashed #1D2342; outline-offset: 4px; border-radius: 10px; }
-.hus-pet { position: absolute; transform: translate(-50%, -100%); width: 10%; padding: 0; border: 0; background: none; display: flex; flex-direction: column; align-items: center; cursor: pointer; z-index: 4; animation: husBob 3s ease-in-out infinite; }
+.hus-pet { position: absolute; transform: translate(-50%, -100%); width: 11%; min-width: 64px; touch-action: none; padding: 0; border: 0; background: none; display: flex; flex-direction: column; align-items: center; cursor: pointer; z-index: 4; animation: husBob 3s ease-in-out infinite; }
 .hus-pet img { width: 100%; filter: drop-shadow(0 4px 3px rgba(0,0,0,.2)); }
 .hus-pet:nth-of-type(2) { animation-delay: -1s; } .hus-pet:nth-of-type(3) { animation-delay: -2s; }
 @keyframes husBob { 50% { transform: translate(-50%, -104%); } }
@@ -390,3 +390,5 @@ svg { flex: none; }
 @keyframes husHop { 30% { transform: translateY(-24px) rotate(-4deg); } 60% { transform: translateY(0) rotate(3deg); } }
 .hus-care-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
 @media (prefers-reduced-motion: reduce) { .hus-pet, .hus-care-pic.hop { animation: none; } }
+
+.hus-tip { margin: 8px 0 0; font-weight: 700; color: var(--muted); }
