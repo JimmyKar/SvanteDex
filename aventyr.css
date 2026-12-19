@@ -155,3 +155,21 @@
 .me .me-row { background: none; padding: 0; border-radius: 0; }
 .adv-modal-fig { display: flex; justify-content: center; margin-bottom: -6px; }
 .fighter.foe .trainer-fig { align-self: flex-start; }
+
+/* Professor Carl */
+.tipbtn { background: #FFF5D1; box-shadow: 0 3px 0 #EAD58A; }
+.adv-card.carl { width: min(640px, 100%); }
+.adv-card.carl p { font-size: 22px; line-height: 1.45; text-align: left; }
+.adv-card.carl .adv-modal-btns { flex-direction: column; align-items: stretch; width: 100%; }
+.adv-card.carl .btn.carl-opt { justify-content: flex-start; font-size: 20px; min-height: 60px; }
+.carl-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 8px; width: 100%; }
+.carl-mon { position: relative; display: flex; flex-direction: column; align-items: center; background: #F2F6FF; border-radius: 16px; padding: 6px; font-weight: 800; font-size: 13px; }
+.carl-mon img { width: 64px; height: 64px; object-fit: contain; }
+.carl-mon.unknown img { filter: brightness(0); opacity: .75; }
+.carl-mon em { font-style: normal; font-size: 11px; color: #7B4FD6; }
+.carl-types { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 8px; width: 100%; justify-items: center; }
+.carl-row { display: flex; align-items: center; gap: 10px; }
+.carl-row .badge { min-height: 36px; font-size: 17px; padding: 0 14px; border-radius: 18px; }
+.carl-beats { font-weight: 800; color: var(--muted); }
+.move.tip-glow { box-shadow: 0 0 0 5px var(--yellow), 0 4px 0 rgba(0,0,0,.12); animation: pulse 1.4s 3; }
+.ask-opts .pick.gone { opacity: .25; text-decoration: line-through; }

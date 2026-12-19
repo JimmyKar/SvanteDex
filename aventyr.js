@@ -151,6 +151,7 @@
     check: '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>',
     potion: (s = 26) => `<svg aria-hidden="true" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="#1D2342" stroke-width="2" stroke-linejoin="round"><path d="M9 3h6M10 3v5l-4.5 8A3 3 0 0 0 8 21h8a3 3 0 0 0 2.5-5L14 8V3"/><path d="M7 15h10" stroke="#E8483B" stroke-width="3"/></svg>`,
     sword: '<svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 3H21v6.5L9 21.5 2.5 15z"/><path d="M6 12l6 6M4 20l3-3"/></svg>',
+    bulb: '<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z" fill="#FFE27A"/></svg>',
     world: '<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg>'
   };
   const LABEL = { start: 'Start', chest: 'Kista', trainer: 'Tränare', center: 'Center', leader: 'Ledare' };
@@ -177,14 +178,15 @@
     </div>`;
 
   // Ruta som visas ovanpå skärmen. Returnerar vilken knapp som trycktes.
-  const modal = ({ title, text, pic, fig, buttons = [['ok', 'Okej!', 'yellow']], say = true, big = false }) => new Promise((resolve) => {
+  const modal = ({ title, text, pic, fig, html, buttons = [['ok', 'Okej!', 'yellow']], say = true, big = false, cls = '' }) => new Promise((resolve) => {
     const box = document.createElement('div');
     box.className = 'adv-modal';
-    box.innerHTML = `<div class="adv-card${big ? ' big' : ''}" role="dialog" aria-modal="true" aria-label="${esc(title)}">
+    box.innerHTML = `<div class="adv-card${big ? ' big' : ''}${cls ? ' ' + cls : ''}" role="dialog" aria-modal="true" aria-label="${esc(title)}">
  ${fig ? `<div class="adv-modal-fig">${fig}</div>` : ''}
         ${pic ? `<div class="adv-modal-pic" style="background:${tint(BY_ID.get(pic).types[0], 30)}"><img src="${img(pic)}" alt=""></div>` : ''}
         <h2>${esc(title)}</h2>
         ${text ? `<p>${esc(text)}</p>` : ''}
+        ${html || ''}
         <div class="adv-modal-btns">${buttons.map(([k, label, cls]) => `<button type="button" class="btn ${cls || ''}" data-k="${k}">${label}</button>`).join('')}</div>
       </div>`;
     view.appendChild(box);
@@ -300,7 +302,7 @@
     view.innerHTML = `
       <div class="bar">
         <a class="btn" href="#spel">${I.back}Spel</a>
-        ${stats()}
+        <div class="adv-foot-btns"><button type="button" class="btn tipbtn" id="tipBtn">${ICON.bulb}Tips</button>${stats()}</div>
       </div>
       <div class="adv-head"><h1>${a.name}</h1><div class="adv-foot-btns"><a class="btn" href="#byn">${SD.coinIcon(24)}Byn</a><button type="button" class="btn" id="worldBtn">${ICON.world}Områden</button></div></div>
       <div class="adv-map" style="background:${a.bg}">
@@ -332,6 +334,7 @@
       </div>`;
 
     $('#teamBtn', view).addEventListener('click', renderTeam);
+    $('#tipBtn', view).addEventListener('click', () => Carl.open({ where: 'map' }));
     $('#worldBtn', view).addEventListener('click', renderWorld);
     $('#go', view).addEventListener('click', () => {
       if (blocking(P.pos)) { startBattle(stopBattle(P.pos)); return; }
@@ -432,7 +435,7 @@
     const [rareText, chance] = rarity(wild.w);
     const isNew = !state.caught.includes(wild.id);
     markSeen(wild.id);
-    let wrong = 0, busy = false, question = makeQuestion(wild.id);
+    let wrong = 0, busy = false, helped = false, question = makeQuestion(wild.id);
 
     const draw = () => {
       const hide = question.hideName;
@@ -442,6 +445,7 @@
           <div class="adv-foot-btns">
             <button type="button" class="btn" id="run">${I.back}Spring iväg</button>
             <button type="button" class="btn" id="train">${ICON.sword}Kämpa i stället</button>
+            <button type="button" class="btn tipbtn" id="tipBtn">${ICON.bulb}Tips</button>
           </div>
           <div class="adv-stats">${pill(`${ICON.ball(26)}<span id="ballN">${state.balls}</span> kvar`)}</div>
         </div>
@@ -475,6 +479,8 @@
         startBattle({ kind: 'wild', who: `Vild ${p.name}`, team: [[wild.id, wild.lvl]] });
       });
       view.querySelectorAll('.pick').forEach((b) => b.addEventListener('click', () => answer(b)));
+      $('#tipBtn', view).addEventListener('click', () => { if (!busy) Carl.open({ where: 'wild', wild, question, helped: () => helped, onHelp: () => { helped = true; } }); });
+      helped = false;
     };
 
     const answer = async (b) => {
@@ -558,7 +564,7 @@
       view.innerHTML = `
         <div class="bar">
           <span class="adv-pill">${ICON.person('#1D2342', 24)}${esc(cfg.who)}${wildFight ? '' : ` · ${foes.filter((f) => f.hp > 0).length} kvar`}</span>
-          ${stats()}
+          <div class="adv-foot-btns"><button type="button" class="btn tipbtn" id="tipBtn">${ICON.bulb}Tips</button>${stats()}</div>
         </div>
         <div class="arena" style="background:${area().bg}">${side(foe, 'foe')}${side(me, 'mine')}</div>
         <div class="panel msg"><p id="msg">${esc(msg || `Vad ska ${name(me)} göra?`)}</p>
@@ -570,6 +576,7 @@
           ${wildFight ? '<button type="button" class="act" id="flee">Spring iväg</button>' : `<button type="button" class="act" id="potion">${ICON.potion()} Dryck (${state.potions})</button>`}
         </div>`;
       $('#sayMsg', view).addEventListener('click', () => speak($('#msg', view).textContent));
+      $('#tipBtn', view).addEventListener('click', () => { if (!busy) Carl.open({ where: 'battle', me, foe: foes[fi] }); });
       view.querySelectorAll('.move').forEach((b) => b.addEventListener('click', () => turn(movesFor(me.id)[+b.dataset.k])));
       $('#swap', view).addEventListener('click', swap);
       if (wildFight) $('#flee', view).addEventListener('click', () => { if (!busy) { save(); renderMap(); } });
@@ -754,6 +761,138 @@
       if (ans !== 'ja') return;
       state = fresh(); save(); renderStart();
     });
+  };
+
+
+  // ---------- Professor Carl: tips anpassade efter hur långt man har kommit ----------
+  const CARL_LOOK = { skin: '#F6D2B8', hairStyle: 'kort', hair: '#B8B8B8', head: null, face: 'glasogon', shirt: '#F4F4F4', pants: '#5A6180', neck: '#3D8BEA' };
+  const typeList = (types) => { const n = types.map((t) => TYPES[t][0]); return n.length <= 1 ? (n[0] || '') : `${n.slice(0, -1).join(', ')} och ${n[n.length - 1]}`; };
+  const strongAgainst = (types) => Object.keys(SUPER).filter((atk) => types.some((t) => SUPER[atk].includes(t)));
+  const bestMove = (m, foe) => {
+    const ms = movesFor(m.id).map((mv) => ({ mv, e: effect(mv.type, BY_ID.get(foe.id).types) * mv.power }));
+    ms.sort((a, b) => b.e - a.e);
+    return ms[0];
+  };
+  const typeBadge = (t) => `<span class="badge" style="background:${tint(t, 26)}"><span class="dot" style="background:${TYPES[t][1]}"></span>${TYPES[t][0]}</span>`;
+
+  const tipNow = () => {
+    const a = area(), STOPS = stopsOf(a), P = prog(), pos = P.pos;
+    const lines = [];
+    const tired = state.team.filter((m) => m.hp <= maxHp(m) * 0.3).length;
+    const centerPassed = STOPS.some((st, i) => st.kind === 'center' && i <= pos);
+    if (state.caught.length <= 1) lines.push(`Gå till ${a.wildLabel.toLowerCase()} och fånga din första Pokémon! Läs frågan noga och svara rätt, så får du kasta en stjärnboll.`);
+    if (tired >= Math.ceil(state.team.length / 2)) lines.push(centerPassed ? 'Ditt lag är trött. Tryck på Center på stigen så blir alla pigga igen.' : 'Ditt lag är trött. Det finns ett Center längre fram på stigen.');
+    if (state.balls === 0) lines.push('Du har inga stjärnbollar. Kistor och tränare ger fler, och på ett Center får du alltid minst tre.');
+    const nextFight = STOPS.findIndex((st, i) => i >= pos && (st.kind === 'trainer' || st.kind === 'leader') && !P.beaten.includes(i));
+    if (nextFight >= 0) {
+      const st = STOPS[nextFight];
+      const foeMax = Math.max(...st.team.map(([, l]) => l));
+      const myBest = Math.max(...state.team.map((m) => m.lvl));
+      const foeTypes = [...new Set(st.team.flatMap(([id]) => BY_ID.get(id).types))];
+      const good = strongAgainst(foeTypes).filter((t) => t !== 'normal');
+      const fit = state.team.find((m) => movesFor(m.id).some((mv) => good.includes(mv.type)));
+      if (st.kind === 'leader' || myBest < foeMax) {
+        let t = `${st.who} har Pokémon av typen ${typeList(foeTypes)}, upp till nivå ${foeMax}.`;
+        if (myBest < foeMax) t += ` Träna först! Tryck på Kämpa i stället när en vild Pokémon dyker upp, tills din bästa Pokémon är nivå ${foeMax}.`;
+        if (good.length) t += fit ? ` ${name(fit)} är bra mot dem. Sätt den först i laget!` : ` ${typeList(good.slice(0, 2))} är bra mot dem. Försök fånga en sådan Pokémon.`;
+        lines.push(t);
+      }
+    }
+    if (pos === STOPS.length - 1 && P.beaten.includes(pos)) {
+      const next = AREAS[AREAS.indexOf(a) + 1];
+      lines.push(next ? `Du har klarat ${a.name}! Tryck på Till ${next.name} för att fortsätta.` : `Du har alla fyra märken! Nu kan du försöka fånga alla 151. Du har ${state.caught.length}.`);
+    }
+    const evo = state.team.map((m) => ({ m, l: (EVOLVE[m.id] || []).map(([, l]) => l)[0] })).filter((x) => x.l).sort((x, y) => (x.l - x.m.lvl) - (y.l - y.m.lvl))[0];
+    if (evo && evo.l - evo.m.lvl <= 3) lines.push(`${name(evo.m)} utvecklas snart! Bara ${evo.l - evo.m.lvl} ${evo.l - evo.m.lvl === 1 ? 'nivå' : 'nivåer'} kvar.`);
+    const w = PR.wallet();
+    if (w.coins >= 20 && !w.owned.some((id) => !PR.ITEM[id] || PR.ITEM[id].price > 0)) lines.push(`Du har ${w.coins} mynt! Tryck på Byn och köp något nytt att ha på dig.`);
+    if (!lines.length) lines.push(`Gå vidare på stigen! Du kan också trycka på ${a.wildLabel.toLowerCase()} som du har gått förbi för att fånga fler Pokémon.`);
+    return lines.slice(0, 3).join(' ');
+  };
+
+  const tipHere = () => {
+    const a = area();
+    const ids = a.wild.map(([id]) => id);
+    const have = ids.filter((id) => state.caught.includes(id)).length;
+    const html = `<div class="carl-grid">${a.wild.map(([id, w]) => {
+      const got = state.caught.includes(id);
+      return `<span class="carl-mon${got ? '' : ' unknown'}"><img src="${img(id)}" alt=""><span>${got ? esc(BY_ID.get(id).name) : '?'}</span>${w <= 2 ? '<em>Supersällsynt</em>' : ''}</span>`;
+    }).join('')}</div>`;
+    const left = ids.length - have;
+    return { text: `Här i ${a.name} finns ${ids.length} sorters Pokémon. Du har fångat ${have}. ${left ? `${left} kvar att hitta!` : 'Du har fångat alla här!'}`, html };
+  };
+
+  const TYPE_ROWS = [['water', 'fire'], ['fire', 'grass'], ['grass', 'water'], ['electric', 'water'], ['flying', 'grass'], ['rock', 'fire'], ['ground', 'electric'], ['psychic', 'fighting'], ['ice', 'dragon']];
+  const tipTypes = () => ({
+    text: 'Vissa typer är superbra mot andra. Titta på färgen under attacken!',
+    html: `<div class="carl-types">${TYPE_ROWS.map(([a, b]) => `<span class="carl-row">${typeBadge(a)}<span class="carl-beats">slår</span>${typeBadge(b)}</span>`).join('')}</div>`
+  });
+
+  const tipAttack = (me, foe) => {
+    const best = bestMove(me, foe);
+    const foeTypes = BY_ID.get(foe.id).types;
+    const e = effect(best.mv.type, foeTypes);
+    if (e > 1) return { text: `Använd ${best.mv.name}! ${TYPES[best.mv.type][0]} är superbra mot ${typeList(foeTypes)}.`, move: best.mv.name };
+    const other = state.team.filter((m) => m !== me && m.hp > 0).map((m) => ({ m, b: bestMove(m, foe) })).filter((x) => effect(x.b.mv.type, foeTypes) > 1)[0];
+    if (e < 1) return { text: other ? `${name(me)} har inga bra attacker mot ${name(foe)}. Byt till ${name(other.m)} och använd ${other.b.mv.name}!` : `Ingen attack är superbra här. ${best.mv.name} är bäst just nu.`, move: other ? null : best.mv.name };
+    return { text: other ? `${best.mv.name} fungerar bra. Men ${name(other.m)} har ${other.b.mv.name}, som är superbra mot ${name(foe)}!` : `Använd ${best.mv.name}. Den är starkast just nu.`, move: best.mv.name };
+  };
+
+  const tipBattleNow = (me, foe) => {
+    if (me.hp <= maxHp(me) * 0.3) return state.potions > 0 ? `${name(me)} är nästan trött. Ge den en dryck, eller byt till en piggare Pokémon!` : `${name(me)} är nästan trött. Byt till en piggare Pokémon!`;
+    return tipAttack(me, foe).text;
+  };
+
+  const Carl = {
+    open: async (ctx) => {
+      stopSpeaking();
+      const fig = PR.avatar(CARL_LOOK, 110);
+      const opts = [];
+      if (ctx.where === 'map') {
+        opts.push(['now', 'Vad ska jag göra nu?']);
+        if (state.caught.length > 1) opts.push(['here', 'Vilka Pokémon finns här?']);
+        if (Object.values(state.areas).some((p) => p.beaten && p.beaten.length)) opts.push(['types', 'Hur funkar typerna?']);
+      } else if (ctx.where === 'battle') {
+        opts.push(['attack', 'Vilken attack är bäst?'], ['bnow', 'Vad ska jag göra nu?'], ['types', 'Hur funkar typerna?']);
+      } else if (ctx.where === 'wild') {
+        opts.push(['help', `Hjälp med frågan (5 mynt)`], ['here', 'Vilka Pokémon finns här?']);
+      }
+      const ans = await modal({ title: 'Professor Carl', fig, cls: 'carl',
+        text: `Hej ${ME.name}! Vad vill du veta?`,
+        buttons: [...opts.map(([k, l]) => [k, esc(l), 'carl-opt']), ['x', 'Tack, Carl!']] });
+      if (ans === 'x') return;
+      let out = { text: '' };
+      if (ans === 'now') out.text = tipNow();
+      if (ans === 'here') out = tipHere();
+      if (ans === 'types') out = tipTypes();
+      if (ans === 'bnow') out.text = tipBattleNow(ctx.me, ctx.foe);
+      if (ans === 'attack') {
+        out = tipAttack(ctx.me, ctx.foe);
+        if (out.move) view.querySelectorAll('.move').forEach((b) => b.classList.toggle('tip-glow', b.querySelector('.display').textContent === out.move));
+      }
+      if (ans === 'help') {
+        if (ctx.helped()) out.text = 'Jag har redan hjälpt dig med den här frågan. Läs texten en gång till, du klarar det!';
+        else if (PR.wallet().coins < 5) out.text = 'Hjälpen kostar 5 mynt, och du har inte så många just nu. Läs texten igen och tryck på orden du inte kan!';
+        else {
+          PR.spend(5); ctx.onHelp();
+          const q = ctx.question;
+          const left = [...view.querySelectorAll('.ask-opts .pick:not(:disabled)')];
+          if (q.kind === 'truth') {
+            const real = BY_ID.get(ctx.wild.id).types[0];
+            out.text = `Psst! ${BY_ID.get(ctx.wild.id).name} är en ${TYPES[real][0]}-Pokémon. Stämmer det med det som står i texten?`;
+          } else if (left.length > 2) {
+            const wrongBtn = shuffle(left.filter((b) => b.dataset.o !== q.answer))[0];
+            wrongBtn.disabled = true; wrongBtn.classList.add('gone');
+            out.text = `Jag tog bort ${wrongBtn.dataset.o}. Det är inte rätt svar. Nu är det lite lättare!`;
+          } else {
+            out.text = `Rätt svar börjar på ${q.answer[0].toUpperCase()}. Läs texten igen!`;
+          }
+        }
+      }
+      const again = await modal({ title: 'Professor Carl', fig, cls: 'carl', text: out.text, html: out.html,
+        buttons: [['more', 'Fler tips'], ['ok', 'Tack, Carl!', 'yellow']] });
+      if (again === 'more') Carl.open(ctx);
+    }
   };
 
   window.Aventyr = {
