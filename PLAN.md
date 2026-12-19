@@ -215,3 +215,21 @@ Ordning: Vulkanen → **Snöberget** → **Himlaskogen** → **Spökskogen**. De
 ## Ordning att bygga
 
 A1 → A2 → C1 → C2 → C3 → B1 → B2 → B3 → C4.
+
+---
+
+# Plan 3: fler sätt att fånga och fler sidostigar
+
+1. **Fiske på fler ställen** ✅ KLART
+   - Fiskeplatser (`type: 'spot'`, `FISH_POOLS`): Bäcken i Skogen, Underjordiska sjön i Grottan och Isfisket i Snöberget, plus Fiskar-Fabbe på Stranden.
+   - Allt fiske räknas i `state.extra.fish.n`. Efter tio fiskar ger Fabbe en Fiskehatt (`r-fiskehatt`).
+2. **Glittrande gräs:** en ruta per område och dag med en ovanlig Pokémon som är lättare att fånga.
+3. **Kvälls-Pokémon:** efter klockan 18 kommer andra Pokémon, och kartan blir mörkare.
+4. **Safariparken:** eget område med safaribollar.
+5. **En ny sidostig per område:**
+   - Skogen: Bikupan
+   - Stranden: Sandslottet
+   - Grottan: Gruvvagnen
+   - Vulkanen: Lavastenarna
+   - Himlaskogen: Regnbågsbron
+   - Spökskogen: Månskensgläntan (bara på kvällen)

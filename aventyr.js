@@ -63,7 +63,7 @@
     { id: 'skog', name: 'Skogen', base: 2, layout: LAYOUT_A, mirror: false, bg: '#D3EDC6', deco: '#B4DE9E', road: '#F3E3B5',
       wildLabel: 'Gräs', wildColor: '#5FAE48', wildIcon: 'leaf',
       wild: [[10, 30], [13, 30], [16, 25], [19, 25], [21, 12], [43, 15], [69, 15], [46, 10], [48, 10], [29, 8], [32, 8], [23, 8], [25, 3], [52, 6], [56, 6]],
-      sides: [{ id: 'lotta', from: 3, x: 19, y: 36, who: 'Farmor Lotta' }, { id: 'skog-pika', type: 'trail', from: 5, x: 37, y: 8, prize: [25, 6] }, { id: 'skog-snorlax', type: 'sleeper', from: 7, x: 57, y: 88, prize: [143, 8] }],
+      sides: [{ id: 'skog-backen', type: 'spot', from: 1, x: 4, y: 42, label: 'Bäcken', text: 'En liten bäck porlar genom skogen. Där simmar fiskar!' }, { id: 'lotta', from: 3, x: 19, y: 36, who: 'Farmor Lotta' }, { id: 'skog-pika', type: 'trail', from: 5, x: 37, y: 8, prize: [25, 6] }, { id: 'skog-snorlax', type: 'sleeper', from: 7, x: 57, y: 88, prize: [143, 8] }],
       berries: [[2, 31, 92], [6, 57, 52], [9, 96, 80]],
       trainers: [['Tränare Ella', [[19, 6], [21, 6]]], ['Tränare Max', [[16, 7], [13, 7], [10, 8]]]],
       leader: ['Skogsledaren Ida', [[69, 8], [12, 9], [70, 9]]], badge: 'Lövmärket' },
@@ -77,7 +77,7 @@
     { id: 'grotta', name: 'Grottan', base: 10, layout: LAYOUT_B, mirror: false, bg: '#DCD5E8', deco: '#C3B8D6', road: '#F0EAF7',
       wildLabel: 'Grotta', wildColor: '#7B6A9E', wildIcon: 'rock',
       wild: [[41, 30], [74, 28], [50, 22], [27, 20], [66, 15], [92, 15], [46, 12], [104, 10], [35, 9], [95, 9], [111, 6], [138, 2], [140, 2], [142, 1]],
-      sides: [{ id: 'grotta-fossil', type: 'dig', from: 2, x: 6, y: 88 },
+      sides: [{ id: 'grotta-sjo', type: 'spot', from: 9, x: 92, y: 96, label: 'Underjordiska sjön', text: 'Djupt inne i grottan ligger en svart, stilla sjö. Vad kan simma där?' }, { id: 'grotta-fossil', type: 'dig', from: 2, x: 6, y: 88 },
         { id: 'grotta-clefairy', type: 'trail', crystal: true, from: 6, x: 42, y: 10, prize: [35, 12], h1: 'Följ de glittrande kristallerna!', found: 'Något glittrar i mörkret …' }],
       trainers: [['Tränare Bo', [[41, 17], [74, 17], [50, 18]]], ['Tränare Nils', [[66, 18], [104, 18], [95, 19]]]],
       leader: ['Grottledaren Sten', [[75, 20], [111, 20], [95, 21], [93, 22]]], badge: 'Stenmärket' },
@@ -90,7 +90,7 @@
     { id: 'sno', name: 'Snöberget', base: 18, layout: LAYOUT_A, mirror: false, bg: '#DDEFFA', deco: '#F7FBFF', road: '#FFFFFF', sky: '#CFE6FF',
       wildLabel: 'Snö', wildColor: '#5BA8D9', wildIcon: 'snow',
       wild: [[86, 25], [90, 25], [87, 18], [124, 15], [55, 12], [61, 12], [91, 8], [147, 6], [148, 3], [131, 2], [144, 1], [108, 4], [128, 4]],
-      sides: [{ id: 'sno-igloo', type: 'collect', quest: 'signe', from: 3, x: 19, y: 36 }, { id: 'sno-pulka', type: 'race', from: 7, x: 57, y: 88 }],
+      sides: [{ id: 'sno-isfiske', type: 'spot', from: 5, x: 36, y: 10, label: 'Isfisket', text: 'Någon har borrat ett hål i isen. Här kan man isfiska!' }, { id: 'sno-igloo', type: 'collect', quest: 'signe', from: 3, x: 19, y: 36 }, { id: 'sno-pulka', type: 'race', from: 7, x: 57, y: 88 }],
       berries: [[2, 31, 92], [6, 57, 52], [9, 96, 80]],
       trainers: [['Kusin Nanna', [[87, 23], [91, 24], [124, 24]]], ['Tränare Ville', [[55, 25], [148, 25], [61, 26]]]],
       leader: ['Snöledaren Alicia', [[87, 26], [124, 27], [91, 27], [131, 29]]], badge: 'Ismärket' },
@@ -290,7 +290,15 @@
   // Fiskar-Fabbe och fiskespelet (PLAN.md steg 4)
   const FABBE_LOOK = { skin: '#E3B08B', hairStyle: 'kort', hair: '#D5D8E0', head: 'mossa', headColor: '#E8483B', shirt: '#FFC93C', pants: '#3D5A8A', neck: '#3D8BEA' };
   const ROD = '<svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M4 21L18 4"/><path d="M18 4v11"/><circle cx="18" cy="17" r="2" fill="#E8483B" stroke="#fff"/></svg>';
-  const renderFish = () => {
+  // Fiskeplatser: egna listor per plats (PLAN.md plan 3). Fiske räknas i state.extra.fish.
+  const FISH_POOLS = {
+    skog: [[129, 30], [118, 25], [60, 22], [54, 15], [79, 8], [119, 3]],
+    strand: null,
+    grotta: [[129, 25], [118, 22], [98, 18], [90, 14], [119, 8], [99, 4], [130, 1]],
+    sno: [[86, 25], [90, 22], [129, 18], [87, 8], [91, 5], [131, 2]]
+  };
+  const fishDone = () => { const f = EX().fish = EX().fish || { n: 0 }; f.n++; };
+  const renderFish = (pool) => {
     stopSpeaking();
     let phase = 'wait', t = null;
     view.innerHTML = `
@@ -319,14 +327,23 @@
       if (phase === 'wait') { say('För tidigt! Vänta tills flötet doppar.'); arm(); return; }
       phase = 'done'; say('Det nappar!');
       await wait(reduced() ? 200 : 900);
-      if (alive()) renderWild(rollWild());
+      if (alive()) { const w = rollWild(pool || FISH_POOLS[area().id] || undefined); w.done = fishDone; w.fished = true; renderWild(w); }
     });
     speak('Vänta tills flötet doppar. Tryck då snabbt på Dra upp!');
     arm();
   };
+  const visitSpot = async (sd) => {
+    const n = (EX().fish || {}).n || 0;
+    const ans = await modal({ title: sd.label, pic: (FISH_POOLS[area().id] || [[129]])[0][0], text: `${sd.text} Du har fiskat upp ${n} Pokémon totalt.${n < 10 ? ` Fiska upp ${10 - n} till, så får du en present av Fiskar-Fabbe!` : ''}`, buttons: [['nej', 'Inte nu'], ['ja', 'Fiska!', 'yellow']] });
+    if (ans === 'ja') renderFish(FISH_POOLS[area().id]);
+  };
   const visitFish = async () => {
     const q = EX().quest.fabbe = EX().quest.fabbe || { rod: false };
     const fig = PR.avatar(FABBE_LOOK, 120);
+    if (((EX().fish || {}).n || 0) >= 10 && !q.hat) {
+      q.hat = true; save(); PR.checkRewards();
+      await modal({ title: 'Fiskar-Fabbe', fig: PR.avatar(PR.wear(ME.look, PR.ITEM['r-fiskehatt']), 130), big: true, text: `Du har fiskat upp tio Pokémon, ${ME.name}! Du är en riktig fiskare. Här får du min fina fiskehatt!`, buttons: [['ok', 'Tack, Fabbe!', 'yellow']] });
+    }
     if (!q.rod) {
       q.rod = true; save();
       await modal({ title: 'Fiskar-Fabbe', fig, text: `Hej ${ME.name}! Jag är Fiskar-Fabbe. Här får du låna mitt metspö. Kom hit när du vill fiska!`, buttons: [['ok', 'Tack, Fabbe!', 'yellow']] });
@@ -625,8 +642,8 @@
   const prog = () => (state.areas[state.area] = state.areas[state.area] || { pos: 0, beaten: [], opened: [] });
   const unlocked = (a) => { const i = AREAS.indexOf(a); return i === 0 || state.badges.includes(AREAS[i - 1].id); };
 
-  const rollWild = () => {
-    const list = area().wild, total = list.reduce((s, [, w]) => s + w, 0);
+  const rollWild = (pool) => {
+    const list = pool || area().wild, total = list.reduce((s, [, w]) => s + w, 0);
     let r = Math.random() * total, hit = list[0];
     for (const it of list) { r -= it[1]; if (r <= 0) { hit = it; break; } }
     const [id, w] = hit;
@@ -849,6 +866,8 @@
           ? `<button type="button" class="stop side-hut" data-side="${sd.id}" style="left:${mx(sd.x)}%;top:${my(sd.y)}%" aria-label="Varma källan"><span class="dotbig" style="background:#2EC4B6">${STEAM}</span><span class="stop-label">Varma källan</span></button>`
           : sd.type === 'dig'
           ? `<button type="button" class="stop side-hut" data-side="${sd.id}" style="left:${mx(sd.x)}%;top:${my(sd.y)}%" aria-label="Gruvhyddan"><span class="dotbig" style="background:#8E6C4A">${PICK}</span><span class="stop-label">${(EX().trail || {})[sd.id] ? 'Fossil hittat' : 'Gruvhyddan'}</span></button>`
+          : sd.type === 'spot'
+          ? `<button type="button" class="stop side-hut" data-side="${sd.id}" style="left:${mx(sd.x)}%;top:${my(sd.y)}%" aria-label="${sd.label}"><span class="dotbig" style="background:#3D8BEA">${ROD}</span><span class="stop-label">${sd.label}</span></button>`
           : sd.type === 'fish'
           ? `<button type="button" class="stop side-hut" data-side="${sd.id}" style="left:${mx(sd.x)}%;top:${my(sd.y)}%" aria-label="Fiskarstugan"><span class="dotbig" style="background:#3D8BEA">${ROD}</span><span class="stop-label">${(EX().quest.fabbe || {}).rod ? 'Fiska här' : 'Fiskarstugan'}</span></button>`
           : sd.type === 'sleeper'
@@ -909,7 +928,7 @@
     if ($('#worldBtn', view)) $('#worldBtn', view).addEventListener('click', renderWorld);
     view.querySelectorAll('[data-side]').forEach((b) => b.addEventListener('click', () => {
       const sd = (a.sides || []).find((x) => x.id === b.dataset.side);
-      if (sd.type === 'trail') visitTrail(sd); else if (sd.type === 'sleeper') visitSleeper(sd); else if (sd.type === 'fish') visitFish(); else if (sd.type === 'dig') visitDig(sd); else if (sd.type === 'spring') visitSpring(); else if (sd.type === 'quiz') visitQuiz(sd); else if (sd.type === 'collect') visitCollect(); else if (sd.type === 'race') visitRace(); else if (sd.type === 'nest') visitNest(sd); else if (sd.type === 'house') visitHouse(sd); else visitLotta();
+      if (sd.type === 'trail') visitTrail(sd); else if (sd.type === 'sleeper') visitSleeper(sd); else if (sd.type === 'fish') visitFish(); else if (sd.type === 'spot') visitSpot(sd); else if (sd.type === 'dig') visitDig(sd); else if (sd.type === 'spring') visitSpring(); else if (sd.type === 'quiz') visitQuiz(sd); else if (sd.type === 'collect') visitCollect(); else if (sd.type === 'race') visitRace(); else if (sd.type === 'nest') visitNest(sd); else if (sd.type === 'house') visitHouse(sd); else visitLotta();
     }));
     view.querySelectorAll('[data-b]').forEach((b) => b.addEventListener('click', () => {
       const i = +b.dataset.b;
