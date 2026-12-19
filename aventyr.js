@@ -100,7 +100,13 @@
       sides: [{ id: 'himmel-ballong', type: 'trail', balloon: true, from: 3, x: 82, y: 36, prize: [148, 24], h1: 'Ballongtur med Morfar Anders', ask: 'Vart flyger ballongen?', found: 'Bakom molnet slingrar sig något …' },
         { id: 'himmel-holk', type: 'nest', from: 7, x: 42, y: 88 }],
       trainers: [['Tränare Signe', [[17, 32], [39, 33], [12, 33]]], ['Tränare Hedda', [[84, 33], [96, 33], [22, 34]]]],
-      leader: ['Himlaledaren Sam', [[18, 33], [122, 33], [123, 34], [65, 35]]], badge: 'Molnmärket' }
+      leader: ['Himlaledaren Sam', [[18, 33], [122, 33], [123, 34], [65, 35]]], badge: 'Molnmärket' },
+    { id: 'spok', name: 'Spökskogen', base: 26, layout: LAYOUT_B, mirror: false, bg: '#4A4470', deco: '#5B5585', road: '#8C84B8', sky: '#2E2A48',
+      wildLabel: 'Dimma', wildColor: '#9B7FE6', wildIcon: 'ghost',
+      wild: [[92, 24], [41, 20], [48, 18], [44, 15], [104, 14], [47, 12], [93, 10], [42, 10], [49, 8], [97, 8], [105, 5], [115, 4], [94, 1]],
+      sides: [{ id: 'spok-hus', type: 'house', from: 2, x: 6, y: 88 }, { id: 'spok-lykta', type: 'trail', lantern: true, from: 6, x: 42, y: 10, prize: [94, 30], h1: 'Tänd lyktorna med Spöket Bu', ask: 'Vart går du?', found: 'Något skrattar i mörkret …' }],
+      trainers: [['Kusin Hugo', [[93, 38], [105, 38], [42, 39]]], ['Kusin Sixten', [[97, 39], [49, 39], [115, 40]]]],
+      leader: ['Spökledaren Luna', [[105, 42], [97, 42], [42, 43], [94, 45]]], badge: 'Spökmärket' }
   ];
   const COUNT_WORD = { 4: 'fyra', 5: 'fem', 6: 'sex', 7: 'sju', 8: 'åtta' };
   const allBadges = () => COUNT_WORD[AREAS.length] || String(AREAS.length);
@@ -172,6 +178,45 @@
     } else await modal({ title: 'Alla ungar är hemma!', fig, text: 'Du är en riktig fågelvän!', buttons: [['ok', 'Pip pip!', 'yellow']] });
     renderMap();
   };
+  TRAILS['spok-lykta'] = [
+    { latt: 'Tänd lyktan vid grinden.', mellan: 'Spöket Bu viskar: Den första lyktan hänger vid den gamla grinden.', svar: 'Spöket Bu svävar fram och viskar: Den första lyktan hänger vid den gamla, gnisslande grinden. Tänd den, så ser vi vägen!', opts: ['Grinden', 'Brunnen', 'Stubben'] },
+    { latt: 'Nu går du till brunnen.', mellan: 'Nästa lykta står vid brunnen. Där plaskar det lite.', svar: 'Ljuset från grinden visar en stig till en gammal brunn. Där står nästa lykta, och nere i vattnet plaskar det lite.', opts: ['Brunnen', 'Grinden', 'Huset'] },
+    { latt: 'Sist går du till stubben.', mellan: 'Den sista lyktan står på en stor stubbe. Där är det mörkast.', svar: 'Den sista lyktan står på en stor, mossig stubbe mitt i skogen. Där är det så mörkt att man knappt ser sina egna fötter.', opts: ['Stubben', 'Brunnen', 'Bron'] }
+  ];
+  const LANTERN = '<svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"><path d="M9 3h6M12 3v2M7 8a5 3 0 0 1 10 0v9a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2z"/><path d="M12 11c1 1.5 1.5 2.5 0 4-1.5-1.5-1-2.5 0-4z" fill="#FFE27A" stroke="none"/></svg>';
+  const BU_LOOK = { skin: '#F4F2FA', hairStyle: 'kort', hair: '#F4F2FA', head: null, shirt: '#F4F2FA', pants: '#F4F2FA', back: '#F4F2FA', backType: 'cape' };
+  // Det hemsökta huset: Gastly leker kurragömma (PLAN.md steg C3)
+  const HOUSE = '<svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-4h4v4M8 12h2M14 12h2"/></svg>';
+  const ROOMS = [
+    ['Köket', 'Gastly gömmer sig i köket.', 'Det skramlar med kastruller. Gastly gömmer sig där man lagar mat.', 'Det luktar nybakat bröd, och kastrullerna skramlar. Gastly gömmer sig i rummet där man lagar mat.'],
+    ['Vinden', 'Gastly gömmer sig på vinden.', 'Golvet knarrar högst upp i huset. Gastly gömmer sig bland gamla lådor där.', 'Det är dammigt och golvet knarrar högst upp under taket. Där, bland gamla lådor, gömmer sig Gastly.'],
+    ['Källaren', 'Gastly gömmer sig i källaren.', 'Det är kallt och mörkt längst ner i huset. Där gömmer sig Gastly.', 'Längst ner under huset är det kallt och fuktigt. Gastly gömmer sig där bland syltburkarna.'],
+    ['Badrummet', 'Gastly gömmer sig i badrummet.', 'Det droppar från en kran. Gastly gömmer sig där man tvättar sig.', 'Det droppar från kranen och spegeln är immig. Gastly gömmer sig i rummet där man borstar tänderna.']
+  ];
+  const visitHouse = async (sd) => {
+    const fig = PR.avatar(BU_LOOK, 120);
+    const done = (EX().trail || {})[sd.id];
+    const ans = await modal({ title: 'Det hemsökta huset', pic: 92, text: done ? 'Gastly vill leka kurragömma igen! Vill du leta?' : `Bu! Det är Gastly. Vill du leka kurragömma, ${ME.name}? Läs ledtråden och hitta mig!`, buttons: [['nej', 'Inte nu'], ['ja', 'Ja, jag letar!', 'yellow']] });
+    if (ans !== 'ja') return;
+    for (let k = 0; k < 3; k++) {
+      const rooms = shuffle(ROOMS.slice()).slice(0, LEVEL === 'latt' ? 2 : 3), room = rooms[0];
+      const clue = room[LEVEL === 'latt' ? 1 : LEVEL === 'svar' ? 3 : 2];
+      for (;;) {
+        const pick = await modal({ title: `Leta ${k + 1} av 3`, pic: 92, text: clue, buttons: shuffle(rooms.slice()).map((r) => [r[0], r[0], 'yellow']) });
+        if (pick === room[0]) break;
+        await modal({ title: 'Tomt!', text: 'Ingen Gastly här. Läs ledtråden igen!', buttons: [['ok', 'Okej', 'yellow']] });
+      }
+      toast('Hittad! Hihi!'); speak('Hittad! Hihi!');
+    }
+    if (!done) {
+      EX().trail = EX().trail || {}; EX().trail[sd.id] = true; save();
+      await modal({ title: 'Du hittade Gastly tre gånger!', pic: 93, big: true, text: 'Gastly ropar på sin stora bror Haunter. Haunter vill följa med dig!', buttons: [['ok', 'Fånga!', 'yellow']] });
+      renderWild({ id: 93, lvl: 28, w: 1, sure: true });
+      return;
+    }
+    await modal({ title: 'Hittad!', pic: 92, text: 'Du är bäst på kurragömma!', buttons: [['ok', 'Hihi!', 'yellow']] });
+    renderMap();
+  };
   const SARA_LOOK = { skin: '#B97C55', hairStyle: 'langt', hair: '#2B2B2B', head: 'keps', headColor: '#FFFFFF', headEmblem: 'stjarna', shirt: '#FFFFFF', shirtPattern: 'randbla', pants: '#1D2342' };
   const BOAT = '<svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15h18l-3 5H6z"/><path d="M12 3v12M12 4l6 9h-6"/></svg>';
   const renderTrail = (sd) => {
@@ -185,7 +230,7 @@
         <div class="bar"><button type="button" class="btn" id="back">${I.back}Till stigen</button>${pill(`Steg ${k + 1} av ${steps.length}`)}</div>
         <div class="ask trail-ask">
           <h1>${sd.h1 || 'Följ de gula spåren!'}</h1>
-          <div class="trail-paws">${(sd.balloon ? BALLOON.replace('#fff', '#E8483B') : sd.boat ? BOAT.replace('#fff', '#3D8BEA') : sd.crystal ? CRYSTAL.replace('#fff', '#7B4FD6') : PAWS).repeat(k + 1)}</div>
+          <div class="trail-paws">${(sd.lantern ? LANTERN.replace('#fff', '#9B7FE6') : sd.balloon ? BALLOON.replace('#fff', '#E8483B') : sd.boat ? BOAT.replace('#fff', '#3D8BEA') : sd.crystal ? CRYSTAL.replace('#fff', '#7B4FD6') : PAWS).repeat(k + 1)}</div>
           <div class="panel ask-card">
             <div class="ask-top"><span>Läs ledtråden.</span><button type="button" class="btn" id="read">${I.speaker}<span>Läs högt</span></button></div>
             <p class="read-text${LEVEL === 'latt' ? ' big-read' : ''}">${wordsHtml(text)}</p>
@@ -205,11 +250,11 @@
         const fb = $('#fb', view);
         if (b.dataset.o !== st.opts[0]) {
           b.classList.add('wrong'); b.disabled = true;
-          fb.className = 'feedback'; const oops = sd.boat || sd.balloon ? 'Hoppsan, dit ska vi inte. Läs igen!' : 'Hoppsan, spåren tar slut här. Försök igen!';
+          fb.className = 'feedback'; const oops = sd.lantern ? 'Där finns ingen lykta. Läs igen!' : sd.boat || sd.balloon ? 'Hoppsan, dit ska vi inte. Läs igen!' : 'Hoppsan, spåren tar slut här. Försök igen!';
           fb.textContent = oops; speak(oops); return;
         }
         busy = true; b.classList.add('right');
-        fb.className = 'feedback good'; fb.textContent = sd.balloon ? 'Rätt! Ballongen flyger vidare.' : sd.boat ? 'Rätt! Båten åker vidare.' : sd.crystal ? 'Rätt! Kristallerna lyser vidare.' : 'Rätt! Spåren fortsätter.'; speak('Rätt!');
+        fb.className = 'feedback good'; fb.textContent = sd.lantern ? 'Rätt! Lyktan tänds.' : sd.balloon ? 'Rätt! Ballongen flyger vidare.' : sd.boat ? 'Rätt! Båten åker vidare.' : sd.crystal ? 'Rätt! Kristallerna lyser vidare.' : 'Rätt! Spåren fortsätter.'; speak('Rätt!');
         await wait(reduced() ? 200 : 1100); busy = false;
         if (++k < steps.length) { draw(); return; }
         const [id, lvl] = sd.prize;
@@ -389,7 +434,7 @@
 
   // Morfar Anders och Dagens spår (PLAN.md steg 10)
   const ANDERS_LOOK = { skin: '#F6D2B8', hairStyle: 'kort', hair: '#D5D8E0', head: 'keps', headColor: '#3D5A8A', face: 'glasogon', shirt: '#5FAE48', shirtPattern: 'rand', pants: '#6B4423' };
-  const DAILY_PLACES = { skog: ['Trädet', 'Stubben', 'Bäcken', 'Busken'], strand: ['Fyren', 'Båten', 'Klippan', 'Snäckan'], grotta: ['Sjön', 'Tunneln', 'Stegen', 'Kristallen'], vulkan: ['Lavan', 'Stenen', 'Röken', 'Bron'], sno: ['Igloon', 'Granen', 'Isen', 'Pulkan'], himmel: ['Molnet', 'Regnbågen', 'Tornet', 'Bron'] };
+  const DAILY_PLACES = { skog: ['Trädet', 'Stubben', 'Bäcken', 'Busken'], strand: ['Fyren', 'Båten', 'Klippan', 'Snäckan'], grotta: ['Sjön', 'Tunneln', 'Stegen', 'Kristallen'], vulkan: ['Lavan', 'Stenen', 'Röken', 'Bron'], sno: ['Igloon', 'Granen', 'Isen', 'Pulkan'], himmel: ['Molnet', 'Regnbågen', 'Tornet', 'Bron'], spok: ['Lyktan', 'Grinden', 'Brunnen', 'Stubben'] };
   const todayStr = () => { const d = new Date(); return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; };
   const dailyOpen = (a) => !a.deep && !!DAILY_PLACES[a.id] && !(EX().daily && EX().daily.day === todayStr() && EX().daily.done);
   const startDaily = async () => {
@@ -471,6 +516,13 @@
   };
 
   const visitTrail = async (sd) => {
+    if (sd.lantern) {
+      const fig = PR.avatar(BU_LOOK, 120);
+      if ((EX().trail || {})[sd.id]) { await modal({ title: 'Spöket Bu', fig, text: `Buuu! Tack för att du tände lyktorna, ${ME.name}. Nu är skogen mysig.` }); return; }
+      const ans = await modal({ title: 'Spöket Bu', fig, text: `Buuu! Var inte rädd, jag är ett snällt spöke. Hjälper du mig att tända lyktorna i skogen?`, buttons: [['nej', 'Inte nu'], ['ja', 'Ja, Bu!', 'yellow']] });
+      if (ans === 'ja') renderTrail(sd);
+      return;
+    }
     if (sd.balloon) {
       const fig = PR.avatar(ANDERS_LOOK, 120);
       if ((EX().trail || {})[sd.id]) { await modal({ title: 'Morfar Anders', fig, text: `Vilken härlig ballongtur vi hade, ${ME.name}! Ta väl hand om Dragonair.` }); return; }
@@ -536,6 +588,9 @@
     'Tränare Signe': { skin: '#F6D2B8', hairStyle: 'langt', hair: '#6B4423', head: 'harband', headColor: '#E8679E', shirt: '#FFFFFF', shirtPattern: 'stjarna', pants: '#7B4FD6' },
     'Tränare Hedda': { skin: '#FBE0CC', hairStyle: 'tofs', hair: '#C8553D', head: 'keps', headColor: '#5FAE48', shirt: '#FFC93C', pants: '#1D2342' },
     'Himlaledaren Sam': { skin: '#7A4A2C', hairStyle: 'kort', hair: '#2B2B2B', head: 'keps', headColor: '#FFFFFF', headEmblem: 'stjarna', face: 'solglas', shirt: '#7F9BE0', shirtPattern: 'stjarna', pants: '#FFFFFF', back: '#FFFFFF', backType: 'vingar' },
+    'Kusin Hugo': { skin: '#F6D2B8', hairStyle: 'spretigt', hair: '#A86B3C', head: 'keps', headColor: '#5FAE48', shirt: '#2B2B2B', shirtPattern: 'stjarna', pants: '#3D5A8A' },
+    'Kusin Sixten': { skin: '#FBE0CC', hairStyle: 'kort', hair: '#F3D27C', head: 'mossa', headColor: '#2B2B2B', shirt: '#E8483B', pants: '#1D2342', neck: '#9B7FE6' },
+    'Spökledaren Luna': { skin: '#E8E4F5', hairStyle: 'langt', hair: '#2B2240', head: 'krona', headColor: '#C9B6FF', shirt: '#3B2A5C', shirtPattern: 'stjarna', pants: '#2B2240', back: '#C9B6FF', backType: 'lyscape' },
     'Vulkanledaren Saga': { skin: '#E3B08B', hairStyle: 'langt', hair: '#C8553D', head: 'krona', headColor: '#E5B53A', shirt: '#E8483B', shirtPattern: 'flammor', pants: '#2B2B2B', back: '#C0392B', backType: 'cape' }
   };
   const stopsOf = (a) => {
@@ -598,6 +653,7 @@
     ladder: (c) => `<svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2.2" stroke-linecap="round"><path d="M8 3v18M16 3v18M8 7h8M8 12h8M8 17h8"/></svg>`,
     snow: (c) => `<svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2.2" stroke-linecap="round"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7"/><path d="M9 4l3 2 3-2M9 20l3-2 3 2"/></svg>`,
     cloud: (c) => `<svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2.2" stroke-linejoin="round"><path d="M7 18h10a4 4 0 0 0 .5-8 6 6 0 0 0-11.5 1.5A3.3 3.3 0 0 0 7 18z"/></svg>`,
+    ghost: (c) => `<svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2.2" stroke-linejoin="round"><path d="M5 21V10a7 7 0 0 1 14 0v11l-2.5-2-2.5 2-2-2-2 2-2.5-2z"/><circle cx="9.5" cy="10" r="1" fill="${c}"/><circle cx="14.5" cy="10" r="1" fill="${c}"/></svg>`,
     world: '<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg>'
   };
   const LABEL = { start: 'Start', chest: 'Kista', trainer: 'Tränare', center: 'Center', leader: 'Ledare', boss: 'Utgång' };
@@ -760,7 +816,9 @@
     const sides = (a.sides || []).filter((sd) => pos >= sd.from).map((sd) => {
       const f = STOPS[sd.from];
       return `<svg class="side-road" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M${f.x} ${f.y}L${sd.x} ${sd.y}" fill="none" stroke="${a.road}" stroke-width="12" stroke-dasharray="2 14" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>
-        ${sd.type === 'nest'
+        ${sd.type === 'house'
+          ? `<button type="button" class="stop side-hut" data-side="${sd.id}" style="left:${mx(sd.x)}%;top:${my(sd.y)}%" aria-label="Det hemsökta huset"><span class="dotbig" style="background:#2E2A48">${HOUSE}</span><span class="stop-label">Hemsökta huset</span></button>`
+          : sd.type === 'nest'
           ? `<button type="button" class="stop side-hut" data-side="${sd.id}" style="left:${mx(sd.x)}%;top:${my(sd.y)}%" aria-label="Fågelholken"><span class="dotbig" style="background:#8E6C4A">${NEST}</span><span class="stop-label">Fågelholken</span></button>`
           : sd.type === 'collect'
           ? `<button type="button" class="stop side-hut" data-side="${sd.id}" style="left:${mx(sd.x)}%;top:${my(sd.y)}%" aria-label="Igloon"><span class="dotbig" style="background:#BFE3F5">${IGLOO}</span><span class="stop-label">Igloon${q.started && !q.done ? ` ${(q.got || []).length}/3` : ''}</span></button>`
@@ -776,6 +834,8 @@
           ? `<button type="button" class="stop side-hut" data-side="${sd.id}" style="left:${mx(sd.x)}%;top:${my(sd.y)}%" aria-label="Fiskarstugan"><span class="dotbig" style="background:#3D8BEA">${ROD}</span><span class="stop-label">${(EX().quest.fabbe || {}).rod ? 'Fiska här' : 'Fiskarstugan'}</span></button>`
           : sd.type === 'sleeper'
           ? `<button type="button" class="stop side-hut" data-side="${sd.id}" style="left:${mx(sd.x)}%;top:${my(sd.y)}%" aria-label="Sovande Snorlax"><span class="dotbig" style="background:#3D5A8A">${ZZZ}</span><span class="stop-label">${(EX().trail || {})[sd.id] ? 'Fri stig' : 'Zzz …'}</span></button>`
+          : sd.lantern
+          ? `<button type="button" class="stop side-hut" data-side="${sd.id}" style="left:${mx(sd.x)}%;top:${my(sd.y)}%" aria-label="Lyktspåret"><span class="dotbig" style="background:#2E2A48">${LANTERN}</span><span class="stop-label">${(EX().trail || {})[sd.id] ? 'Lyktorna lyser' : 'Lyktspåret'}</span></button>`
           : sd.balloon
           ? `<button type="button" class="stop side-hut" data-side="${sd.id}" style="left:${mx(sd.x)}%;top:${my(sd.y)}%" aria-label="Luftballongen"><span class="dotbig" style="background:#E8483B">${BALLOON}</span><span class="stop-label">${(EX().trail || {})[sd.id] ? 'Ballongturen klar' : 'Luftballongen'}</span></button>`
           : sd.crystal
@@ -829,7 +889,7 @@
     if ($('#worldBtn', view)) $('#worldBtn', view).addEventListener('click', renderWorld);
     view.querySelectorAll('[data-side]').forEach((b) => b.addEventListener('click', () => {
       const sd = (a.sides || []).find((x) => x.id === b.dataset.side);
-      if (sd.type === 'trail') visitTrail(sd); else if (sd.type === 'sleeper') visitSleeper(sd); else if (sd.type === 'fish') visitFish(); else if (sd.type === 'dig') visitDig(sd); else if (sd.type === 'spring') visitSpring(); else if (sd.type === 'quiz') visitQuiz(sd); else if (sd.type === 'collect') visitCollect(); else if (sd.type === 'race') visitRace(); else if (sd.type === 'nest') visitNest(sd); else visitLotta();
+      if (sd.type === 'trail') visitTrail(sd); else if (sd.type === 'sleeper') visitSleeper(sd); else if (sd.type === 'fish') visitFish(); else if (sd.type === 'dig') visitDig(sd); else if (sd.type === 'spring') visitSpring(); else if (sd.type === 'quiz') visitQuiz(sd); else if (sd.type === 'collect') visitCollect(); else if (sd.type === 'race') visitRace(); else if (sd.type === 'nest') visitNest(sd); else if (sd.type === 'house') visitHouse(sd); else visitLotta();
     }));
     view.querySelectorAll('[data-b]').forEach((b) => b.addEventListener('click', () => {
       const i = +b.dataset.b;
@@ -1359,7 +1419,7 @@
     if (state.caught.length <= 1) lines.push(`Gå till ${a.wildLabel.toLowerCase()} och fånga din första Pokémon! Läs frågan noga och svara rätt, så får du kasta en stjärnboll.`);
     if (tired >= Math.ceil(state.team.length / 2)) lines.push(centerPassed ? 'Ditt lag är trött. Tryck på Center på stigen så blir alla pigga igen.' : 'Ditt lag är trött. Det finns ett Center längre fram på stigen.');
     if (state.balls === 0) lines.push('Du har inga stjärnbollar. Kistor och tränare ger fler, och på ett Center får du alltid minst tre.');
-    const sideLeft = (a.sides || []).find((sd) => pos >= sd.from && (['trail', 'sleeper', 'dig', 'quiz', 'nest'].includes(sd.type) ? !(EX().trail || {})[sd.id] : sd.type === 'fish' ? !(EX().quest.fabbe || {}).rod : sd.type === 'collect' ? !(EX().quest.signe || {}).done : !sd.type && !(EX().quest.lotta || {}).done));
+    const sideLeft = (a.sides || []).find((sd) => pos >= sd.from && (['trail', 'sleeper', 'dig', 'quiz', 'nest', 'house'].includes(sd.type) ? !(EX().trail || {})[sd.id] : sd.type === 'fish' ? !(EX().quest.fabbe || {}).rod : sd.type === 'collect' ? !(EX().quest.signe || {}).done : !sd.type && !(EX().quest.lotta || {}).done));
     if (a.deep) lines.push('Du är i Mörka djupet! Utgången är längst bort på stigen. Vinn mot den som vaktar den, så kommer du upp.');
     const nextFight = STOPS.findIndex((st, i) => i >= pos && isFight(st.kind) && !P.beaten.includes(i));
     if (nextFight >= 0) {

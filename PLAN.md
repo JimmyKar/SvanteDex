@@ -198,11 +198,11 @@ Ordning: Vulkanen → **Snöberget** → **Himlaskogen** → **Spökskogen**. De
   - **Luftballongen:** ett spår genom molnen som leder till Dratini.
   - **Fågelholken:** hjälp Pidgey-ungar hem, ett läsuppdrag.
 
-**Steg C3 – Spökskogen** (nivå 26–32, öppnas med Molnmärket, sista området)
+**Steg C3 – Spökskogen** (nivå 26–32, öppnas med Molnmärket, sista området) ✅ KLART (`spok`, ledare Spökledaren Luna, Spökbyn med Viskan, `backType: 'lyscape'`, Hemsökta huset `type: 'house'` ger Haunter, Lyktspåret med Spöket Bu ger Gengar, `r-sjumarken` vid 7 märken)
 - En mörk skog med lyktor. Spännande, men snäll, inte läskig.
 - **Vilda Pokémon:** Gastly, Haunter, Zubat, Golbat, Venonat, Venomoth, Gloom, Parasect, Cubone, Marowak, Hypno och Kangaskhan. Supersällsynt: Gengar.
 - **Tränare:** kusinerna Hugo och Sixten.
-- **Ledare:** bestäms senare. Fråga barnen!
+- **Ledare:** Spökledaren Luna (vald av Claude).
 - **By:** Spökbyn med ett snällt spöke som köpman. Lyxsaken är en Spökcape som lyser.
 - **Sidostigar:**
   - **Det hemsökta huset:** Gastly leker kurragömma, och man läser ledtrådar för att hitta den.

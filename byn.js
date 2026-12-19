@@ -16,7 +16,9 @@
     { id: 'sno', name: 'Snöbyn', keeper: 'Frost', bg: '#E6F3FB', need: ['vulkan', 'Eldmärket'],
       look: { skin: '#F6D2B8', hairStyle: 'kort', hair: '#D5D8E0', head: 'mossa', headColor: '#5BA8D9', shirt: '#FFFFFF', shirtPattern: 'zigzag', pants: '#3D5A8A', neck: '#5BA8D9' } },
     { id: 'himmel', name: 'Molnbyn', keeper: 'Fjäder', bg: '#EEF3FF', need: ['sno', 'Ismärket'],
-      look: { skin: '#E3B08B', hairStyle: 'langlockigt', hair: '#FFFFFF', head: 'harband', headColor: '#7F9BE0', shirt: '#FFFFFF', pants: '#7F9BE0', back: '#FFFFFF', backType: 'vingar' } }
+      look: { skin: '#E3B08B', hairStyle: 'langlockigt', hair: '#FFFFFF', head: 'harband', headColor: '#7F9BE0', shirt: '#FFFFFF', pants: '#7F9BE0', back: '#FFFFFF', backType: 'vingar' } },
+    { id: 'spok', name: 'Spökbyn', keeper: 'Viskan', bg: '#ECE8F7', need: ['himmel', 'Molnmärket'],
+      look: { skin: '#F4F2FA', hairStyle: 'langt', hair: '#2B2240', head: 'mossa', headColor: '#3B2A5C', face: 'glasogon', shirt: '#9B7FE6', pants: '#3B2A5C', back: '#3B2A5C', backType: 'cape' } }
   ];
   const CATS = [['head', 'Huvud'], ['hair', 'Hår'], ['shirt', 'Tröjor'], ['pants', 'Byxor'], ['extra', 'Extra'], ['lyx', 'Lyxhyllan']];
   const inCat = (it, cat) => cat === 'extra' ? ['face', 'back', 'neck', 'feet'].includes(it.slot) : cat === 'hair' ? it.slot === 'hair' || it.slot === 'hairColor' : it.slot === cat;
