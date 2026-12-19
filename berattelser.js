@@ -30,7 +30,51 @@
         [130, 'Magikarp lyser. Den blir Gyarados!', 'En dag börjar Magikarp lysa. Den växer och blir en stor Gyarados!', 'En morgon börjar Magikarp lysa starkt. Den växer och växer, tills den har blivit en jättestor, blå Gyarados.'],
         [130, 'Nu kan den nästan flyga!', 'Gyarados sträcker sig mot himlen. Nu når den nästan upp till Pidgey!', 'Gyarados reser sig högt ur sjön och sträcker sig mot molnen. Pidgey vinkar, och Gyarados är stoltare än någonsin.']
       ],
-      questions: [['Vad ville Magikarp göra?', 'Flyga', 'Simma', 'Sova'], ['Vad blev Magikarp till slut?', 'Gyarados', 'Pidgey', 'Snorlax']] }
+      questions: [['Vad ville Magikarp göra?', 'Flyga', 'Simma', 'Sova'], ['Vad blev Magikarp till slut?', 'Gyarados', 'Pidgey', 'Snorlax']] },
+    { id: "pikachu", title: "Pikachu och åskvädret", cover: 25,
+      pages: [
+        [25, "Pikachu leker på en äng.", "Pikachu leker på en solig äng. Den jagar fjärilar.", "Pikachu leker på en solig äng och jagar fjärilar. Svansen viftar av glädje."],
+        [25, "Nu kommer det mörka moln.", "Plötsligt kommer stora, mörka moln. Det börjar regna.", "Plötsligt glider stora, mörka moln in över ängen. Det blir kallt, och de första dropparna faller."],
+        [133, "Eevee är rädd för åskan.", "Det mullrar och blixtrar. Lilla Eevee blir rädd och gömmer sig.", "Det mullrar och blixtrar över hela himlen. Lilla Eevee blir rädd och kryper ihop under en buske."],
+        [25, "Pikachu är inte rädd.", "Men Pikachu är inte rädd. Den älskar blixtar!", "Men Pikachu är inte rädd alls. Den är ju en elektrisk Pokémon, och blixtar känns som att hälsa på en gammal vän."],
+        [25, "Pikachu tröstar Eevee.", "Pikachu sätter sig bredvid Eevee. Kinderna lyser med ett litet, varmt sken.", "Pikachu sätter sig tätt bredvid Eevee. Kinderna gnistrar, och ett litet, varmt ljus lyser upp mörkret under busken."],
+        [133, "Nu är Eevee glad.", "Eevee slutar darra. Med Pikachu bredvid sig är åskan inte så farlig.", "Eevee slutar darra och lutar sig mot Pikachu. Med en vän bredvid sig känns åskan inte alls lika farlig."],
+        [25, "Solen kommer fram!", "Snart kommer solen fram. Över ängen syns en stor regnbåge.", "Till slut drar molnen vidare och solen tittar fram. Över ängen lyser en regnbåge, och två nya vänner springer ut och leker."]
+      ],
+      questions: [["Vem var rädd för åskan?", "Eevee", "Pikachu", "Snorlax"], ["Vad syntes när solen kom fram?", "En regnbåge", "En båt", "En stjärna"]] },
+    { id: "eevee", title: "Eevee som inte kunde välja", cover: 133,
+      pages: [
+        [133, "Eevee kan bli många saker.", "Eevee är speciell. Den kan utvecklas på flera olika sätt.", "Eevee är en mycket speciell Pokémon. Den kan utvecklas på flera olika sätt, och därför vet den inte vad den vill bli."],
+        [134, "Vill du bli Vaporeon?", "Vaporeon simmar förbi. Vill du bli som jag och bo i vattnet?", "Vaporeon glider fram genom sjön. Bli som jag, säger den, så kan du simma djupare än alla andra!"],
+        [135, "Vill du bli Jolteon?", "Jolteon rusar fram. Vill du bli som jag och springa snabbt som blixten?", "Jolteon rusar förbi så att det gnistrar i pälsen. Bli som jag, ropar den, så kan du springa snabbare än vinden!"],
+        [136, "Vill du bli Flareon?", "Flareon sitter vid en eld. Vill du bli som jag och vara varm och mjuk?", "Flareon sitter vid en sprakande brasa. Bli som jag, säger den mjukt, så blir du aldrig mer kall."],
+        [133, "Eevee vet inte.", "Eevee tänker och tänker. Alla verkar ju så roliga!", "Eevee tänker så att det knakar. Alla tre verkar ju fantastiska, och den vill inte göra någon ledsen."],
+        [133, "Du är bra som du är.", "Då säger tränaren: Du behöver inte välja nu. Du är bra som du är.", "Då säger tränaren lugnt: Du behöver inte bestämma dig idag. Du är precis bra som du är, och du får välja när du är redo."],
+        [133, "Eevee blir så glad!", "Eevee blir så glad att den hoppar runt. Den leker med alla tre.", "Eevee blir så lättad att den hoppar runt i en ring. Sedan leker den med Vaporeon, Jolteon och Flareon hela dagen."]
+      ],
+      questions: [["Vem ville att Eevee skulle simma?", "Vaporeon", "Jolteon", "Flareon"], ["Vad bestämde Eevee till slut?", "Att vänta", "Att bli Flareon", "Att sova"]] },
+    { id: "charmander", title: "Charmanders lilla låga", cover: 4,
+      pages: [
+        [4, "Charmander har en eld på svansen.", "Charmander har en liten eld på svansen. Den får aldrig slockna.", "Charmander har en liten låga på svansspetsen. Lågan visar hur Charmander mår, och den får aldrig slockna."],
+        [4, "Det börjar regna.", "En dag börjar det regna. Charmander blir orolig.", "En kväll börjar det plötsligt ösregna. Charmander tittar oroligt på sin lilla låga, som fladdrar i vinden."],
+        [7, "Squirtle kommer.", "Squirtle kommer förbi. Den älskar regn och skrattar.", "Squirtle kommer plaskande genom pölarna. Den älskar regn och förstår inte först varför Charmander ser ledsen ut."],
+        [7, "Squirtle hjälper till.", "Squirtle ser lågan och förstår. Den håller sitt skal som ett tak.", "När Squirtle ser den lilla lågan förstår den genast. Den ställer sig nära och håller sitt runda skal som ett paraply över svansen."],
+        [1, "Bulbasaur kommer också.", "Bulbasaur kommer också. Den har ett stort blad som skydd.", "Bulbasaur kommer lunkande och vill också hjälpa. Den sträcker fram ett stort blad som skydd mot regnet."],
+        [4, "Lågan lyser igen!", "Under skalet och bladet blir lågan stark igen.", "Under skalet och bladet är det torrt och skönt. Den lilla lågan växer och lyser starkare än förut."],
+        [4, "Nu är de tre vänner.", "Charmander säger tack. Nu är de tre bästa vänner.", "Charmander säger tack med glänsande ögon. Från den kvällen är Charmander, Squirtle och Bulbasaur de bästa av vänner."]
+      ],
+      questions: [["Vad fick inte slockna?", "Lågan", "Solen", "Lampan"], ["Vem höll sitt skal som ett tak?", "Squirtle", "Bulbasaur", "Pikachu"]] },
+    { id: "psyduck", title: "Psyduck och huvudvärken", cover: 54,
+      pages: [
+        [54, "Psyduck har ont i huvudet.", "Psyduck har ofta ont i huvudet. Då håller den sig för pannan.", "Psyduck har nästan alltid ont i huvudet. Den står och håller sig för pannan och ser väldigt förvirrad ut."],
+        [54, "Psyduck kan inte sova.", "En natt kan Psyduck inte sova. Huvudet värker och värker.", "En natt kan Psyduck inte somna alls. Huvudet bultar, och den vandrar runt vid sjön i månskenet."],
+        [79, "Slowpoke sitter vid sjön.", "Vid sjön sitter Slowpoke och fiskar. Den är väldigt lugn.", "Vid sjökanten sitter Slowpoke med svansen i vattnet. Den fiskar, och den är den lugnaste Pokémon som finns."],
+        [79, "Andas lugnt, säger Slowpoke.", "Slowpoke säger: Sätt dig här. Andas långsamt in och ut.", "Slowpoke tittar upp och säger väldigt långsamt: Sätt dig här bredvid mig. Andas in genom näsan, och ut genom munnen."],
+        [54, "Psyduck andas in och ut.", "Psyduck andas in och ut. Den lyssnar på vattnet.", "Psyduck gör som Slowpoke säger. Den andas lugnt och lyssnar på hur vattnet kluckar mot stenarna."],
+        [54, "Nu gör det inte ont.", "Efter en stund gör huvudet inte ont längre.", "Efter en lång stund märker Psyduck att huvudet har slutat bulta. Det känns lätt och skönt, som en fjäder."],
+        [54, "Psyduck somnar. God natt!", "Psyduck lutar sig mot Slowpoke och somnar. God natt, Psyduck!", "Psyduck lutar sig mot Slowpoke och somnar med ett leende. Över sjön lyser månen, och allt är tyst. God natt, Psyduck!"]
+      ],
+      questions: [["Vem hjälpte Psyduck?", "Slowpoke", "Snorlax", "Squirtle"], ["Vad skulle Psyduck göra?", "Andas lugnt", "Springa fort", "Äta paj"]] }
   ];
 
   const book = '<svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h7"/></svg>';
@@ -128,4 +172,6 @@
   };
 
   window.Berattelser = { render: renderList, STORIES, icon: book };
+  // Om appen öppnades direkt på sagorna hann app.js visa sidan innan den här filen laddades.
+  if (location.hash === '#berattelser') renderList();
 })();

@@ -142,7 +142,7 @@ Sagorna handlar om **Pokémon**. Släkten kan vara med lite i bakgrunden.
 - Bocken "Läst" visas i listan.
 - Sagor: "Snorlax som inte ville vakna" och "Magikarp som ville flyga". I den andra blir Magikarp till slut Gyarados.
 
-**Steg A2 – Fyra sagor till:**
+**Steg A2 – Fyra sagor till:** ✅ KLART
 - "Pikachu och åskvädret"
 - "Eevee som inte kunde välja"
 - "Charmanders lilla låga"
