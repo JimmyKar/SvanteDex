@@ -39,6 +39,7 @@
 
   // ---------- Ikoner ----------
   const I = {
+    book: '<svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h7"/></svg>',
     back: '<svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>',
     next: '<svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>',
     arrow: '<svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>',
@@ -811,6 +812,7 @@
   const GAMES = [
     ['aventyr', `${ME ? PR.genitive(ME.name) : 'Ditt'} äventyr`, 'Fånga Pokémon och kämpa!', 'map'],
     ['byn', 'Byn', 'Köp kläder för dina mynt.', 'shop'],
+    ['berattelser', 'Sagor', 'Läs sagor om Pokémon.', 'book'],
     ['gissa', 'Gissa vem?', 'Vem är skuggan?', 'q'],
     ['memory', 'Memory', 'Hitta två likadana.', 'cards'],
     ['storst', 'Vem är störst?', 'Längst eller tyngst?', 'bars'],
@@ -965,6 +967,7 @@
     else if (h === 'byn') show(() => window.Byn && window.Byn.render(lastRoute === 'aventyr' ? '#aventyr' : lastRoute === '' ? '#' : '#spel'), 'Byn');
     else if (h === 'aventyr') show(() => window.Aventyr && window.Aventyr.render(), 'Äventyret');
     else if (h === 'gissa') show(renderQuiz, 'Gissa vem?');
+    else if (h === 'berattelser') show(() => window.Berattelser && window.Berattelser.render(), 'Sagor');
     else {
       view.hidden = true; view.innerHTML = ''; home.hidden = false;
       const hc = $('#homeCoins', home); if (hc) hc.textContent = PR.wallet().coins;

@@ -132,7 +132,7 @@ Bygg ett steg i taget, i den här ordningen. Följ CLAUDE.md. Varje steg ska hö
 
 Sagorna handlar om **Pokémon**. Släkten kan vara med lite i bakgrunden.
 
-**Steg A1 – Motor och två sagor.**
+**Steg A1 – Motor och två sagor.** ✅ KLART (`berattelser.js`, `STORIES`, skärmen `#berattelser`)
 - Ny fil `berattelser.js`, som läggs in i `index.html` och i `SHELL` i `sw.js`.
 - Ny skärm `#berattelser`, som öppnas från spelmenyn och visar en lista med sagor.
 - En saga har 5–8 sidor. Varje sida har en Pokémon-bild och text i tre versioner: Lätt (1 kort mening), Mellan (1–2 meningar) och Svår (2–3 meningar).
