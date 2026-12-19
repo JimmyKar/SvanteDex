@@ -1,1 +1,15 @@
 # SvanteDex
+
+Svantes egen Pokédex för iPad: bilder och lättlästa fakta om de första 151 Pokémon.
+
+- **Sök** på namn eller nummer, och **filtrera** på typ.
+- **Läs högt** med iPadens svenska röst. Orden markeras medan de läses, och man kan trycka på ett ord för att höra just det.
+- **Favoriter** sparas på enheten med hjärtat.
+- **Gissa vem?** visar en skuggbild och tre namn att välja mellan.
+
+Öppna sidan i Safari och välj Dela → Lägg till på hemskärmen för att få en app-ikon.
+
+Fakta och bilder kommer från [PokéAPI](https://pokeapi.co). Texterna är skrivna på enkel svenska för den här appen.
+Pokémon och alla tillhörande namn och bilder tillhör Nintendo, Creatures Inc. och GAME FREAK inc. Det här är ett privat fanprojekt.
+
+Filerna: `index.html`, `style.css`, `app.js` (logiken), `data.js` (fakta och texter).

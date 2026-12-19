@@ -1,0 +1,386 @@
+{
+  // ---------- Grunddata ----------
+  const TYPES = {
+    normal:   ['Normal',    '#A8A77A'],
+    fire:     ['Eld',       '#EE8130'],
+    water:    ['Vatten',    '#6390F0'],
+    electric: ['Elektrisk', '#F2C318'],
+    grass:    ['Gräs',      '#7AC74C'],
+    ice:      ['Is',        '#7ACFCB'],
+    fighting: ['Kamp',      '#C22E28'],
+    poison:   ['Gift',      '#A33EA1'],
+    ground:   ['Mark',      '#E2BF65'],
+    flying:   ['Flygande',  '#A98FF3'],
+    psychic:  ['Psykisk',   '#F95587'],
+    bug:      ['Insekt',    '#A6B91A'],
+    rock:     ['Sten',      '#B6A136'],
+    ghost:    ['Spöke',     '#735797'],
+    dragon:   ['Drake',     '#6F35FC'],
+    steel:    ['Stål',      '#9A9AB8'],
+    fairy:    ['Fe',        '#D685AD']
+  };
+  const TYPE_ORDER = ['grass', 'fire', 'water', 'electric', 'psychic', 'normal', 'flying', 'bug', 'poison', 'ground', 'rock', 'fighting', 'ice', 'ghost', 'dragon', 'fairy', 'steel'];
+  const BY_ID = new Map(POKEMON.map((p) => [p.id, p]));
+  const img = (id) => `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${id}.png`;
+  const num = (id) => '#' + String(id).padStart(3, '0');
+  const tint = (t, pct = 22) => `color-mix(in srgb, ${TYPES[t][1]} ${pct}%, white)`;
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const $ = (s, el = document) => el.querySelector(s);
+
+  // ---------- Ikoner ----------
+  const I = {
+    back: '<svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>',
+    next: '<svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>',
+    arrow: '<svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>',
+    heart: (on, size = 26) => `<svg aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24" fill="${on ? '#E8483B' : 'none'}" stroke="#E8483B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg>`,
+    q: '<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7"/><circle cx="12" cy="17" r=".6"/></svg>',
+    search: '<svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#4A5170" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>',
+    x: '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+    speaker: '<svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>',
+    stop: '<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>',
+    star: (on) => `<svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="${on ? '#FFC93C' : 'none'}" stroke="#D9A41E" stroke-width="1.8" stroke-linejoin="round"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z"/></svg>`
+  };
+
+  // ---------- Favoriter ----------
+  let favs = new Set();
+  try { favs = new Set(JSON.parse(localStorage.getItem('svantedex-fav') || '[]')); } catch (e) {}
+  const saveFavs = () => { try { localStorage.setItem('svantedex-fav', JSON.stringify([...favs])); } catch (e) {} };
+
+  // ---------- Toast ----------
+  let toastTimer;
+  const toast = (msg) => {
+    const t = $('#toast'); t.textContent = msg; t.classList.add('show');
+    clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
+  };
+
+  // ---------- Läs högt ----------
+  let voice = null;
+  const canSpeak = 'speechSynthesis' in window;
+  const pickVoice = () => {
+    const vs = speechSynthesis.getVoices().filter((v) => /^sv/i.test(v.lang));
+    voice = vs.find((v) => /alva|klara|oskar/i.test(v.name)) || vs[0] || null;
+  };
+  if (canSpeak) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+  let speakToken = 0;
+  const stopSpeaking = () => { speakToken++; if (canSpeak) speechSynthesis.cancel(); };
+  const speak = (text, { onWord, onEnd, rate = 0.85 } = {}) => {
+    if (!canSpeak) { toast('Den här enheten kan inte läsa högt'); onEnd && onEnd(); return; }
+    stopSpeaking();
+    const my = speakToken;
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'sv-SE'; if (voice) u.voice = voice; u.rate = rate;
+    if (onWord) u.onboundary = (e) => { if (my === speakToken && (!e.name || e.name === 'word')) onWord(e.charIndex); };
+    u.onend = u.onerror = () => { if (my === speakToken) onEnd && onEnd(); };
+    speechSynthesis.speak(u);
+  };
+
+  // ---------- Hjälpare för storlekar ----------
+  const fmt = (n) => n.toLocaleString('sv-SE', { maximumFractionDigits: 1 });
+  const heightText = (cm) => cm < 100 ? `${cm} cm` : `${fmt(cm / 100)} m`;
+  const heightCmp = (cm) =>
+    cm <= 25 ? 'Ungefär som en banan' :
+    cm <= 45 ? 'Ungefär som en katt' :
+    cm <= 80 ? 'Når dig upp till magen' :
+    cm <= 105 ? 'Nästan lika lång som du' :
+    cm <= 130 ? 'Ungefär lika lång som du' :
+    cm <= 200 ? 'Lika lång som en vuxen' :
+    cm <= 450 ? 'Längre än en vuxen' : 'Längre än en giraff';
+  const weightCmp = (kg) =>
+    kg < 1 ? 'Lättare än ett mjölkpaket' :
+    kg < 5 ? 'Ungefär som en katt' :
+    kg < 15 ? 'Ungefär som en liten hund' :
+    kg < 30 ? 'Ungefär lika tung som du' :
+    kg < 60 ? 'Som en stor hund' :
+    kg < 120 ? 'Ungefär som en vuxen' :
+    kg < 300 ? 'Ungefär som en björn' : 'Nästan som en häst';
+  const starsFor = (v) => v < 45 ? 1 : v < 65 ? 2 : v < 85 ? 3 : v < 105 ? 4 : 5;
+
+  const badges = (p) => p.types.map((t) =>
+    `<span class="badge" style="background:${tint(t, 26)}"><span class="dot" style="background:${TYPES[t][1]}"></span>${TYPES[t][0]}</span>`).join('');
+
+  // ---------- Startsidan ----------
+  const home = $('#home');
+  const view = $('#view');
+  const state = { q: '', type: 'all', favOnly: false };
+  let homeScroll = 0;
+
+  const buildHome = () => {
+    const chips = [['all', 'Alla', '#1D2342'], ...TYPE_ORDER.map((t) => [t, TYPES[t][0], TYPES[t][1]])]
+      .map(([k, label, c]) => `<button type="button" class="chip${k === 'all' ? ' on' : ''}" data-type="${k}" aria-pressed="${k === 'all'}"><span class="dot" style="background:${c}"></span>${label}</button>`).join('');
+    const cards = POKEMON.map((p) => `
+      <a class="card" href="#p-${p.id}" data-id="${p.id}" aria-label="${esc(p.name)}">
+        <div class="pic" style="background:${tint(p.types[0])}"><img src="${img(p.id)}" alt="" loading="lazy" decoding="async"></div>
+        <span class="fav-mark" ${favs.has(p.id) ? '' : 'hidden'}>${I.heart(true, 20)}</span>
+        <div class="name-row"><span class="display">${esc(p.name)}</span><span class="num">${num(p.id)}</span></div>
+        <div class="badges">${badges(p)}</div>
+      </a>`).join('');
+    home.innerHTML = `
+      <div class="top">
+        <div class="brand"><img src="icon-180.png" alt=""><div><h1>SvanteDex</h1><p>151 Pokémon att upptäcka</p></div></div>
+        <div class="actions">
+          <button type="button" class="btn" id="favBtn" aria-pressed="false">${I.heart(false)}<span>Favoriter</span></button>
+          <a class="btn yellow" href="#gissa">${I.q}Gissa vem?</a>
+        </div>
+      </div>
+      <label class="search">${I.search}<span class="sr">Sök Pokémon</span>
+        <input id="q" type="search" placeholder="Skriv ett namn eller ett nummer…" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+        <button type="button" class="clear" id="clear" aria-label="Töm sökningen" hidden>${I.x}</button>
+      </label>
+      <div class="chips" role="group" aria-label="Välj typ">${chips}</div>
+      <div class="grid" id="grid">${cards}</div>
+      <p class="empty" id="empty" hidden>Hittade ingen Pokémon. Prova ett annat namn!</p>`;
+
+    home.querySelectorAll('.pic img').forEach((im) => im.addEventListener('error', () => im.parentElement.classList.add('broken')));
+    const q = $('#q', home);
+    q.addEventListener('input', () => { state.q = q.value; $('#clear', home).hidden = !q.value; filter(); });
+    q.addEventListener('keydown', (e) => { if (e.key === 'Enter') q.blur(); });
+    $('#clear', home).addEventListener('click', () => { q.value = ''; state.q = ''; $('#clear', home).hidden = true; filter(); q.focus(); });
+    home.querySelectorAll('.chip').forEach((c) => c.addEventListener('click', () => {
+      state.type = c.dataset.type;
+      home.querySelectorAll('.chip').forEach((x) => { const on = x === c; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on); });
+      filter();
+    }));
+    $('#favBtn', home).addEventListener('click', () => {
+      state.favOnly = !state.favOnly;
+      const b = $('#favBtn', home);
+      b.classList.toggle('on', state.favOnly); b.setAttribute('aria-pressed', state.favOnly);
+      b.innerHTML = `${I.heart(true)}<span>${state.favOnly ? 'Visa alla' : 'Favoriter'}</span>`;
+      if (!state.favOnly) b.innerHTML = `${I.heart(false)}<span>Favoriter</span>`;
+      filter();
+    });
+  };
+
+  const norm = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9♀♂]/g, '');
+  const filter = () => {
+    const q = norm(state.q.trim());
+    const n = parseInt(state.q.replace(/\D/g, ''), 10);
+    let shown = 0;
+    home.querySelectorAll('.card').forEach((card) => {
+      const p = BY_ID.get(+card.dataset.id);
+      let ok = true;
+      if (q) ok = norm(p.name).includes(q) || (!isNaN(n) && String(p.id).startsWith(String(n)));
+      if (ok && state.type !== 'all') ok = p.types.includes(state.type);
+      if (ok && state.favOnly) ok = favs.has(p.id);
+      card.hidden = !ok; if (ok) shown++;
+    });
+    const empty = $('#empty', home);
+    empty.hidden = shown > 0;
+    empty.textContent = state.favOnly && favs.size === 0
+      ? 'Du har inga favoriter än. Tryck på hjärtat hos en Pokémon!'
+      : 'Hittade ingen Pokémon. Prova ett annat namn!';
+  };
+
+  const refreshFavMarks = () => home.querySelectorAll('.card').forEach((c) => { $('.fav-mark', c).hidden = !favs.has(+c.dataset.id); });
+
+  // ---------- Pokémon-sidan ----------
+  const wordsHtml = (text) => {
+    let out = '', i = 0;
+    for (const part of text.split(/(\s+)/)) {
+      if (/^\s+$/.test(part) || !part) out += part;
+      else out += `<button type="button" class="w" data-i="${i}" data-word="${esc(part.replace(/[.,!?:;]/g, ''))}">${esc(part)}</button>`;
+      i += part.length;
+    }
+    return out;
+  };
+
+  const renderDetail = (id) => {
+    const p = BY_ID.get(id);
+    const prev = id === 1 ? 151 : id - 1, next = id === 151 ? 1 : id + 1;
+    const stats = [
+      ['Snabbhet', p.spe],
+      ['Styrka', Math.max(p.atk, p.spa)],
+      ['Tålighet', Math.round((p.hp + p.df + p.spd) / 3)]
+    ];
+    const evo = p.evo.length ? `
+      <section class="panel evo-panel"><h2>Så utvecklas den</h2><div class="evo">
+        ${p.evo.map((stage) => `<div class="stage">${stage.map((m) => {
+          const e = BY_ID.get(m);
+          return `<a href="#p-${m}" class="${m === id ? 'me' : ''}" ${m === id ? 'aria-current="page"' : ''}><img src="${img(m)}" alt="" loading="lazy" style="background:${tint(e.types[0])}">${esc(e.name)}</a>`;
+        }).join('')}</div>`).join(`<span class="arrow">${I.arrow}</span>`)}
+      </div></section>` : `
+      <section class="panel evo-panel"><h2>Så utvecklas den</h2><p class="hint" style="font-size:18px">${esc(p.name)} utvecklas inte. Den är alltid sig lik!</p></section>`;
+
+    view.innerHTML = `
+      <div class="bar">
+        <a class="btn" href="#">${I.back}Tillbaka</a>
+        <button type="button" class="btn round" id="fav" aria-pressed="${favs.has(id)}" aria-label="Favorit">${I.heart(favs.has(id), 30)}</button>
+      </div>
+      <div class="detail">
+        <div class="pics">
+          <div class="hero" id="hero" style="background:${tint(p.types[0], 34)}">
+            <img src="${img(id)}" alt="Bild på ${esc(p.name)}">
+            <a class="btn round nav prev" href="#p-${prev}" aria-label="Förra: ${esc(BY_ID.get(prev).name)}">${I.back}</a>
+            <a class="btn round nav next" href="#p-${next}" aria-label="Nästa: ${esc(BY_ID.get(next).name)}">${I.next}</a>
+          </div>
+          ${evo}
+        </div>
+        <div class="col info">
+          <div>
+            <div class="title"><h1><button type="button" id="sayName" aria-label="Säg namnet ${esc(p.name)}">${esc(p.name)}</button></h1><span class="num">${num(id)}</span></div>
+            <div class="badges big" style="margin-top:12px">${badges(p)}${p.leg ? '<span class="badge rare">Väldigt ovanlig</span>' : ''}</div>
+          </div>
+          <section class="panel reading">
+            <div><button type="button" class="btn yellow" id="read">${I.speaker}<span>Läs högt</span></button></div>
+            <p class="read-text" id="text">${wordsHtml(p.text)}</p>
+            <p class="hint">Tryck på ett ord för att höra det.</p>
+          </section>
+          <div class="facts">
+            <section class="panel fact"><div class="label">Lång</div><div class="big">${heightText(p.h)}</div><div class="cmp">${heightCmp(p.h)}</div></section>
+            <section class="panel fact"><div class="label">Tung</div><div class="big">${fmt(p.w)} kg</div><div class="cmp">${weightCmp(p.w)}</div></section>
+          </div>
+          <section class="panel stats" aria-label="Styrkor">
+            ${stats.map(([l, v]) => { const s = starsFor(v); return `<div class="stat"><span class="label">${l}</span><span class="stars" role="img" aria-label="${s} av 5 stjärnor">${[1, 2, 3, 4, 5].map((i) => I.star(i <= s)).join('')}</span></div>`; }).join('')}
+          </section>
+        </div>
+      </div>`;
+
+    const heroImg = $('#hero img', view);
+    heroImg.addEventListener('error', () => $('#hero', view).classList.add('broken'));
+    [prev, next].forEach((n) => { const im = new Image(); im.src = img(n); });
+
+    $('#fav', view).addEventListener('click', () => {
+      favs.has(id) ? favs.delete(id) : favs.add(id);
+      saveFavs(); refreshFavMarks();
+      const on = favs.has(id);
+      $('#fav', view).innerHTML = I.heart(on, 30); $('#fav', view).setAttribute('aria-pressed', on);
+      toast(on ? `${p.name} är nu en favorit!` : `${p.name} är inte favorit längre`);
+    });
+    $('#sayName', view).addEventListener('click', () => speak(p.name));
+
+    const words = [...view.querySelectorAll('.w')];
+    const clearHl = () => words.forEach((w) => w.classList.remove('hl'));
+    const readBtn = $('#read', view);
+    let reading = false;
+    const setReading = (on) => {
+      reading = on;
+      readBtn.innerHTML = on ? `${I.stop}<span>Stopp</span>` : `${I.speaker}<span>Läs högt</span>`;
+      if (!on) clearHl();
+    };
+    readBtn.addEventListener('click', () => {
+      if (reading) { stopSpeaking(); setReading(false); return; }
+      setReading(true);
+      speak(p.text, {
+        onWord: (ci) => {
+          clearHl();
+          let cur = words[0];
+          for (const w of words) if (+w.dataset.i <= ci) cur = w;
+          cur && cur.classList.add('hl');
+        },
+        onEnd: () => setReading(false)
+      });
+    });
+    words.forEach((w) => w.addEventListener('click', () => {
+      setReading(false); clearHl(); w.classList.add('hl');
+      speak(w.dataset.word, { rate: 0.75, onEnd: () => w.classList.remove('hl') });
+    }));
+
+    // Svep åt sidan på bilden
+    const hero = $('#hero', view);
+    let sx = null, sy = null;
+    hero.addEventListener('touchstart', (e) => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+    hero.addEventListener('touchend', (e) => {
+      if (sx === null) return;
+      const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+      sx = null;
+      if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) location.hash = 'p-' + (dx < 0 ? next : prev);
+    });
+    detailKeys = { prev, next };
+  };
+  let detailKeys = null;
+  addEventListener('keydown', (e) => {
+    if (!detailKeys || view.hidden || e.target.tagName === 'INPUT') return;
+    if (e.key === 'ArrowLeft') location.hash = 'p-' + detailKeys.prev;
+    if (e.key === 'ArrowRight') location.hash = 'p-' + detailKeys.next;
+  });
+
+  // ---------- Gissa vem? ----------
+  const quiz = { right: 0, streak: 0, current: null, nextId: null };
+  const randId = (not = []) => { let id; do { id = 1 + Math.floor(Math.random() * 151); } while (not.includes(id)); return id; };
+  const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const preload = (id) => { const im = new Image(); im.src = img(id); };
+
+  const renderQuiz = () => {
+    const id = quiz.nextId || randId();
+    quiz.current = id;
+    quiz.nextId = randId([id]); preload(quiz.nextId);
+    const p = BY_ID.get(id);
+    const opts = shuffle([id, ...(() => { const o = []; while (o.length < 2) { const r = randId([id, ...o]); o.push(r); } return o; })()]);
+    let solved = false;
+
+    view.innerHTML = `
+      <div class="bar">
+        <a class="btn" href="#">${I.back}Tillbaka</a>
+        <div class="score" aria-live="polite">${I.star(true)}<span id="score">Rätt: ${quiz.right}</span></div>
+      </div>
+      <div class="quiz">
+        <h1>Vem är det? <button type="button" class="btn round" id="sayQ" aria-label="Läs frågan">${I.speaker}</button></h1>
+        <div class="quiz-pic" id="qpic"><img src="${img(id)}" alt="En skugga av en Pokémon"></div>
+        <div class="feedback" id="fb" aria-live="polite"></div>
+        <div class="options">
+          ${opts.map((o) => `<div class="opt"><button type="button" class="pick" data-id="${o}">${esc(BY_ID.get(o).name)}</button><button type="button" class="say" data-id="${o}" aria-label="Lyssna på namnet ${esc(BY_ID.get(o).name)}">${I.speaker}</button></div>`).join('')}
+        </div>
+        <div class="after" id="after" hidden>
+          <a class="btn" href="#p-${id}">Läs om ${esc(p.name)}</a>
+          <button type="button" class="btn yellow" id="again">Nästa ${I.next}</button>
+        </div>
+      </div>`;
+
+    $('#sayQ', view).addEventListener('click', () => speak('Vem är det?'));
+    view.querySelectorAll('.say').forEach((b) => b.addEventListener('click', () => speak(BY_ID.get(+b.dataset.id).name)));
+    view.querySelectorAll('.pick').forEach((b) => b.addEventListener('click', () => {
+      if (solved || b.classList.contains('wrong')) return;
+      const choice = +b.dataset.id;
+      const fb = $('#fb', view);
+      if (choice === id) {
+        solved = true;
+        b.classList.add('right');
+        $('#qpic', view).classList.add('shown');
+        quiz.right++; quiz.streak++;
+        $('#score', view).textContent = `Rätt: ${quiz.right}`;
+        fb.className = 'feedback good';
+        fb.textContent = quiz.streak >= 3 ? `Rätt! ${quiz.streak} i rad!` : `Rätt! Det är ${p.name}!`;
+        speak(`Rätt! Det är ${p.name}!`);
+        view.querySelectorAll('.pick').forEach((x) => { if (x !== b) x.disabled = true; });
+        $('#after', view).hidden = false;
+        $('#again', view).focus({ preventScroll: true });
+      } else {
+        quiz.streak = 0;
+        b.classList.add('wrong');
+        fb.className = 'feedback';
+        fb.textContent = 'Nej, försök igen!';
+        speak(`Nej, det är inte ${BY_ID.get(choice).name}. Försök igen!`);
+      }
+    }));
+    $('#again', view).addEventListener('click', () => { stopSpeaking(); renderQuiz(); scrollTo(0, 0); });
+  };
+
+  // ---------- Navigering ----------
+  let onHome = true;
+  const route = () => {
+    stopSpeaking();
+    detailKeys = null;
+    const h = location.hash.replace('#', '');
+    const m = h.match(/^p-(\d{1,3})$/);
+    if (m && BY_ID.has(+m[1])) {
+      if (onHome) homeScroll = scrollY;
+      onHome = false; home.hidden = true; view.hidden = false;
+      renderDetail(+m[1]); scrollTo(0, 0);
+      document.title = `${BY_ID.get(+m[1]).name} – SvanteDex`;
+    } else if (h === 'gissa') {
+      if (onHome) homeScroll = scrollY;
+      onHome = false; home.hidden = true; view.hidden = false;
+      renderQuiz(); scrollTo(0, 0);
+      document.title = 'Gissa vem? – SvanteDex';
+    } else {
+      view.hidden = true; view.innerHTML = ''; home.hidden = false;
+      if (!onHome) requestAnimationFrame(() => scrollTo(0, homeScroll));
+      onHome = true;
+      document.title = 'SvanteDex';
+    }
+  };
+
+  buildHome();
+  filter();
+  addEventListener('hashchange', route);
+  route();
+}
