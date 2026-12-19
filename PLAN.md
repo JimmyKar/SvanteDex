@@ -3,7 +3,7 @@
 Allt nedan ska byggas. Bygg ett steg i taget. Varje steg är litet nog för en kort arbetsstund.
 Läs CLAUDE.md först. Följ reglerna där, särskilt om sparade framsteg.
 
-## Nästa session: steg 7 (kristallspåret till Clefairy i Grottan). Steg 1–6 är klara; använd `sides` i Skogen som mall. Instruktionerna nedan gällde steg 2.
+## Nästa session: steg 8 (Moster Signe och Varma källan i Vulkanen). Steg 1–7 är klara; använd `sides` i Skogen som mall. Instruktionerna nedan gällde steg 2.
 
 Börja här. Läs CLAUDE.md och steg 1-koden i `aventyr.js` (sök på `PLAN.md steg 1`).
 
@@ -71,7 +71,7 @@ Nya kläder som belöning läggs till sist i `ITEMS` och ges via `checkRewards()
 - Farfar Stefan gräver efter fossiler. Ett litet grävspel där man trycker på stenar.
 - Man väljer att få Omanyte (138) eller Kabuto (140).
 
-**Steg 7 – Grottan: kristallspåret.**
+**Steg 7 – Grottan: kristallspåret.** ✅ KLART (spår med `crystal: true`, kusin Sixten)
 - Använder spårmotorn från steg 2, men med glittrande kristaller i mörkret. Spåret leder till Clefairy (35).
 
 **Steg 8 – Vulkanen: Varma källan.**
@@ -118,6 +118,6 @@ Roller som redan är bestämda:
 - **Skogvaktare Olle** – varnar för Snorlax (steg 3)
 
 Ännu utan roll, kan bli tränare på sidostigar och i Dagens spår:
-- Kusinerna **Hugo**, **Nanna** och **Sixten** – till exempel en kusin vid varje spår
+- Kusin **Hugo** (Pikachu-spåret) och kusin **Sixten** (kristallspåret) har roller. Kusin **Nanna** har ingen roll än
 - Kompisarna **Signe**, **Hedda**, **Ville** och **Alicia** (kompisen Signe är inte Moster Signe)
 - Kompisen **Sam** – finns redan som Tränare Sam på Stranden

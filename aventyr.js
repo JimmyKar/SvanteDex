@@ -77,7 +77,8 @@
     { id: 'grotta', name: 'Grottan', base: 10, layout: LAYOUT_B, mirror: false, bg: '#DCD5E8', deco: '#C3B8D6', road: '#F0EAF7',
       wildLabel: 'Grotta', wildColor: '#7B6A9E', wildIcon: 'rock',
       wild: [[41, 30], [74, 28], [50, 22], [27, 20], [66, 15], [92, 15], [46, 12], [104, 10], [35, 9], [95, 9], [111, 6], [138, 2], [140, 2], [142, 1]],
-      sides: [{ id: 'grotta-fossil', type: 'dig', from: 2, x: 6, y: 88 }],
+      sides: [{ id: 'grotta-fossil', type: 'dig', from: 2, x: 6, y: 88 },
+        { id: 'grotta-clefairy', type: 'trail', crystal: true, from: 6, x: 42, y: 10, prize: [35, 12], h1: 'Följ de glittrande kristallerna!', found: 'Något glittrar i mörkret …' }],
       trainers: [['Tränare Bo', [[41, 17], [74, 17], [50, 18]]], ['Tränare Nils', [[66, 18], [104, 18], [95, 19]]]],
       leader: ['Grottledaren Sten', [[75, 20], [111, 20], [95, 21], [93, 22]]], badge: 'Stenmärket' },
     { id: 'vulkan', name: 'Vulkanen', base: 14, layout: LAYOUT_B, mirror: true, bg: '#F7D2C0', deco: '#EDAE92', road: '#FDEBDF',
@@ -114,6 +115,13 @@
     { latt: 'Båten åker till en fyr.', mellan: 'Kapten Sara styr båten ut på havet. Först åker ni till en röd och vit fyr.', svar: 'Kapten Sara vrider på ratten, och båten guppar ut på det blå havet. Först seglar ni fram till en hög fyr med röda och vita ränder.', opts: ['Fyren', 'Bron', 'Skogen'] },
     { latt: 'Sedan ser du en ö.', mellan: 'Efter fyren ser du en liten ö med palmer. Dit åker ni!', svar: 'När fyren är bakom er dyker en liten ö upp långt bort. Den har vit sand och tre gröna palmer, och dit styr Kapten Sara.', opts: ['Ön', 'Fyren', 'Molnet'] }
   ];
+  TRAILS['grotta-clefairy'] = [
+    { latt: 'Kristallerna lyser vid en sjö.', mellan: 'Det glittrar i mörkret. Kristallerna leder ner till en mörk sjö.', svar: 'I mörkret glittrar små lila kristaller. De bildar en stig som leder ner till en stilla, svart sjö.', opts: ['Sjön', 'Stegen', 'Tunneln'] },
+    { latt: 'Nu går du in i en tunnel.', mellan: 'Vid sjön finns en smal tunnel. Kristallerna lyser där inne.', svar: 'Bredvid sjön öppnar sig en smal tunnel. Längst in lyser kristallerna starkare än någonsin.', opts: ['Tunneln', 'Sjön', 'Berget'] },
+    { latt: 'I slutet finns en stor sten.', mellan: 'Tunneln slutar vid en stor rund sten som lyser som månen.', svar: 'Tunneln slutar i en rund grotta. Mitt i den ligger en stor sten som skimrar som månen.', opts: ['Stenen', 'Tunneln', 'Sjön'] }
+  ];
+  const SIXTEN_LOOK = { skin: '#FBE0CC', hairStyle: 'kort', hair: '#F3D27C', head: 'hjalm', headColor: '#F2C318', shirt: '#E8483B', pants: '#1D2342' };
+  const CRYSTAL = '<svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="#C9B6FF" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"><path d="M12 2l5 6-5 14-5-14z"/><path d="M7 8h10" fill="none"/></svg>';
   const SARA_LOOK = { skin: '#B97C55', hairStyle: 'langt', hair: '#2B2B2B', head: 'keps', headColor: '#FFFFFF', headEmblem: 'stjarna', shirt: '#FFFFFF', shirtPattern: 'randbla', pants: '#1D2342' };
   const BOAT = '<svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15h18l-3 5H6z"/><path d="M12 3v12M12 4l6 9h-6"/></svg>';
   const renderTrail = (sd) => {
@@ -127,7 +135,7 @@
         <div class="bar"><button type="button" class="btn" id="back">${I.back}Till stigen</button>${pill(`Steg ${k + 1} av ${steps.length}`)}</div>
         <div class="ask trail-ask">
           <h1>${sd.h1 || 'Följ de gula spåren!'}</h1>
-          <div class="trail-paws">${(sd.boat ? BOAT.replace('#fff', '#3D8BEA') : PAWS).repeat(k + 1)}</div>
+          <div class="trail-paws">${(sd.boat ? BOAT.replace('#fff', '#3D8BEA') : sd.crystal ? CRYSTAL.replace('#fff', '#7B4FD6') : PAWS).repeat(k + 1)}</div>
           <div class="panel ask-card">
             <div class="ask-top"><span>Läs ledtråden.</span><button type="button" class="btn" id="read">${I.speaker}<span>Läs högt</span></button></div>
             <p class="read-text${LEVEL === 'latt' ? ' big-read' : ''}">${wordsHtml(text)}</p>
@@ -151,7 +159,7 @@
           fb.textContent = oops; speak(oops); return;
         }
         busy = true; b.classList.add('right');
-        fb.className = 'feedback good'; fb.textContent = sd.boat ? 'Rätt! Båten åker vidare.' : 'Rätt! Spåren fortsätter.'; speak('Rätt!');
+        fb.className = 'feedback good'; fb.textContent = sd.boat ? 'Rätt! Båten åker vidare.' : sd.crystal ? 'Rätt! Kristallerna lyser vidare.' : 'Rätt! Spåren fortsätter.'; speak('Rätt!');
         await wait(reduced() ? 200 : 1100); busy = false;
         if (++k < steps.length) { draw(); return; }
         const [id, lvl] = sd.prize;
@@ -288,6 +296,13 @@
       const fig = PR.avatar(SARA_LOOK, 120);
       if ((EX().trail || {})[sd.id]) { await modal({ title: 'Kapten Sara', fig, text: `Ahoj, ${ME.name}! Vilken fin båttur vi hade. Ta väl hand om Lapras!` }); return; }
       const ans = await modal({ title: 'Kapten Sara', fig, text: `Ahoj, ${ME.name}! Jag är Kapten Sara. Vill du åka båt till den lilla ön? Läs vägen åt mig, så styr jag!`, buttons: [['nej', 'Inte nu'], ['ja', 'Ja, vi åker!', 'yellow']] });
+      if (ans === 'ja') renderTrail(sd);
+      return;
+    }
+    if (sd.crystal) {
+      const fig = PR.avatar(SIXTEN_LOOK, 120);
+      if ((EX().trail || {})[sd.id]) { await modal({ title: 'Kusin Sixten', fig, text: `Visst var det fint med kristallerna, ${ME.name}? Ta hand om Clefairy!` }); return; }
+      const ans = await modal({ title: 'Kusin Sixten', fig, text: `Hej ${ME.name}! Det är jag, Sixten. Jag såg kristaller som glittrar i mörkret. Ska vi följa dem?`, buttons: [['nej', 'Inte nu'], ['ja', 'Ja, kom!', 'yellow']] });
       if (ans === 'ja') renderTrail(sd);
       return;
     }
@@ -555,6 +570,8 @@
           ? `<button type="button" class="stop side-hut" data-side="${sd.id}" style="left:${mx(sd.x)}%;top:${my(sd.y)}%" aria-label="Fiskarstugan"><span class="dotbig" style="background:#3D8BEA">${ROD}</span><span class="stop-label">${(EX().quest.fabbe || {}).rod ? 'Fiska här' : 'Fiskarstugan'}</span></button>`
           : sd.type === 'sleeper'
           ? `<button type="button" class="stop side-hut" data-side="${sd.id}" style="left:${mx(sd.x)}%;top:${my(sd.y)}%" aria-label="Sovande Snorlax"><span class="dotbig" style="background:#3D5A8A">${ZZZ}</span><span class="stop-label">${(EX().trail || {})[sd.id] ? 'Fri stig' : 'Zzz …'}</span></button>`
+          : sd.crystal
+          ? `<button type="button" class="stop side-hut" data-side="${sd.id}" style="left:${mx(sd.x)}%;top:${my(sd.y)}%" aria-label="Kristaller"><span class="dotbig" style="background:#7B4FD6">${CRYSTAL}</span><span class="stop-label">${(EX().trail || {})[sd.id] ? 'Spåret klart' : 'Kristaller'}</span></button>`
           : sd.boat
           ? `<button type="button" class="stop side-hut" data-side="${sd.id}" style="left:${mx(sd.x)}%;top:${my(sd.y)}%" aria-label="Båten"><span class="dotbig" style="background:#2EC4B6">${BOAT}</span><span class="stop-label">${(EX().trail || {})[sd.id] ? 'Båtturen klar' : 'Båten'}</span></button>`
           : sd.type === 'trail'
