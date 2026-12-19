@@ -63,7 +63,7 @@
     { id: 'skog', name: 'Skogen', base: 2, layout: LAYOUT_A, mirror: false, bg: '#D3EDC6', deco: '#B4DE9E', road: '#F3E3B5',
       wildLabel: 'Gräs', wildColor: '#5FAE48', wildIcon: 'leaf',
       wild: [[10, 30], [13, 30], [16, 25], [19, 25], [21, 12], [43, 15], [69, 15], [46, 10], [48, 10], [29, 8], [32, 8], [23, 8], [25, 3]],
-      sides: [{ id: 'lotta', from: 3, x: 19, y: 36, who: 'Farmor Lotta' }, { id: 'skog-pika', type: 'trail', from: 5, x: 37, y: 8, prize: [25, 6] }],
+      sides: [{ id: 'lotta', from: 3, x: 19, y: 36, who: 'Farmor Lotta' }, { id: 'skog-pika', type: 'trail', from: 5, x: 37, y: 8, prize: [25, 6] }, { id: 'skog-snorlax', type: 'sleeper', from: 7, x: 57, y: 88, prize: [143, 8] }],
       berries: [[2, 31, 92], [6, 57, 52], [9, 96, 80]],
       trainers: [['Tränare Ella', [[19, 6], [21, 6]]], ['Tränare Max', [[16, 7], [13, 7], [10, 8]]]],
       leader: ['Skogsledaren Ida', [[69, 8], [12, 9], [70, 9]]], badge: 'Lövmärket' },
@@ -152,6 +152,29 @@
     };
     draw();
   };
+  // Snorlax sover på en sidostig (PLAN.md steg 3). Skogvaktare Olle varnar.
+  const OLLE_LOOK = { skin: '#E3B08B', hairStyle: 'kort', hair: '#6B4423', head: 'solhatt', headColor: '#8E6C4A', shirt: '#2F6E22', pants: '#6B4423', back: '#8E6C4A', backType: 'pack' };
+  const ZZZ = '<svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h6l-6 7h6M13 4h5l-5 6h5"/></svg>';
+  const WAKE = {
+    latt: 'Snorlax gillar mat.',
+    mellan: 'Snorlax sover nästan hela dagen. Men om någon säger ordet mat, vaknar den direkt!',
+    svar: 'Snorlax kan sova i flera dagar, och inte ens åska väcker den. Men om någon viskar ordet mat, slår den upp ögonen direkt!'
+  };
+  const visitSleeper = async (sd) => {
+    const fig = PR.avatar(OLLE_LOOK, 120), [id, lvl] = sd.prize;
+    if ((EX().trail || {})[sd.id]) { await modal({ title: 'Skogvaktare Olle', fig, text: `Tack för hjälpen, ${ME.name}! Nu är stigen fri igen.` }); return; }
+    const ans = await modal({ title: 'Skogvaktare Olle', fig, text: `Hej ${ME.name}! En jättestor Snorlax sover mitt på stigen. Ingen kommer förbi. Kan du väcka den?`, buttons: [['nej', 'Inte nu'], ['ja', 'Ja, jag försöker!', 'yellow']] });
+    if (ans !== 'ja') return;
+    const opts = LEVEL === 'latt' ? ['Mat', 'Sång'] : ['Mat', 'Sång', 'Regn'];
+    for (;;) {
+      const pick = await modal({ title: 'Snorlax sover … Zzz', pic: id, text: WAKE[LEVEL] || WAKE.mellan, html: '<p class="ask-q">Vad ska du ropa?</p>', buttons: shuffle(opts.slice()).map((o) => [o, o, 'yellow']) });
+      if (pick === 'Mat') break;
+      await modal({ title: 'Snark …', text: 'Snorlax sover vidare. Läs en gång till och försök igen!', buttons: [['ok', 'Okej', 'yellow']] });
+    }
+    await modal({ title: 'Snorlax vaknar!', text: 'Den gäspar och sträcker på sig. Svara rätt, så kan du fånga den!', pic: id, buttons: [['ok', 'Fånga!', 'yellow']] });
+    renderWild({ id, lvl, w: 1, sure: true, done: () => { EX().trail = EX().trail || {}; EX().trail[sd.id] = true; } });
+  };
+
   const visitTrail = async (sd) => {
     const fig = PR.avatar(HUGO_LOOK, 120);
     if ((EX().trail || {})[sd.id]) { await modal({ title: 'Kusin Hugo', fig, text: `Snyggt jobbat med spåret, ${ME.name}! Du är en riktig spårare.` }); return; }
@@ -411,7 +434,9 @@
     const sides = (a.sides || []).filter((sd) => pos >= sd.from).map((sd) => {
       const f = STOPS[sd.from];
       return `<svg class="side-road" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M${f.x} ${f.y}L${sd.x} ${sd.y}" fill="none" stroke="${a.road}" stroke-width="12" stroke-dasharray="2 14" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>
-        ${sd.type === 'trail'
+        ${sd.type === 'sleeper'
+          ? `<button type="button" class="stop side-hut" data-side="${sd.id}" style="left:${mx(sd.x)}%;top:${my(sd.y)}%" aria-label="Sovande Snorlax"><span class="dotbig" style="background:#3D5A8A">${ZZZ}</span><span class="stop-label">${(EX().trail || {})[sd.id] ? 'Fri stig' : 'Zzz …'}</span></button>`
+          : sd.type === 'trail'
           ? `<button type="button" class="stop side-hut" data-side="${sd.id}" style="left:${mx(sd.x)}%;top:${my(sd.y)}%" aria-label="Gula spår"><span class="dotbig" style="background:#FFE27A">${PAWS}</span><span class="stop-label">${(EX().trail || {})[sd.id] ? 'Spåret klart' : 'Gula spår'}</span></button>`
           : `<button type="button" class="stop side-hut" data-side="${sd.id}" style="left:${mx(sd.x)}%;top:${my(sd.y)}%" aria-label="Trädkojan"><span class="dotbig" style="background:#B5651D">${HUT}</span><span class="stop-label">Trädkojan${q.started && !q.done ? ` ${(q.got || []).length}/3` : ''}</span></button>`}`;
     }).join('');
@@ -457,7 +482,7 @@
     if ($('#worldBtn', view)) $('#worldBtn', view).addEventListener('click', renderWorld);
     view.querySelectorAll('[data-side]').forEach((b) => b.addEventListener('click', () => {
       const sd = (a.sides || []).find((x) => x.id === b.dataset.side);
-      if (sd.type === 'trail') visitTrail(sd); else visitLotta();
+      if (sd.type === 'trail') visitTrail(sd); else if (sd.type === 'sleeper') visitSleeper(sd); else visitLotta();
     }));
     view.querySelectorAll('[data-b]').forEach((b) => b.addEventListener('click', () => {
       const i = +b.dataset.b;
@@ -621,7 +646,7 @@
         <div class="bar">
           <div class="adv-foot-btns">
             <button type="button" class="btn" id="run">${I.back}Spring iväg</button>
-            <button type="button" class="btn" id="train">${ICON.sword}Kämpa i stället</button>
+            ${forced ? '' : `<button type="button" class="btn" id="train">${ICON.sword}Kämpa i stället</button>`}
             <button type="button" class="btn tipbtn" id="tipBtn">${ICON.bulb}Tips</button>
           </div>
           <div class="adv-stats">${pill(`${ICON.ball(26)}<span id="ballN">${state.balls}</span> kvar`)}</div>
@@ -651,7 +676,7 @@
         onWord: (ci) => { clear(); let c = null; for (const w of words) if (+w.dataset.i <= ci) c = w; c && c.classList.add('hl'); }, onEnd: clear }));
       words.forEach((w) => w.addEventListener('click', () => { clear(); w.classList.add('hl'); speak(w.dataset.word, { rate: 0.75, onEnd: () => w.classList.remove('hl') }); }));
       $('#run', view).addEventListener('click', () => { if (!busy) renderMap(); });
-      $('#train', view).addEventListener('click', () => {
+      if ($('#train', view)) $('#train', view).addEventListener('click', () => {
         if (busy) return;
         startBattle({ kind: 'wild', who: `Vild ${p.name}`, team: [[wild.id, wild.lvl]] });
       });

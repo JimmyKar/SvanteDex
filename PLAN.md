@@ -3,7 +3,7 @@
 Allt nedan ska byggas. Bygg ett steg i taget. Varje steg är litet nog för en kort arbetsstund.
 Läs CLAUDE.md först. Följ reglerna där, särskilt om sparade framsteg.
 
-## Nästa session: steg 3 (Snorlax). Steg 2 nedan är klart och kan användas som mall.
+## Nästa session: steg 4 (Fiskar-Fabbe på Stranden). Steg 1–3 är klara; använd `sides` i Skogen som mall. Instruktionerna nedan gällde steg 2.
 
 Börja här. Läs CLAUDE.md och steg 1-koden i `aventyr.js` (sök på `PLAN.md steg 1`).
 
@@ -57,7 +57,7 @@ Nya kläder som belöning läggs till sist i `ITEMS` och ges via `checkRewards()
 - Fel val ger "Hoppsan, spåren tar slut här. Försök igen!" och man får försöka igen på samma steg.
 - I slutet finns en Pikachu som alltid går att fånga, med en vanlig läsfråga.
 
-**Steg 3 – Skogen: Snorlax-avstickaren.**
+**Steg 3 – Skogen: Snorlax-avstickaren.** ✅ KLART (sidostig `type: 'sleeper'`, `visitSleeper`, väckfråga i `WAKE`)
 - Skogvaktare Olle varnar för Snorlax (143), som sover på en sidostig. Man väcker den genom att svara på en läsfråga och kan sedan kämpa och fånga den.
 
 **Steg 4 – Stranden: Fiskarstugan och fiskespelet.**
