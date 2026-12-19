@@ -23,7 +23,11 @@
   const BY_ID = new Map(POKEMON.map((p) => [p.id, p]));
   const img = (id) => `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${id}.png`;
   const num = (id) => '#' + String(id).padStart(3, '0');
-  const tint = (t, pct = 22) => `color-mix(in srgb, ${TYPES[t][1]} ${pct}%, white)`;
+  const tint = (t, pct = 22) => {
+    const h = TYPES[t][1], f = pct / 100;
+    const c = [1, 3, 5].map((i) => Math.round(parseInt(h.slice(i, i + 2), 16) * f + 255 * (1 - f)));
+    return `rgb(${c.join(',')})`;
+  };
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const $ = (s, el = document) => el.querySelector(s);
 
@@ -67,13 +71,15 @@
   const stopSpeaking = () => { speakToken++; if (canSpeak) speechSynthesis.cancel(); };
   const speak = (text, { onWord, onEnd, rate = 0.85 } = {}) => {
     if (!canSpeak) { toast('Den här enheten kan inte läsa högt'); onEnd && onEnd(); return; }
+    const wasBusy = speechSynthesis.speaking || speechSynthesis.pending;
     stopSpeaking();
     const my = speakToken;
     const u = new SpeechSynthesisUtterance(text);
     u.lang = 'sv-SE'; if (voice) u.voice = voice; u.rate = rate;
     if (onWord) u.onboundary = (e) => { if (my === speakToken && (!e.name || e.name === 'word')) onWord(e.charIndex); };
     u.onend = u.onerror = () => { if (my === speakToken) onEnd && onEnd(); };
-    speechSynthesis.speak(u);
+    if (wasBusy) setTimeout(() => { if (my === speakToken) speechSynthesis.speak(u); }, 120);
+    else speechSynthesis.speak(u);
   };
 
   // ---------- Hjälpare för storlekar ----------
@@ -171,7 +177,8 @@
     empty.hidden = shown > 0;
     empty.textContent = state.favOnly && favs.size === 0
       ? 'Du har inga favoriter än. Tryck på hjärtat hos en Pokémon!'
-      : 'Hittade ingen Pokémon. Prova ett annat namn!';
+      : state.q.trim() ? 'Hittade ingen Pokémon. Prova ett annat namn!'
+      : 'Ingen Pokémon passar här. Prova en annan typ!';
   };
 
   const refreshFavMarks = () => home.querySelectorAll('.card').forEach((c) => { $('.fav-mark', c).hidden = !favs.has(+c.dataset.id); });
@@ -201,8 +208,8 @@
           const e = BY_ID.get(m);
           return `<a href="#p-${m}" class="${m === id ? 'me' : ''}" ${m === id ? 'aria-current="page"' : ''}><img src="${img(m)}" alt="" loading="lazy" style="background:${tint(e.types[0])}">${esc(e.name)}</a>`;
         }).join('')}</div>`).join(`<span class="arrow">${I.arrow}</span>`)}
-      </div></section>` : `
-      <section class="panel evo-panel"><h2>Så utvecklas den</h2><p class="hint" style="font-size:18px">${esc(p.name)} utvecklas inte. Den är alltid sig lik!</p></section>`;
+      </div>${p.more ? '<p class="hint" style="margin-top:8px">Fler i familjen finns i senare Pokémon-spel.</p>' : ''}</section>` : `
+      <section class="panel evo-panel"><h2>Så utvecklas den</h2><p class="hint" style="font-size:18px">${p.more ? `${esc(p.name)} har familj i senare Pokémon-spel. De finns inte i SvanteDex än.` : `${esc(p.name)} utvecklas inte. Den är alltid sig lik!`}</p></section>`;
 
     view.innerHTML = `
       <div class="bar">

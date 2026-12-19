@@ -193,3 +193,7 @@ svg { flex: none; }
 .duel-card.win { box-shadow: 0 0 0 5px var(--green), 0 4px 0 var(--line); }
 .duel-card.win .wbar span { background: var(--green); }
 .duel-card.lose { opacity: .85; }
+
+/* Rättelser */
+.search input::-webkit-search-cancel-button { -webkit-appearance: none; display: none; }
+.w:focus-visible, .title h1 button:focus-visible { outline: 4px solid #3D8BEA; outline-offset: 2px; }
