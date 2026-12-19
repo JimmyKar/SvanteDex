@@ -196,3 +196,12 @@
   .deep-eyes, .deep-shake, .deep-hole, .deep-fig, .deep-shout { animation: none; }
   .deep-hole { transform: scale(40); }
 }
+
+/* ---------- Sidostigar och hyddor ---------- */
+.adv-map .side-road { position: absolute; pointer-events: none; inset: 7% 4%; width: 92%; height: 86%; }
+.side-hut .dotbig { border-radius: 16px; }
+.berry { position: absolute; transform: translate(-50%, -50%); width: 40px; height: 36px; padding: 0; border: 0; background: none; cursor: pointer; z-index: 2; animation: berryHop 1.6s ease-in-out infinite; }
+.berry span { position: absolute; width: 16px; height: 16px; border-radius: 50%; background: #C2185B; box-shadow: inset -3px -3px 0 rgba(0,0,0,.2); }
+.berry span:nth-child(1) { left: 4px; top: 14px; } .berry span:nth-child(2) { left: 18px; top: 14px; } .berry span:nth-child(3) { left: 11px; top: 3px; }
+@keyframes berryHop { 50% { transform: translate(-50%, -62%); } }
+@media (prefers-reduced-motion: reduce) { .berry { animation: none; } }

@@ -27,7 +27,7 @@ Nya kläder som belöning läggs till sist i `ITEMS` och ges via `checkRewards()
 
 ## Steg
 
-**Steg 1 – Motor för sidostigar och hyddor (Skogen: Trädkojan).**
+**Steg 1 – Motor för sidostigar och hyddor (Skogen: Trädkojan).** ✅ KLART (enkel version: hyddan sitter på en prickad sidostig, `sides` och `berries` i Skogen, uppdraget i `state.extra.quest.lotta`)
 - I `AREAS` får varje område `sides: [{ id, from, stops: [{ kind, x, y, ... }] }]`.
 - Sidostigen ritas som en smalare väg med mindre stopp. Man går dit genom att trycka på första stoppet.
 - Ny stopptyp `hut`: en figur (`PR.avatar`) och ett kort samtal i `modal`, som går att läsa upp.

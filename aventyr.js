@@ -63,6 +63,8 @@
     { id: 'skog', name: 'Skogen', base: 2, layout: LAYOUT_A, mirror: false, bg: '#D3EDC6', deco: '#B4DE9E', road: '#F3E3B5',
       wildLabel: 'Gräs', wildColor: '#5FAE48', wildIcon: 'leaf',
       wild: [[10, 30], [13, 30], [16, 25], [19, 25], [21, 12], [43, 15], [69, 15], [46, 10], [48, 10], [29, 8], [32, 8], [23, 8], [25, 3]],
+      sides: [{ id: 'lotta', from: 3, x: 19, y: 36, who: 'Farmor Lotta' }],
+      berries: [[2, 31, 92], [6, 57, 52], [9, 96, 80]],
       trainers: [['Tränare Ella', [[19, 6], [21, 6]]], ['Tränare Max', [[16, 7], [13, 7], [10, 8]]]],
       leader: ['Skogsledaren Ida', [[69, 8], [12, 9], [70, 9]]], badge: 'Lövmärket' },
     { id: 'strand', name: 'Stranden', base: 6, layout: LAYOUT_A, mirror: true, bg: '#F6E7B8', deco: '#BFE3F5', road: '#FFF6DC',
@@ -91,6 +93,26 @@
     wild: [[41, 22], [92, 20], [50, 14], [42, 12], [104, 10], [95, 8], [93, 6], [132, 3], [105, 3]],
     trainers: [['Grottforskaren Gry', [[74, 15], [42, 15], [104, 16]]]],
     boss: ['Skuggtränaren', [[92, 16], [93, 17], [94, 19]]] };
+  // ---------- Sidostigar och hyddor (PLAN.md steg 1) ----------
+  const EX = () => { state.extra = state.extra || {}; state.extra.quest = state.extra.quest || {}; return state.extra; };
+  const LOTTA_LOOK = { skin: '#F6D2B8', hairStyle: 'knut', hair: '#D5D8E0', head: null, face: 'glasogon', shirt: '#E8679E', pants: '#6B4423', neck: '#5FAE48' };
+  const HUT = '<svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg>';
+  const visitLotta = async () => {
+    const q = EX().quest.lotta = EX().quest.lotta || { got: [], done: false, started: false };
+    const fig = PR.avatar(LOTTA_LOOK, 120), n = q.got.length;
+    if (q.done) { await modal({ title: 'Farmor Lotta', fig, text: `Hej igen, ${ME.name}! Vill du ha en kaka? Kom och hälsa på snart igen!` }); return; }
+    if (!q.started) {
+      q.started = true; save();
+      await modal({ title: 'Farmor Lotta', fig, text: `Hej ${ME.name}! Jag ska baka en paj. Kan du hitta tre bär åt mig? De ligger längs stigen.`, buttons: [['ok', 'Ja, det gör jag!', 'yellow']] });
+      renderMap(); return;
+    }
+    if (n < 3) { await modal({ title: 'Farmor Lotta', fig, text: `Du har hittat ${n} av 3 bär. Titta längs stigen!` }); return; }
+    q.done = true; state.potions += 2;
+    const c = SD.earn(20, 'adv'); save();
+    await modal({ title: 'Tack så mycket!', fig, big: true, text: `Nu kan jag baka min paj! Här får du 2 drycker och ${c} mynt.`, buttons: [['ok', 'Tack, Farmor Lotta!', 'yellow']] });
+    renderMap();
+  };
+
   const AREA = Object.fromEntries([...AREAS, DEEP].map((a) => [a.id, a]));
   // Motståndarnas utseende
   const TRAINER_LOOK = {
@@ -323,6 +345,14 @@
       + (a.deep ? [[36, 12], [70, 80], [86, 40], [18, 86], [55, 8]].map(([x, y], k) => `<span class="deep-eyes" style="left:${x}%;top:${y}%;animation-delay:${k * 1.3}s"><i></i><i></i></span>`).join('') : '');
     // Hålet syns i Grottan när man har varit nere en gång
     const holeBtn = a.id === 'grotta' && deepInfo().done ? `<button type="button" class="deep-spot" id="deepSpot" style="left:${mx(53)}%;top:${my(64)}%" aria-label="Svarta hålet"><span></span><span class="stop-label">Hålet</span></button>` : '';
+    const q = (state.extra && state.extra.quest && state.extra.quest.lotta) || {};
+    const sides = (a.sides || []).filter((sd) => pos >= sd.from).map((sd) => {
+      const f = STOPS[sd.from];
+      return `<svg class="side-road" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M${f.x} ${f.y}L${sd.x} ${sd.y}" fill="none" stroke="${a.road}" stroke-width="12" stroke-dasharray="2 14" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>
+        <button type="button" class="stop side-hut" data-side="${sd.id}" style="left:${mx(sd.x)}%;top:${my(sd.y)}%" aria-label="Trädkojan"><span class="dotbig" style="background:#B5651D">${HUT}</span><span class="stop-label">Trädkojan${q.started && !q.done ? ` ${(q.got || []).length}/3` : ''}</span></button>`;
+    }).join('');
+    const berries = q.started && !q.done ? (a.berries || []).filter(([i]) => !(q.got || []).includes(i)).map(([i, x, y]) =>
+      `<button type="button" class="berry" data-b="${i}" style="left:${mx(x)}%;top:${my(y)}%" aria-label="Bär"><span></span><span></span><span></span></button>`).join('') : '';
     view.innerHTML = `
       <div class="bar">
         <a class="btn" href="#spel">${I.back}Spel</a>
@@ -347,6 +377,7 @@
               <span class="stop-label">${label}</span>
             </button>`;
         }).join('')}
+        ${sides}${berries}
         <span class="me" style="left:${mx(cur.x)}%;top:${my(cur.y)}%"><span class="me-name">${esc(ME.name)}</span><span class="me-row">${PR.avatar(ME.look, 44)}${ME.look.companion ? `<img class="me-pet" src="${img(ME.look.companion)}" alt="">` : ''}</span></span>
       </div>
       <div class="adv-foot">
@@ -360,6 +391,15 @@
     $('#teamBtn', view).addEventListener('click', renderTeam);
     $('#tipBtn', view).addEventListener('click', () => Carl.open({ where: 'map' }));
     if ($('#worldBtn', view)) $('#worldBtn', view).addEventListener('click', renderWorld);
+    view.querySelectorAll('[data-side]').forEach((b) => b.addEventListener('click', visitLotta));
+    view.querySelectorAll('[data-b]').forEach((b) => b.addEventListener('click', () => {
+      const i = +b.dataset.b;
+      if (P.pos < i) { toast('Gå närmare först!'); speak('Gå närmare först!'); return; }
+      const ql = EX().quest.lotta; ql.got.push(i); save();
+      speak(ql.got.length < 3 ? `Ett bär! Du har ${ql.got.length}.` : 'Tre bär! Gå till Farmor Lotta.');
+      toast(ql.got.length < 3 ? `Bär ${ql.got.length} av 3` : 'Alla tre bär! Gå till Trädkojan.');
+      renderMap();
+    }));
     if (holeBtn) $('#deepSpot', view).addEventListener('click', async () => {
       const ans = await modal({ title: 'Det svarta hålet', text: 'Vill du hoppa ner i Mörka djupet igen? Där finns ovanliga Pokémon. Men du måste kämpa dig ut igen!', buttons: [['nej', 'Nej tack'], ['ja', 'Ja, hoppa!', 'yellow']] });
       if (ans === 'ja') enterDeep(false);
@@ -375,7 +415,7 @@
       if (a.id === 'grotta' && !deepInfo().seen && P.pos >= DEEP_AT) { fallDown(); return; }
       arrive(P.pos);
     });
-    view.querySelectorAll('.stop').forEach((b) => b.addEventListener('click', () => {
+    view.querySelectorAll('.stop[data-i]').forEach((b) => b.addEventListener('click', () => {
       const i = +b.dataset.i, s = STOPS[i];
       if (s.kind === 'grass' && i <= P.pos) { renderWild(); return; }
       if (s.kind === 'center' && i <= P.pos) { healAll(); state.balls = Math.max(state.balls, 3); save(); renderMap(); modal({ title: 'Pokémon-center', text: 'Alla i laget är pigga igen!' }); return; }
