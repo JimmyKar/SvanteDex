@@ -3,7 +3,7 @@
 Allt nedan ska byggas. Bygg ett steg i taget. Varje steg är litet nog för en kort arbetsstund.
 Läs CLAUDE.md först. Följ reglerna där, särskilt om sparade framsteg.
 
-## Nästa session: steg 9 (Hannes och Glödhyddan i Vulkanen). Steg 1–8 är klara; använd `sides` i Skogen som mall. Instruktionerna nedan gällde steg 2.
+## Status: hela planen (steg 1–11) är klar. Nästa idéer: fler sidostigar, en roll åt kusin Nanna och kompisarna, och ett femte område.
 
 Börja här. Läs CLAUDE.md och steg 1-koden i `aventyr.js` (sök på `PLAN.md steg 1`).
 
@@ -77,16 +77,16 @@ Nya kläder som belöning läggs till sist i `ITEMS` och ges via `checkRewards()
 **Steg 8 – Vulkanen: Varma källan.** ✅ KLART (sidostig `type: 'spring'`, `visitSpring`, besök i `state.extra.quest.signe`; Eevee från andra besöket, 25 %)
 - Moster Signe sköter källan. Laget blir piggt gratis. Ibland, ungefär var femte gång, badar en Eevee (133) där och går att fånga.
 
-**Steg 9 – Vulkanen: Glödhyddan och typpusslet.**
+**Steg 9 – Vulkanen: Glödhyddan och typpusslet.** ✅ KLART (sidostig `type: 'quiz'`, `visitQuiz`, belöning `r-glodhatt`)
 - Hannes bor i Glödhyddan. 3 frågor om vilken typ som är bra mot vilken.
 - Belöningen är en ny sak, Glödhatt (`r-glodhatt`), som läggs till i `ITEMS`.
 
-**Steg 10 – Dagens spår.**
+**Steg 10 – Dagens spår.** ✅ KLART (knappen Dagens spår på kartan, `startDaily`, sparas i `state.extra.daily`; ger en ovanlig men inte supersällsynt Pokémon och 15 mynt)
 - Morfar Anders ger Dagens spår. Han är speciell för barnen, så han ska vara varm och glad och säga barnets namn.
 - Dyker upp en gång per dag i ett slumpat öppet område och använder spårmotorn.
 - Belöningen är 15 mynt och en ovanlig Pokémon från området.
 
-**Steg 11 – Avslut.**
+**Steg 11 – Avslut.** ✅ KLART (Carl tipsar om sidostigar och Dagens spår; Morfar Anders gratulerar vid fjärde märket)
 - Professor Carl får tips om hyddor och spår.
 - Uppdatera README, testa hela vägen med gamla sparningar och höj `APP` i `sw.js`.
 

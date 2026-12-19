@@ -226,3 +226,6 @@
 .dig-rock.found { background: #E9A23B; transform: scale(1.08); }
 .dig-pick { display: flex; justify-content: center; gap: 16px; }
 .dig-pick img { width: 110px; height: 110px; object-fit: contain; }
+
+.daily-btn { background: #FFF1CF; }
+.daily-btn .face { margin-right: 6px; }
