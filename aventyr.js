@@ -63,7 +63,7 @@
     { id: 'skog', name: 'Skogen', base: 2, layout: LAYOUT_A, mirror: false, bg: '#D3EDC6', deco: '#B4DE9E', road: '#F3E3B5',
       wildLabel: 'Gräs', wildColor: '#5FAE48', wildIcon: 'leaf',
       wild: [[10, 30], [13, 30], [16, 25], [19, 25], [21, 12], [43, 15], [69, 15], [46, 10], [48, 10], [29, 8], [32, 8], [23, 8], [25, 3]],
-      sides: [{ id: 'lotta', from: 3, x: 19, y: 36, who: 'Farmor Lotta' }],
+      sides: [{ id: 'lotta', from: 3, x: 19, y: 36, who: 'Farmor Lotta' }, { id: 'skog-pika', type: 'trail', from: 5, x: 37, y: 8, prize: [25, 6] }],
       berries: [[2, 31, 92], [6, 57, 52], [9, 96, 80]],
       trainers: [['Tränare Ella', [[19, 6], [21, 6]]], ['Tränare Max', [[16, 7], [13, 7], [10, 8]]]],
       leader: ['Skogsledaren Ida', [[69, 8], [12, 9], [70, 9]]], badge: 'Lövmärket' },
@@ -97,6 +97,68 @@
   const EX = () => { state.extra = state.extra || {}; state.extra.quest = state.extra.quest || {}; return state.extra; };
   const LOTTA_LOOK = { skin: '#F6D2B8', hairStyle: 'knut', hair: '#D5D8E0', head: null, face: 'glasogon', shirt: '#E8679E', pants: '#6B4423', neck: '#5FAE48' };
   const HUT = '<svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg>';
+  const HUGO_LOOK = { skin: '#F6D2B8', hairStyle: 'spretigt', hair: '#A86B3C', head: 'keps', headColor: '#5FAE48', shirt: '#FFC93C', pants: '#3D5A8A', pantsStyle: 'shorts' };
+  const PAWS = '<svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="#7A5A00"><ellipse cx="8" cy="15" rx="3" ry="4"/><ellipse cx="16" cy="9" rx="3" ry="4"/><circle cx="5" cy="10" r="1.3"/><circle cx="8" cy="9" r="1.3"/><circle cx="13" cy="4" r="1.3"/><circle cx="16" cy="3.2" r="1.3"/></svg>';
+  // Spår: tre steg med ledtrådar. Texten väljs efter läsnivån. Första svaret är rätt.
+  const TRAILS = {
+    'skog-pika': [
+      { latt: 'Spåren går till ett träd.', mellan: 'De gula spåren går förbi en sten. Sedan går de fram till ett stort träd.', svar: 'De små gula fotspåren slingrar sig förbi en mossig sten. Sedan fortsätter de hela vägen fram till ett stort, gammalt träd.', opts: ['Trädet', 'Stenen', 'Bäcken'] },
+      { latt: 'Nu går spåren till en bäck.', mellan: 'Vid trädet svänger spåren. De går ner till en liten bäck.', svar: 'Bakom trädet svänger spåren åt höger. Där hör du vatten porla, för spåren leder ner till en liten bäck.', opts: ['Bäcken', 'Huset', 'Berget'] },
+      { latt: 'Spåren slutar vid en buske.', mellan: 'Över bäcken ligger en bro. Efter bron slutar spåren vid en buske.', svar: 'Du går över bäcken på en smal bro. På andra sidan slutar spåren vid en buske som prasslar och gnistrar.', opts: ['Busken', 'Bron', 'Stenen'] }
+    ]
+  };
+  const renderTrail = (sd) => {
+    stopSpeaking();
+    const steps = TRAILS[sd.id];
+    let k = 0, busy = false;
+    const draw = () => {
+      const st = steps[k], text = st[LEVEL] || st.mellan;
+      const opts = shuffle(LEVEL === 'latt' ? st.opts.slice(0, 2) : st.opts.slice());
+      view.innerHTML = `
+        <div class="bar"><button type="button" class="btn" id="back">${I.back}Till stigen</button>${pill(`Steg ${k + 1} av ${steps.length}`)}</div>
+        <div class="ask trail-ask">
+          <h1>Följ de gula spåren!</h1>
+          <div class="trail-paws">${PAWS.repeat(k + 1)}</div>
+          <div class="panel ask-card">
+            <div class="ask-top"><span>Läs ledtråden.</span><button type="button" class="btn" id="read">${I.speaker}<span>Läs högt</span></button></div>
+            <p class="read-text${LEVEL === 'latt' ? ' big-read' : ''}">${wordsHtml(text)}</p>
+            <p class="ask-q">Vart går du?</p>
+          </div>
+          <div class="ask-opts">${opts.map((o) => `<button type="button" class="pick" data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div>
+          <div class="feedback" id="fb" aria-live="polite"></div>
+        </div>`;
+      const words = [...view.querySelectorAll('.w')];
+      const clear = () => words.forEach((w) => w.classList.remove('hl'));
+      $('#read', view).addEventListener('click', () => speak(`${text} Vart går du?`, {
+        onWord: (ci) => { clear(); let c = null; for (const w of words) if (+w.dataset.i <= ci) c = w; c && c.classList.add('hl'); }, onEnd: clear }));
+      words.forEach((w) => w.addEventListener('click', () => { clear(); w.classList.add('hl'); speak(w.dataset.word, { rate: 0.75, onEnd: () => w.classList.remove('hl') }); }));
+      $('#back', view).addEventListener('click', renderMap);
+      view.querySelectorAll('.pick').forEach((b) => b.addEventListener('click', async () => {
+        if (busy) return;
+        const fb = $('#fb', view);
+        if (b.dataset.o !== st.opts[0]) {
+          b.classList.add('wrong'); b.disabled = true;
+          fb.className = 'feedback'; fb.textContent = 'Hoppsan, spåren tar slut här. Försök igen!';
+          speak('Hoppsan, spåren tar slut här. Försök igen!'); return;
+        }
+        busy = true; b.classList.add('right');
+        fb.className = 'feedback good'; fb.textContent = 'Rätt! Spåren fortsätter.'; speak('Rätt!');
+        await wait(reduced() ? 200 : 1100); busy = false;
+        if (++k < steps.length) { draw(); return; }
+        const [id, lvl] = sd.prize;
+        await modal({ title: 'Det gnistrar i busken …', text: `Det är ${BY_ID.get(id).name}! Svara rätt, så kan du fånga den.`, pic: id, buttons: [['ok', 'Fånga!', 'yellow']] });
+        renderWild({ id, lvl, w: 1, sure: true, done: () => { EX().trail = EX().trail || {}; EX().trail[sd.id] = true; } });
+      }));
+    };
+    draw();
+  };
+  const visitTrail = async (sd) => {
+    const fig = PR.avatar(HUGO_LOOK, 120);
+    if ((EX().trail || {})[sd.id]) { await modal({ title: 'Kusin Hugo', fig, text: `Snyggt jobbat med spåret, ${ME.name}! Du är en riktig spårare.` }); return; }
+    const ans = await modal({ title: 'Kusin Hugo', fig, text: `Hej ${ME.name}! Jag såg små gula fotspår här. Vill du följa dem?`, buttons: [['nej', 'Inte nu'], ['ja', 'Ja, kom igen!', 'yellow']] });
+    if (ans === 'ja') renderTrail(sd);
+  };
+
   const visitLotta = async () => {
     const q = EX().quest.lotta = EX().quest.lotta || { got: [], done: false, started: false };
     const fig = PR.avatar(LOTTA_LOOK, 120), n = q.got.length;
@@ -349,7 +411,9 @@
     const sides = (a.sides || []).filter((sd) => pos >= sd.from).map((sd) => {
       const f = STOPS[sd.from];
       return `<svg class="side-road" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M${f.x} ${f.y}L${sd.x} ${sd.y}" fill="none" stroke="${a.road}" stroke-width="12" stroke-dasharray="2 14" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>
-        <button type="button" class="stop side-hut" data-side="${sd.id}" style="left:${mx(sd.x)}%;top:${my(sd.y)}%" aria-label="Trädkojan"><span class="dotbig" style="background:#B5651D">${HUT}</span><span class="stop-label">Trädkojan${q.started && !q.done ? ` ${(q.got || []).length}/3` : ''}</span></button>`;
+        ${sd.type === 'trail'
+          ? `<button type="button" class="stop side-hut" data-side="${sd.id}" style="left:${mx(sd.x)}%;top:${my(sd.y)}%" aria-label="Gula spår"><span class="dotbig" style="background:#FFE27A">${PAWS}</span><span class="stop-label">${(EX().trail || {})[sd.id] ? 'Spåret klart' : 'Gula spår'}</span></button>`
+          : `<button type="button" class="stop side-hut" data-side="${sd.id}" style="left:${mx(sd.x)}%;top:${my(sd.y)}%" aria-label="Trädkojan"><span class="dotbig" style="background:#B5651D">${HUT}</span><span class="stop-label">Trädkojan${q.started && !q.done ? ` ${(q.got || []).length}/3` : ''}</span></button>`}`;
     }).join('');
     const berries = q.started && !q.done ? (a.berries || []).filter(([i]) => !(q.got || []).includes(i)).map(([i, x, y]) =>
       `<button type="button" class="berry" data-b="${i}" style="left:${mx(x)}%;top:${my(y)}%" aria-label="Bär"><span></span><span></span><span></span></button>`).join('') : '';
@@ -391,7 +455,10 @@
     $('#teamBtn', view).addEventListener('click', renderTeam);
     $('#tipBtn', view).addEventListener('click', () => Carl.open({ where: 'map' }));
     if ($('#worldBtn', view)) $('#worldBtn', view).addEventListener('click', renderWorld);
-    view.querySelectorAll('[data-side]').forEach((b) => b.addEventListener('click', visitLotta));
+    view.querySelectorAll('[data-side]').forEach((b) => b.addEventListener('click', () => {
+      const sd = (a.sides || []).find((x) => x.id === b.dataset.side);
+      if (sd.type === 'trail') visitTrail(sd); else visitLotta();
+    }));
     view.querySelectorAll('[data-b]').forEach((b) => b.addEventListener('click', () => {
       const i = +b.dataset.b;
       if (P.pos < i) { toast('Gå närmare först!'); speak('Gå närmare först!'); return; }
@@ -537,11 +604,12 @@
   };
 
   // ---------- Vild Pokémon ----------
-  const renderWild = () => {
+  // forced: { id, lvl, w, sure, done } för en Pokémon som alltid går att fånga (spår)
+  const renderWild = (forced) => {
     stopSpeaking();
-    const wild = rollWild();
+    const wild = forced || rollWild();
     const p = BY_ID.get(wild.id);
-    const [rareText, chance] = rarity(wild.w);
+    const [rareText, chance] = forced ? ['Spårets Pokémon', 1] : rarity(wild.w);
     const isNew = !state.caught.includes(wild.id);
     markSeen(wild.id);
     let wrong = 0, busy = false, helped = false, question = makeQuestion(wild.id);
@@ -598,7 +666,7 @@
       if (b.dataset.o !== question.answer) {
         wrong++;
         b.classList.add('wrong'); b.disabled = true;
-        if (wrong >= 2) {
+        if (wrong >= 2 && !forced) {
           busy = true;
           await modal({ title: `${p.name} sprang iväg!`, text: 'Det gör inget. Det finns fler att hitta.', pic: wild.id });
           renderMap(); return;
@@ -609,13 +677,14 @@
         question = makeQuestion(wild.id); draw(); return;
       }
       b.classList.add('right');
-      if (state.balls <= 0) {
+      if (state.balls <= 0 && !forced) {
         busy = true;
         await modal({ title: 'Du har inga stjärnbollar!', text: 'Hitta fler i kistor, vinn mot tränare eller gå till ett Pokémon-center.' });
         renderMap(); return;
       }
       busy = true;
-      state.balls--; save();
+      if (!forced || state.balls > 0) state.balls--;
+      save();
       $('#ballN', view).textContent = state.balls;
       fb.className = 'feedback good'; fb.textContent = 'Rätt! Kasta!';
       speak('Rätt! Kasta!');
@@ -631,6 +700,7 @@
         const toTeam = state.team.length < 6;
         (toTeam ? state.team : state.box).push(m);
         if (!state.caught.includes(wild.id)) state.caught.push(wild.id);
+        if (forced && forced.done) forced.done();
         save();
         const newCoins = isNew ? SD.earn(5, 'adv') : 0;
         const rw = PR.checkRewards();

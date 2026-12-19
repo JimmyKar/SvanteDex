@@ -205,3 +205,6 @@
 .berry span:nth-child(1) { left: 4px; top: 14px; } .berry span:nth-child(2) { left: 18px; top: 14px; } .berry span:nth-child(3) { left: 11px; top: 3px; }
 @keyframes berryHop { 50% { transform: translate(-50%, -62%); } }
 @media (prefers-reduced-motion: reduce) { .berry { animation: none; } }
+
+.trail-paws { display: flex; gap: 10px; margin: 0 0 12px; }
+.trail-paws svg { width: 48px; height: 48px; fill: #E0A43A; }

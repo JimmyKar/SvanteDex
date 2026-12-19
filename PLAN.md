@@ -3,7 +3,7 @@
 Allt nedan ska byggas. Bygg ett steg i taget. Varje steg är litet nog för en kort arbetsstund.
 Läs CLAUDE.md först. Följ reglerna där, särskilt om sparade framsteg.
 
-## Nästa session: steg 2 (Pikachu-spåret)
+## Nästa session: steg 3 (Snorlax). Steg 2 nedan är klart och kan användas som mall.
 
 Börja här. Läs CLAUDE.md och steg 1-koden i `aventyr.js` (sök på `PLAN.md steg 1`).
 
@@ -52,7 +52,7 @@ Nya kläder som belöning läggs till sist i `ITEMS` och ges via `checkRewards()
 - Ny stopptyp `hut`: en figur (`PR.avatar`) och ett kort samtal i `modal`, som går att läsa upp.
 - Farmor Lotta i Trädkojan ber om 3 bär. Bären ligger som små plockbara saker på huvudstigen i Skogen. Belöningen är 2 drycker och 20 mynt.
 
-**Steg 2 – Motor för spår (Skogen: Pikachu-spåret).**
+**Steg 2 – Motor för spår (Skogen: Pikachu-spåret).** ✅ KLART (`TRAILS` + `renderTrail` i `aventyr.js`, sidostig med `type: 'trail'`, kusin Hugo, `renderWild(forced)` för säker fångst, sparas i `state.extra.trail`)
 - Ny stopptyp `trail`: 3–4 steg. Varje steg är en kort ledtråd med 2–3 vägval, anpassad efter läsnivån (Lätt/Mellan/Svår).
 - Fel val ger "Hoppsan, spåren tar slut här. Försök igen!" och man får försöka igen på samma steg.
 - I slutet finns en Pikachu som alltid går att fånga, med en vanlig läsfråga.
