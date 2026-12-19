@@ -262,6 +262,7 @@
     { id: 'hc-vitt', name: 'Spökvitt hår', slot: 'hairColor', price: 50, village: 'spok', set: { hair: '#F4F2FA' } },
     { id: 'x-lyscape', name: 'Lysande spökcape', slot: 'back', price: 1600, village: 'spok', lyx: true, set: { back: '#C9B6FF', backType: 'lyscape' } },
     { id: 'r-sjumarken', name: 'Stjärnmästarkeps', slot: 'head', price: 0, reward: 'Vinn alla sju märken', set: { head: 'keps', headColor: '#1D2342', headEmblem: 'krona' } },
+    { id: 'r-mewkrona', name: 'Mew-kronan', slot: 'head', price: 0, reward: 'Fånga alla 151 Pokémon', set: { head: 'krona', headColor: '#F4A6C8' } },
     { id: 'r-glodhatt', name: 'Glödhatt', slot: 'head', price: 0, reward: 'Lös Hannes pussel i Vulkanen', set: { head: 'solhatt', headColor: '#E8613B' } }
   ];
   const ITEM = Object.fromEntries(ITEMS.map((i) => [i.id, i]));
@@ -315,6 +316,7 @@
     if ((adv.caught || []).length >= 50) give('r-pikachu');
     if (adv.deep && adv.deep.done) give('r-skuggcape');
     if ((adv.badges || []).length >= 7) give('r-sjumarken');
+    if (adv.extra && adv.extra.all151) give('r-mewkrona');
     if (adv.extra && adv.extra.trail && adv.extra.trail['vulkan-glod']) give('r-glodhatt');
     if (got.length) saveWallet(w);
     return got;

@@ -62,14 +62,14 @@
   const AREAS = [
     { id: 'skog', name: 'Skogen', base: 2, layout: LAYOUT_A, mirror: false, bg: '#D3EDC6', deco: '#B4DE9E', road: '#F3E3B5',
       wildLabel: 'Gräs', wildColor: '#5FAE48', wildIcon: 'leaf',
-      wild: [[10, 30], [13, 30], [16, 25], [19, 25], [21, 12], [43, 15], [69, 15], [46, 10], [48, 10], [29, 8], [32, 8], [23, 8], [25, 3]],
+      wild: [[10, 30], [13, 30], [16, 25], [19, 25], [21, 12], [43, 15], [69, 15], [46, 10], [48, 10], [29, 8], [32, 8], [23, 8], [25, 3], [52, 6], [56, 6]],
       sides: [{ id: 'lotta', from: 3, x: 19, y: 36, who: 'Farmor Lotta' }, { id: 'skog-pika', type: 'trail', from: 5, x: 37, y: 8, prize: [25, 6] }, { id: 'skog-snorlax', type: 'sleeper', from: 7, x: 57, y: 88, prize: [143, 8] }],
       berries: [[2, 31, 92], [6, 57, 52], [9, 96, 80]],
       trainers: [['Tränare Ella', [[19, 6], [21, 6]]], ['Tränare Max', [[16, 7], [13, 7], [10, 8]]]],
       leader: ['Skogsledaren Ida', [[69, 8], [12, 9], [70, 9]]], badge: 'Lövmärket' },
     { id: 'strand', name: 'Stranden', base: 6, layout: LAYOUT_A, mirror: true, bg: '#F6E7B8', deco: '#BFE3F5', road: '#FFF6DC',
       wildLabel: 'Vatten', wildColor: '#3D8BEA', wildIcon: 'drop',
-      wild: [[129, 30], [72, 25], [98, 25], [118, 22], [60, 20], [54, 15], [116, 15], [120, 12], [90, 12], [79, 9], [86, 9], [7, 2], [131, 2], [144, 1]],
+      wild: [[129, 30], [72, 25], [98, 25], [118, 22], [60, 20], [54, 15], [116, 15], [120, 12], [90, 12], [79, 9], [86, 9], [7, 2], [131, 2], [144, 1], [102, 5], [114, 3]],
       sides: [{ id: 'fabbe', type: 'fish', from: 3, x: 82, y: 36 },
         { id: 'strand-lapras', type: 'trail', boat: true, from: 7, x: 42, y: 88, prize: [131, 10], h1: 'Båttur med Kapten Sara', ask: 'Vart åker båten?', found: 'Vid ön simmar något stort …' }],
       trainers: [['Tränare Lo', [[129, 10], [118, 10], [72, 11]]], ['Tränare Sam', [[98, 11], [21, 11], [72, 11]]]],
@@ -83,20 +83,20 @@
       leader: ['Grottledaren Sten', [[75, 20], [111, 20], [95, 21], [93, 22]]], badge: 'Stenmärket' },
     { id: 'vulkan', name: 'Vulkanen', base: 14, layout: LAYOUT_B, mirror: true, bg: '#F7D2C0', deco: '#EDAE92', road: '#FDEBDF',
       wildLabel: 'Lava', wildColor: '#E8613B', wildIcon: 'flame',
-      wild: [[37, 25], [58, 25], [77, 22], [109, 18], [88, 15], [81, 15], [100, 12], [126, 9], [125, 6], [4, 2], [146, 1]],
+      wild: [[37, 25], [58, 25], [77, 22], [109, 18], [88, 15], [81, 15], [100, 12], [126, 9], [125, 6], [4, 2], [146, 1], [106, 3], [107, 3]],
       sides: [{ id: 'vulkan-kalla', type: 'spring', from: 3, x: 96, y: 91 }, { id: 'vulkan-glod', type: 'quiz', from: 8, x: 48, y: 90 }],
       trainers: [['Tränare Kim', [[58, 22], [77, 22], [37, 23]]], ['Tränare Alva', [[126, 23], [110, 23], [88, 24]]]],
       leader: ['Vulkanledaren Saga', [[78, 26], [126, 26], [59, 27], [6, 28]]], badge: 'Eldmärket' },
     { id: 'sno', name: 'Snöberget', base: 18, layout: LAYOUT_A, mirror: false, bg: '#DDEFFA', deco: '#F7FBFF', road: '#FFFFFF', sky: '#CFE6FF',
       wildLabel: 'Snö', wildColor: '#5BA8D9', wildIcon: 'snow',
-      wild: [[86, 25], [90, 25], [87, 18], [124, 15], [55, 12], [61, 12], [91, 8], [147, 6], [148, 3], [131, 2], [144, 1]],
+      wild: [[86, 25], [90, 25], [87, 18], [124, 15], [55, 12], [61, 12], [91, 8], [147, 6], [148, 3], [131, 2], [144, 1], [108, 4], [128, 4]],
       sides: [{ id: 'sno-igloo', type: 'collect', quest: 'signe', from: 3, x: 19, y: 36 }, { id: 'sno-pulka', type: 'race', from: 7, x: 57, y: 88 }],
       berries: [[2, 31, 92], [6, 57, 52], [9, 96, 80]],
       trainers: [['Kusin Nanna', [[87, 23], [91, 24], [124, 24]]], ['Tränare Ville', [[55, 25], [148, 25], [61, 26]]]],
       leader: ['Snöledaren Alicia', [[87, 26], [124, 27], [91, 27], [131, 29]]], badge: 'Ismärket' },
     { id: 'himmel', name: 'Himlaskogen', base: 22, layout: LAYOUT_A, mirror: true, bg: '#E6EEFF', deco: '#FFFFFF', road: '#FFF6DC', sky: '#BFD8FF',
       wildLabel: 'Moln', wildColor: '#7F9BE0', wildIcon: 'cloud',
-      wild: [[17, 25], [22, 22], [84, 20], [12, 18], [39, 15], [96, 15], [63, 12], [83, 8], [122, 6], [123, 5], [137, 4], [145, 1], [149, 1]],
+      wild: [[17, 25], [22, 22], [84, 20], [12, 18], [39, 15], [96, 15], [63, 12], [83, 8], [122, 6], [123, 5], [137, 4], [145, 1], [149, 1], [113, 3], [127, 4]],
       sides: [{ id: 'himmel-ballong', type: 'trail', balloon: true, from: 3, x: 82, y: 36, prize: [148, 24], h1: 'Ballongtur med Morfar Anders', ask: 'Vart flyger ballongen?', found: 'Bakom molnet slingrar sig något …' },
         { id: 'himmel-holk', type: 'nest', from: 7, x: 42, y: 88 }],
       trainers: [['Tränare Signe', [[17, 32], [39, 33], [12, 33]]], ['Tränare Hedda', [[84, 33], [96, 33], [22, 34]]]],
@@ -439,15 +439,16 @@
   const dailyOpen = (a) => !a.deep && !!DAILY_PLACES[a.id] && !(EX().daily && EX().daily.day === todayStr() && EX().daily.done);
   const startDaily = async () => {
     const a = area(), fig = PR.avatar(ANDERS_LOOK, 120);
-    const ans = await modal({ title: 'Morfar Anders', fig, text: `Hej ${ME.name}! Det är morfar. Idag har jag gömt ett spår här i ${a.name}. Vill du följa det?`, buttons: [['nej', 'Sen, morfar'], ['ja', 'Ja, morfar!', 'yellow']] });
+    const mew = caughtCount() >= 145 && !state.caught.includes(151);
+    const ans = await modal({ title: 'Morfar Anders', fig, text: mew ? `Hej ${ME.name}! Morfar såg något rosa flyga förbi här i ${a.name}. Ska vi följa spåret?` : `Hej ${ME.name}! Det är morfar. Idag har jag gömt ett spår här i ${a.name}. Vill du följa det?`, buttons: [['nej', 'Sen, morfar'], ['ja', 'Ja, morfar!', 'yellow']] });
     if (ans !== 'ja') return;
     const places = shuffle(DAILY_PLACES[a.id].slice());
     const steps = [0, 1, 2].map((i) => {
       const w = places[i], o = places.filter((x) => x !== w), lw = w.toLowerCase(), lo = o[0].toLowerCase();
       return { latt: `Gå till ${lw}.`, mellan: `Morfar Anders har ritat en pil. Den pekar mot ${lw}.`, svar: `På en lapp har Morfar Anders skrivit: Gå inte till ${lo}. Gå till ${lw}!`, opts: [w, ...o.slice(0, 2)] };
     });
-    const rare = a.wild.filter(([, w]) => w >= 3 && w <= 9), [id] = rare[Math.floor(Math.random() * rare.length)];
-    renderTrail({ id: 'daily', steps, prize: [id, a.base + 3], h1: 'Morfars spår', found: 'Morfar har gömt en överraskning …', onDone: () => {
+    const rare = a.wild.filter(([, w]) => w >= 3 && w <= 9), [id] = mew ? [151] : rare[Math.floor(Math.random() * rare.length)];
+    renderTrail({ id: 'daily', steps, prize: [id, mew ? 30 : a.base + 3], h1: 'Morfars spår', found: mew ? 'Något rosa fnissar i luften …' : 'Morfar har gömt en överraskning …', onDone: () => {
       EX().daily = { day: todayStr(), done: true };
       const c = SD.earn(15, 'adv'); toast(`Morfar ger dig ${c} mynt!`);
     } });
@@ -658,7 +659,14 @@
   };
   const LABEL = { start: 'Start', chest: 'Kista', trainer: 'Tränare', center: 'Center', leader: 'Ledare', boss: 'Utgång' };
   const isFight = (kind) => kind === 'trainer' || kind === 'leader' || kind === 'boss';
-  const isBig = (kind) => kind === 'leader' || kind === 'boss';
+  const isBig = (kind) => kind === 'leader' || kind === 'boss' || kind === 'mewtwo';
+  const caughtCount = () => new Set(state.caught.filter((id) => id >= 1 && id <= 151)).size;
+  const doorOpen = () => state.badges.length >= 5 && !deepInfo().mewtwo;
+  const DOOR = '<svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#FFE27A" stroke-width="2.2" stroke-linejoin="round"><path d="M6 21V5a6 6 0 0 1 12 0v16z"/><circle cx="14.5" cy="13" r="1.2" fill="#FFE27A"/></svg>';
+  const startMewtwo = async () => {
+    const ans = await modal({ title: 'Den hemliga dörren', pic: 150, text: 'Bakom dörren lyser två ögon. Det är Mewtwo, den starkaste Pokémon av alla! Vågar du kämpa?', buttons: [['nej', 'Inte nu'], ['ja', 'Ja, jag vågar!', 'yellow']] });
+    if (ans === 'ja') startBattle({ kind: 'mewtwo', who: 'Mewtwo', team: [[150, 54]], stopIndex: stopsOf(area()).length - 1 });
+  };
   const deepInfo = () => state.deep || {};
   const stopStyle = (kind) => {
     const a = area();
@@ -786,6 +794,14 @@
   };
 
   // ---------- Stigen ----------
+  // Fest när alla 151 är fångade (PLAN.md steg B3)
+  const party151 = async () => {
+    EX().all151 = true; save();
+    PR.checkRewards();
+    await modal({ title: 'Du har fångat alla 151!', big: true, pic: 151, text: `Otroligt, ${ME.name}! Du har fångat alla 151 Pokémon. Du är en riktig Pokémon-mästare!`, buttons: [['ok', 'Hurra!', 'yellow']] });
+    await modal({ title: 'Professor Carl', fig: PR.avatar(CARL_LOOK, 120), text: 'Det här har ingen gjort förut! Jag skriver ditt namn i min stora bok.', buttons: [['ok', 'Tack, Carl!', 'yellow']] });
+    await modal({ title: 'Morfar Anders', fig: PR.avatar(ANDERS_LOOK, 120), text: `Jag är så stolt över dig, ${ME.name}! Här är Mew-kronan. Titta i garderoben i byn. Kram från morfar!`, buttons: [['ok', 'Tack, morfar!', 'yellow']] });
+  };
   const renderMap = () => {
     stopSpeaking();
     const a = area(), STOPS = stopsOf(a), P = prog();
@@ -796,7 +812,7 @@
     const idx = AREAS.indexOf(a), nextArea = AREAS[idx + 1];
     let btnLabel = 'Gå vidare!', btnOff = false, hint = '';
     if (blocking(pos)) { btnLabel = `Kämpa mot ${cur.who}!`; hint = `${cur.who} vill kämpa!`; }
-    else if (a.deep && pos === STOPS.length - 1) { btnLabel = 'Klättra upp!'; hint = 'Där är stegen upp till Grottan!'; }
+    else if (a.deep && pos === STOPS.length - 1) { btnLabel = 'Klättra upp!'; hint = doorOpen() ? 'Där är stegen upp. Men vad är det för dörr som lyser?' : 'Där är stegen upp till Grottan!'; }
     else if (pos === STOPS.length - 1) {
       if (nextArea) { btnLabel = `Till ${nextArea.name}`; hint = `Du har klarat ${a.name}!`; }
       else { btnLabel = 'Alla områden klara!'; btnOff = true; hint = `Du har alla ${allBadges()} märken. Du är en riktig Pokémon-mästare!`; }
@@ -809,6 +825,9 @@
     const deco = [[3, 6, 9], [22, 20, 6], [56, 62, 7], [70, 8, 8], [44, 72, 5], [94, 70, 9]].map(([x, y, w]) => `<span class="tree" style="left:${a.mirror ? 100 - x - w : x}%;top:${y}%;width:${w}%;background:${a.deco}"></span>`).join('')
       + (a.deep ? [[36, 12], [70, 80], [86, 40], [18, 86], [55, 8]].map(([x, y], k) => `<span class="deep-eyes" style="left:${x}%;top:${y}%;animation-delay:${k * 1.3}s"><i></i><i></i></span>`).join('') : '');
     // Hålet syns i Grottan när man har varit nere en gång
+    const last = STOPS[STOPS.length - 1];
+    const doorBtn = a.deep && pos === STOPS.length - 1 && P.beaten.includes(pos) && doorOpen()
+      ? `<button type="button" class="stop side-hut" id="doorBtn" style="left:${mx(last.x + 1)}%;top:${my(last.y + 30)}%" aria-label="Den hemliga dörren"><span class="dotbig" style="background:#120E1F">${DOOR}</span><span class="stop-label">Hemliga dörren</span></button>` : '';
     const holeBtn = a.id === 'grotta' && deepInfo().done ? `<button type="button" class="deep-spot" id="deepSpot" style="left:${mx(53)}%;top:${my(64)}%" aria-label="Svarta hålet"><span></span><span class="stop-label">Hålet</span></button>` : '';
     const colSd = (a.sides || []).find((sd) => !sd.type || sd.type === 'collect');
     const qk = colSd ? (colSd.quest || 'lotta') : 'lotta', snowy = !!(colSd && colSd.type === 'collect');
@@ -872,7 +891,7 @@
               <span class="stop-label">${label}</span>
             </button>`;
         }).join('')}
-        ${sides}${berries}
+        ${sides}${berries}${doorBtn}
         <span class="me" style="left:${mx(cur.x)}%;top:${my(cur.y)}%"><span class="me-name">${esc(ME.name)}</span><span class="me-row">${PR.avatar(ME.look, 44)}${ME.look.companion ? `<img class="me-pet" src="${img(ME.look.companion)}" alt="">` : ''}</span></span>
       </div>
       <div class="adv-foot">
@@ -886,6 +905,7 @@
     $('#teamBtn', view).addEventListener('click', renderTeam);
     $('#tipBtn', view).addEventListener('click', () => Carl.open({ where: 'map' }));
     if ($('#dailyBtn', view)) $('#dailyBtn', view).addEventListener('click', startDaily);
+    if ($('#doorBtn', view)) $('#doorBtn', view).addEventListener('click', startMewtwo);
     if ($('#worldBtn', view)) $('#worldBtn', view).addEventListener('click', renderWorld);
     view.querySelectorAll('[data-side]').forEach((b) => b.addEventListener('click', () => {
       const sd = (a.sides || []).find((x) => x.id === b.dataset.side);
@@ -919,6 +939,7 @@
       if (a.id === 'grotta' && !deepInfo().seen && P.pos >= DEEP_AT) { fallDown(); return; }
       arrive(P.pos);
     });
+    if (caughtCount() >= 151 && !EX().all151) setTimeout(party151, 300);
     view.querySelectorAll('.stop[data-i]').forEach((b) => b.addEventListener('click', () => {
       const i = +b.dataset.i, s = STOPS[i];
       if (s.kind === 'grass' && i <= P.pos) { renderWild(); return; }
@@ -1303,6 +1324,13 @@
       const P = prog();
       P.beaten.push(cfg.stopIndex);
       state.team.forEach((m) => { if (m.hp > 0) m.hp = Math.min(maxHp(m), m.hp + Math.round(maxHp(m) * 0.3)); });
+      if (cfg.kind === 'mewtwo') {
+        save();
+        await evolveCheck();
+        await modal({ title: 'Du vann över Mewtwo!', pic: 150, big: true, text: 'Mewtwo blir lugn. Den tittar på dig och vill följa med. Svara rätt, så kan du fånga den!', buttons: [['ok', 'Fånga!', 'yellow']] });
+        renderWild({ id: 150, lvl: 40, w: 1, sure: true, done: () => { state.deep = Object.assign({}, state.deep, { mewtwo: true }); } });
+        return;
+      }
       if (cfg.kind === 'boss') {
         const first = !deepInfo().done;
         state.deep = Object.assign({}, state.deep, { done: true });
@@ -1314,6 +1342,7 @@
         await modal({ title: 'Du vann!', fig: PR.avatar(TRAINER_LOOK[cfg.who], 120),
           text: `${cfg.who} säger: Du är modig! Där borta finns stegen upp. Du fick 4 stjärnbollar och ${got} mynt.` });
         if (rw.length) await modal({ title: 'En hemlig belöning!', text: `Du fick ${rw.join(' och ')}! Titta i garderoben i byn.`, fig: PR.avatar(PR.wear(ME.look, PR.ITEMS.find((it) => it.name === rw[0])), 130), big: true });
+        if (doorOpen()) { renderMap(); startMewtwo(); return; }
         leaveDeep();
         return;
       }
@@ -1348,7 +1377,7 @@
       await modal({ title: 'Alla i laget är trötta.', text: 'Ni går tillbaka två steg och vilar. Sedan får du försöka igen!', buttons: [['ok', 'Okej', 'yellow']] });
       renderMap();
     };
-    draw(wildFight ? `${name(me)} vill kämpa mot ${name(foes[0])}!` : `${cfg.who} skickar ut ${name(foes[0])}!`);
+    draw(wildFight ? `${name(me)} vill kämpa mot ${name(foes[0])}!` : cfg.kind === 'mewtwo' ? 'Mewtwo svävar fram ur mörkret!' : `${cfg.who} skickar ut ${name(foes[0])}!`);
     lock(true);
     setTimeout(() => { if ($('#msg', view)) { ready(); lock(false); } }, reduced() ? 300 : 1500);
   };
@@ -1445,7 +1474,8 @@
     const w = PR.wallet();
     if (w.coins >= 20 && !w.owned.some((id) => !PR.ITEM[id] || PR.ITEM[id].price > 0)) lines.push(`Du har ${w.coins} mynt! Tryck på Byn och köp något nytt att ha på dig.`);
     if (sideLeft) lines.push('Titta vid sidan av stigen! Där finns en prickad väg till något spännande.');
-    if (dailyOpen(a)) lines.push('Morfar Anders har gömt ett spår åt dig idag. Tryck på Dagens spår!');
+    if (dailyOpen(a)) lines.push(caughtCount() >= 145 && !state.caught.includes(151) ? 'Någon har sett en rosa Pokémon! Tryck på Dagens spår och följ Morfar Anders.' : 'Morfar Anders har gömt ett spår åt dig idag. Tryck på Dagens spår!');
+    if (doorOpen() && (a.id === 'grotta' || a.deep)) lines.push('Det sägs att det finns en hemlig dörr långt nere i Mörka djupet. Där bor den starkaste Pokémon av alla.');
     if (!lines.length) lines.push(`Gå vidare på stigen! Du kan också trycka på ${a.wildLabel.toLowerCase()} som du har gått förbi för att fånga fler Pokémon.`);
     return lines.slice(0, 3).join(' ');
   };

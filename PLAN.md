@@ -3,7 +3,7 @@
 Allt nedan ska byggas. Bygg ett steg i taget. Varje steg är litet nog för en kort arbetsstund.
 Läs CLAUDE.md först. Följ reglerna där, särskilt om sparade framsteg.
 
-## Status: Plan 1 (steg 1–11) är klar. Nästa: Plan 2 längst ner, i ordningen A1 → A2 → C1 → C2 → C3 → B1 → B2 → B3 → C4.
+## Status: Plan 1 och Plan 2 är klara. Nya idéer: byta Pokémon mellan syskon, syskonkamp, läsrapport på föräldrarsidan, fler sagor.
 
 Börja här. Läs CLAUDE.md och steg 1-koden i `aventyr.js` (sök på `PLAN.md steg 1`).
 
@@ -150,18 +150,18 @@ Sagorna handlar om **Pokémon**. Släkten kan vara med lite i bakgrunden.
 
 ## Del B – Jakten på alla 151
 
-**Steg B1 – Se till att alla 151 går att få.**
+**Steg B1 – Se till att alla 151 går att få.** ✅ KLART (saknade lades i vilda listor; kontrollskript: se historik)
 - Skriv ett skript som listar vilka id:n som inte går att få. En Pokémon går att få om den finns i en vild lista, i ett pris, genom utveckling eller i Mörka djupet.
 - Lägg till de som saknas i de vilda listorna, främst i de nya områdena i Del C. Exempel: Farfetch'd, Kangaskhan, Tauros, Mr. Mime, Scyther, Pinsir, Chansey, Tangela, Lickitung, Hitmonlee, Hitmonchan, Porygon, Jynx och Zapdos.
 - Gör B1 **efter** C1–C3, så att de nya områdenas listor redan finns.
 - Mewtwo och Mew läggs **inte** i någon lista.
 
-**Steg B2 – Mewtwo i Mörka djupet.**
+**Steg B2 – Mewtwo i Mörka djupet.** ✅ KLART (`doorOpen`, `startMewtwo`, strid nivå 54, fångas på nivå 40, `state.deep.mewtwo`)
 - När man har **fem märken** (Snöberget klart) och hoppar ner i hålet finns **Den hemliga dörren** vid utgången.
 - Bakom dörren väntar Mewtwo i en stark strid, på ungefär nivå 40. Den som vinner får fånga Mewtwo med en läsfråga, och fångsten är säker.
 - Sparas i `state.deep.mewtwo = true`, med standardvärdet `false`.
 
-**Steg B3 – Mew och firandet.**
+**Steg B3 – Mew och firandet.** ✅ KLART (Mew i Dagens spår vid 145 fångade, `party151`, `state.extra.all151`, `r-mewkrona`)
 - När man har fångat minst 145 olika berättar Professor Carl om en rosa Pokémon som har setts.
 - Nästa Dagens spår har då Mew som pris.
 - När alla 151 är fångade kommer en stor fest-skärm med Morfar Anders och Professor Carl.
@@ -208,7 +208,7 @@ Ordning: Vulkanen → **Snöberget** → **Himlaskogen** → **Spökskogen**. De
   - **Det hemsökta huset:** Gastly leker kurragömma, och man läser ledtrådar för att hitta den.
   - **Lyktspåret:** ett spår där man tänder lyktor.
 
-**Steg C4 – Avslut.**
+**Steg C4 – Avslut.** ✅ KLART
 - Carl-tips för de nya områdena och Dagens spår-platser (`DAILY_PLACES`) för dem.
 - README, test hela vägen med gamla sparningar, och spara till GitHub.
 
