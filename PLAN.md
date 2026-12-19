@@ -288,3 +288,9 @@ A1 → A2 → C1 → C2 → C3 → B1 → B2 → B3 → C4.
 - Femton nya möbler: kök (kylskåp, spis, matbord, fruktskål), Pokéboll-lampa, Pokéboll-matta, märkeshylla som visar märkena, studsmatta, rutschkana, discokula, godisautomat, raket, fontän, pool och lekslott.
 - Roliga möbler reagerar på tryck (`FUN` i `hus.js`). Godisautomaten ger ett hjärta en gång per dag (`house.candy`).
 - Möbelset (`SETS` i `hus.js`): Köket 30, Lekplatsen 40 och Festen 50 mynt, en gång var (`house.sets`).
+
+## Plan 11 ✅ KLART: Tillsammans
+- Ny sida `#tillsammans` i `syskon.js`, knapp med röd prick på startsidan (syns med minst två tränare).
+- Brevlådan: brev (färdiga meningar eller egen text, max 80 tecken), mynt (5/10/20) och kläder som gåva. Sparas i mottagarens `svantedex-p<id>-syskon` (`inbox`).
+- Veckans uppdrag i `svantedex-uppdrag` (gemensam): fånga, fiska, läsa eller skicka brev. Startvärde (`base`) sparas per tränare när veckan börjar. 40 mynt var.
+- Byten utan att sitta samtidigt: `offer` i den egna `syskon`-nyckeln. Mottagaren väljer vad den ger. Bytet skriver i syskonets sparade äventyr och i det egna via `Aventyr.edit`. Kadabra, Machoke, Graveler och Haunter utvecklas vid byte. Pokémon som byts bort flyttar ut ur huset.

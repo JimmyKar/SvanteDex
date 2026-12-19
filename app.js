@@ -40,6 +40,7 @@
   // ---------- Ikoner ----------
   const I = {
     plus: '<svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 4v6M4 7h6M14 7h6M4 17h6M14 15l6 6M20 15l-6 6"/></svg>',
+    mail: '<svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>',
     house: '<svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg>',
     book: '<svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h7"/></svg>',
     back: '<svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>',
@@ -168,6 +169,7 @@
           <button type="button" class="btn who-btn" id="whoBtn" aria-label="Byt spelare, nu ${esc(ME.name)}">${PR.face(ME.look, 40)}<span>${esc(ME.name)}</span></button>
           <a class="btn coin-btn" href="#byn" aria-label="Mynt, gå till byn">${coinIcon(26)}<span id="homeCoins">${PR.wallet().coins}</span></a>
           <a class="btn" href="#hus">${I.house}<span>Mitt hus</span></a>
+          <a class="btn" href="#tillsammans" id="tillBtn" hidden>${I.mail}<span>Tillsammans</span><span class="sy-dot" hidden>0</span></a>
           <button type="button" class="btn" id="favBtn" aria-pressed="false">${I.heart(false)}<span>Favoriter</span></button>
           <a class="btn yellow big" href="#spel">${I.play}Spel</a>
         </div>
@@ -996,11 +998,13 @@
     else if (h === 'gissa') show(renderQuiz, 'Gissa vem?');
     else if (h === 'matte') show(() => window.Matte && window.Matte.render(), 'Sifferjakten');
     else if (h === 'hus') show(() => window.Hus && window.Hus.render(), 'Mitt hus');
+    else if (h === 'tillsammans') show(() => window.Syskon && window.Syskon.render(), 'Tillsammans');
     else if (h === 'berattelser') show(() => window.Berattelser && window.Berattelser.render(), 'Sagor');
     else {
       view.hidden = true; view.innerHTML = ''; home.hidden = false;
       const hc = $('#homeCoins', home); if (hc) hc.textContent = PR.wallet().coins;
       const wb = $('#whoBtn .face', home); if (wb) wb.outerHTML = PR.face(ME.look, 40);
+      if (window.Syskon) { const b = $('#tillBtn', home), n = window.Syskon.waiting(), d = b && $('.sy-dot', b); if (d) { d.textContent = n; d.hidden = n === 0; } }
       if (!onHome) requestAnimationFrame(() => scrollTo(0, homeScroll));
       onHome = true;
       document.title = 'SvanteDex';

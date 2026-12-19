@@ -61,6 +61,12 @@ En Pokédex med spel för Svante (6 år) och Selma (9 år) på iPad. Allt är p�
 - På kvällen sover de.
 - Man kan **hälsa på hos syskonet** och lämna ett hjärta, en stjärna, en blomma eller en Pokéboll.
 
+### Tillsammans (för syskonen)
+Knappen **Tillsammans** på startsidan syns när det finns minst två tränare. En röd prick visar att något väntar. Allt fungerar fast barnen spelar vid olika tillfällen.
+- **Brevlådan:** skicka ett brev (färdiga meningar eller egen text), 5–20 mynt eller kläder man inte har på sig. Syskonet tar emot det nästa gång.
+- **Veckans uppdrag:** ett gemensamt mål som byts varje måndag, till exempel att fånga 20 Pokémon, fiska 12 fiskar, läsa 4 sagor eller skicka 6 brev. Stapeln visar vad var och en har bidragit med. Alla får 40 mynt när målet är nått.
+- **Byt Pokémon:** den ena lägger upp en Pokémon och har kvar den tills bytet är klart. Nästa gång syskonet spelar väljer hen vad hen ger tillbaka, eller säger nej tack. Kadabra, Machoke, Graveler och Haunter utvecklas när de byts.
+
 ### Spel och läsning
 - **Sagor:** fjorton sagor med text på flera nivåer och två frågor efteråt. Några handlar om familjen (Morfar Anders, Farmor Lotta) och en julsaga visas bara i december.
 - **Kapitelboken** "Svantes/Selmas stora resa": fem kapitel där barnets tränare är huvudperson. Ett nytt kapitel öppnas varje dag.
@@ -104,6 +110,7 @@ En Pokédex med spel för Svante (6 år) och Selma (9 år) på iPad. Allt är p�
 | `hus.js` | Mitt hus |
 | `berattelser.js` | Sagor och kapitelboken |
 | `matte.js` | Sifferjakten |
+| `syskon.js` | Tillsammans: brevlåda, veckans uppdrag och byten |
 | `sfx.js` | Ljudeffekter |
 | `sw.js` | Offline och uppdateringar (höj `APP` vid varje ändring) |
 | `CLAUDE.md` | Regler för den som bygger vidare |
@@ -113,7 +120,9 @@ En Pokédex med spel för Svante (6 år) och Selma (9 år) på iPad. Allt är p�
 
 ## Idéer för nästa steg
 - Fler kapitelböcker (till exempel en resa i Mörka djupet).
-- Byta Pokémon mellan syskonen och syskonkamp.
+- Syskonkamp (vänskaplig strid mot syskonets lag).
+- Skattjakt där den ena gömmer en skatt och skriver en ledtråd.
+- "Syskonet har den!" i Pokédexen.
 - Läsrapport på föräldrarsidan.
 - Pokémon-ägg som kläcks, medaljer och klistermärkesalbum.
 - Högtider som påsk, sommar och halloween.

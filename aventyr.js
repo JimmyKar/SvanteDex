@@ -1865,7 +1865,10 @@
   };
   window.Aventyr = {
     render: () => { if (!state.team.length) renderStart(); else renderMap(); },
-    whereIs
+    whereIs,
+    // Används av syskon.js för byten: ändra sparat läge för tränaren som spelar nu.
+    edit: (fn) => { const r = fn(state, { make, maxHp }); save(); return r; },
+    maxHp
   };
   // Om appen öppnades direkt på äventyret hann app.js visa sidan innan den här filen laddades.
   if (location.hash === '#aventyr') window.Aventyr.render();
