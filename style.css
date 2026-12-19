@@ -108,7 +108,7 @@ svg { flex: none; }
 .stage { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
 .evo a { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px; border-radius: 18px; font-weight: 800; font-size: 15px; min-width: 76px; }
 .evo a img { width: 64px; height: 64px; object-fit: contain; border-radius: 32px; }
-.evo a.me { background: #EEF1FA; outline: 3px solid var(--ink); }
+.evo a.evo-me { background: #EEF1FA; outline: 3px solid var(--ink); }
 .evo .arrow { color: #8A90A8; }
 
 .title { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
@@ -282,9 +282,9 @@ svg { flex: none; }
 .orow .gap { width: 8px; }
 .sw { width: 50px; height: 50px; border-radius: 25px; border: 0; box-shadow: 0 3px 0 rgba(0,0,0,.15); }
 .sw.on { box-shadow: 0 0 0 4px #fff, 0 0 0 8px var(--ink); }
-.opt { width: 88px; height: 96px; border: 0; border-radius: 20px; background: #fff; box-shadow: 0 3px 0 var(--line); display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding-bottom: 6px; font-weight: 800; font-size: 14px; overflow: hidden; }
-.opt svg { flex: none; }
-.opt.on { background: #FFF5D1; box-shadow: 0 0 0 4px var(--yellow); }
+.lookopt { width: 88px; height: 96px; border: 0; border-radius: 20px; background: #fff; box-shadow: 0 3px 0 var(--line); display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding-bottom: 6px; font-weight: 800; font-size: 14px; overflow: hidden; }
+.lookopt svg { flex: none; }
+.lookopt.on { background: #FFF5D1; box-shadow: 0 0 0 4px var(--yellow); }
 .create-btns { display: flex; justify-content: flex-end; gap: 12px; }
 .lvl-fig { margin-bottom: -8px; }
 .level.on { background: #FFF5D1; box-shadow: 0 0 0 4px var(--yellow); }

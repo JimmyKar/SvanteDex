@@ -304,7 +304,7 @@
       <section class="panel evo-panel"><h2>Så utvecklas den</h2><div class="evo">
         ${p.evo.map((stage) => `<div class="stage">${stage.map((m) => {
           const e = BY_ID.get(m);
-          return `<a href="#p-${m}" class="${m === id ? 'me' : ''}" ${m === id ? 'aria-current="page"' : ''}><img src="${img(m)}" alt="" loading="lazy" style="background:${tint(e.types[0])}">${esc(e.name)}</a>`;
+          return `<a href="#p-${m}" class="${m === id ? 'evo-me' : ''}" ${m === id ? 'aria-current="page"' : ''}><img src="${img(m)}" alt="" loading="lazy" style="background:${tint(e.types[0])}">${esc(e.name)}</a>`;
         }).join('')}</div>`).join(`<span class="arrow">${I.arrow}</span>`)}
       </div>${p.more ? '<p class="hint" style="margin-top:8px">Fler i familjen finns i senare Pokémon-spel.</p>' : ''}</section>` : `
       <section class="panel evo-panel"><h2>Så utvecklas den</h2><p class="hint" style="font-size:18px">${p.more ? `${esc(p.name)} har familj i senare Pokémon-spel. De finns inte i SvanteDex än.` : `${esc(p.name)} utvecklas inte. Den är alltid sig lik!`}</p></section>`;
@@ -824,7 +824,7 @@
         <h1>Spel <button type="button" class="btn round" id="sayG" aria-label="Läs upp spelen">${I.speaker}</button></h1>
         <div class="games">
           ${GAMES.map(([k, name, desc, icon]) => `
-            <a class="game${k === 'aventyr' ? ' featured' : ''}" href="#${k}"><span class="gicon">${I[icon]}</span><span class="display">${name}</span><span>${desc}</span></a>`).join('')}
+            <a class="game${k === 'aventyr' ? ' featured' : ''}" href="#${k}"><span class="gicon">${I[icon]}</span><span class="display">${esc(name)}</span><span>${desc}</span></a>`).join('')}
         </div>
       </div>`;
     $('#sayG', view).addEventListener('click', () => speak(GAMES.map((g) => g[1]).join('. ')));
@@ -962,7 +962,7 @@
     else if (h === 'memory') show(renderMemoryStart, 'Memory');
     else if (h === 'bokstav') show(renderSpellStart, 'Bokstavsjakt');
     else if (h === 'sant') show(renderTF, 'Sant eller falskt?');
-    else if (h === 'byn') show(() => window.Byn && window.Byn.render(lastRoute === 'aventyr' ? '#aventyr' : '#spel'), 'Byn');
+    else if (h === 'byn') show(() => window.Byn && window.Byn.render(lastRoute === 'aventyr' ? '#aventyr' : lastRoute === '' ? '#' : '#spel'), 'Byn');
     else if (h === 'aventyr') show(() => window.Aventyr && window.Aventyr.render(), 'Äventyret');
     else if (h === 'gissa') show(renderQuiz, 'Gissa vem?');
     else {

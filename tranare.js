@@ -282,7 +282,7 @@
     let name = '';
     let step = 1, level = null;
     const swatch = (group, c, on) => `<button type="button" class="sw${on ? ' on' : ''}" data-g="${group}" data-v="${c}" style="background:${c}" aria-label="Färg"></button>`;
-    const optBtn = (group, v, label, inner, on) => `<button type="button" class="opt${on ? ' on' : ''}" data-g="${group}" data-v="${v}">${inner}<span>${label}</span></button>`;
+    const optBtn = (group, v, label, inner, on) => `<button type="button" class="lookopt${on ? ' on' : ''}" data-g="${group}" data-v="${v}">${inner}<span>${label}</span></button>`;
     const draw = () => {
       if (step === 1) {
         root.innerHTML = `
