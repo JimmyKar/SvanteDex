@@ -792,6 +792,17 @@
 
   // ---------- Spara appen för användning utan internet ----------
   if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-    navigator.serviceWorker.register('sw.js').catch(() => {});
+    navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then((reg) => {
+      // Leta efter en ny version varje gång appen öppnas igen.
+      document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') reg.update().catch(() => {}); });
+    }).catch(() => {});
+    // När en ny version tar över: ladda om en gång, men bara på startsidan så att inget spel avbryts.
+    let reloaded = false;
+    const hadController = !!navigator.serviceWorker.controller;
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (reloaded || !hadController) return;
+      const go = () => { if (!reloaded && !location.hash.replace('#', '')) { reloaded = true; location.reload(); } };
+      go(); addEventListener('hashchange', go);
+    });
   }
 }

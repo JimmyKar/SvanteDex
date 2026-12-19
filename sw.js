@@ -1,11 +1,11 @@
 // SvanteDex – sparar appen och bilderna så att den fungerar utan internet.
-const APP = 'svantedex-app-v1';
+const APP = 'svantedex-app-v2';
 const IMG = 'svantedex-img-v1';
 const FONT = 'svantedex-font-v1';
 const SHELL = ['./', 'index.html', 'style.css', 'app.js', 'data.js', 'manifest.webmanifest', 'icon-180.png', 'icon-512.png'];
 
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(APP).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(APP).then((c) => c.addAll(SHELL.map((u) => new Request(u, { cache: 'no-cache' })))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', (e) => {
@@ -20,7 +20,7 @@ self.addEventListener('activate', (e) => {
 // men använd sparad kopia om nätet saknas eller är långsamt.
 const appFile = async (req) => {
   const cache = await caches.open(APP);
-  const net = fetch(req).then((res) => {
+  const net = fetch(req, { cache: 'no-cache' }).then((res) => {
     if (res.ok) cache.put(req.mode === 'navigate' ? './' : req, res.clone());
     return res;
   });
@@ -52,7 +52,7 @@ const image = async (req) => {
 const font = async (req) => {
   const cache = await caches.open(FONT);
   const hit = await cache.match(req.url);
-  const net = fetch(req).then((res) => { if (res.ok || res.type === 'opaque') cache.put(req.url, res.clone()); return res; }).catch(() => hit);
+  const net = fetch(req, { cache: 'no-cache' }).then((res) => { if (res.ok || res.type === 'opaque') cache.put(req.url, res.clone()); return res; }).catch(() => hit);
   return hit || net;
 };
 
