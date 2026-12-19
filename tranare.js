@@ -147,6 +147,40 @@
     </svg>`;
   };
 
+
+  // ---------- Svårighet som anpassar sig (svantedex-p<id>-skill) ----------
+  // read: 0 Mycket lätt, 1 Lätt, 2 Mellan, 3 Svår, 4 Extra svår. math: 0–5.
+  // Efter tio svar: minst 8 rätt på första försöket ger ett steg upp, högst 4 ger ett steg ner. Allt sker tyst.
+  const READ_NAMES = ['Mycket lätt', 'Lätt', 'Mellan', 'Svår', 'Extra svår'];
+  const MATH_NAMES = ['Räkna till 10', 'Plus och minus till 10', 'Plus och minus till 20, lite gånger', 'Till 100 och tabeller 2–5', 'Alla tabeller och delning', 'Större tal och två steg'];
+  const SKILL_MAX = { read: 4, math: 5 };
+  const skillStartFor = (p, kind) => { const l = (p && p.level) || 'mellan'; return kind === 'math' ? { latt: 2, mellan: 3, svar: 4 }[l] ?? 2 : { latt: 1, mellan: 2, svar: 3 }[l] ?? 2; };
+  const skillKey = (id) => `svantedex-p${id}-skill`;
+  const readSkill = (id) => {
+    const p = data.list.find((x) => String(x.id) === String(id));
+    const s = readJSON(skillKey(id), null) || {};
+    for (const kind of ['read', 'math']) {
+      if (typeof s[kind] !== 'number') s[kind] = skillStartFor(p, kind);
+      s[kind] = Math.max(0, Math.min(SKILL_MAX[kind], s[kind]));
+    }
+    s.hist = s.hist && typeof s.hist === 'object' ? s.hist : {};
+    s.lock = s.lock && typeof s.lock === 'object' ? s.lock : {};
+    return s;
+  };
+  const saveSkill = (id, s) => { try { localStorage.setItem(skillKey(id), JSON.stringify(s)); } catch (e) {} };
+  const step = (kind) => { const id = activeId(); if (!id) return kind === 'math' ? 2 : 2; const s = readSkill(id); return typeof s.lock[kind] === 'number' ? s.lock[kind] : s[kind]; };
+  const textLevel = () => ['latt', 'latt', 'mellan', 'svar', 'svar'][step('read')];
+  const skillResult = (kind, ok) => {
+    const id = activeId(); if (!id) return;
+    const s = readSkill(id);
+    if (typeof s.lock[kind] === 'number') return;
+    const h = (s.hist[kind] = (s.hist[kind] || []).concat([ok ? 1 : 0]).slice(-10));
+    const right = h.reduce((a, b) => a + b, 0);
+    if (h.length >= 10 && right >= 8 && s[kind] < SKILL_MAX[kind]) { s[kind]++; s.hist[kind] = []; }
+    else if (h.length >= 10 && right <= 4 && s[kind] > 0) { s[kind]--; s.hist[kind] = []; }
+    saveSkill(id, s);
+  };
+
   // ---------- Kläder ----------
   // slot: head | shirt | pants | face | back | lyx. set: vad som ändras på figuren.
   const SLOT_KEYS = { head: ['head', 'headColor', 'headEmblem'], hair: ['hairStyle'], hairColor: ['hair'], shirt: ['shirt', 'shirtPattern'], pants: ['pants', 'pantsStyle'], face: ['face'], back: ['back', 'backType'], neck: ['neck'], feet: ['feet'] };
@@ -543,8 +577,9 @@
           <div class="panel parent-row" data-id="${p.id}">
             <span class="face-wrap">${face(p.look, 56)}</span>
             <input type="text" value="${esc(p.name)}" maxlength="14" aria-label="Namn">
-            <span class="lvl-tag">${LEVELS[p.level][0]}</span>
             <button type="button" class="btn" data-save>Spara namn</button>
+            <label class="parent-lvl">Läsning <select data-lock="read">${(() => { const s = readSkill(p.id); return `<option value="auto">Automatisk (nu: ${READ_NAMES[s.read]})</option>${READ_NAMES.map((n, i) => `<option value="${i}"${s.lock.read === i ? ' selected' : ''}>${n}</option>`).join('')}`; })()}</select></label>
+            <label class="parent-lvl">Matte <select data-lock="math">${(() => { const s = readSkill(p.id); return `<option value="auto">Automatisk (nu: ${MATH_NAMES[s.math]})</option>${MATH_NAMES.map((n, i) => `<option value="${i}"${s.lock.math === i ? ' selected' : ''}>${n}</option>`).join('')}`; })()}</select></label>
             <button type="button" class="btn danger" data-del>Ta bort</button>
           </div>`).join('') : '<p class="hint">Det finns inga tränare än.</p>'}
       </div>
@@ -597,6 +632,11 @@
         row.querySelector('[data-save]').textContent = 'Sparat!';
         setTimeout(() => { row.querySelector('[data-save]').textContent = 'Spara namn'; }, 1500);
       });
+      row.querySelectorAll('[data-lock]').forEach((sel) => sel.addEventListener('change', () => {
+        const s = readSkill(id), kind = sel.dataset.lock;
+        if (sel.value === 'auto') delete s.lock[kind]; else { s.lock[kind] = +sel.value; s[kind] = +sel.value; s.hist[kind] = []; }
+        saveSkill(id, s);
+      }));
       row.querySelector('[data-del]').addEventListener('click', (e) => {
         const b = e.currentTarget;
         if (b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = `Ja, ta bort ${p.name} och allt ${p.name} har samlat`; return; }
@@ -609,7 +649,7 @@
   };
 
   window.Profiles = {
-    activeId, current, key, avatar, face, genitive, chooseAgain, LEVELS,
+    activeId, current, key, avatar, face, genitive, chooseAgain, LEVELS, step, textLevel, skillResult, readSkill,
     ITEMS, ITEM, isOn, wear, wallet, earn, spend, owns, buy, setLook, checkRewards, TOGGLE, DAILY_MINI,
     renderStart: (root) => { if (data.list.length) renderPicker(root); else renderCreate(root); }
   };

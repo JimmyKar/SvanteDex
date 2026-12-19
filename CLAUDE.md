@@ -15,6 +15,7 @@ En ny version av koden får aldrig göra att gamla sparningar slutar fungera.
    - `svantedex-p<id>-stories` – lästa sagor (lista med saga-id:n, standard `[]`)
    - `svantedex-p<id>-house` – Mitt hus (möbler, tapet, golv, Pokémon som bor där och deras glädje; standard är en säng och en matta)
    - `svantedex-p<id>-wallet` – mynt och köpta saker (`owned` är en lista med sak-id:n)
+   - `svantedex-p<id>-skill` – läs- och mattesteg som anpassar sig (`read` 0–4, `math` 0–5, `hist`, `lock` från föräldrarsidan). Startar från tränarens läsnivå om nyckeln saknas.
    - `svantedex-sound` – ljudeffekter på eller av för hela iPaden (`'on'`/`'off'`, standard på)
    - `svantedex-active` (sessionStorage) – vilken tränare som spelar just nu
 2. **Nya fält ska alltid ha ett standardvärde** när de läses, så att äldre sparningar utan fältet fungerar.

@@ -3,7 +3,8 @@
 (() => {
   const SD = window.SD;
   if (!SD || !SD.ME) return; // ingen spelare vald än
-  const { ME, LEVEL, PR, fmt } = SD;
+  const { ME, PR, fmt } = SD;
+  const LV = () => PR.textLevel();
   const { BY_ID, TYPES, img, tint, esc, speak, stopSpeaking, I, wordsHtml, shuffle, markSeen, view, toast, heightText, heightCmp, $ } = SD;
   const KEY = PR.key('adventure');
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -166,8 +167,8 @@
     const ans = await modal({ title: 'Kusin Nanna', fig, pic: 16, text: done ? `Hej ${ME.name}! Ungarna mår bra. Vill du hjälpa nya ungar hem?` : `Hej ${ME.name}! Tre små Pidgey-ungar har tappat bort sig. Kan du läsa var de bor och hjälpa dem hem?`, buttons: [['nej', 'Inte nu'], ['ja', 'Ja, jag hjälper!', 'yellow']] });
     if (ans !== 'ja') return;
     for (let k = 0; k < 3; k++) {
-      const cols = shuffle(NEST_COLORS.slice()).slice(0, LEVEL === 'latt' ? 2 : 3), [def, ind] = cols[0], other = cols[1][0];
-      const clue = { latt: `Ungen bor i det ${def} boet.`, mellan: `Ungen bor i boet som är ${ind}. Det sitter högt upp i trädet.`, svar: `Ungen bor inte i det ${other} boet. Den bor i boet som är ${ind}, högst upp i trädet.` }[LEVEL] || '';
+      const cols = shuffle(NEST_COLORS.slice()).slice(0, LV() === 'latt' ? 2 : 3), [def, ind] = cols[0], other = cols[1][0];
+      const clue = { latt: `Ungen bor i det ${def} boet.`, mellan: `Ungen bor i boet som är ${ind}. Det sitter högt upp i trädet.`, svar: `Ungen bor inte i det ${other} boet. Den bor i boet som är ${ind}, högst upp i trädet.` }[LV()] || '';
       for (;;) {
         const pick = await modal({ title: `Unge ${k + 1} av 3`, pic: 16, text: clue, buttons: shuffle(cols.slice()).map(([d, , c]) => [d, `<span class="nest-dot" style="background:${c}"></span>Det ${d} boet`, 'yellow']) });
         if (pick === def) break;
@@ -204,8 +205,8 @@
     const ans = await modal({ title: 'Det hemsökta huset', pic: 92, text: done ? 'Gastly vill leka kurragömma igen! Vill du leta?' : `Bu! Det är Gastly. Vill du leka kurragömma, ${ME.name}? Läs ledtråden och hitta mig!`, buttons: [['nej', 'Inte nu'], ['ja', 'Ja, jag letar!', 'yellow']] });
     if (ans !== 'ja') return;
     for (let k = 0; k < 3; k++) {
-      const rooms = shuffle(ROOMS.slice()).slice(0, LEVEL === 'latt' ? 2 : 3), room = rooms[0];
-      const clue = room[LEVEL === 'latt' ? 1 : LEVEL === 'svar' ? 3 : 2];
+      const rooms = shuffle(ROOMS.slice()).slice(0, LV() === 'latt' ? 2 : 3), room = rooms[0];
+      const clue = room[LV() === 'latt' ? 1 : LV() === 'svar' ? 3 : 2];
       for (;;) {
         const pick = await modal({ title: `Leta ${k + 1} av 3`, pic: 92, text: clue, buttons: shuffle(rooms.slice()).map((r) => [r[0], r[0], 'yellow']) });
         if (pick === room[0]) break;
@@ -249,8 +250,8 @@
     const steps = sd.steps || TRAILS[sd.id];
     let k = 0, busy = false;
     const draw = () => {
-      const st = steps[k], text = st[LEVEL] || st.mellan;
-      const opts = shuffle(LEVEL === 'latt' ? st.opts.slice(0, 2) : st.opts.slice());
+      const st = steps[k], text = st[LV()] || st.mellan;
+      const opts = shuffle(LV() === 'latt' ? st.opts.slice(0, 2) : st.opts.slice());
       view.innerHTML = `
         <div class="bar"><button type="button" class="btn" id="back">${I.back}Till stigen</button>${pill(`Steg ${k + 1} av ${steps.length}`)}</div>
         <div class="ask trail-ask">
@@ -258,7 +259,7 @@
           <div class="trail-paws">${(sd.guide ? STAR.replace('#fff', sd.color || '#E9A23B') : sd.lantern ? LANTERN.replace('#fff', '#9B7FE6') : sd.balloon ? BALLOON.replace('#fff', '#E8483B') : sd.boat ? BOAT.replace('#fff', '#3D8BEA') : sd.crystal ? CRYSTAL.replace('#fff', '#7B4FD6') : PAWS).repeat(k + 1)}</div>
           <div class="panel ask-card">
             <div class="ask-top"><span>Läs ledtråden.</span><button type="button" class="btn" id="read">${I.speaker}<span>Läs högt</span></button></div>
-            <p class="read-text${LEVEL === 'latt' ? ' big-read' : ''}">${wordsHtml(text)}</p>
+            <p class="read-text${LV() === 'latt' ? ' big-read' : ''}">${wordsHtml(text)}</p>
             <p class="ask-q">${sd.ask || 'Vart går du?'}</p>
           </div>
           <div class="ask-opts">${opts.map((o) => `<button type="button" class="pick" data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div>
@@ -273,6 +274,7 @@
       view.querySelectorAll('.pick').forEach((b) => b.addEventListener('click', async () => {
         if (busy) return;
         const fb = $('#fb', view);
+        if (!st.rec) { st.rec = true; PR.skillResult('read', b.dataset.o === st.opts[0]); }
         if (b.dataset.o !== st.opts[0]) {
           b.classList.add('wrong'); b.disabled = true;
           fb.className = 'feedback'; const oops = sd.lantern ? 'Där finns ingen lykta. Läs igen!' : sd.boat || sd.balloon ? 'Hoppsan, dit ska vi inte. Läs igen!' : 'Hoppsan, spåren tar slut här. Försök igen!';
@@ -302,9 +304,9 @@
     if ((EX().trail || {})[sd.id]) { await modal({ title: 'Skogvaktare Olle', fig, text: `Tack för hjälpen, ${ME.name}! Nu är stigen fri igen.` }); return; }
     const ans = await modal({ title: 'Skogvaktare Olle', fig, text: `Hej ${ME.name}! En jättestor Snorlax sover mitt på stigen. Ingen kommer förbi. Kan du väcka den?`, buttons: [['nej', 'Inte nu'], ['ja', 'Ja, jag försöker!', 'yellow']] });
     if (ans !== 'ja') return;
-    const opts = LEVEL === 'latt' ? ['Mat', 'Sång'] : ['Mat', 'Sång', 'Regn'];
+    const opts = LV() === 'latt' ? ['Mat', 'Sång'] : ['Mat', 'Sång', 'Regn'];
     for (;;) {
-      const pick = await modal({ title: 'Snorlax sover … Zzz', pic: id, text: WAKE[LEVEL] || WAKE.mellan, html: '<p class="ask-q">Vad ska du ropa?</p>', buttons: shuffle(opts.slice()).map((o) => [o, o, 'yellow']) });
+      const pick = await modal({ title: 'Snorlax sover … Zzz', pic: id, text: WAKE[LV()] || WAKE.mellan, html: '<p class="ask-q">Vad ska du ropa?</p>', buttons: shuffle(opts.slice()).map((o) => [o, o, 'yellow']) });
       if (pick === 'Mat') break;
       await modal({ title: 'Snark …', text: 'Snorlax sover vidare. Läs en gång till och försök igen!', buttons: [['ok', 'Okej', 'yellow']] });
     }
@@ -392,7 +394,7 @@
         t = setTimeout(() => {
           if (!alive()) return;
           phase = 'dip'; fl.classList.add('dip');
-          t = setTimeout(() => { if (!alive()) return; say('Fisken simmade iväg. Vänta på nästa!'); arm(); }, LEVEL === 'latt' ? 1900 : 1400);
+          t = setTimeout(() => { if (!alive()) return; say('Fisken simmade iväg. Vänta på nästa!'); arm(); }, LV() === 'latt' ? 1900 : 1400);
         }, 900 + Math.random() * 900);
       }, 1200 + Math.random() * 2500);
     };
@@ -484,9 +486,9 @@
     const D = Object.assign({ who: 'Farfar Stefan', thing: 'fossilet', title: 'Gräv efter fossiler', choices: [[138, 'Omanyte'], [140, 'Kabuto']], foundTitle: 'Du hittade ett fossil!', foundText: 'Farfar Stefan kan väcka det till liv. Vilken Pokémon vill du ha?', after: 'Farfar Stefan väckte fossilet.', lvl: 12 }, sd.dig || {});
     const Thing = D.thing[0].toUpperCase() + D.thing.slice(1);
     stopSpeaking();
-    const words = shuffle(DIG_WORDS[LEVEL] || DIG_WORDS.mellan);
+    const words = shuffle(DIG_WORDS[LV()] || DIG_WORDS.mellan);
     const target = words[Math.floor(Math.random() * words.length)];
-    const clue = { latt: `Gräv vid ordet ${target}.`, mellan: `${D.who} tror att ${D.thing} ligger under stenen där det står ${target}.`, svar: `${D.who} har läst i sin gamla karta. ${Thing} ska ligga under stenen där det står ${target}. Läs noga, för orden är lika!` }[LEVEL] || '';
+    const clue = { latt: `Gräv vid ordet ${target}.`, mellan: `${D.who} tror att ${D.thing} ligger under stenen där det står ${target}.`, svar: `${D.who} har läst i sin gamla karta. ${Thing} ska ligga under stenen där det står ${target}. Läs noga, för orden är lika!` }[LV()] || '';
     let busy = false;
     view.innerHTML = `
       <div class="bar"><button type="button" class="btn" id="back">${I.back}Till stigen</button></div>
@@ -494,7 +496,7 @@
         <h1>${D.title}</h1>
         <div class="panel ask-card">
           <div class="ask-top"><span>Läs ledtråden.</span><button type="button" class="btn" id="read">${I.speaker}<span>Läs högt</span></button></div>
-          <p class="read-text${LEVEL === 'latt' ? ' big-read' : ''}">${wordsHtml(clue)}</p>
+          <p class="read-text${LV() === 'latt' ? ' big-read' : ''}">${wordsHtml(clue)}</p>
         </div>
         <div class="dig-grid">${words.map((w) => `<button type="button" class="dig-rock" data-w="${esc(w)}"><span>${esc(w)}</span></button>`).join('')}</div>
         <div class="feedback" id="fb" aria-live="polite"></div>
@@ -507,6 +509,7 @@
     view.querySelectorAll('.dig-rock').forEach((b) => b.addEventListener('click', async () => {
       if (busy || b.classList.contains('gone')) return;
       const fb = $('#fb', view);
+      if (!b.closest('.dig-grid').dataset.rec) { b.closest('.dig-grid').dataset.rec = '1'; PR.skillResult('read', b.dataset.w === target); }
       if (b.dataset.w !== target) { b.classList.add('gone'); fb.className = 'feedback'; fb.textContent = 'Bara sten! Läs ledtråden igen.'; speak('Bara sten!'); return; }
       busy = true; b.classList.add('found'); fb.className = 'feedback good'; fb.textContent = 'Något hårt! Ett fossil!'; speak('Ett fossil!');
       await wait(reduced() ? 200 : 1000);
@@ -566,8 +569,8 @@
       const row = rows[Math.floor(Math.random() * rows.length)], [a, b] = row;
       last = row;
       const A = TYPES[a][0], B = TYPES[b][0];
-      const others = shuffle([...new Set(TYPE_ROWS.map((r) => r[0]))].filter((t) => t !== a && t !== b)).slice(0, LEVEL === 'latt' ? 1 : 2);
-      const hint = { latt: `${A} är bra mot ${B}.`, mellan: `Kom ihåg: ${A} är superbra mot ${B}.`, svar: '' }[LEVEL] || '';
+      const others = shuffle([...new Set(TYPE_ROWS.map((r) => r[0]))].filter((t) => t !== a && t !== b)).slice(0, LV() === 'latt' ? 1 : 2);
+      const hint = { latt: `${A} är bra mot ${B}.`, mellan: `Kom ihåg: ${A} är superbra mot ${B}.`, svar: '' }[LV()] || '';
       const pick = await modal({ title: `Fråga ${right + 1} av 3`, fig, text: `${hint ? hint + ' ' : ''}Vilken typ är superbra mot ${B}?`, buttons: shuffle([a, ...others]).map((t) => [t, TYPES[t][0], 'yellow']) });
       if (pick === a) { right++; toast('Rätt!'); speak('Rätt!'); }
       else await modal({ title: 'Inte riktigt', fig, text: `${A} är superbra mot ${B}. Vi tar en ny fråga!`, buttons: [['ok', 'Okej', 'yellow']] });
@@ -627,10 +630,10 @@
     const R = Object.assign({ title: 'Pulkarace med Hedda', key: 'hedda', look: 'hedda', verb: 'åkte' }, sd.race || {});
     stopSpeaking();
     const ROUNDS = 5, start = Date.now();
-    const pool = SD.POKEMON.map((p) => p.id).filter((id) => LEVEL === 'latt' ? BY_ID.get(id).name.length <= 6 : true);
+    const pool = SD.POKEMON.map((p) => p.id).filter((id) => LV() === 'latt' ? BY_ID.get(id).name.length <= 6 : true);
     let k = 0, busy = false;
     const draw = () => {
-      const pick = shuffle(pool.slice()).slice(0, LEVEL === 'latt' ? 2 : 3), target = pick[0], opts = shuffle(pick.slice());
+      const pick = shuffle(pool.slice()).slice(0, LV() === 'latt' ? 2 : 3), target = pick[0], opts = shuffle(pick.slice());
       view.innerHTML = `
         <div class="bar"><button type="button" class="btn" id="back">${I.back}Till stigen</button>${pill(`${k} av ${ROUNDS}`)}</div>
         <div class="ask">
@@ -1245,41 +1248,83 @@
     return parts.slice(0, n).map((s) => s.trim().split(p.name).join('Den')).join(' ').replace(/Den Den/g, 'Den');
   };
   // Läsnivå: Lätt = en mening och två svar, Mellan = som förut, Svår = längre text och fyra svar.
-  const NOPT = LEVEL === 'latt' ? 2 : LEVEL === 'svar' ? 4 : 3;
-  const NSENT = LEVEL === 'latt' ? 1 : LEVEL === 'svar' ? 3 : 2;
+  const NOPT_ = () => [2, 2, 3, 4, 4][PR.step('read')];
+  const NSENT_ = () => [1, 1, 2, 3, 4][PR.step('read')];
+  // ---------- Matte (PLAN.md plan 9) ----------
+  // Steg 0–5 från PR.step('math'). Var tredje fångstfråga blir en mattefråga.
+  let qCount = 0;
+  const rnd = (lo, hi) => lo + Math.floor(Math.random() * (hi - lo + 1));
+  const numOpts = (ans, spread) => {
+    const set = new Set([ans]);
+    for (const d of shuffle([1, -1, 2, -2, spread, -spread, 3, -3])) { if (set.size >= 3) break; if (ans + d >= 0) set.add(ans + d); }
+    return shuffle([...set]).map(String);
+  };
+  const makeMath = (id) => {
+    const n = BY_ID.get(id).name, st = PR.step('math');
+    const T = (text, q, ans, spread = 2, pics) => ({ kind: 'math', math: true, text, q, answer: String(ans), options: numOpts(ans, spread), pics });
+    if (st === 0) { const a = rnd(1, 4), b = rnd(1, 4); return T(`Här är ${a} ${n}. Det kommer ${b} till.`, 'Hur många är de nu?', a + b, 1, [a, b]); }
+    if (st === 1) {
+      if (Math.random() < 0.5) { const a = rnd(2, 6), b = rnd(1, 4); return T(`${n} har ${a} bär. ${n} hittar ${b} bär till.`, 'Hur många bär har den nu?', a + b, 1); }
+      const a = rnd(5, 10), b = rnd(1, a - 1); return T(`${n} har ${a} bär. Den äter upp ${b}.`, 'Hur många bär är kvar?', a - b, 1);
+    }
+    if (st === 2) {
+      const r = Math.random();
+      if (r < 0.35) { const a = rnd(6, 13), b = rnd(3, 7); return T(`${n} hittar ${a} stjärnor i gräset och ${b} stjärnor vid stenen.`, 'Hur många stjärnor blir det?', a + b); }
+      if (r < 0.7) { const a = rnd(11, 20), b = rnd(2, 9); return T(`${n} har ${a} mynt. Den köper ett bär för ${b} mynt.`, 'Hur många mynt är kvar?', a - b); }
+      const t = pick([2, 5, 10]), k = rnd(2, 5); return T(`${k} ${n} har ${t} bär var.`, 'Hur många bär är det tillsammans?', t * k, t);
+    }
+    if (st === 3) {
+      const r = Math.random();
+      if (r < 0.35) { const a = rnd(20, 60), b = rnd(10, 39); return T(`${n} väger ${a} kg. En annan Pokémon väger ${b} kg.`, 'Hur mycket väger de tillsammans?', a + b, 10); }
+      if (r < 0.7) { const t = pick([2, 3, 4, 5, 10]), k = rnd(3, 9); return T(`${n} kastar ${k} stjärnbollar. Varje boll ger ${t} poäng.`, 'Hur många poäng blir det?', t * k, t); }
+      const a = rnd(50, 99), b = rnd(12, 45); return T(`${n} har ${a} mynt och köper en mössa för ${b} mynt.`, 'Hur många mynt är kvar?', a - b, 10);
+    }
+    if (st === 4) {
+      const r = Math.random();
+      if (r < 0.45) { const t = rnd(3, 9), k = rnd(3, 10); return T(`${k} ${n} har ${t} bär var.`, 'Hur många bär är det tillsammans?', t * k, t); }
+      if (r < 0.8) { const t = rnd(2, 9), k = rnd(2, 9); return T(`${n} delar ${t * k} bär lika mellan ${k} vänner.`, 'Hur många bär får varje vän?', t, 1); }
+      const a = rnd(100, 300), b = rnd(40, 99); return T(`${n} väger ${a} kg. Den äter så att den blir ${b} kg tyngre.`, 'Hur mycket väger den nu?', a + b, 10);
+    }
+    const r = Math.random();
+    if (r < 0.4) { const c = rnd(3, 8), p = rnd(6, 15), m = c * p + rnd(5, 60); return T(`${n} har ${m} mynt. Den köper ${c} bär som kostar ${p} mynt styck.`, 'Hur många mynt har den kvar?', m - c * p, 10); }
+    if (r < 0.7) { const t = rnd(4, 12), k = rnd(3, 9); return T(`${t * k} Pokémon ska åka båt. Det får plats ${k} i varje båt.`, 'Hur många båtar behövs?', t, 1); }
+    const a = rnd(200, 800), b = rnd(100, 199); return T(`${n} flög ${a} meter på morgonen och ${b} meter på kvällen.`, 'Hur långt flög den sammanlagt?', a + b, 100);
+  };
   const makeQuestion = (id) => {
+    qCount++;
+    if (qCount % 3 === 0) return makeMath(id);
     const p = BY_ID.get(id);
-    const kind = pick(['type', 'size', 'truth', 'who']);
+    const kind = PR.step('read') === 0 ? pick(['type', 'truth']) : pick(['type', 'size', 'truth', 'who']);
     const extra = (n) => n > 0 ? ' ' + firstSentences(p, n) : '';
     if (kind === 'type') {
       const t = p.types[0];
-      const others = shuffle(TYPE_LIST.filter((x) => !p.types.includes(x))).slice(0, NOPT - 1);
-      return { kind, text: `${p.name} är en ${typeName(t)}-Pokémon.${extra(NSENT - 1)}`, q: `Vilken typ är ${p.name}?`,
+      const others = shuffle(TYPE_LIST.filter((x) => !p.types.includes(x))).slice(0, NOPT_() - 1);
+      return { kind, text: `${p.name} är en ${typeName(t)}-Pokémon.${extra(NSENT_() - 1)}`, q: `Vilken typ är ${p.name}?`,
         options: shuffle([t, ...others].map(typeName)), answer: typeName(t) };
     }
     if (kind === 'size') {
-      const weight = LEVEL === 'svar' && Math.random() < 0.5;
+      const weight = LV() === 'svar' && Math.random() < 0.5;
       const right = weight ? `${fmt(p.w)} kg` : heightText(p.h);
       const alts = new Set([right]);
       for (const f of shuffle([0.2, 0.3, 0.5, 2, 3, 5, 8])) {
         alts.add(weight ? `${fmt(Math.max(0.1, Math.round(p.w * f * 10) / 10))} kg` : heightText(Math.max(10, Math.round(p.h * f / 10) * 10)));
-        if (alts.size === NOPT) break;
+        if (alts.size === NOPT_()) break;
       }
-      const text = LEVEL === 'latt' ? `${p.name} är ${heightText(p.h)} lång.`
-        : LEVEL === 'svar' ? `${p.name} är ${heightText(p.h)} lång och väger ${fmt(p.w)} kg. ${heightCmp(p.h)}.${extra(1)}`
+      const text = LV() === 'latt' ? `${p.name} är ${heightText(p.h)} lång.`
+        : LV() === 'svar' ? `${p.name} är ${heightText(p.h)} lång och väger ${fmt(p.w)} kg. ${heightCmp(p.h)}.${extra(1)}`
         : `${p.name} är ${right} lång. ${heightCmp(p.h)}.`;
       return { kind, text, q: weight ? `Hur mycket väger ${p.name}?` : `Hur lång är ${p.name}?`, options: shuffle([...alts]), answer: right };
     }
     if (kind === 'truth') {
       const truth = Math.random() < 0.5;
       const t = truth ? p.types[0] : pick(TYPE_LIST.filter((x) => !p.types.includes(x)));
-      const before = LEVEL === 'latt' ? '' : firstSentences(p, NSENT - 1) + ' ';
+      const before = LV() === 'latt' ? '' : firstSentences(p, NSENT_() - 1) + ' ';
       return { kind, text: `${before}${p.name} är en ${typeName(t)}-Pokémon.`, q: 'Är det sant?',
         options: ['Sant', 'Falskt'], answer: truth ? 'Sant' : 'Falskt' };
     }
     const others = [];
-    while (others.length < NOPT - 1) others.push(SD.randId([id, ...others]));
-    return { kind: 'who', text: firstSentences(p, NSENT), q: 'Vem handlar det om?',
+    while (others.length < NOPT_() - 1) others.push(SD.randId([id, ...others]));
+    return { kind: 'who', text: firstSentences(p, NSENT_()), q: 'Vem handlar det om?',
       options: shuffle([id, ...others].map((x) => BY_ID.get(x).name)), answer: p.name, hideName: true };
   };
 
@@ -1317,9 +1362,9 @@
           <div class="ask">
             <h1>${hide ? 'En vild Pokémon dök upp!' : `En vild ${esc(p.name)} dök upp!`}</h1>
             <div class="panel ask-card">
-              <div class="ask-top"><span>Läs och svara rätt, så får du kasta!</span>
+              <div class="ask-top"><span>${question.math ? 'Räkna och svara rätt, så får du kasta!' : 'Läs och svara rätt, så får du kasta!'}</span>
                 <button type="button" class="btn" id="read">${I.speaker}<span>Läs högt</span></button></div>
-              <p class="read-text${LEVEL === 'latt' ? ' big-read' : ''}" id="qtext">${wordsHtml(question.text)}</p>
+              <p class="read-text${LV() === 'latt' ? ' big-read' : ''}" id="qtext">${wordsHtml(question.text)}</p>${question.pics ? `<div class="math-pics">${question.pics.map((c, gi) => `<span>${Array.from({ length: c }, () => `<img src="${img(wild.id)}" alt="">`).join('')}</span>`).join('<b>+</b>')}</div>` : ''}
               <p class="ask-q">${esc(question.q)}</p>
             </div>
             <div class="ask-opts">${question.options.map((o) => `<button type="button" class="pick" data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div>
@@ -1343,6 +1388,7 @@
 
     const answer = async (b) => {
       if (busy) return;
+      if (!question.rec) { question.rec = true; PR.skillResult(question.math ? 'math' : 'read', b.dataset.o === question.answer); }
       const fb = $('#fb', view);
       if (b.dataset.o !== question.answer) {
         wrong++;

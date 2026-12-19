@@ -297,3 +297,8 @@
 .fb-ch-row i { font-style: normal; color: var(--muted); font-weight: 700; }
 .fb-ch-row.done { opacity: .6; }
 .fb-ch-row.me { box-shadow: 0 0 0 3px #3D8BEA; }
+
+.math-pics { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 6px 0 2px; }
+.math-pics span { display: flex; gap: 4px; }
+.math-pics img { width: 46px; height: 46px; object-fit: contain; }
+.math-pics b { font-size: 30px; }

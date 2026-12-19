@@ -431,7 +431,7 @@
     quiz.nextId = randFrom(pool, [id]); preload(quiz.nextId);
     const p = BY_ID.get(id);
     const others = [];
-    const nOthers = LEVEL === 'svar' ? 3 : 2;
+    const nOthers = [1, 2, 2, 3, 3][PR.step('read')];
     while (others.length < nOthers) others.push(pool.length > nOthers ? randFrom(pool, [id, ...others]) : randId([id, ...others]));
     const opts = shuffle([id, ...others]);
     let solved = false;

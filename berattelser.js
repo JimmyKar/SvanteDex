@@ -2,7 +2,8 @@
 (() => {
   const SD = window.SD;
   if (!SD || !SD.ME) return;
-  const { LEVEL, PR, esc, speak, stopSpeaking, I, wordsHtml, shuffle, view, img, tint, BY_ID, $, markSeen } = SD;
+  const { PR, esc, speak, stopSpeaking, I, wordsHtml, shuffle, view, img, tint, BY_ID, $, markSeen } = SD;
+  const LV = () => PR.textLevel();
   const KEY = PR.key('stories');
   const readList = () => { try { const v = JSON.parse(localStorage.getItem(KEY) || '[]'); return Array.isArray(v) ? v : []; } catch (e) { return []; } };
   const markRead = (id) => { const l = readList(); if (!l.includes(id)) { l.push(id); try { localStorage.setItem(KEY, JSON.stringify(l)); } catch (e) {} } };
@@ -144,7 +145,7 @@
   };
 
   const NM = (t) => String(t).replace(/\{namn\}/g, SD.ME.name);
-  const textOf = (pg) => NM(pg[LEVEL === 'latt' ? 1 : LEVEL === 'svar' ? 3 : 2]);
+  const textOf = (pg) => NM(pg[LV() === 'latt' ? 1 : LV() === 'svar' ? 3 : 2]);
 
   const renderStory = (st, i) => {
     stopSpeaking();
@@ -157,7 +158,7 @@
         <div class="story-pic big" style="background:${tint(BY_ID.get(pg[0]).types[0], 30)}"><img src="${img(pg[0])}" alt=""></div>
         <div class="panel ask-card">
           <div class="ask-top"><span>Läs själv, eller tryck på Läs högt.</span><button type="button" class="btn" id="read">${I.speaker}<span>Läs högt</span></button></div>
-          <p class="read-text${LEVEL === 'latt' ? ' big-read' : ''}">${wordsHtml(text)}</p>
+          <p class="read-text${LV() === 'latt' ? ' big-read' : ''}">${wordsHtml(text)}</p>
         </div>
         <div class="story-nav">
           <button type="button" class="btn big" id="prev" ${i ? '' : 'disabled'}>Tillbaka</button>
@@ -176,7 +177,7 @@
   const renderQuestions = (st, k, rightFirst) => {
     stopSpeaking();
     const [q, ...opts] = st.questions[k].map(NM);
-    const shown = shuffle(LEVEL === 'latt' ? opts.slice(0, 2) : opts.slice());
+    const shown = shuffle(LV() === 'latt' ? opts.slice(0, 2) : opts.slice());
     let missed = false, busy = false;
     view.innerHTML = `
       <div class="bar"><button type="button" class="btn" id="toList">${I.back}Sagor</button><span class="adv-pill">Fråga ${k + 1} av ${st.questions.length}</span></div>
@@ -184,7 +185,7 @@
         <h1>Vad hände i sagan?</h1>
         <div class="panel ask-card">
           <div class="ask-top"><span>Läs frågan.</span><button type="button" class="btn" id="read">${I.speaker}<span>Läs högt</span></button></div>
-          <p class="read-text${LEVEL === 'latt' ? ' big-read' : ''}">${wordsHtml(q)}</p>
+          <p class="read-text${LV() === 'latt' ? ' big-read' : ''}">${wordsHtml(q)}</p>
         </div>
         <div class="ask-opts">${shown.map((o) => `<button type="button" class="pick" data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div>
         <div class="feedback" id="fb" aria-live="polite"></div>
@@ -194,6 +195,7 @@
     view.querySelectorAll('.pick').forEach((b) => b.addEventListener('click', async () => {
       if (busy) return;
       const fb = $('#fb', view);
+      if (!missed && !b.parentNode.dataset.rec) { b.parentNode.dataset.rec = '1'; PR.skillResult('read', b.dataset.o === opts[0]); }
       if (b.dataset.o !== opts[0]) { missed = true; b.classList.add('wrong'); b.disabled = true; fb.className = 'feedback'; fb.textContent = 'Inte riktigt. Försök igen!'; speak('Inte riktigt. Försök igen!'); return; }
       busy = true; b.classList.add('right'); fb.className = 'feedback good'; fb.textContent = 'Rätt!'; speak('Rätt!');
       await new Promise((r) => setTimeout(r, 1000));

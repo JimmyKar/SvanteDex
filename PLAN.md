@@ -274,3 +274,10 @@ A1 → A2 → C1 → C2 → C3 → B1 → B2 → B3 → C4.
 - Ljudeffekter (`sfx.js`, Web Audio) som reagerar på klasserna right/wrong/caught/throw/go och mynt. Knappen "Ljud: på/av" finns under Spel.
 - Fler kläder (bland annat regnbågströja med mönstret `regnbage`) och nio nya möbler.
 - Rättat: Snöbyn hade samma sak-id som Lövbyns rosa mössa. Snöbyns blev `h-snomossa` (vit mössa). Den som köpt den behåller rosa mössan.
+
+## Plan 9: anpassad svårighet och matte
+- ✅ Motor i `tranare.js`: `PR.step('read'|'math')`, `PR.textLevel()`, `PR.skillResult(kind, rättFörstaFörsöket)`. Sparas i `svantedex-p<id>-skill`. Tio svar: minst 8 rätt ger steg upp, högst 4 ger steg ner. Tyst för barnen.
+- ✅ Föräldrarsidan: Läsning och Matte kan vara Automatisk eller låsta på ett steg.
+- ✅ Äventyret: var tredje fångstfråga är matte (`makeMath`, steg 0–5, bilder att räkna på steg 0). Läsfrågor, spår, sagor och grävspelet rapporterar resultat.
+- Nästa: minispelet Pokémon-matte med Butiken, Räkna Pokémon och Räknerace (med tid). Ger mynt inom dagstaket.
+- Senare: fler minispel (Sant eller falskt, Bokstavsjakt) kan rapportera till motorn.

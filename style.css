@@ -418,3 +418,6 @@ svg { flex: none; }
 /* Var finns den? */
 .where-panel h2 { margin: 0 0 8px; }
 .where-list { margin: 0; padding-left: 22px; font-size: 18px; font-weight: 700; line-height: 1.5; }
+
+.parent-lvl { display: inline-flex; align-items: center; gap: 6px; font-weight: 800; }
+.parent-lvl select { font: inherit; font-weight: 600; padding: 6px 8px; border-radius: 10px; border: 2px solid #D5D8E0; background: #fff; }
