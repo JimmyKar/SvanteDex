@@ -1,0 +1,31 @@
+# SvanteDex – regler för den som bygger vidare
+
+SvanteDex är en Pokédex med spel för barn (6 och 9 år) på iPad. Allt i appen är på enkel svenska.
+Appen ligger på GitHub Pages: https://jimmykar.github.io/SvanteDex/
+
+## Viktigast: barnens framsteg får aldrig försvinna
+
+Allt barnen har samlat (tränare, äventyr, mynt, kläder, sedda Pokémon) sparas i `localStorage` på iPaden, inte på GitHub.
+En ny version av koden får aldrig göra att gamla sparningar slutar fungera.
+
+1. **Byt aldrig namn på en sparnyckel och ta aldrig bort någon.** Nycklarna är:
+   - `svantedex-profiles` – listan med tränare (namn, utseende, läsnivå)
+   - `svantedex-p<id>-seen`, `-fav`, `-memory` – SvanteDex för varje tränare
+   - `svantedex-p<id>-adventure` – äventyret (har fältet `v`, just nu `v: 2`)
+   - `svantedex-p<id>-wallet` – mynt och köpta saker (`owned` är en lista med sak-id:n)
+   - `svantedex-active` (sessionStorage) – vilken tränare som spelar just nu
+2. **Nya fält ska alltid ha ett standardvärde** när de läses, så att äldre sparningar utan fältet fungerar.
+3. **Om formatet måste ändras:** höj versionsnumret och skriv kod som flyttar över gamla sparningar (se hur `v: 1` blir `v: 2` i `aventyr.js`).
+4. **Ta aldrig bort en sak från `ITEMS` i `tranare.js`** och byt aldrig ett sak-id. Barnen kan ha köpt den. Göm den hellre från affären.
+5. **Ändra aldrig formeln för nivåer eller utveckling så att Pokémon som redan finns tappar nivåer.**
+6. **Testa alltid med en gammal sparning** innan ändringen sparas: lägg in sparade data i det gamla formatet, öppna appen och kontrollera att allt finns kvar.
+7. **Byt inte namn på repot och flytta inte appen till en annan adress.** Sparade data hör till adressen och skulle se ut att försvinna.
+
+## Bra att veta
+
+- **Filer:** `index.html`, `style.css`, `app.js` (SvanteDex och minispelen), `data.js` (fakta och svenska texter för 151 Pokémon), `tranare.js` (tränare, figur, kläder, mynt, föräldrarsida), `aventyr.js` + `aventyr.css` (äventyret och Professor Carl), `byn.js` (affärer och garderob), `sw.js` (offline).
+- **Höj `APP`-versionen i `sw.js`** vid varje ändring, och lägg till nya filer i `SHELL`, annars får iPaden inte den nya koden.
+- **Klassnamn i CSS** får inte krocka mellan skärmarna. Kontrollera att ett nytt klassnamn inte redan används någon annanstans.
+- **Bilder** hämtas från PokéAPI:s sprites på GitHub när appen körs. Kopiera inte in Pokémon-bilder i repot.
+- **Föräldrarsidans lösenord** finns bara som SHA-256-kontrollsumma i `tranare.js`. Skriv aldrig in själva lösenordet i koden.
+- **Texter** ska vara korta och lätta att läsa. Allt viktigt ska kunna läsas upp med Läs högt.
