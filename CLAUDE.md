@@ -13,6 +13,7 @@ En ny version av koden får aldrig göra att gamla sparningar slutar fungera.
    - `svantedex-p<id>-seen`, `-fav`, `-memory` – SvanteDex för varje tränare
    - `svantedex-p<id>-adventure` – äventyret (har fältet `v`, just nu `v: 2`; fältet `deep` och området `djupet` hör till Mörka djupet; fältet `extra` hör till sidostigar och hyddor)
    - `svantedex-p<id>-stories` – lästa sagor (lista med saga-id:n, standard `[]`)
+   - `svantedex-p<id>-house` – Mitt hus (möbler, tapet, golv, Pokémon som bor där och deras glädje; standard är en säng och en matta)
    - `svantedex-p<id>-wallet` – mynt och köpta saker (`owned` är en lista med sak-id:n)
    - `svantedex-active` (sessionStorage) – vilken tränare som spelar just nu
 2. **Nya fält ska alltid ha ett standardvärde** när de läses, så att äldre sparningar utan fältet fungerar.
@@ -25,7 +26,7 @@ En ny version av koden får aldrig göra att gamla sparningar slutar fungera.
 ## Bra att veta
 
 - **Planerat:** se `PLAN.md` för nästa utbyggnad (sidostigar, hyddor och spår). Bygg ett steg i taget.
-- **Filer:** `index.html`, `style.css`, `app.js` (SvanteDex och minispelen), `data.js` (fakta och svenska texter för 151 Pokémon), `tranare.js` (tränare, figur, kläder, mynt, föräldrarsida), `aventyr.js` + `aventyr.css` (äventyret och Professor Carl), `byn.js` (affärer och garderob), `berattelser.js` (Pokémon-sagor), `sw.js` (offline).
+- **Filer:** `index.html`, `style.css`, `app.js` (SvanteDex och minispelen), `data.js` (fakta och svenska texter för 151 Pokémon), `tranare.js` (tränare, figur, kläder, mynt, föräldrarsida), `aventyr.js` + `aventyr.css` (äventyret och Professor Carl), `byn.js` (affärer och garderob), `berattelser.js` (Pokémon-sagor), `hus.js` (Mitt hus), `sw.js` (offline).
 - **Höj `APP`-versionen i `sw.js`** vid varje ändring, och lägg till nya filer i `SHELL`, annars får iPaden inte den nya koden.
 - **Klassnamn i CSS** får inte krocka mellan skärmarna. Kontrollera att ett nytt klassnamn inte redan används någon annanstans.
 - **Bilder** hämtas från PokéAPI:s sprites på GitHub när appen körs. Kopiera inte in Pokémon-bilder i repot.

@@ -1444,10 +1444,12 @@
     };
     const gainXp = async (foe) => {
       const gain = foe.lvl * 7;
+      // Glada Pokémon i Mitt hus får 25 % mer erfarenhet
+      const happy = window.Hus ? window.Hus.happyUids() : [];
       const msgs = [];
       for (const m of state.team) {
         if (m.hp <= 0) continue;
-        m.xp += m === me ? gain : Math.ceil(gain / 2);
+        m.xp += Math.round((m === me ? gain : Math.ceil(gain / 2)) * (happy.includes(m.uid) ? 1.25 : 1));
         while (m.xp >= xpNeed(m)) {
           m.xp -= xpNeed(m);
           const before = maxHp(m);

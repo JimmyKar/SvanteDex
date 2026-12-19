@@ -39,6 +39,7 @@
 
   // ---------- Ikoner ----------
   const I = {
+    house: '<svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg>',
     book: '<svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h7"/></svg>',
     back: '<svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>',
     next: '<svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>',
@@ -165,6 +166,7 @@
         <div class="actions">
           <button type="button" class="btn who-btn" id="whoBtn" aria-label="Byt spelare, nu ${esc(ME.name)}">${PR.face(ME.look, 40)}<span>${esc(ME.name)}</span></button>
           <a class="btn coin-btn" href="#byn" aria-label="Mynt, gå till byn">${coinIcon(26)}<span id="homeCoins">${PR.wallet().coins}</span></a>
+          <a class="btn" href="#hus">${I.house}<span>Mitt hus</span></a>
           <button type="button" class="btn" id="favBtn" aria-pressed="false">${I.heart(false)}<span>Favoriter</span></button>
           <a class="btn yellow big" href="#spel">${I.play}Spel</a>
         </div>
@@ -812,6 +814,7 @@
   const GAMES = [
     ['aventyr', `${ME ? PR.genitive(ME.name) : 'Ditt'} äventyr`, 'Fånga Pokémon och kämpa!', 'map'],
     ['byn', 'Byn', 'Köp kläder för dina mynt.', 'shop'],
+    ['hus', 'Mitt hus', 'Inred och ta hand om Pokémon.', 'house'],
     ['berattelser', 'Sagor', 'Läs sagor om Pokémon.', 'book'],
     ['gissa', 'Gissa vem?', 'Vem är skuggan?', 'q'],
     ['memory', 'Memory', 'Hitta två likadana.', 'cards'],
@@ -964,9 +967,10 @@
     else if (h === 'memory') show(renderMemoryStart, 'Memory');
     else if (h === 'bokstav') show(renderSpellStart, 'Bokstavsjakt');
     else if (h === 'sant') show(renderTF, 'Sant eller falskt?');
-    else if (h === 'byn') show(() => window.Byn && window.Byn.render(lastRoute === 'aventyr' ? '#aventyr' : lastRoute === '' ? '#' : '#spel'), 'Byn');
+    else if (h === 'byn') show(() => window.Byn && window.Byn.render(lastRoute === 'aventyr' ? '#aventyr' : lastRoute === 'hus' ? '#hus' : lastRoute === '' ? '#' : '#spel'), 'Byn');
     else if (h === 'aventyr') show(() => window.Aventyr && window.Aventyr.render(), 'Äventyret');
     else if (h === 'gissa') show(renderQuiz, 'Gissa vem?');
+    else if (h === 'hus') show(() => window.Hus && window.Hus.render(), 'Mitt hus');
     else if (h === 'berattelser') show(() => window.Berattelser && window.Berattelser.render(), 'Sagor');
     else {
       view.hidden = true; view.innerHTML = ''; home.hidden = false;

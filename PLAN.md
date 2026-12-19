@@ -242,3 +242,12 @@ A1 → A2 → C1 → C2 → C3 → B1 → B2 → B3 → C4.
 - Varje fisk vägs. Rekordfisken sparas.
 - Plask-animation när man drar upp.
 - Allt sparas i `state.extra.fish = { n, rod, book, record }`.
+
+## Plan 5: Mitt hus ✅ KLART (första versionen)
+- `hus.js`, skärmen `#hus`, knappen Mitt hus på startsidan och i spelmenyn.
+- Möbler, tapeter och golv köps under **Hem** i byarna (`slot: 'hem' | 'tapet' | 'golv'` i `ITEMS`). Säng och matta är gratis.
+- Möblerna dras fritt med fingret. Ett kort tryck väljer en möbel, och den kan läggas undan.
+- Upp till tre Pokémon bor i huset. Man kan mata, leka och borsta dem en gång var per dag (`happy`).
+- Glada Pokémon (minst tre hjärtan) får 25 % mer erfarenhet i äventyret (`Hus.happyUids()` i `gainXp`).
+- Man kan hälsa på i syskonets hus, men bara titta.
+- Idéer: fler möbler per by, väggtavlor med Pokémon man har fångat, flera rum.

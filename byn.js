@@ -20,8 +20,9 @@
     { id: 'spok', name: 'Spökbyn', keeper: 'Viskan', bg: '#ECE8F7', need: ['himmel', 'Molnmärket'],
       look: { skin: '#F4F2FA', hairStyle: 'langt', hair: '#2B2240', head: 'mossa', headColor: '#3B2A5C', face: 'glasogon', shirt: '#9B7FE6', pants: '#3B2A5C', back: '#3B2A5C', backType: 'cape' } }
   ];
-  const CATS = [['head', 'Huvud'], ['hair', 'Hår'], ['shirt', 'Tröjor'], ['pants', 'Byxor'], ['extra', 'Extra'], ['lyx', 'Lyxhyllan']];
-  const inCat = (it, cat) => cat === 'extra' ? ['face', 'back', 'neck', 'feet'].includes(it.slot) : cat === 'hair' ? it.slot === 'hair' || it.slot === 'hairColor' : it.slot === cat;
+  const CATS = [['head', 'Huvud'], ['hair', 'Hår'], ['shirt', 'Tröjor'], ['pants', 'Byxor'], ['extra', 'Extra'], ['hem', 'Hem'], ['lyx', 'Lyxhyllan']];
+  const isHome = (it) => ['hem', 'tapet', 'golv'].includes(it.slot);
+  const inCat = (it, cat) => cat === 'hem' ? isHome(it) : isHome(it) ? false : cat === 'extra' ? ['face', 'back', 'neck', 'feet'].includes(it.slot) : cat === 'hair' ? it.slot === 'hair' || it.slot === 'hairColor' : it.slot === cat;
   const coinIcon = (s = 24) => `<svg aria-hidden="true" width="${s}" height="${s}" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#F6C443" stroke="#B8861B" stroke-width="2"/><circle cx="12" cy="12" r="6" fill="none" stroke="#B8861B" stroke-width="1.5"/></svg>`;
   const adventure = () => { try { return JSON.parse(localStorage.getItem(PR.key('adventure')) || 'null') || {}; } catch (e) { return {}; } };
   const badges = () => adventure().badges || [];
@@ -59,7 +60,7 @@
       const owned = PR.owns(it.id);
       const prev = it.id === 'x-foljeslagare'
         ? `<img src="${img(caught[0] || 25)}" alt="" class="shop-pet">`
-        : PR.avatar(PR.wear(look, it), 64);
+        : isHome(it) && window.Hus ? window.Hus.preview(it) : PR.avatar(PR.wear(look, it), 64);
       return `<button type="button" class="shop-item${ui.pick === it.id ? ' picked' : ''}${on ? ' on' : ''}" data-id="${it.id}">
           <span class="shop-prev">${prev}</span>
           <span class="shop-name">${esc(it.name)}</span>
@@ -71,7 +72,7 @@
 
     let action = '';
     if (ui.tab === 'shop' && picked) {
-      if (PR.owns(picked.id)) action = `<button type="button" class="btn big" id="wearNow">Ta på ${esc(picked.name)}</button>`;
+      if (PR.owns(picked.id)) action = isHome(picked) ? '<a class="btn big" href="#hus">Till mitt hus</a>' : `<button type="button" class="btn big" id="wearNow">Ta på ${esc(picked.name)}</button>`;
       else if (w.coins >= picked.price) action = `<button type="button" class="btn yellow big" id="buy">${coinIcon(26)} Köp ${esc(picked.name)} för ${picked.price}</button>`;
       else action = `<button type="button" class="btn big" disabled>Du behöver ${picked.price - w.coins} mynt till</button>`;
     }
@@ -117,7 +118,7 @@
             <button type="button" class="btn${ui.tab === 'wardrobe' ? ' on' : ''}" data-tab="wardrobe">Min garderob</button>
           </div>
           <div class="chips">
-            ${CATS.filter(([k]) => ui.tab === 'shop' || k !== 'lyx').map(([k, l]) => `<button type="button" class="chip${k === ui.cat ? ' on' : ''}" data-cat="${k}">${l}</button>`).join('')}
+            ${CATS.filter(([k]) => ui.tab === 'shop' || (k !== 'lyx' && k !== 'hem')).map(([k, l]) => `<button type="button" class="chip${k === ui.cat ? ' on' : ''}" data-cat="${k}">${l}</button>`).join('')}
           </div>
           ${items.length ? `<div class="shop-grid">${cards}</div>` : `<p class="hint">${ui.tab === 'shop' ? (ui.village === 'skog' ? 'Här finns inget just nu.' : 'Affären öppnar snart!') : 'Här har du inget än. Köp något i affären!'}</p>`}
           ${rewardSection}
