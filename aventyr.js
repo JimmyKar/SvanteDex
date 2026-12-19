@@ -70,7 +70,8 @@
     { id: 'strand', name: 'Stranden', base: 6, layout: LAYOUT_A, mirror: true, bg: '#F6E7B8', deco: '#BFE3F5', road: '#FFF6DC',
       wildLabel: 'Vatten', wildColor: '#3D8BEA', wildIcon: 'drop',
       wild: [[129, 30], [72, 25], [98, 25], [118, 22], [60, 20], [54, 15], [116, 15], [120, 12], [90, 12], [79, 9], [86, 9], [7, 2], [131, 2], [144, 1]],
-      sides: [{ id: 'fabbe', type: 'fish', from: 3, x: 82, y: 36 }],
+      sides: [{ id: 'fabbe', type: 'fish', from: 3, x: 82, y: 36 },
+        { id: 'strand-lapras', type: 'trail', boat: true, from: 7, x: 42, y: 88, prize: [131, 10], h1: 'Båttur med Kapten Sara', ask: 'Vart åker båten?', found: 'Vid ön simmar något stort …' }],
       trainers: [['Tränare Lo', [[129, 10], [118, 10], [72, 11]]], ['Tränare Sam', [[98, 11], [21, 11], [72, 11]]]],
       leader: ['Strandledaren Mira', [[118, 10], [55, 11], [121, 12]]], badge: 'Vågmärket' },
     { id: 'grotta', name: 'Grottan', base: 10, layout: LAYOUT_B, mirror: false, bg: '#DCD5E8', deco: '#C3B8D6', road: '#F0EAF7',
@@ -108,6 +109,12 @@
       { latt: 'Spåren slutar vid en buske.', mellan: 'Över bäcken ligger en bro. Efter bron slutar spåren vid en buske.', svar: 'Du går över bäcken på en smal bro. På andra sidan slutar spåren vid en buske som prasslar och gnistrar.', opts: ['Busken', 'Bron', 'Stenen'] }
     ]
   };
+  TRAILS['strand-lapras'] = [
+    { latt: 'Båten åker till en fyr.', mellan: 'Kapten Sara styr båten ut på havet. Först åker ni till en röd och vit fyr.', svar: 'Kapten Sara vrider på ratten, och båten guppar ut på det blå havet. Först seglar ni fram till en hög fyr med röda och vita ränder.', opts: ['Fyren', 'Bron', 'Skogen'] },
+    { latt: 'Sedan ser du en ö.', mellan: 'Efter fyren ser du en liten ö med palmer. Dit åker ni!', svar: 'När fyren är bakom er dyker en liten ö upp långt bort. Den har vit sand och tre gröna palmer, och dit styr Kapten Sara.', opts: ['Ön', 'Fyren', 'Molnet'] }
+  ];
+  const SARA_LOOK = { skin: '#B97C55', hairStyle: 'langt', hair: '#2B2B2B', head: 'keps', headColor: '#FFFFFF', headEmblem: 'stjarna', shirt: '#FFFFFF', shirtPattern: 'randbla', pants: '#1D2342' };
+  const BOAT = '<svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15h18l-3 5H6z"/><path d="M12 3v12M12 4l6 9h-6"/></svg>';
   const renderTrail = (sd) => {
     stopSpeaking();
     const steps = TRAILS[sd.id];
@@ -118,19 +125,19 @@
       view.innerHTML = `
         <div class="bar"><button type="button" class="btn" id="back">${I.back}Till stigen</button>${pill(`Steg ${k + 1} av ${steps.length}`)}</div>
         <div class="ask trail-ask">
-          <h1>Följ de gula spåren!</h1>
-          <div class="trail-paws">${PAWS.repeat(k + 1)}</div>
+          <h1>${sd.h1 || 'Följ de gula spåren!'}</h1>
+          <div class="trail-paws">${(sd.boat ? BOAT.replace('#fff', '#3D8BEA') : PAWS).repeat(k + 1)}</div>
           <div class="panel ask-card">
             <div class="ask-top"><span>Läs ledtråden.</span><button type="button" class="btn" id="read">${I.speaker}<span>Läs högt</span></button></div>
             <p class="read-text${LEVEL === 'latt' ? ' big-read' : ''}">${wordsHtml(text)}</p>
-            <p class="ask-q">Vart går du?</p>
+            <p class="ask-q">${sd.ask || 'Vart går du?'}</p>
           </div>
           <div class="ask-opts">${opts.map((o) => `<button type="button" class="pick" data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div>
           <div class="feedback" id="fb" aria-live="polite"></div>
         </div>`;
       const words = [...view.querySelectorAll('.w')];
       const clear = () => words.forEach((w) => w.classList.remove('hl'));
-      $('#read', view).addEventListener('click', () => speak(`${text} Vart går du?`, {
+      $('#read', view).addEventListener('click', () => speak(`${text} ${sd.ask || 'Vart går du?'}`, {
         onWord: (ci) => { clear(); let c = null; for (const w of words) if (+w.dataset.i <= ci) c = w; c && c.classList.add('hl'); }, onEnd: clear }));
       words.forEach((w) => w.addEventListener('click', () => { clear(); w.classList.add('hl'); speak(w.dataset.word, { rate: 0.75, onEnd: () => w.classList.remove('hl') }); }));
       $('#back', view).addEventListener('click', renderMap);
@@ -139,15 +146,15 @@
         const fb = $('#fb', view);
         if (b.dataset.o !== st.opts[0]) {
           b.classList.add('wrong'); b.disabled = true;
-          fb.className = 'feedback'; fb.textContent = 'Hoppsan, spåren tar slut här. Försök igen!';
-          speak('Hoppsan, spåren tar slut här. Försök igen!'); return;
+          fb.className = 'feedback'; const oops = sd.boat ? 'Hoppsan, dit ska vi inte. Läs igen!' : 'Hoppsan, spåren tar slut här. Försök igen!';
+          fb.textContent = oops; speak(oops); return;
         }
         busy = true; b.classList.add('right');
-        fb.className = 'feedback good'; fb.textContent = 'Rätt! Spåren fortsätter.'; speak('Rätt!');
+        fb.className = 'feedback good'; fb.textContent = sd.boat ? 'Rätt! Båten åker vidare.' : 'Rätt! Spåren fortsätter.'; speak('Rätt!');
         await wait(reduced() ? 200 : 1100); busy = false;
         if (++k < steps.length) { draw(); return; }
         const [id, lvl] = sd.prize;
-        await modal({ title: 'Det gnistrar i busken …', text: `Det är ${BY_ID.get(id).name}! Svara rätt, så kan du fånga den.`, pic: id, buttons: [['ok', 'Fånga!', 'yellow']] });
+        await modal({ title: sd.found || 'Det gnistrar i busken …', text: `Det är ${BY_ID.get(id).name}! Svara rätt, så kan du fånga den.`, pic: id, buttons: [['ok', 'Fånga!', 'yellow']] });
         renderWild({ id, lvl, w: 1, sure: true, done: () => { EX().trail = EX().trail || {}; EX().trail[sd.id] = true; } });
       }));
     };
@@ -226,6 +233,13 @@
   };
 
   const visitTrail = async (sd) => {
+    if (sd.boat) {
+      const fig = PR.avatar(SARA_LOOK, 120);
+      if ((EX().trail || {})[sd.id]) { await modal({ title: 'Kapten Sara', fig, text: `Ahoj, ${ME.name}! Vilken fin båttur vi hade. Ta väl hand om Lapras!` }); return; }
+      const ans = await modal({ title: 'Kapten Sara', fig, text: `Ahoj, ${ME.name}! Jag är Kapten Sara. Vill du åka båt till den lilla ön? Läs vägen åt mig, så styr jag!`, buttons: [['nej', 'Inte nu'], ['ja', 'Ja, vi åker!', 'yellow']] });
+      if (ans === 'ja') renderTrail(sd);
+      return;
+    }
     const fig = PR.avatar(HUGO_LOOK, 120);
     if ((EX().trail || {})[sd.id]) { await modal({ title: 'Kusin Hugo', fig, text: `Snyggt jobbat med spåret, ${ME.name}! Du är en riktig spårare.` }); return; }
     const ans = await modal({ title: 'Kusin Hugo', fig, text: `Hej ${ME.name}! Jag såg små gula fotspår här. Vill du följa dem?`, buttons: [['nej', 'Inte nu'], ['ja', 'Ja, kom igen!', 'yellow']] });
@@ -488,6 +502,8 @@
           ? `<button type="button" class="stop side-hut" data-side="${sd.id}" style="left:${mx(sd.x)}%;top:${my(sd.y)}%" aria-label="Fiskarstugan"><span class="dotbig" style="background:#3D8BEA">${ROD}</span><span class="stop-label">${(EX().quest.fabbe || {}).rod ? 'Fiska här' : 'Fiskarstugan'}</span></button>`
           : sd.type === 'sleeper'
           ? `<button type="button" class="stop side-hut" data-side="${sd.id}" style="left:${mx(sd.x)}%;top:${my(sd.y)}%" aria-label="Sovande Snorlax"><span class="dotbig" style="background:#3D5A8A">${ZZZ}</span><span class="stop-label">${(EX().trail || {})[sd.id] ? 'Fri stig' : 'Zzz …'}</span></button>`
+          : sd.boat
+          ? `<button type="button" class="stop side-hut" data-side="${sd.id}" style="left:${mx(sd.x)}%;top:${my(sd.y)}%" aria-label="Båten"><span class="dotbig" style="background:#2EC4B6">${BOAT}</span><span class="stop-label">${(EX().trail || {})[sd.id] ? 'Båtturen klar' : 'Båten'}</span></button>`
           : sd.type === 'trail'
           ? `<button type="button" class="stop side-hut" data-side="${sd.id}" style="left:${mx(sd.x)}%;top:${my(sd.y)}%" aria-label="Gula spår"><span class="dotbig" style="background:#FFE27A">${PAWS}</span><span class="stop-label">${(EX().trail || {})[sd.id] ? 'Spåret klart' : 'Gula spår'}</span></button>`
           : `<button type="button" class="stop side-hut" data-side="${sd.id}" style="left:${mx(sd.x)}%;top:${my(sd.y)}%" aria-label="Trädkojan"><span class="dotbig" style="background:#B5651D">${HUT}</span><span class="stop-label">Trädkojan${q.started && !q.done ? ` ${(q.got || []).length}/3` : ''}</span></button>`}`;
