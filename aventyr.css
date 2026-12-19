@@ -173,3 +173,26 @@
 .carl-beats { font-weight: 800; color: var(--muted); }
 .move.tip-glow { box-shadow: 0 0 0 5px var(--yellow), 0 4px 0 rgba(0,0,0,.12); animation: pulse 1.4s 3; }
 .ask-opts .pick.gone { opacity: .25; text-decoration: line-through; }
+
+/* ---------- Mörka djupet ---------- */
+.deep-map { box-shadow: inset 0 0 90px 30px rgba(0,0,0,.55); }
+.deep-map .stop-label { background: rgba(255,255,255,.92); }
+.deep-eyes { position: absolute; display: flex; gap: 6px; animation: deepBlink 6s infinite; }
+.deep-eyes i { width: 9px; height: 6px; border-radius: 50%; background: #FFE27A; box-shadow: 0 0 8px #FFE27A; }
+@keyframes deepBlink { 0%, 40%, 100% { opacity: 0; } 50%, 85% { opacity: .9; } 88% { opacity: 0; } 91% { opacity: .9; } }
+.deep-spot { position: absolute; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; gap: 4px; width: 80px; padding: 0; border: 0; background: none; cursor: pointer; z-index: 2; font: inherit; color: var(--ink, #1D2342); }
+.deep-spot span:first-child { display: block; width: 72px; height: 40px; border-radius: 50%; background: radial-gradient(#000 45%, #2A2340 75%, #5A4E80); box-shadow: 0 0 0 3px #fff; }
+.deep-shake { animation: deepShake .12s linear 6; }
+@keyframes deepShake { 0% { transform: translate(0, 0); } 25% { transform: translate(-6px, 3px); } 50% { transform: translate(5px, -3px); } 75% { transform: translate(-4px, -2px); } 100% { transform: translate(0, 0); } }
+.deep-fall { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; overflow: hidden; transition: opacity .6s; }
+.deep-fall.out { opacity: 0; }
+.deep-hole { position: absolute; width: 80px; height: 80px; border-radius: 50%; background: #000; box-shadow: 0 0 0 10px #2A2340; animation: deepHole 1.9s ease-in forwards; }
+.deep-fig { position: relative; animation: deepSpin 1.9s ease-in forwards; }
+.deep-shout { position: absolute; top: 6%; font-size: 64px; color: #fff; text-shadow: 0 4px 0 #1D2342; animation: deepShout 1.9s forwards; }
+@keyframes deepHole { 0% { transform: scale(0); } 35% { transform: scale(2.6); } 100% { transform: scale(40); } }
+@keyframes deepSpin { 0% { transform: translateY(-30vh); } 35% { transform: translateY(0) rotate(0) scale(1); } 100% { transform: translateY(0) rotate(900deg) scale(0); } }
+@keyframes deepShout { 0%, 20% { opacity: 0; transform: scale(.6); } 40% { opacity: 1; transform: scale(1.1); } 100% { opacity: 1; transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) {
+  .deep-eyes, .deep-shake, .deep-hole, .deep-fig, .deep-shout { animation: none; }
+  .deep-hole { transform: scale(40); }
+}

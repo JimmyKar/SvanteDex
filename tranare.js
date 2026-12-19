@@ -183,7 +183,8 @@
     { id: 'x-guldkeps', name: 'Guldkeps', slot: 'head', price: 1000, village: 'vulkan', lyx: true, set: { head: 'keps', headColor: '#E5B53A', headEmblem: 'glitter' } },
     // Belöningar som inte går att köpa
     { id: 'r-mastarkeps', name: 'Mästarkeps', slot: 'head', price: 0, reward: 'Vinn alla fyra märken', set: { head: 'keps', headColor: '#7B4FD6', headEmblem: 'krona' } },
-    { id: 'r-pikachu', name: 'Pikachu-gul tröja', slot: 'shirt', price: 0, reward: 'Fånga 50 olika Pokémon', set: { shirt: '#F7D02C', shirtPattern: 'blixt' } }
+    { id: 'r-pikachu', name: 'Pikachu-gul tröja', slot: 'shirt', price: 0, reward: 'Fånga 50 olika Pokémon', set: { shirt: '#F7D02C', shirtPattern: 'blixt' } },
+    { id: 'r-skuggcape', name: 'Skuggcape', slot: 'back', price: 0, reward: 'Hitta hemligheten i Grottan', set: { back: '#3B2A5C', backType: 'cape' } }
   ];
   const ITEM = Object.fromEntries(ITEMS.map((i) => [i.id, i]));
   const FREE = ITEMS.filter((i) => i.price === 0 && !i.reward).map((i) => i.id);
@@ -234,6 +235,7 @@
     const give = (id) => { if (!w.owned.includes(id)) { w.owned.push(id); got.push(ITEM[id].name); } };
     if ((adv.badges || []).length >= 4) give('r-mastarkeps');
     if ((adv.caught || []).length >= 50) give('r-pikachu');
+    if (adv.deep && adv.deep.done) give('r-skuggcape');
     if (got.length) saveWallet(w);
     return got;
   };

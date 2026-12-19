@@ -11,7 +11,7 @@ En ny version av koden får aldrig göra att gamla sparningar slutar fungera.
 1. **Byt aldrig namn på en sparnyckel och ta aldrig bort någon.** Nycklarna är:
    - `svantedex-profiles` – listan med tränare (namn, utseende, läsnivå)
    - `svantedex-p<id>-seen`, `-fav`, `-memory` – SvanteDex för varje tränare
-   - `svantedex-p<id>-adventure` – äventyret (har fältet `v`, just nu `v: 2`)
+   - `svantedex-p<id>-adventure` – äventyret (har fältet `v`, just nu `v: 2`; fältet `deep` och området `djupet` hör till Mörka djupet)
    - `svantedex-p<id>-wallet` – mynt och köpta saker (`owned` är en lista med sak-id:n)
    - `svantedex-active` (sessionStorage) – vilken tränare som spelar just nu
 2. **Nya fält ska alltid ha ett standardvärde** när de läses, så att äldre sparningar utan fältet fungerar.

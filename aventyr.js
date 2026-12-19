@@ -81,7 +81,17 @@
       trainers: [['Tränare Kim', [[58, 22], [77, 22], [37, 23]]], ['Tränare Alva', [[126, 23], [110, 23], [88, 24]]]],
       leader: ['Vulkanledaren Saga', [[78, 26], [126, 26], [59, 27], [6, 28]]], badge: 'Eldmärket' }
   ];
-  const AREA = Object.fromEntries(AREAS.map((a) => [a.id, a]));
+  // Hemligt område under Grottan. Man ramlar ner och måste kämpa sig ut.
+  const DEEP_AT = 5; // steget i Grottan där marken rasar
+  const DEEP = { id: 'djupet', name: 'Mörka djupet', base: 12, deep: true, mirror: false,
+    kinds: ['start', 'grass', 'chest', 'grass', 'trainer', 'center', 'grass', 'boss'],
+    layout: [[8, 30], [24, 46], [12, 62], [30, 84], [48, 62], [62, 34], [78, 60], [92, 32]],
+    bg: '#2A2340', deco: '#3B3158', road: '#5A4E80', sky: '#3A3060',
+    wildLabel: 'Mörker', wildColor: '#5B3E99', wildIcon: 'moon',
+    wild: [[41, 22], [92, 20], [50, 14], [42, 12], [104, 10], [95, 8], [93, 6], [132, 3], [105, 3]],
+    trainers: [['Grottforskaren Gry', [[74, 15], [42, 15], [104, 16]]]],
+    boss: ['Skuggtränaren', [[92, 16], [93, 17], [94, 19]]] };
+  const AREA = Object.fromEntries([...AREAS, DEEP].map((a) => [a.id, a]));
   // Motståndarnas utseende
   const TRAINER_LOOK = {
     'Tränare Ella': { skin: '#F6D2B8', hairStyle: 'langt', hair: '#E0A43A', head: 'mossa', headColor: '#E8679E', shirt: '#E8679E', pants: '#3D5A8A' },
@@ -95,15 +105,18 @@
     'Grottledaren Sten': { skin: '#B97C55', hairStyle: 'kort', hair: '#6B4423', head: 'hjalm', headColor: '#9B7FE6', shirt: '#9B7FE6', shirtPattern: 'stjarna', pants: '#2B2B2B', back: '#7B4FD6', backType: 'cape', face: 'glasogon' },
     'Tränare Kim': { skin: '#FBE0CC', hairStyle: 'kort', hair: '#2B2B2B', head: 'keps', headColor: '#E8613B', headEmblem: 'stjarna', shirt: '#2B2B2B', pants: '#2B2B2B' },
     'Tränare Alva': { skin: '#F6D2B8', hairStyle: 'flator', hair: '#6B4423', head: 'mossa', headColor: '#C0392B', shirt: '#E8483B', shirtPattern: 'flammor', pants: '#1D2342' },
+    'Grottforskaren Gry': { skin: '#F6D2B8', hairStyle: 'flator', hair: '#C8553D', head: 'hjalm', headColor: '#F2C318', shirt: '#E9A23B', pants: '#6B5A30', back: '#8E6C4A', backType: 'pack' },
+    'Skuggtränaren': { skin: '#E3B08B', hairStyle: 'kort', hair: '#2B2B2B', head: 'mossa', headColor: '#2B2240', face: 'solglas', shirt: '#3B2A5C', shirtPattern: 'stjarna', pants: '#1D1830', back: '#5B3E99', backType: 'cape' },
     'Vulkanledaren Saga': { skin: '#E3B08B', hairStyle: 'langt', hair: '#C8553D', head: 'krona', headColor: '#E5B53A', shirt: '#E8483B', shirtPattern: 'flammor', pants: '#2B2B2B', back: '#C0392B', backType: 'cape' }
   };
   const stopsOf = (a) => {
     let t = 0;
-    return KINDS.map((kind, i) => {
+    return (a.kinds || KINDS).map((kind, i) => {
       const [x, y] = a.layout[i];
       const s = { kind, x: a.mirror ? 100 - x : x, y };
       if (kind === 'trainer') { const [who, team] = a.trainers[t++]; s.who = who; s.team = team; }
       if (kind === 'leader') { s.who = a.leader[0]; s.team = a.leader[1]; s.badge = a.badge; }
+      if (kind === 'boss') { s.who = a.boss[0]; s.team = a.boss[1]; }
       return s;
     });
   };
@@ -152,14 +165,20 @@
     potion: (s = 26) => `<svg aria-hidden="true" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="#1D2342" stroke-width="2" stroke-linejoin="round"><path d="M9 3h6M10 3v5l-4.5 8A3 3 0 0 0 8 21h8a3 3 0 0 0 2.5-5L14 8V3"/><path d="M7 15h10" stroke="#E8483B" stroke-width="3"/></svg>`,
     sword: '<svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 3H21v6.5L9 21.5 2.5 15z"/><path d="M6 12l6 6M4 20l3-3"/></svg>',
     bulb: '<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z" fill="#FFE27A"/></svg>',
+    moon: (c) => `<svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2.2" stroke-linejoin="round"><path d="M19.5 14.5A8 8 0 1 1 9.5 4.5a6.5 6.5 0 0 0 10 10z"/></svg>`,
+    ladder: (c) => `<svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2.2" stroke-linecap="round"><path d="M8 3v18M16 3v18M8 7h8M8 12h8M8 17h8"/></svg>`,
     world: '<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg>'
   };
-  const LABEL = { start: 'Start', chest: 'Kista', trainer: 'Tränare', center: 'Center', leader: 'Ledare' };
+  const LABEL = { start: 'Start', chest: 'Kista', trainer: 'Tränare', center: 'Center', leader: 'Ledare', boss: 'Utgång' };
+  const isFight = (kind) => kind === 'trainer' || kind === 'leader' || kind === 'boss';
+  const isBig = (kind) => kind === 'leader' || kind === 'boss';
+  const deepInfo = () => state.deep || {};
   const stopStyle = (kind) => {
     const a = area();
     return {
       start: ['#FFFFFF', '#1D2342', ICON.flag], grass: [a.wildColor, '#FFFFFF', ICON[a.wildIcon]], chest: ['#FFC93C', '#1D2342', ICON.chest],
-      trainer: ['#1D2342', '#FFFFFF', (c) => ICON.person(c)], center: ['#FFFFFF', '#E8483B', ICON.heart], leader: ['#7B4FD6', '#FFE27A', (c) => ICON.crown(c)]
+      trainer: ['#1D2342', '#FFFFFF', (c) => ICON.person(c)], center: ['#FFFFFF', '#E8483B', ICON.heart], leader: ['#7B4FD6', '#FFE27A', (c) => ICON.crown(c)],
+      boss: ['#120E1F', '#FFE27A', ICON.ladder]
     }[kind];
   };
   const labelOf = (kind) => kind === 'grass' ? area().wildLabel : LABEL[kind];
@@ -284,29 +303,34 @@
     stopSpeaking();
     const a = area(), STOPS = stopsOf(a), P = prog();
     const pos = P.pos, cur = STOPS[pos];
-    const blocking = (i) => (STOPS[i].kind === 'trainer' || STOPS[i].kind === 'leader') && !P.beaten.includes(i);
+    const blocking = (i) => isFight(STOPS[i].kind) && !P.beaten.includes(i);
     const d = STOPS.map((s, i) => `${i ? 'L' : 'M'}${s.x} ${s.y}`).join(' ');
     const mx = (x) => (4 + x * 0.92).toFixed(1), my = (y) => (7 + y * 0.86).toFixed(1);
     const idx = AREAS.indexOf(a), nextArea = AREAS[idx + 1];
     let btnLabel = 'Gå vidare!', btnOff = false, hint = '';
     if (blocking(pos)) { btnLabel = `Kämpa mot ${cur.who}!`; hint = `${cur.who} vill kämpa!`; }
+    else if (a.deep && pos === STOPS.length - 1) { btnLabel = 'Klättra upp!'; hint = 'Där är stegen upp till Grottan!'; }
     else if (pos === STOPS.length - 1) {
       if (nextArea) { btnLabel = `Till ${nextArea.name}`; hint = `Du har klarat ${a.name}!`; }
       else { btnLabel = 'Alla områden klara!'; btnOff = true; hint = 'Du har alla fyra märken. Du är en riktig Pokémon-mästare!'; }
     } else {
       const nxt = STOPS[pos + 1].kind;
-      hint = { grass: `Nästa: ${a.wildLabel.toLowerCase()}. Kanske en vild Pokémon?`, chest: 'Nästa: en skattkista!', trainer: 'Nästa: en tränare vill kämpa!', center: 'Nästa: Pokémon-center. Där blir alla pigga.', leader: `Nästa: ${a.leader[0]}!` }[nxt];
+      hint = { grass: `Nästa: ${a.wildLabel.toLowerCase()}. Kanske en vild Pokémon?`, chest: 'Nästa: en skattkista!', trainer: 'Nästa: en tränare vill kämpa!', center: 'Nästa: Pokémon-center. Där blir alla pigga.', leader: a.leader ? `Nästa: ${a.leader[0]}!` : '', boss: 'Nästa: utgången! Men någon står och vaktar den …' }[nxt];
+      if (a.deep && pos === 0) hint = 'Det är mörkt här nere! Följ stigen till utgången.';
     }
     const canSearch = STOPS.some((s, i) => s.kind === 'grass' && i <= pos);
-    const deco = [[3, 6, 9], [22, 20, 6], [56, 62, 7], [70, 8, 8], [44, 72, 5], [94, 70, 9]].map(([x, y, w]) => `<span class="tree" style="left:${a.mirror ? 100 - x - w : x}%;top:${y}%;width:${w}%;background:${a.deco}"></span>`).join('');
+    const deco = [[3, 6, 9], [22, 20, 6], [56, 62, 7], [70, 8, 8], [44, 72, 5], [94, 70, 9]].map(([x, y, w]) => `<span class="tree" style="left:${a.mirror ? 100 - x - w : x}%;top:${y}%;width:${w}%;background:${a.deco}"></span>`).join('')
+      + (a.deep ? [[36, 12], [70, 80], [86, 40], [18, 86], [55, 8]].map(([x, y], k) => `<span class="deep-eyes" style="left:${x}%;top:${y}%;animation-delay:${k * 1.3}s"><i></i><i></i></span>`).join('') : '');
+    // Hålet syns i Grottan när man har varit nere en gång
+    const holeBtn = a.id === 'grotta' && deepInfo().done ? `<button type="button" class="deep-spot" id="deepSpot" style="left:${mx(53)}%;top:${my(64)}%" aria-label="Svarta hålet"><span></span><span class="stop-label">Hålet</span></button>` : '';
     view.innerHTML = `
       <div class="bar">
         <a class="btn" href="#spel">${I.back}Spel</a>
         <div class="adv-foot-btns"><button type="button" class="btn tipbtn" id="tipBtn">${ICON.bulb}Tips</button>${stats()}</div>
       </div>
-      <div class="adv-head"><h1>${a.name}</h1><div class="adv-foot-btns"><a class="btn" href="#byn">${SD.coinIcon(24)}Byn</a><button type="button" class="btn" id="worldBtn">${ICON.world}Områden</button></div></div>
-      <div class="adv-map" style="background:${a.bg}">
-        ${deco}
+      <div class="adv-head"><h1>${a.name}</h1>${a.deep ? '<span>Kämpa dig ut!</span>' : `<div class="adv-foot-btns"><a class="btn" href="#byn">${SD.coinIcon(24)}Byn</a><button type="button" class="btn" id="worldBtn">${ICON.world}Områden</button></div>`}</div>
+      <div class="adv-map${a.deep ? ' deep-map' : ''}" style="background:${a.bg}">
+        ${deco}${holeBtn}
         <svg class="road" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
           <path d="${d}" fill="none" stroke="${a.road}" stroke-width="30" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
         </svg>
@@ -335,14 +359,20 @@
 
     $('#teamBtn', view).addEventListener('click', renderTeam);
     $('#tipBtn', view).addEventListener('click', () => Carl.open({ where: 'map' }));
-    $('#worldBtn', view).addEventListener('click', renderWorld);
+    if ($('#worldBtn', view)) $('#worldBtn', view).addEventListener('click', renderWorld);
+    if (holeBtn) $('#deepSpot', view).addEventListener('click', async () => {
+      const ans = await modal({ title: 'Det svarta hålet', text: 'Vill du hoppa ner i Mörka djupet igen? Där finns ovanliga Pokémon. Men du måste kämpa dig ut igen!', buttons: [['nej', 'Nej tack'], ['ja', 'Ja, hoppa!', 'yellow']] });
+      if (ans === 'ja') enterDeep(false);
+    });
     $('#go', view).addEventListener('click', () => {
       if (blocking(P.pos)) { startBattle(stopBattle(P.pos)); return; }
+      if (a.deep && P.pos >= STOPS.length - 1) { leaveDeep(); return; }
       if (P.pos >= STOPS.length - 1) {
         if (nextArea && unlocked(nextArea)) { state.area = nextArea.id; prog(); save(); renderMap(); }
         return;
       }
       P.pos++; save();
+      if (a.id === 'grotta' && !deepInfo().seen && P.pos >= DEEP_AT) { fallDown(); return; }
       arrive(P.pos);
     });
     view.querySelectorAll('.stop').forEach((b) => b.addEventListener('click', () => {
@@ -352,6 +382,42 @@
       if (i === P.pos + 1 && !blocking(P.pos)) { $('#go', view).click(); return; }
       speak(labelOf(s.kind));
     }));
+  };
+
+  // ---------- Mörka djupet ----------
+  const fallAnim = () => new Promise((res) => {
+    const o = document.createElement('div');
+    o.className = 'deep-fall';
+    o.innerHTML = `<span class="deep-hole"></span><span class="deep-fig">${PR.avatar(ME.look, 120)}</span><span class="deep-shout display">Aaaaa!</span>`;
+    document.body.appendChild(o);
+    setTimeout(() => res(o), reduced() ? 200 : 1900);
+  });
+  const enterDeep = async (first) => {
+    stopSpeaking();
+    state.deep = Object.assign({}, state.deep, { seen: true });
+    state.areas.djupet = { pos: 0, beaten: [], opened: [] };
+    state.area = 'djupet';
+    save();
+    speak('Aaaaa!');
+    const o = await fallAnim();
+    renderMap();
+    o.classList.add('out');
+    setTimeout(() => o.remove(), 700);
+    await modal({ title: first ? 'Du ramlade ner i ett svart hål!' : 'Du hoppade ner i hålet!',
+      text: 'Här nere är det mörkt. Det här är Mörka djupet. Följ stigen och kämpa dig fram till utgången!', buttons: [['ok', 'Jag klarar det!', 'yellow']] });
+  };
+  const fallDown = async () => {
+    renderMap();
+    view.querySelector('.adv-map').classList.add('deep-shake');
+    await wait(reduced() ? 0 : 700);
+    await modal({ title: 'Oj! Marken skakar!', text: 'Det knakar under dina fötter …', buttons: [['ok', 'Vad händer?', 'yellow']] });
+    await enterDeep(true);
+  };
+  const leaveDeep = async () => {
+    state.area = 'grotta';
+    prog(); save();
+    renderMap();
+    await modal({ title: 'Du är ute!', text: 'Du klättrade upp till Grottan igen. Bra kämpat!', fig: PR.avatar(ME.look, 120), big: true, buttons: [['ok', 'Hurra!', 'yellow']] });
   };
 
   const stopBattle = (i) => {
@@ -375,6 +441,9 @@
       state.balls = Math.max(state.balls, 3);
       save(); renderMap();
       await modal({ title: 'Pokémon-center', text: 'Alla i laget är pigga igen!' });
+    } else if (s.kind === 'boss') {
+      await modal({ title: 'Någon står vid utgången!', fig: PR.avatar(TRAINER_LOOK[s.who], 130), text: `Det är ${s.who}. Vinn för att komma ut!`, buttons: [['ok', 'Kör!', 'yellow']] });
+      startBattle(stopBattle(i));
     } else if (s.kind === 'trainer' || s.kind === 'leader') {
       await modal({ title: `${s.who} vill kämpa!`, fig: TRAINER_LOOK[s.who] ? PR.avatar(TRAINER_LOOK[s.who], 130) : '', text: s.kind === 'leader' ? `Vinn för att få ${s.badge}!` : '', buttons: [['ok', 'Kör!', 'yellow']] });
       startBattle(stopBattle(i));
@@ -450,7 +519,7 @@
           <div class="adv-stats">${pill(`${ICON.ball(26)}<span id="ballN">${state.balls}</span> kvar`)}</div>
         </div>
         <div class="wild">
-          <div class="scene" style="background:linear-gradient(#CFE6FF 0 62%, ${area().bg} 62%)">
+          <div class="scene" style="background:linear-gradient(${area().sky || '#CFE6FF'} 0 62%, ${area().bg} 62%)">
             <div class="scene-info"><b class="display">${hide ? 'Vem är det?' : esc(p.name)}</b><span>Nivå ${wild.lvl} · ${rareText}</span></div>
             <div class="scene-mon" id="mon"><img src="${img(wild.id)}" alt="En vild Pokémon"></div>
             <div class="scene-ball" id="ball">${ICON.ball(64)}</div>
@@ -595,7 +664,7 @@
     const attack = async (att, def, mv, defWho) => {
       await say(`${name(att)} använder ${mv.name}!`, 1000);
       const e = effect(mv.type, BY_ID.get(def.id).types);
-      const boost = att !== me && !state.team.includes(att) && !wildFight ? (cfg.kind === 'leader' ? 1.2 : 1.35) : 1;
+      const boost = att !== me && !state.team.includes(att) && !wildFight ? (isBig(cfg.kind) ? 1.2 : 1.35) : 1;
       const dmg = Math.max(2, Math.round((4 + att.lvl * 1.2) * mv.power * e * boost * Math.sqrt(atkStat(att) / defStat(def)) * (0.85 + Math.random() * 0.15)));
       await hit(defWho);
       def.hp = Math.max(0, def.hp - dmg);
@@ -606,7 +675,7 @@
     const enemyTurn = async () => {
       const foe = foes[fi];
       const foeMoves = movesFor(foe.id);
-      const smart = !wildFight && Math.random() < (cfg.kind === 'leader' ? 0.75 : 0.6);
+      const smart = !wildFight && Math.random() < (isBig(cfg.kind) ? 0.75 : 0.6);
       const mv = smart ? foeMoves.map((m) => ({ m, v: effect(m.type, BY_ID.get(me.id).types) * m.power })).sort((x, y) => y.v - x.v)[0].m : pick(foeMoves);
       await attack(foe, me, mv, 'mine');
       if (me.hp <= 0) {
@@ -686,6 +755,20 @@
       const P = prog();
       P.beaten.push(cfg.stopIndex);
       state.team.forEach((m) => { if (m.hp > 0) m.hp = Math.min(maxHp(m), m.hp + Math.round(maxHp(m) * 0.3)); });
+      if (cfg.kind === 'boss') {
+        const first = !deepInfo().done;
+        state.deep = Object.assign({}, state.deep, { done: true });
+        state.balls += 4;
+        const got = SD.earn(first ? 60 : 20, 'adv');
+        save();
+        await evolveCheck();
+        const rw = PR.checkRewards();
+        await modal({ title: 'Du vann!', fig: PR.avatar(TRAINER_LOOK[cfg.who], 120),
+          text: `${cfg.who} säger: Du är modig! Där borta finns stegen upp. Du fick 4 stjärnbollar och ${got} mynt.` });
+        if (rw.length) await modal({ title: 'En hemlig belöning!', text: `Du fick ${rw.join(' och ')}! Titta i garderoben i byn.`, fig: PR.avatar(PR.wear(ME.look, PR.ITEMS.find((it) => it.name === rw[0])), 130), big: true });
+        leaveDeep();
+        return;
+      }
       state.balls += cfg.kind === 'leader' ? 4 : 2;
       const coins = SD.earn(cfg.kind === 'leader' ? 50 : 10, 'adv');
       if (cfg.kind === 'leader' && !state.badges.includes(area().id)) state.badges.push(area().id);
@@ -787,7 +870,8 @@
     if (state.caught.length <= 1) lines.push(`Gå till ${a.wildLabel.toLowerCase()} och fånga din första Pokémon! Läs frågan noga och svara rätt, så får du kasta en stjärnboll.`);
     if (tired >= Math.ceil(state.team.length / 2)) lines.push(centerPassed ? 'Ditt lag är trött. Tryck på Center på stigen så blir alla pigga igen.' : 'Ditt lag är trött. Det finns ett Center längre fram på stigen.');
     if (state.balls === 0) lines.push('Du har inga stjärnbollar. Kistor och tränare ger fler, och på ett Center får du alltid minst tre.');
-    const nextFight = STOPS.findIndex((st, i) => i >= pos && (st.kind === 'trainer' || st.kind === 'leader') && !P.beaten.includes(i));
+    if (a.deep) lines.push('Du är i Mörka djupet! Utgången är längst bort på stigen. Vinn mot den som vaktar den, så kommer du upp.');
+    const nextFight = STOPS.findIndex((st, i) => i >= pos && isFight(st.kind) && !P.beaten.includes(i));
     if (nextFight >= 0) {
       const st = STOPS[nextFight];
       const foeMax = Math.max(...st.team.map(([, l]) => l));
@@ -795,14 +879,14 @@
       const foeTypes = [...new Set(st.team.flatMap(([id]) => BY_ID.get(id).types))];
       const good = strongAgainst(foeTypes).filter((t) => t !== 'normal');
       const fit = state.team.find((m) => movesFor(m.id).some((mv) => good.includes(mv.type)));
-      if (st.kind === 'leader' || myBest < foeMax) {
+      if (isBig(st.kind) || myBest < foeMax) {
         let t = `${st.who} har Pokémon av typen ${typeList(foeTypes)}, upp till nivå ${foeMax}.`;
         if (myBest < foeMax) t += ` Träna först! Tryck på Kämpa i stället när en vild Pokémon dyker upp, tills din bästa Pokémon är nivå ${foeMax}.`;
         if (good.length) t += fit ? ` ${name(fit)} är bra mot dem. Sätt den först i laget!` : ` ${typeList(good.slice(0, 2))} är bra mot dem. Försök fånga en sådan Pokémon.`;
         lines.push(t);
       }
     }
-    if (pos === STOPS.length - 1 && P.beaten.includes(pos)) {
+    if (!a.deep && pos === STOPS.length - 1 && P.beaten.includes(pos)) {
       const next = AREAS[AREAS.indexOf(a) + 1];
       lines.push(next ? `Du har klarat ${a.name}! Tryck på Till ${next.name} för att fortsätta.` : `Du har alla fyra märken! Nu kan du försöka fånga alla 151. Du har ${state.caught.length}.`);
     }
