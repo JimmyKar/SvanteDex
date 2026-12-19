@@ -253,3 +253,5 @@
 .adv-map.night-map::after { content: ''; position: absolute; inset: 0; background: rgba(24, 28, 80, .22); pointer-events: none; }
 .adv-head .night-chip, .night-chip { display: inline-block; vertical-align: middle; font-size: 18px; background: #1D2342; color: #FFE27A; padding: 4px 12px; border-radius: 14px; font-weight: 800; }
 @media (prefers-reduced-motion: reduce) { .glitter span { animation: none; } }
+
+.safari-card { margin-top: 16px; width: 100%; }

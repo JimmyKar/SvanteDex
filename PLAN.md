@@ -225,7 +225,7 @@ A1 → A2 → C1 → C2 → C3 → B1 → B2 → B3 → C4.
    - Allt fiske räknas i `state.extra.fish.n`. Efter tio fiskar ger Fabbe en Fiskehatt (`r-fiskehatt`).
 2. **Glittrande gräs:** ✅ KLART (`glitterBtn`, `state.extra.glitter = { day, done: [områden] }`, fångstchans 0,9)
 3. **Kvälls-Pokémon:** ✅ KLART (`isNight`, `NIGHT`-listan, klassen `night-map`)
-4. **Safariparken:** eget område med safaribollar.
+4. **Safariparken:** ✅ KLART (`SAFARI`, öppnas från Områden efter två märken, 30 mynt för 10 safaribollar, `state.safari`)
 5. **En ny sidostig per område:**
    - Skogen: Bikupan
    - Stranden: Sandslottet

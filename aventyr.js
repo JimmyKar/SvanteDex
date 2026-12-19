@@ -584,7 +584,15 @@
     renderMap();
   };
 
-  const AREA = Object.fromEntries([...AREAS, DEEP].map((a) => [a.id, a]));
+  // Safariparken (PLAN.md plan 3 steg 4): inga strider, egna safaribollar.
+  const SAFARI = { id: 'safari', name: 'Safariparken', base: 14, safari: true, mirror: false,
+    kinds: ['start', 'grass', 'grass', 'grass', 'grass', 'grass', 'grass', 'grass'],
+    layout: [[8, 80], [20, 56], [34, 76], [46, 50], [58, 74], [70, 46], [82, 66], [92, 30]],
+    bg: '#F3E6B5', deco: '#E2CC85', road: '#FFF8E2', sky: '#FFE9B0',
+    wildLabel: 'Savann', wildColor: '#C89B3C', wildIcon: 'leaf',
+    wild: [[128, 18], [84, 18], [111, 15], [115, 12], [102, 12], [123, 10], [127, 10], [29, 10], [32, 10], [30, 6], [33, 6], [49, 8], [113, 5], [147, 2]] };
+  const SAFARI_PRICE = 30;
+  const AREA = Object.fromEntries([...AREAS, DEEP, SAFARI].map((a) => [a.id, a]));
   // Motståndarnas utseende
   const TRAINER_LOOK = {
     'Tränare Ella': { skin: '#F6D2B8', hairStyle: 'langt', hair: '#E0A43A', head: 'mossa', headColor: '#E8679E', shirt: '#E8679E', pants: '#3D5A8A' },
@@ -805,9 +813,16 @@
             ${here ? '<span class="area-here">Du är här</span>' : ''}
           </button>`;
         }).join('')}
-      </div>`;
+      </div>
+      <button type="button" class="area safari-card${state.badges.length >= 2 ? '' : ' locked'}" id="safariBtn" style="background:${SAFARI.bg}">
+        <span class="area-icon" style="background:${state.badges.length >= 2 ? SAFARI.wildColor : '#8A90A8'}">${state.badges.length >= 2 ? ICON.leaf('#fff') : ICON.lock}</span>
+        <span class="display">Safariparken</span>
+        <span class="area-sub">Inga strider · 10 safaribollar för ${SAFARI_PRICE} mynt</span>
+        <span class="area-badge">${state.badges.length >= 2 ? 'Kangaskhan, Tauros, Scyther …' : 'Öppnas med två märken'}</span>
+      </button>`;
     $('#toMap', view).addEventListener('click', renderMap);
-    view.querySelectorAll('.area').forEach((b) => b.addEventListener('click', () => {
+    $('#safariBtn', view).addEventListener('click', enterSafari);
+    view.querySelectorAll('.area[data-a]').forEach((b) => b.addEventListener('click', () => {
       const a = AREA[b.dataset.a];
       if (!unlocked(a)) { const prev = AREAS[AREAS.indexOf(a) - 1]; toast(`Vinn ${prev.badge} i ${prev.name} först!`); speak(`Vinn ${prev.badge} först!`); return; }
       state.area = a.id; prog(); save(); renderMap();
@@ -833,6 +848,7 @@
     const idx = AREAS.indexOf(a), nextArea = AREAS[idx + 1];
     let btnLabel = 'Gå vidare!', btnOff = false, hint = '';
     if (blocking(pos)) { btnLabel = `Kämpa mot ${cur.who}!`; hint = `${cur.who} vill kämpa!`; }
+    else if (a.safari && pos === STOPS.length - 1) { btnLabel = 'Gå ut'; hint = 'Här tar parken slut. Tryck på savannen du har gått förbi för att leta mer.'; }
     else if (a.deep && pos === STOPS.length - 1) { btnLabel = 'Klättra upp!'; hint = doorOpen() ? 'Där är stegen upp. Men vad är det för dörr som lyser?' : 'Där är stegen upp till Grottan!'; }
     else if (pos === STOPS.length - 1) {
       if (nextArea) { btnLabel = `Till ${nextArea.name}`; hint = `Du har klarat ${a.name}!`; }
@@ -900,7 +916,7 @@
         <a class="btn" href="#spel">${I.back}Spel</a>
         <div class="adv-foot-btns">${dailyOpen(a) ? `<button type="button" class="btn daily-btn" id="dailyBtn">${PR.face(ANDERS_LOOK, 30)}Dagens spår</button>` : ''}<button type="button" class="btn tipbtn" id="tipBtn">${ICON.bulb}Tips</button>${stats()}</div>
       </div>
-      <div class="adv-head"><h1>${a.name}${isNight() && !a.deep ? ' <span class="night-chip">Kväll</span>' : ''}</h1>${a.deep ? '<span>Kämpa dig ut!</span>' : `<div class="adv-foot-btns"><a class="btn" href="#byn">${SD.coinIcon(24)}Byn</a><button type="button" class="btn" id="worldBtn">${ICON.world}Områden</button></div>`}</div>
+      <div class="adv-head"><h1>${a.name}${isNight() && !a.deep ? ' <span class="night-chip">Kväll</span>' : ''}</h1>${a.safari ? `<div class="adv-foot-btns">${pill(`${ICON.ball(24)}<span>${(state.safari || {}).balls || 0} safaribollar</span>`)}<button type="button" class="btn" id="safariOut">Gå ut</button></div>` : a.deep ? '<span>Kämpa dig ut!</span>' : `<div class="adv-foot-btns"><a class="btn" href="#byn">${SD.coinIcon(24)}Byn</a><button type="button" class="btn" id="worldBtn">${ICON.world}Områden</button></div>`}</div>
       <div class="adv-map${a.deep ? ' deep-map' : ''}${isNight() && !a.deep ? ' night-map' : ''}" style="background:${a.bg}">
         ${deco}${holeBtn}
         <svg class="road" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
@@ -941,6 +957,7 @@
       renderWild({ id, w, lvl: a.base + 3, chance: 0.9, label: 'Glittrande!' });
     });
     if ($('#worldBtn', view)) $('#worldBtn', view).addEventListener('click', renderWorld);
+    if ($('#safariOut', view)) $('#safariOut', view).addEventListener('click', () => leaveSafari());
     view.querySelectorAll('[data-side]').forEach((b) => b.addEventListener('click', () => {
       const sd = (a.sides || []).find((x) => x.id === b.dataset.side);
       if (sd.type === 'trail') visitTrail(sd); else if (sd.type === 'sleeper') visitSleeper(sd); else if (sd.type === 'fish') visitFish(); else if (sd.type === 'spot') visitSpot(sd); else if (sd.type === 'dig') visitDig(sd); else if (sd.type === 'spring') visitSpring(); else if (sd.type === 'quiz') visitQuiz(sd); else if (sd.type === 'collect') visitCollect(); else if (sd.type === 'race') visitRace(); else if (sd.type === 'nest') visitNest(sd); else if (sd.type === 'house') visitHouse(sd); else visitLotta();
@@ -965,6 +982,7 @@
     $('#go', view).addEventListener('click', () => {
       if (blocking(P.pos)) { startBattle(stopBattle(P.pos)); return; }
       if (a.deep && P.pos >= STOPS.length - 1) { leaveDeep(); return; }
+      if (a.safari && P.pos >= STOPS.length - 1) { leaveSafari(); return; }
       if (P.pos >= STOPS.length - 1) {
         if (nextArea && unlocked(nextArea)) { state.area = nextArea.id; prog(); save(); renderMap(); }
         return;
@@ -981,6 +999,26 @@
       if (i === P.pos + 1 && !blocking(P.pos)) { $('#go', view).click(); return; }
       speak(labelOf(s.kind));
     }));
+  };
+
+  // ---------- Safariparken ----------
+  const PARK_LOOK = { skin: '#B97C55', hairStyle: 'kort', hair: '#2B2B2B', head: 'solhatt', headColor: '#C89B3C', shirt: '#8E6C4A', pants: '#6B5A30', back: '#6B5A30', backType: 'pack' };
+  const enterSafari = async () => {
+    if (state.badges.length < 2) { toast('Safariparken öppnas med två märken!'); speak('Safariparken öppnas när du har två märken.'); return; }
+    const fig = PR.avatar(PARK_LOOK, 120), w = PR.wallet();
+    if (w.coins < SAFARI_PRICE) { await modal({ title: 'Parkvakten', fig, text: `Det kostar ${SAFARI_PRICE} mynt att gå in. Du har ${w.coins}. Samla lite mer och kom tillbaka!` }); return; }
+    const ans = await modal({ title: 'Parkvakten', fig, text: `Välkommen till Safariparken! Här kämpar man inte. Du får 10 safaribollar, och varje rätt svar gör Pokémon lugnare. Det kostar ${SAFARI_PRICE} mynt.`, buttons: [['nej', 'Inte nu'], ['ja', `Gå in för ${SAFARI_PRICE}`, 'yellow']] });
+    if (ans !== 'ja' || !PR.spend(SAFARI_PRICE)) return;
+    state.safari = { from: state.area === 'safari' ? 'skog' : state.area, balls: 10 };
+    state.areas.safari = { pos: 0, beaten: [], opened: [] };
+    state.area = 'safari'; save(); renderMap();
+  };
+  const leaveSafari = async (why) => {
+    const from = (state.safari && state.safari.from) || 'skog';
+    state.area = AREA[from] ? from : 'skog';
+    if (state.safari) state.safari.balls = 0;
+    prog(); save(); renderMap();
+    await modal({ title: 'Parkvakten', fig: PR.avatar(PARK_LOOK, 120), text: why || 'Tack för besöket! Välkommen tillbaka.' });
   };
 
   // ---------- Mörka djupet ----------
@@ -1101,7 +1139,7 @@
     stopSpeaking();
     const wild = forced || rollWild();
     const p = BY_ID.get(wild.id);
-    const sure = !!(forced && forced.sure);
+    const sure = !!(forced && forced.sure), safari = !!area().safari && !forced;
     const [rareText, chance] = sure ? ['Spårets Pokémon', 1] : forced && forced.chance ? [forced.label || rarity(wild.w)[0], forced.chance] : rarity(wild.w);
     const isNew = !state.caught.includes(wild.id);
     markSeen(wild.id);
@@ -1114,10 +1152,10 @@
         <div class="bar">
           <div class="adv-foot-btns">
             <button type="button" class="btn" id="run">${I.back}Spring iväg</button>
-            ${sure ? '' : `<button type="button" class="btn" id="train">${ICON.sword}Kämpa i stället</button>`}
+            ${sure || safari ? '' : `<button type="button" class="btn" id="train">${ICON.sword}Kämpa i stället</button>`}
             <button type="button" class="btn tipbtn" id="tipBtn">${ICON.bulb}Tips</button>
           </div>
-          <div class="adv-stats">${pill(`${ICON.ball(26)}<span id="ballN">${state.balls}</span> kvar`)}</div>
+          <div class="adv-stats">${pill(`${ICON.ball(26)}<span id="ballN">${safari ? state.safari.balls : state.balls}</span> ${safari ? 'safaribollar' : 'kvar'}`)}</div>
         </div>
         <div class="wild">
           <div class="scene" style="background:linear-gradient(${area().sky || '#CFE6FF'} 0 62%, ${area().bg} 62%)">
@@ -1170,15 +1208,17 @@
         question = makeQuestion(wild.id); draw(); return;
       }
       b.classList.add('right');
-      if (state.balls <= 0 && !sure) {
+      if (safari && state.safari.balls <= 0) { busy = true; leaveSafari('Safaribollarna är slut! Tack för besöket.'); return; }
+      if (state.balls <= 0 && !sure && !safari) {
         busy = true;
         await modal({ title: 'Du har inga stjärnbollar!', text: 'Hitta fler i kistor, vinn mot tränare eller gå till ett Pokémon-center.' });
         renderMap(); return;
       }
       busy = true;
-      if (!sure || state.balls > 0) state.balls--;
+      if (safari) state.safari.balls--;
+      else if (!sure || state.balls > 0) state.balls--;
       save();
-      $('#ballN', view).textContent = state.balls;
+      $('#ballN', view).textContent = safari ? state.safari.balls : state.balls;
       fb.className = 'feedback good'; fb.textContent = 'Rätt! Kasta!';
       speak('Rätt! Kasta!');
       const ball = $('#ball', view), mon = $('#mon', view);
@@ -1187,7 +1227,7 @@
       mon.classList.add('inside');
       ball.classList.add('wiggle');
       await wait(reduced() ? 300 : 2100);
-      if (Math.random() < chance) {
+      if (Math.random() < (safari ? Math.min(0.95, chance + 0.15) : chance)) {
         ball.classList.add('caught');
         const m = make(wild.id, wild.lvl);
         const toTeam = state.team.length < 6;
