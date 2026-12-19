@@ -16,7 +16,7 @@ Nytt fält i äventyret: `state.extra`. Om det saknas, använd `{}`. Ingen ny ve
 ```js
 state.extra = {
   side: { skog: { s1: { pos: 0, done: false } } }, // läge på varje sidostig
-  quest: { berit: { got: [], done: false } },        // uppdrag i hyddor
+  quest: { lotta: { got: [], done: false } },        // uppdrag i hyddor
   trail: { 'skog-pika': true },                      // klarade spår
   daily: { day: '2026-12-20', done: false }          // Dagens spår
 };
@@ -31,7 +31,7 @@ Nya kläder som belöning läggs till sist i `ITEMS` och ges via `checkRewards()
 - I `AREAS` får varje område `sides: [{ id, from, stops: [{ kind, x, y, ... }] }]`.
 - Sidostigen ritas som en smalare väg med mindre stopp. Man går dit genom att trycka på första stoppet.
 - Ny stopptyp `hut`: en figur (`PR.avatar`) och ett kort samtal i `modal`, som går att läsa upp.
-- Farmor Berit i Trädkojan ber om 3 bär. Bären ligger som små plockbara saker på huvudstigen i Skogen. Belöningen är 2 drycker och 20 mynt.
+- Farmor Lotta i Trädkojan ber om 3 bär. Bären ligger som små plockbara saker på huvudstigen i Skogen. Belöningen är 2 drycker och 20 mynt.
 
 **Steg 2 – Motor för spår (Skogen: Pikachu-spåret).**
 - Ny stopptyp `trail`: 3–4 steg. Varje steg är en kort ledtråd med 2–3 vägval, anpassad efter läsnivån (Lätt/Mellan/Svår).
@@ -42,7 +42,7 @@ Nya kläder som belöning läggs till sist i `ITEMS` och ges via `checkRewards()
 - Snorlax (143) sover på en sidostig. Man väcker den genom att svara på en läsfråga och kan sedan kämpa och fånga den.
 
 **Steg 4 – Stranden: Fiskarstugan och fiskespelet.**
-- Fiskar-Olle lånar ut sitt metspö.
+- Fiskar-Fabbe lånar ut sitt metspö.
 - Fiskespelet: flötet guppar, man trycker när det dyker och svarar sedan på en läsfråga för att få upp fisken. Fångsten är en vatten-Pokémon från Strandens lista.
 
 **Steg 5 – Stranden: båten till ön.**
@@ -82,3 +82,10 @@ Nya kläder som belöning läggs till sist i `ITEMS` och ges via `checkRewards()
 2. Testa med en gammal sparning utan `extra`: allt ska finnas kvar och appen ska inte visa fel.
 3. Kontrollera att nya CSS-klassnamn inte krockar med gamla.
 4. Sparas till GitHub och bockas av här.
+
+## Namn att använda
+
+Personer i barnens närhet. Använd dem till figurer i spelet. Bara förnamn eller smeknamn, eftersom repot är öppet.
+
+- **Lotta** – Farmor Lotta i Trädkojan (Skogen)
+- **Fabbe** – Fiskar-Fabbe i Fiskarstugan (Stranden)
