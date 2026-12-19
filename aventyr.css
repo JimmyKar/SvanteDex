@@ -289,3 +289,11 @@
 .fb-card b { font-size: 17px; }
 .fb-card.unknown img { filter: brightness(0) opacity(.25); }
 @media (prefers-reduced-motion: reduce) { .fish-shadow, .t-strand .fish-deco { animation: none; } }
+
+.fb-ch { width: 100%; display: flex; flex-direction: column; gap: 8px; }
+.fb-ch-row { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-radius: 16px; background: #fff; text-align: left; }
+.fb-ch-row span { width: 28px; font-size: 22px; text-align: center; color: #E9A23B; }
+.fb-ch-row b { flex: 1; }
+.fb-ch-row i { font-style: normal; color: var(--muted); font-weight: 700; }
+.fb-ch-row.done { opacity: .6; }
+.fb-ch-row.me { box-shadow: 0 0 0 3px #3D8BEA; }

@@ -261,3 +261,9 @@ A1 → A2 → C1 → C2 → C3 → B1 → B2 → B3 → C4.
 - Kväll: rummet blir mörkare och Pokémon sover (Zzz).
 - Presenter: glada Pokémon hittar ibland en present (5 mynt), högst en per Pokémon och dag (`house.gifts`).
 - Hälsningar: vid besök kan man lämna hjärta, stjärna, blomma eller Pokéboll (`house.notes` hos syskonet). Syns tills man trycker Tack.
+
+## Plan 7: mer fiske ✅ KLART
+- Akvarierna i Mitt hus visar fiskar från fiskeboken.
+- Kvällsfiske: `NIGHT_FISH` läggs till efter klockan 18.
+- Fiskar-Fabbes utmaningar (`CHALLENGES`, hämtas i Fiskeboken, sparas i `fish.claimed`). `fish.places` minns var man har fiskat.
+- Fisketävling i Fiskeboken: rekordfisk och antal för varje tränare på iPaden, med krona för den tyngsta.

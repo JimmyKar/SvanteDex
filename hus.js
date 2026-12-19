@@ -98,9 +98,18 @@
     : `<span class="hus-prev"><span class="hus-swatch" style="background:${it.slot === 'tapet' ? it.set.wall : it.set.floor}"></span></span>`;
 
   // ---------- Rummet ----------
+  // Akvarierna visar fiskar man har fångat (fiskeboken i äventyret)
+  let fishIds = [];
+  const AQ = { 'm-akvarium': [[18, 30], [50, 46], [30, 56]], 'm-karpakvarium': [[14, 22], [56, 26], [36, 48]] };
+  const aquarium = (id) => {
+    const spots = AQ[id], list = fishIds.slice(-spots.length);
+    if (!list.length) return svgOf(id);
+    const fish = list.map((fid, k) => `<image href="${img(fid)}" x="${spots[k][0]}" y="${spots[k][1]}" width="30" height="26" preserveAspectRatio="xMidYMid meet"/>`).join('');
+    return `<svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMax meet" aria-hidden="true">${furn(id)[1]}${fish}</svg>`;
+  };
   const itemHtml = (it, i, edit) => {
     const w = it.id === 'tavla' ? 10 : furn(it.id)[0];
-    const inner = it.id === 'tavla' ? TAVLA(it.pk) : svgOf(it.id);
+    const inner = it.id === 'tavla' ? TAVLA(it.pk) : AQ[it.id] ? aquarium(it.id) : svgOf(it.id);
     return `<span class="hus-item${edit ? ' drag' : ''}${it.flip ? ' flip' : ''}" data-i="${i}" style="left:${it.x}%;top:${it.y}%;width:${w}%">${inner}</span>`;
   };
   const roomHtml = (h, which, pets, edit) => {
@@ -134,6 +143,7 @@
     const R = roomOf(house, which);
     const adv = advOf(PR.key('adventure'));
     const pets = petsOf(house, which, adv);
+    fishIds = Object.keys(((adv.extra || {}).fish || {}).book || {}).map(Number).filter((id) => BY_ID.has(id));
     const count = {};
     [...house.items, ...roomOf(house, 'ute').items].forEach((it) => { count[it.id] = (count[it.id] || 0) + 1; });
     const free = owned().filter((it) => it.slot === 'hem' && (count[it.id] || 0) < MAXCOPY && (!it.season || isXmas() || count[it.id]));
@@ -322,6 +332,7 @@
     if (!prof) { render(); return; }
     const hk = `svantedex-p${pid}-house`;
     const h = readHouse(hk), adv = advOf(`svantedex-p${pid}-adventure`);
+    fishIds = Object.keys(((adv.extra || {}).fish || {}).book || {}).map(Number).filter((id) => BY_ID.has(id));
     view.innerHTML = `
       <div class="bar"><button type="button" class="btn" id="back">${I.back}Mitt hus</button></div>
       <div class="hus-head"><h1>${esc(PR.genitive(prof.name))} hus</h1>${PR.face(prof.look, 44)}

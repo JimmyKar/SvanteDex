@@ -326,22 +326,37 @@
   };
   const FISH_PLACE = { skog: 'Bäcken i Skogen', strand: 'Havet vid Stranden', grotta: 'Underjordiska sjön', sno: 'Isfisket i Snöberget' };
   const RODS = { vanligt: ['Metspö', 1], bra: ['Bra spö', 2], super: ['Superspö', 3] };
-  const FISH = () => { const f = EX().fish = EX().fish || { n: 0 }; f.rod = f.rod || 'vanligt'; f.book = f.book || {}; return f; };
+  // Kvällsfiske: fler ovanliga fiskar efter klockan 18
+  const NIGHT_FISH = { skog: [[119, 8], [61, 6]], strand: [[73, 8], [121, 5], [130, 2]], grotta: [[130, 3], [99, 6]], sno: [[87, 8], [91, 6]] };
+  // Fiskar-Fabbes utmaningar: [id, text, mynt, klar?]
+  const CHALLENGES = [
+    ['tio', 'Fiska upp 10 Pokémon', 10, (f) => f.n >= 10],
+    ['tung30', 'Fånga en fisk som väger mer än 30 kg', 20, (f) => !!f.record && f.record.kg > 30],
+    ['sju', 'Fånga 7 olika sorters fiskar', 25, (f) => Object.keys(f.book).length >= 7],
+    ['alla4', 'Fiska på alla fyra fiskeplatserna', 30, (f) => (f.places || []).length >= 4],
+    ['tung100', 'Fånga en fisk som väger mer än 100 kg', 40, (f) => !!f.record && f.record.kg > 100],
+    ['gyarados', 'Fånga en Gyarados', 50, (f) => !!f.book[130]]
+  ];
+  const FISH = () => { const f = EX().fish = EX().fish || { n: 0 }; f.rod = f.rod || 'vanligt'; f.book = f.book || {}; f.places = f.places || []; f.claimed = f.claimed || []; return f; };
   const kgText = (kg) => String(kg).replace('.', ',');
-  const fishDone = (id, kg) => {
+  const fishDone = (id, kg, aid) => {
     const f = FISH(), nm = BY_ID.get(id).name;
     f.n++;
+    if (aid && !f.places.includes(aid)) f.places.push(aid);
     const e = f.book[id] = f.book[id] || { c: 0, best: 0 };
     e.c++; if (kg > e.best) e.best = kg;
     let note = `${nm} väger ${kgText(kg)} kg!`;
     if (!f.record || kg > f.record.kg) { if (f.record) note += ' Det är din nya rekordfisk!'; f.record = { id, kg }; }
+    const ready = CHALLENGES.filter(([cid, , , ok]) => ok(f) && !f.claimed.includes(cid)).length;
+    if (ready) note += ` Du har klarat en utmaning! Hämta mynt i Fiskeboken.`;
     if (f.n >= 25 && f.rod !== 'super') { f.rod = 'super'; note += ' Fiskar-Fabbe skickar dig ett Superspö! Nu nappar ännu fler ovanliga fiskar.'; }
     else if (f.n >= 10 && f.rod === 'vanligt') { f.rod = 'bra'; note += ' Fiskar-Fabbe skickar dig ett Bra spö! Nu nappar fler ovanliga fiskar.'; }
     return note;
   };
   const fishPool = (id) => {
     const mult = RODS[FISH().rod][1];
-    return (FISH_POOLS[id] || area().wild).map(([fid, w]) => [fid, w <= 8 ? w * mult : w]);
+    const base = (FISH_POOLS[id] || area().wild).concat(isNight() ? (NIGHT_FISH[id] || []) : []);
+    return base.map(([fid, w]) => [fid, w <= 8 ? w * mult : w]);
   };
   const renderFish = () => {
     stopSpeaking();
@@ -352,7 +367,7 @@
         <div class="adv-foot-btns"><button type="button" class="btn" id="book">Fiskebok</button>${pill(`${ICON.ball(26)}<span>${state.balls}</span> kvar`)}</div></div>
       <div class="ask">
         <h1>${FISH_PLACE[aid]}</h1>
-        <p class="fish-rod">${RODS[f.rod][0]} · ${f.n} fiskar fångade${f.record ? ` · Rekord: ${esc(BY_ID.get(f.record.id).name)} ${kgText(f.record.kg)} kg` : ''}</p>
+        <p class="fish-rod">${isNight() ? 'Kvällsfiske, nu nappar andra fiskar · ' : ''}${RODS[f.rod][0]} · ${f.n} fiskar fångade${f.record ? ` · Rekord: ${esc(BY_ID.get(f.record.id).name)} ${kgText(f.record.kg)} kg` : ''}</p>
         <div class="fish-pond t-${aid}">
           <span class="fish-deco"></span>
           <span class="fish-shadow s1"></span><span class="fish-shadow s2"></span><span class="fish-shadow s3"></span>
@@ -392,7 +407,7 @@
       await wait(reduced() ? 200 : 1100);
       if (!alive()) return;
       const p = BY_ID.get(hooked.id), kg = Math.max(0.1, Math.round(p.w * (0.7 + Math.random() * 0.7) * 10) / 10);
-      const w = hooked; w.done = () => { w.note = fishDone(w.id, kg); };
+      const w = hooked; w.done = () => { w.note = fishDone(w.id, kg, aid); };
       renderWild(w);
     });
     speak('Vänta tills flötet doppar. Tryck då snabbt på Dra upp!');
@@ -402,16 +417,39 @@
     stopSpeaking();
     const f = FISH();
     const places = Object.keys(FISH_POOLS);
+    let rivals = [];
+    try {
+      rivals = (JSON.parse(localStorage.getItem('svantedex-profiles') || '{}').list || []).map((pr) => {
+        let fx = null;
+        try { fx = ((JSON.parse(localStorage.getItem(`svantedex-p${pr.id}-adventure`) || 'null') || {}).extra || {}).fish || null; } catch (e) {}
+        return { name: pr.name, me: String(pr.id) === String(PR.activeId()), n: fx ? fx.n || 0 : 0, rec: fx && fx.record ? fx.record : null };
+      });
+    } catch (e) {}
+    if (rivals.length < 2) rivals = [];
+    const best = rivals.reduce((m, r) => (r.rec && (!m || r.rec.kg > m.rec.kg) ? r : m), null);
     view.innerHTML = `
       <div class="bar"><button type="button" class="btn" id="back">${I.back}Tillbaka</button>${pill(`${f.n} fiskar`)}</div>
       <div class="quiz fishbook">
         <h1>Fiskebok</h1>
         <p class="lead">${f.record ? `Din rekordfisk: ${esc(BY_ID.get(f.record.id).name)}, ${kgText(f.record.kg)} kg. ` : ''}Du fiskar med: ${RODS[f.rod][0]}.${f.rod === 'vanligt' ? ' Efter 10 fiskar får du ett Bra spö.' : f.rod === 'bra' ? ' Efter 25 fiskar får du ett Superspö.' : ''}</p>
+        <h2 class="fb-place">Fiskar-Fabbes utmaningar</h2>
+        <div class="fb-ch">${CHALLENGES.map(([cid, txt, coins, ok]) => { const done = f.claimed.includes(cid), ready = ok(f) && !done; return `<div class="fb-ch-row${done ? ' done' : ''}">
+          <span>${done ? '✔' : ready ? '★' : '○'}</span><b>${txt}</b>${ready ? `<button type="button" class="btn yellow" data-claim="${cid}">Hämta ${coins} mynt</button>` : `<i>${done ? 'Klar!' : `${coins} mynt`}</i>`}</div>`; }).join('')}</div>
+        ${rivals.length ? `<h2 class="fb-place">Fisketävling</h2>
+        <div class="fb-ch">${rivals.map((r) => `<div class="fb-ch-row${r.me ? ' me' : ''}"><span>${best && r === best ? '👑' : '🎣'}</span><b>${esc(r.name)}</b><i>${r.rec ? `Rekord: ${esc(BY_ID.get(r.rec.id).name)}, ${kgText(r.rec.kg)} kg · ${r.n} fiskar` : 'Har inte fiskat än'}</i></div>`).join('')}</div>` : ''}
         ${places.map((pl) => `<h2 class="fb-place">${FISH_PLACE[pl]}</h2>
           <div class="fb-grid">${FISH_POOLS[pl].map(([id]) => { const e = f.book[id]; return `<span class="fb-card${e ? '' : ' unknown'}">
             <img src="${img(id)}" alt=""><b>${e ? esc(BY_ID.get(id).name) : '?'}</b><span>${e ? `${e.c} st · störst ${kgText(e.best)} kg` : 'Inte fångad än'}</span></span>`; }).join('')}</div>`).join('')}
       </div>`;
     $('#back', view).addEventListener('click', back || renderMap);
+    view.querySelectorAll('[data-claim]').forEach((b) => b.addEventListener('click', () => {
+      const ch = CHALLENGES.find((c) => c[0] === b.dataset.claim);
+      if (!ch || f.claimed.includes(ch[0]) || !ch[3](f)) return;
+      f.claimed.push(ch[0]); save();
+      const c = SD.earn(ch[2], 'adv');
+      speak(`Bra fiskat! Fiskar-Fabbe ger dig ${c} mynt.`);
+      renderFishBook(back);
+    }));
   };
   const visitSpot = async (sd) => {
     const n = FISH().n;
