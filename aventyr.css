@@ -217,3 +217,12 @@
 .fish-msg { min-height: 2.6em; }
 @keyframes fishBob { 50% { transform: translateY(5px); } }
 @media (prefers-reduced-motion: reduce) { .fish-float { animation: none; } }
+
+/* Grävspelet */
+.dig-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; margin: 14px 0; }
+.dig-rock { min-height: 110px; border: 0; border-radius: 40% 46% 38% 44%; background: #8A7A9E; box-shadow: inset -8px -10px 0 rgba(0,0,0,.18); color: #fff; font: 600 30px Fredoka, sans-serif; cursor: pointer; transition: transform .3s, opacity .3s; }
+.dig-rock span { background: rgba(29,35,66,.55); padding: 2px 12px; border-radius: 12px; }
+.dig-rock.gone { opacity: .25; transform: scale(.8); }
+.dig-rock.found { background: #E9A23B; transform: scale(1.08); }
+.dig-pick { display: flex; justify-content: center; gap: 16px; }
+.dig-pick img { width: 110px; height: 110px; object-fit: contain; }

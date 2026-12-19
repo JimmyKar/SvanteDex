@@ -77,6 +77,7 @@
     { id: 'grotta', name: 'Grottan', base: 10, layout: LAYOUT_B, mirror: false, bg: '#DCD5E8', deco: '#C3B8D6', road: '#F0EAF7',
       wildLabel: 'Grotta', wildColor: '#7B6A9E', wildIcon: 'rock',
       wild: [[41, 30], [74, 28], [50, 22], [27, 20], [66, 15], [92, 15], [46, 12], [104, 10], [35, 9], [95, 9], [111, 6], [138, 2], [140, 2], [142, 1]],
+      sides: [{ id: 'grotta-fossil', type: 'dig', from: 2, x: 6, y: 88 }],
       trainers: [['Tränare Bo', [[41, 17], [74, 17], [50, 18]]], ['Tränare Nils', [[66, 18], [104, 18], [95, 19]]]],
       leader: ['Grottledaren Sten', [[75, 20], [111, 20], [95, 21], [93, 22]]], badge: 'Stenmärket' },
     { id: 'vulkan', name: 'Vulkanen', base: 14, layout: LAYOUT_B, mirror: true, bg: '#F7D2C0', deco: '#EDAE92', road: '#FDEBDF',
@@ -230,6 +231,56 @@
     }
     const ans = await modal({ title: 'Fiskar-Fabbe', fig, text: 'Vill du fiska? Vänta tills flötet doppar. Tryck då snabbt!', buttons: [['nej', 'Inte nu'], ['ja', 'Fiska!', 'yellow']] });
     if (ans === 'ja') renderFish();
+  };
+
+  // Farfar Stefan och fossilerna (PLAN.md steg 6)
+  const STEFAN_LOOK = { skin: '#F6D2B8', hairStyle: 'kort', hair: '#D5D8E0', head: 'hjalm', headColor: '#F2C318', face: 'glasogon', shirt: '#3D5A8A', shirtPattern: 'rand', pants: '#6B5A30' };
+  const PICK = '<svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20L14 10"/><path d="M8 5c5-2 9 0 12 4-4-1-7-1-10 1z"/></svg>';
+  const DIG_WORDS = { latt: ['skal', 'sol', 'bil', 'hus'], mellan: ['skal', 'sten', 'sand', 'snö', 'sjö', 'spik'], svar: ['skal', 'skall', 'stal', 'sal', 'skala', 'smal'] };
+  const renderDig = (sd) => {
+    stopSpeaking();
+    const words = shuffle(DIG_WORDS[LEVEL] || DIG_WORDS.mellan);
+    const target = words[Math.floor(Math.random() * words.length)];
+    const clue = { latt: `Gräv vid ordet ${target}.`, mellan: `Farfar Stefan tror att fossilet ligger under stenen där det står ${target}.`, svar: `Farfar Stefan har läst i sin gamla karta. Fossilet ska ligga under stenen där det står ${target}. Läs noga, för orden är lika!` }[LEVEL] || '';
+    let busy = false;
+    view.innerHTML = `
+      <div class="bar"><button type="button" class="btn" id="back">${I.back}Till stigen</button></div>
+      <div class="ask">
+        <h1>Gräv efter fossiler</h1>
+        <div class="panel ask-card">
+          <div class="ask-top"><span>Läs ledtråden.</span><button type="button" class="btn" id="read">${I.speaker}<span>Läs högt</span></button></div>
+          <p class="read-text${LEVEL === 'latt' ? ' big-read' : ''}">${wordsHtml(clue)}</p>
+        </div>
+        <div class="dig-grid">${words.map((w) => `<button type="button" class="dig-rock" data-w="${esc(w)}"><span>${esc(w)}</span></button>`).join('')}</div>
+        <div class="feedback" id="fb" aria-live="polite"></div>
+      </div>`;
+    const ws = [...view.querySelectorAll('.w')];
+    const clear = () => ws.forEach((w) => w.classList.remove('hl'));
+    $('#read', view).addEventListener('click', () => speak(clue, { onWord: (ci) => { clear(); let c = null; for (const w of ws) if (+w.dataset.i <= ci) c = w; c && c.classList.add('hl'); }, onEnd: clear }));
+    ws.forEach((w) => w.addEventListener('click', () => { clear(); w.classList.add('hl'); speak(w.dataset.word, { rate: 0.75, onEnd: () => w.classList.remove('hl') }); }));
+    $('#back', view).addEventListener('click', renderMap);
+    view.querySelectorAll('.dig-rock').forEach((b) => b.addEventListener('click', async () => {
+      if (busy || b.classList.contains('gone')) return;
+      const fb = $('#fb', view);
+      if (b.dataset.w !== target) { b.classList.add('gone'); fb.className = 'feedback'; fb.textContent = 'Bara sten! Läs ledtråden igen.'; speak('Bara sten!'); return; }
+      busy = true; b.classList.add('found'); fb.className = 'feedback good'; fb.textContent = 'Något hårt! Ett fossil!'; speak('Ett fossil!');
+      await wait(reduced() ? 200 : 1000);
+      const html = `<div class="dig-pick"><img src="${img(138)}" alt=""><img src="${img(140)}" alt=""></div>`;
+      const ans = await modal({ title: 'Du hittade ett fossil!', text: 'Farfar Stefan kan väcka det till liv. Vilken Pokémon vill du ha?', html, buttons: [['138', 'Omanyte', 'yellow'], ['140', 'Kabuto', 'yellow']] });
+      const id = +ans, m = make(id, 12), toTeam = state.team.length < 6;
+      (toTeam ? state.team : state.box).push(m);
+      if (!state.caught.includes(id)) state.caught.push(id);
+      EX().trail = EX().trail || {}; EX().trail[sd.id] = true;
+      markSeen(id); save();
+      await modal({ title: `Du fick ${BY_ID.get(id).name}!`, pic: id, big: true, text: `Farfar Stefan väckte fossilet. ${toTeam ? 'Den är nu med i ditt lag.' : 'Laget är fullt, så den vilar i lådan.'}`, buttons: [['ok', 'Tack, Farfar Stefan!', 'yellow']] });
+      renderMap();
+    }));
+  };
+  const visitDig = async (sd) => {
+    const fig = PR.avatar(STEFAN_LOOK, 120);
+    if ((EX().trail || {})[sd.id]) { await modal({ title: 'Farfar Stefan', fig, text: `Hej ${ME.name}! Tack för hjälpen med fossilet. Du är en riktig forskare!` }); return; }
+    const ans = await modal({ title: 'Farfar Stefan', fig, text: `Hej ${ME.name}! Jag letar efter fossiler från förr i tiden. Vill du hjälpa mig gräva?`, buttons: [['nej', 'Inte nu'], ['ja', 'Ja, vi gräver!', 'yellow']] });
+    if (ans === 'ja') renderDig(sd);
   };
 
   const visitTrail = async (sd) => {
@@ -498,7 +549,9 @@
     const sides = (a.sides || []).filter((sd) => pos >= sd.from).map((sd) => {
       const f = STOPS[sd.from];
       return `<svg class="side-road" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M${f.x} ${f.y}L${sd.x} ${sd.y}" fill="none" stroke="${a.road}" stroke-width="12" stroke-dasharray="2 14" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>
-        ${sd.type === 'fish'
+        ${sd.type === 'dig'
+          ? `<button type="button" class="stop side-hut" data-side="${sd.id}" style="left:${mx(sd.x)}%;top:${my(sd.y)}%" aria-label="Gruvhyddan"><span class="dotbig" style="background:#8E6C4A">${PICK}</span><span class="stop-label">${(EX().trail || {})[sd.id] ? 'Fossil hittat' : 'Gruvhyddan'}</span></button>`
+          : sd.type === 'fish'
           ? `<button type="button" class="stop side-hut" data-side="${sd.id}" style="left:${mx(sd.x)}%;top:${my(sd.y)}%" aria-label="Fiskarstugan"><span class="dotbig" style="background:#3D8BEA">${ROD}</span><span class="stop-label">${(EX().quest.fabbe || {}).rod ? 'Fiska här' : 'Fiskarstugan'}</span></button>`
           : sd.type === 'sleeper'
           ? `<button type="button" class="stop side-hut" data-side="${sd.id}" style="left:${mx(sd.x)}%;top:${my(sd.y)}%" aria-label="Sovande Snorlax"><span class="dotbig" style="background:#3D5A8A">${ZZZ}</span><span class="stop-label">${(EX().trail || {})[sd.id] ? 'Fri stig' : 'Zzz …'}</span></button>`
@@ -550,7 +603,7 @@
     if ($('#worldBtn', view)) $('#worldBtn', view).addEventListener('click', renderWorld);
     view.querySelectorAll('[data-side]').forEach((b) => b.addEventListener('click', () => {
       const sd = (a.sides || []).find((x) => x.id === b.dataset.side);
-      if (sd.type === 'trail') visitTrail(sd); else if (sd.type === 'sleeper') visitSleeper(sd); else if (sd.type === 'fish') visitFish(); else visitLotta();
+      if (sd.type === 'trail') visitTrail(sd); else if (sd.type === 'sleeper') visitSleeper(sd); else if (sd.type === 'fish') visitFish(); else if (sd.type === 'dig') visitDig(sd); else visitLotta();
     }));
     view.querySelectorAll('[data-b]').forEach((b) => b.addEventListener('click', () => {
       const i = +b.dataset.b;

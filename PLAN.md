@@ -3,7 +3,7 @@
 Allt nedan ska byggas. Bygg ett steg i taget. Varje steg är litet nog för en kort arbetsstund.
 Läs CLAUDE.md först. Följ reglerna där, särskilt om sparade framsteg.
 
-## Nästa session: steg 6 (Farfar Stefan och fossilerna i Grottan). Steg 1–5 är klara; använd `sides` i Skogen som mall. Instruktionerna nedan gällde steg 2.
+## Nästa session: steg 7 (kristallspåret till Clefairy i Grottan). Steg 1–6 är klara; använd `sides` i Skogen som mall. Instruktionerna nedan gällde steg 2.
 
 Börja här. Läs CLAUDE.md och steg 1-koden i `aventyr.js` (sök på `PLAN.md steg 1`).
 
@@ -67,7 +67,7 @@ Nya kläder som belöning läggs till sist i `ITEMS` och ges via `checkRewards()
 **Steg 5 – Stranden: båten till ön.** ✅ KLART (spår med `boat: true`, `TRAILS['strand-lapras']`, Kapten Sara)
 - Kapten Sara kör båten. En sidostig med en båt. På ön finns Lapras (131), som går att fånga.
 
-**Steg 6 – Grottan: Gruvhyddan och fossilerna.**
+**Steg 6 – Grottan: Gruvhyddan och fossilerna.** ✅ KLART (sidostig `type: 'dig'`, `renderDig` med läsord i `DIG_WORDS`, Farfar Stefan)
 - Farfar Stefan gräver efter fossiler. Ett litet grävspel där man trycker på stenar.
 - Man väljer att få Omanyte (138) eller Kabuto (140).
 
