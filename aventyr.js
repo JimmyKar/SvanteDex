@@ -70,6 +70,7 @@
     { id: 'strand', name: 'Stranden', base: 6, layout: LAYOUT_A, mirror: true, bg: '#F6E7B8', deco: '#BFE3F5', road: '#FFF6DC',
       wildLabel: 'Vatten', wildColor: '#3D8BEA', wildIcon: 'drop',
       wild: [[129, 30], [72, 25], [98, 25], [118, 22], [60, 20], [54, 15], [116, 15], [120, 12], [90, 12], [79, 9], [86, 9], [7, 2], [131, 2], [144, 1]],
+      sides: [{ id: 'fabbe', type: 'fish', from: 3, x: 82, y: 36 }],
       trainers: [['Tränare Lo', [[129, 10], [118, 10], [72, 11]]], ['Tränare Sam', [[98, 11], [21, 11], [72, 11]]]],
       leader: ['Strandledaren Mira', [[118, 10], [55, 11], [121, 12]]], badge: 'Vågmärket' },
     { id: 'grotta', name: 'Grottan', base: 10, layout: LAYOUT_B, mirror: false, bg: '#DCD5E8', deco: '#C3B8D6', road: '#F0EAF7',
@@ -173,6 +174,55 @@
     }
     await modal({ title: 'Snorlax vaknar!', text: 'Den gäspar och sträcker på sig. Svara rätt, så kan du fånga den!', pic: id, buttons: [['ok', 'Fånga!', 'yellow']] });
     renderWild({ id, lvl, w: 1, sure: true, done: () => { EX().trail = EX().trail || {}; EX().trail[sd.id] = true; } });
+  };
+
+  // Fiskar-Fabbe och fiskespelet (PLAN.md steg 4)
+  const FABBE_LOOK = { skin: '#E3B08B', hairStyle: 'kort', hair: '#D5D8E0', head: 'mossa', headColor: '#E8483B', shirt: '#FFC93C', pants: '#3D5A8A', neck: '#3D8BEA' };
+  const ROD = '<svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M4 21L18 4"/><path d="M18 4v11"/><circle cx="18" cy="17" r="2" fill="#E8483B" stroke="#fff"/></svg>';
+  const renderFish = () => {
+    stopSpeaking();
+    let phase = 'wait', t = null;
+    view.innerHTML = `
+      <div class="bar"><button type="button" class="btn" id="back">${I.back}Till stigen</button><div class="adv-stats">${pill(`${ICON.ball(26)}<span>${state.balls}</span> kvar`)}</div></div>
+      <div class="ask">
+        <h1>Fiska med Fabbes metspö</h1>
+        <div class="fish-pond"><span class="fish-line"></span><span class="fish-float" id="float"></span></div>
+        <p class="lead fish-msg" id="fb">Vänta tills flötet doppar. Tryck då snabbt på Dra upp!</p>
+        <button type="button" class="btn yellow big" id="pull">Dra upp!</button>
+      </div>`;
+    const fl = $('#float', view), fb = $('#fb', view);
+    const alive = () => view.contains(fl);
+    const say = (txt) => { fb.textContent = txt; speak(txt); };
+    const arm = () => {
+      phase = 'wait'; fl.classList.remove('dip');
+      t = setTimeout(() => {
+        if (!alive()) return;
+        phase = 'dip'; fl.classList.add('dip');
+        t = setTimeout(() => { if (!alive()) return; say('Fisken simmade iväg. Vänta på nästa!'); arm(); }, LEVEL === 'latt' ? 1900 : 1400);
+      }, 1500 + Math.random() * 3000);
+    };
+    $('#back', view).addEventListener('click', () => { clearTimeout(t); renderMap(); });
+    $('#pull', view).addEventListener('click', async () => {
+      if (phase === 'done') return;
+      clearTimeout(t);
+      if (phase === 'wait') { say('För tidigt! Vänta tills flötet doppar.'); arm(); return; }
+      phase = 'done'; say('Det nappar!');
+      await wait(reduced() ? 200 : 900);
+      if (alive()) renderWild(rollWild());
+    });
+    speak('Vänta tills flötet doppar. Tryck då snabbt på Dra upp!');
+    arm();
+  };
+  const visitFish = async () => {
+    const q = EX().quest.fabbe = EX().quest.fabbe || { rod: false };
+    const fig = PR.avatar(FABBE_LOOK, 120);
+    if (!q.rod) {
+      q.rod = true; save();
+      await modal({ title: 'Fiskar-Fabbe', fig, text: `Hej ${ME.name}! Jag är Fiskar-Fabbe. Här får du låna mitt metspö. Kom hit när du vill fiska!`, buttons: [['ok', 'Tack, Fabbe!', 'yellow']] });
+      renderMap();
+    }
+    const ans = await modal({ title: 'Fiskar-Fabbe', fig, text: 'Vill du fiska? Vänta tills flötet doppar. Tryck då snabbt!', buttons: [['nej', 'Inte nu'], ['ja', 'Fiska!', 'yellow']] });
+    if (ans === 'ja') renderFish();
   };
 
   const visitTrail = async (sd) => {
@@ -434,7 +484,9 @@
     const sides = (a.sides || []).filter((sd) => pos >= sd.from).map((sd) => {
       const f = STOPS[sd.from];
       return `<svg class="side-road" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M${f.x} ${f.y}L${sd.x} ${sd.y}" fill="none" stroke="${a.road}" stroke-width="12" stroke-dasharray="2 14" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>
-        ${sd.type === 'sleeper'
+        ${sd.type === 'fish'
+          ? `<button type="button" class="stop side-hut" data-side="${sd.id}" style="left:${mx(sd.x)}%;top:${my(sd.y)}%" aria-label="Fiskarstugan"><span class="dotbig" style="background:#3D8BEA">${ROD}</span><span class="stop-label">${(EX().quest.fabbe || {}).rod ? 'Fiska här' : 'Fiskarstugan'}</span></button>`
+          : sd.type === 'sleeper'
           ? `<button type="button" class="stop side-hut" data-side="${sd.id}" style="left:${mx(sd.x)}%;top:${my(sd.y)}%" aria-label="Sovande Snorlax"><span class="dotbig" style="background:#3D5A8A">${ZZZ}</span><span class="stop-label">${(EX().trail || {})[sd.id] ? 'Fri stig' : 'Zzz …'}</span></button>`
           : sd.type === 'trail'
           ? `<button type="button" class="stop side-hut" data-side="${sd.id}" style="left:${mx(sd.x)}%;top:${my(sd.y)}%" aria-label="Gula spår"><span class="dotbig" style="background:#FFE27A">${PAWS}</span><span class="stop-label">${(EX().trail || {})[sd.id] ? 'Spåret klart' : 'Gula spår'}</span></button>`
@@ -482,7 +534,7 @@
     if ($('#worldBtn', view)) $('#worldBtn', view).addEventListener('click', renderWorld);
     view.querySelectorAll('[data-side]').forEach((b) => b.addEventListener('click', () => {
       const sd = (a.sides || []).find((x) => x.id === b.dataset.side);
-      if (sd.type === 'trail') visitTrail(sd); else if (sd.type === 'sleeper') visitSleeper(sd); else visitLotta();
+      if (sd.type === 'trail') visitTrail(sd); else if (sd.type === 'sleeper') visitSleeper(sd); else if (sd.type === 'fish') visitFish(); else visitLotta();
     }));
     view.querySelectorAll('[data-b]').forEach((b) => b.addEventListener('click', () => {
       const i = +b.dataset.b;
@@ -634,7 +686,8 @@
     stopSpeaking();
     const wild = forced || rollWild();
     const p = BY_ID.get(wild.id);
-    const [rareText, chance] = forced ? ['Spårets Pokémon', 1] : rarity(wild.w);
+    const sure = !!(forced && forced.sure);
+    const [rareText, chance] = sure ? ['Spårets Pokémon', 1] : rarity(wild.w);
     const isNew = !state.caught.includes(wild.id);
     markSeen(wild.id);
     let wrong = 0, busy = false, helped = false, question = makeQuestion(wild.id);
@@ -646,7 +699,7 @@
         <div class="bar">
           <div class="adv-foot-btns">
             <button type="button" class="btn" id="run">${I.back}Spring iväg</button>
-            ${forced ? '' : `<button type="button" class="btn" id="train">${ICON.sword}Kämpa i stället</button>`}
+            ${sure ? '' : `<button type="button" class="btn" id="train">${ICON.sword}Kämpa i stället</button>`}
             <button type="button" class="btn tipbtn" id="tipBtn">${ICON.bulb}Tips</button>
           </div>
           <div class="adv-stats">${pill(`${ICON.ball(26)}<span id="ballN">${state.balls}</span> kvar`)}</div>
@@ -691,7 +744,7 @@
       if (b.dataset.o !== question.answer) {
         wrong++;
         b.classList.add('wrong'); b.disabled = true;
-        if (wrong >= 2 && !forced) {
+        if (wrong >= 2 && !sure) {
           busy = true;
           await modal({ title: `${p.name} sprang iväg!`, text: 'Det gör inget. Det finns fler att hitta.', pic: wild.id });
           renderMap(); return;
@@ -702,13 +755,13 @@
         question = makeQuestion(wild.id); draw(); return;
       }
       b.classList.add('right');
-      if (state.balls <= 0 && !forced) {
+      if (state.balls <= 0 && !sure) {
         busy = true;
         await modal({ title: 'Du har inga stjärnbollar!', text: 'Hitta fler i kistor, vinn mot tränare eller gå till ett Pokémon-center.' });
         renderMap(); return;
       }
       busy = true;
-      if (!forced || state.balls > 0) state.balls--;
+      if (!sure || state.balls > 0) state.balls--;
       save();
       $('#ballN', view).textContent = state.balls;
       fb.className = 'feedback good'; fb.textContent = 'Rätt! Kasta!';

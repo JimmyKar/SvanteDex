@@ -3,7 +3,7 @@
 Allt nedan ska byggas. Bygg ett steg i taget. Varje steg är litet nog för en kort arbetsstund.
 Läs CLAUDE.md först. Följ reglerna där, särskilt om sparade framsteg.
 
-## Nästa session: steg 4 (Fiskar-Fabbe på Stranden). Steg 1–3 är klara; använd `sides` i Skogen som mall. Instruktionerna nedan gällde steg 2.
+## Nästa session: steg 5 (Kapten Sara och ön med Lapras). Steg 1–4 är klara; använd `sides` i Skogen som mall. Instruktionerna nedan gällde steg 2.
 
 Börja här. Läs CLAUDE.md och steg 1-koden i `aventyr.js` (sök på `PLAN.md steg 1`).
 
@@ -60,7 +60,7 @@ Nya kläder som belöning läggs till sist i `ITEMS` och ges via `checkRewards()
 **Steg 3 – Skogen: Snorlax-avstickaren.** ✅ KLART (sidostig `type: 'sleeper'`, `visitSleeper`, väckfråga i `WAKE`)
 - Skogvaktare Olle varnar för Snorlax (143), som sover på en sidostig. Man väcker den genom att svara på en läsfråga och kan sedan kämpa och fånga den.
 
-**Steg 4 – Stranden: Fiskarstugan och fiskespelet.**
+**Steg 4 – Stranden: Fiskarstugan och fiskespelet.** ✅ KLART (sidostig `type: 'fish'`, `renderFish`, metspöet i `state.extra.quest.fabbe`)
 - Fiskar-Fabbe lånar ut sitt metspö.
 - Fiskespelet: flötet guppar, man trycker när det dyker och svarar sedan på en läsfråga för att få upp fisken. Fångsten är en vatten-Pokémon från Strandens lista.
 

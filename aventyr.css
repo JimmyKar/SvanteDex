@@ -208,3 +208,12 @@
 
 .trail-paws { display: flex; gap: 10px; margin: 0 0 12px; }
 .trail-paws svg { width: 48px; height: 48px; fill: #E0A43A; }
+
+/* Fiskespelet */
+.fish-pond { position: relative; height: min(320px, 38vh); border-radius: 32px; overflow: hidden; margin: 8px 0 14px; background: linear-gradient(#BFE3F5 0 22%, #3D8BEA 22% 100%); }
+.fish-line { position: absolute; left: 50%; top: 0; height: 48%; border-left: 2px solid #1D2342; }
+.fish-float { position: absolute; left: 50%; top: 46%; width: 34px; height: 34px; margin-left: -17px; border-radius: 50%; background: linear-gradient(#E8483B 0 50%, #fff 50%); border: 3px solid #1D2342; animation: fishBob 1.6s ease-in-out infinite; }
+.fish-float.dip { animation: none; transform: translateY(26px) scale(.85); box-shadow: 0 0 0 14px rgba(255,255,255,.35), 0 0 0 30px rgba(255,255,255,.18); }
+.fish-msg { min-height: 2.6em; }
+@keyframes fishBob { 50% { transform: translateY(5px); } }
+@media (prefers-reduced-motion: reduce) { .fish-float { animation: none; } }
