@@ -23,6 +23,7 @@ En ny version av koden får aldrig göra att gamla sparningar slutar fungera.
 
 ## Bra att veta
 
+- **Planerat:** se `PLAN.md` för nästa utbyggnad (sidostigar, hyddor och spår). Bygg ett steg i taget.
 - **Filer:** `index.html`, `style.css`, `app.js` (SvanteDex och minispelen), `data.js` (fakta och svenska texter för 151 Pokémon), `tranare.js` (tränare, figur, kläder, mynt, föräldrarsida), `aventyr.js` + `aventyr.css` (äventyret och Professor Carl), `byn.js` (affärer och garderob), `sw.js` (offline).
 - **Höj `APP`-versionen i `sw.js`** vid varje ändring, och lägg till nya filer i `SHELL`, annars får iPaden inte den nya koden.
 - **Klassnamn i CSS** får inte krocka mellan skärmarna. Kontrollera att ett nytt klassnamn inte redan används någon annanstans.
