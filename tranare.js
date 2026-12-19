@@ -362,6 +362,22 @@
     { id: 'm-skidor', name: 'Skidor', slot: 'hem', price: 35, village: 'sno', set: {} },
     { id: 'm-regnbage', name: 'Regnbåge på väggen', slot: 'hem', price: 50, village: 'himmel', set: {} },
     { id: 'm-spegel', name: 'Spegel', slot: 'hem', price: 50, village: 'spok', set: {} },
+    // Kök, Pokémon-saker och roliga möbler
+    { id: 'm-kylskap', name: 'Kylskåp', slot: 'hem', price: 40, village: 'skog', set: {} },
+    { id: 'm-matbord', name: 'Matbord med ljus', slot: 'hem', price: 45, village: 'skog', set: {} },
+    { id: 'm-fruktskal', name: 'Fruktskål', slot: 'hem', price: 15, village: 'strand', set: {} },
+    { id: 'm-koksspis', name: 'Köksspis', slot: 'hem', price: 50, village: 'vulkan', set: {} },
+    { id: 'm-pokematta', name: 'Pokéboll-matta', slot: 'hem', price: 30, village: 'skog', set: {} },
+    { id: 'm-bollampa', name: 'Pokéboll-lampa', slot: 'hem', price: 60, village: 'grotta', set: {} },
+    { id: 'm-markeshylla', name: 'Märkeshylla', slot: 'hem', price: 70, village: 'himmel', set: {} },
+    { id: 'm-trampolin', name: 'Studsmatta', slot: 'hem', price: 90, village: 'strand', set: {} },
+    { id: 'm-rutschkana', name: 'Rutschkana', slot: 'hem', price: 80, village: 'skog', set: {} },
+    { id: 'm-discokula', name: 'Discokula', slot: 'hem', price: 100, village: 'spok', set: {} },
+    { id: 'm-godisautomat', name: 'Godisautomat', slot: 'hem', price: 70, village: 'vulkan', set: {} },
+    { id: 'm-raket', name: 'Raket', slot: 'hem', price: 150, village: 'himmel', set: {} },
+    { id: 'u-fontan', name: 'Fontän', slot: 'hem', price: 90, village: 'sno', set: {} },
+    { id: 'u-pool', name: 'Pool', slot: 'hem', price: 120, village: 'strand', set: {} },
+    { id: 'u-slott', name: 'Lekslott', slot: 'hem', price: 200, village: 'grotta', set: {} },
     { id: 'r-glodhatt', name: 'Glödhatt', slot: 'head', price: 0, reward: 'Lös Hannes pussel i Vulkanen', set: { head: 'solhatt', headColor: '#E8613B' } }
   ];
   const ITEM = Object.fromEntries(ITEMS.map((i) => [i.id, i]));

@@ -78,6 +78,21 @@
     'm-spegel': [11, '<ellipse cx="50" cy="40" rx="30" ry="36" fill="#3B2A5C"/><ellipse cx="50" cy="40" rx="24" ry="30" fill="#DCE7FF"/><path d="M36 26c4-8 10-10 16-10" stroke="#fff" stroke-width="4" fill="none"/><rect x="44" y="76" width="12" height="16" fill="#3B2A5C"/><ellipse cx="50" cy="94" rx="20" ry="5" fill="#3B2A5C"/>'],
     'u-gunga': [22, '<path d="M10 96L22 6h56l12 90" fill="none" stroke="#8E6C4A" stroke-width="6"/><path d="M14 8h72" stroke="#6B4423" stroke-width="7"/><path d="M38 10v58M62 10v58" stroke="#5A6180" stroke-width="2.5"/><rect x="32" y="66" width="36" height="8" rx="3" fill="#E8483B"/>'],
     'u-sandlada': [26, '<rect x="4" y="66" width="92" height="28" rx="4" fill="#A86B3C"/><rect x="10" y="62" width="80" height="12" rx="6" fill="#F3DFA2"/><path d="M30 64l10-14 10 14z" fill="#F3DFA2"/><path d="M70 50v14M64 48h12" stroke="#E8483B" stroke-width="4"/>'],
+    'm-kylskap': [12, '<rect x="18" y="4" width="64" height="92" rx="8" fill="#F4F4F4" stroke="#BFC6D6" stroke-width="3"/><path d="M18 38h64" stroke="#BFC6D6" stroke-width="3"/><rect x="70" y="14" width="5" height="16" rx="2" fill="#9DA6B8"/><rect x="70" y="46" width="5" height="22" rx="2" fill="#9DA6B8"/><circle cx="34" cy="20" r="5" fill="#E8483B"/><rect x="42" y="56" width="14" height="10" rx="2" fill="#F7D02C"/>'],
+    'm-koksspis': [16, '<rect x="8" y="30" width="84" height="66" rx="6" fill="#F4F4F4" stroke="#BFC6D6" stroke-width="3"/><circle cx="30" cy="40" r="7" fill="#2B2B2B"/><circle cx="70" cy="40" r="7" fill="#2B2B2B"/><rect x="18" y="54" width="64" height="34" rx="4" fill="#2B2B2B"/><rect x="24" y="60" width="52" height="22" rx="3" fill="#FF8C42" opacity=".5"/><path d="M58 22c8-6 14-2 18-8" stroke="#E8483B" stroke-width="4" fill="none"/><rect x="50" y="22" width="30" height="10" rx="3" fill="#E8483B"/>'],
+    'm-matbord': [24, '<rect x="6" y="46" width="88" height="10" rx="4" fill="#C8553D"/><path d="M6 46h88" stroke="#fff" stroke-width="2" stroke-dasharray="6 6"/><rect x="14" y="56" width="8" height="40" fill="#8E6C4A"/><rect x="78" y="56" width="8" height="40" fill="#8E6C4A"/><ellipse cx="34" cy="42" rx="10" ry="4" fill="#fff"/><ellipse cx="66" cy="42" rx="10" ry="4" fill="#fff"/><path d="M50 20v20" stroke="#F7D02C" stroke-width="4"/><path d="M50 14c3 2 3 6 0 7-3-1-3-5 0-7z" fill="#FF8C42"/>'],
+    'm-fruktskal': [9, '<path d="M8 60h84a42 30 0 0 1-84 0z" fill="#3D8BEA"/><circle cx="34" cy="52" r="12" fill="#E8483B"/><circle cx="56" cy="50" r="12" fill="#F7D02C"/><circle cx="72" cy="56" r="9" fill="#FF8C42"/><path d="M34 40l2-6M56 38l3-6" stroke="#2F6E22" stroke-width="3"/>'],
+    'm-bollampa': [12, '<path d="M50 6a32 32 0 0 1 32 32H18A32 32 0 0 1 50 6z" fill="#E8483B"/><path d="M18 38h64a32 32 0 0 1-64 0z" fill="#fff"/><rect x="16" y="35" width="68" height="6" fill="#1D2342"/><circle cx="50" cy="38" r="9" fill="#FFF3A0" stroke="#1D2342" stroke-width="4"/><path d="M50 70v20" stroke="#5A6180" stroke-width="5"/><ellipse cx="50" cy="94" rx="18" ry="5" fill="#5A6180"/>'],
+    'm-markeshylla': [20, '<rect x="4" y="30" width="92" height="44" rx="4" fill="#8E6C4A"/><rect x="10" y="36" width="80" height="32" fill="#F3E3B5"/><rect x="4" y="74" width="92" height="6" fill="#6B4423"/>'],
+    'm-pokematta': [28, '<ellipse cx="50" cy="80" rx="48" ry="16" fill="#E8483B"/><path d="M2 80h96a48 16 0 0 1-96 0z" fill="#fff"/><rect x="2" y="78" width="96" height="4" fill="#1D2342"/><ellipse cx="50" cy="80" rx="9" ry="4" fill="#fff" stroke="#1D2342" stroke-width="2.5"/>'],
+    'm-trampolin': [24, '<ellipse cx="50" cy="62" rx="44" ry="12" fill="#1D2342"/><ellipse cx="50" cy="60" rx="38" ry="9" fill="#3D8BEA"/><path d="M14 66l-4 28M86 66l4 28M34 72l-2 22M66 72l2 22" stroke="#5A6180" stroke-width="4"/><ellipse cx="50" cy="60" rx="44" ry="12" fill="none" stroke="#F7D02C" stroke-width="4"/>'],
+    'm-rutschkana': [26, '<path d="M14 96V20h14v76" fill="none" stroke="#E8483B" stroke-width="5"/><path d="M14 34h14M14 50h14M14 66h14M14 82h14" stroke="#E8483B" stroke-width="3"/><path d="M28 20c18 0 22 20 34 40s20 34 34 34" fill="none" stroke="#F7D02C" stroke-width="10" stroke-linecap="round"/><rect x="10" y="14" width="22" height="8" rx="3" fill="#3D8BEA"/>'],
+    'm-discokula': [9, '<path d="M50 2v18" stroke="#5A6180" stroke-width="3"/><circle cx="50" cy="44" r="24" fill="#D5D8E0"/><path d="M26 44h48M50 20v48M30 30h40M30 58h40M38 22c-6 14-6 30 0 44M62 22c6 14 6 30 0 44" stroke="#9DA6B8" stroke-width="2" fill="none"/><circle cx="42" cy="36" r="4" fill="#fff"/><circle cx="60" cy="50" r="3" fill="#E8679E"/><circle cx="44" cy="56" r="3" fill="#5BA8D9"/>'],
+    'm-godisautomat': [12, '<circle cx="50" cy="32" r="28" fill="#BFE3F5" stroke="#E8483B" stroke-width="4"/><circle cx="38" cy="28" r="6" fill="#E8483B"/><circle cx="54" cy="22" r="6" fill="#F7D02C"/><circle cx="60" cy="38" r="6" fill="#5FAE48"/><circle cx="44" cy="42" r="6" fill="#7B4FD6"/><path d="M28 60h44l6 36H22z" fill="#E8483B"/><rect x="40" y="70" width="20" height="10" rx="3" fill="#F7D02C"/>'],
+    'm-raket': [12, '<path d="M50 4c16 12 20 34 16 62H34C30 38 34 16 50 4z" fill="#F4F4F4" stroke="#BFC6D6" stroke-width="3"/><circle cx="50" cy="32" r="8" fill="#5BA8D9" stroke="#3D5A8A" stroke-width="3"/><path d="M34 52L20 72h14zM66 52l14 20H66z" fill="#E8483B"/><path d="M40 66h20l-4 14h-12z" fill="#5A6180"/><path d="M44 82c2 8 10 8 12 0" fill="#FF8C42"/>'],
+    'u-fontan': [22, '<ellipse cx="50" cy="84" rx="44" ry="12" fill="#9E9C90"/><ellipse cx="50" cy="82" rx="38" ry="8" fill="#5BA8D9"/><rect x="44" y="44" width="12" height="38" fill="#9E9C90"/><ellipse cx="50" cy="44" rx="18" ry="5" fill="#9E9C90"/><path d="M50 40c0-14-10-18-18-6M50 40c0-14 10-18 18-6M50 40V18" stroke="#9CD3F0" stroke-width="4" fill="none" stroke-linecap="round"/>'],
+    'u-pool': [30, '<ellipse cx="50" cy="80" rx="48" ry="16" fill="#E8679E"/><ellipse cx="50" cy="80" rx="40" ry="11" fill="#5BA8D9"/><path d="M26 80c6-4 10 4 16 0s10 4 16 0 10 4 16 0" stroke="#fff" stroke-width="2.5" fill="none"/><circle cx="74" cy="74" r="6" fill="none" stroke="#F7D02C" stroke-width="4"/>'],
+    'u-slott': [30, '<rect x="14" y="40" width="72" height="56" fill="#F4C7B0"/><rect x="6" y="26" width="20" height="70" fill="#F4A6C8"/><rect x="74" y="26" width="20" height="70" fill="#F4A6C8"/><path d="M6 26l10-16 10 16zM74 26l10-16 10 16z" fill="#7B4FD6"/><path d="M14 40h72v-8h-8v6h-10v-6h-8v6H50v-6h-8v6H32v-6h-8v6h-10z" fill="#F4A6C8"/><path d="M40 96V74a10 10 0 0 1 20 0v22z" fill="#8E6C4A"/><path d="M16 10V2l8 3-8 3" fill="#F7D02C"/><path d="M84 10V2l8 3-8 3" fill="#F7D02C"/>'],
     'u-damm': [30, '<ellipse cx="50" cy="80" rx="48" ry="16" fill="#8E8A80"/><ellipse cx="50" cy="80" rx="42" ry="12" fill="#5BA8D9"/><ellipse cx="34" cy="78" rx="8" ry="3" fill="#5FAE48"/><path d="M68 76c4-6 10-6 14 0" stroke="#fff" stroke-width="2" fill="none"/>']
   });
   const TAVLA = (pk) => `<svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><rect x="8" y="14" width="84" height="80" rx="4" fill="#C89B3C"/><rect x="15" y="21" width="70" height="66" fill="#FFF6DC"/><image href="${img(pk)}" x="17" y="23" width="66" height="62" preserveAspectRatio="xMidYMid meet"/></svg>`;
@@ -98,6 +113,12 @@
   };
   const allPets = (h) => [...h.pets, ...roomOf(h, 'ute').pets];
   const MAXP = 3;
+  // Möbelset: den som har alla delar framme får en present en gång (house.sets)
+  const SETS = [
+    ['kok', 'Köket', ['m-kylskap', 'm-koksspis', 'm-matbord', 'm-fruktskal'], 30, 'Alla Pokémon äter middag tillsammans i det nya köket!'],
+    ['lek', 'Lekplatsen', ['m-trampolin', 'm-rutschkana', 'u-gunga', 'u-sandlada'], 40, 'Vilken lekplats! Pokémon leker hela dagen.'],
+    ['fest', 'Festen', ['m-discokula', 'm-godisautomat', 'm-piano', 'm-trumma'], 50, 'Nu blir det fest i huset! Alla dansar.']
+  ];
   const MAXCOPY = 2;
 
   const owned = () => PR.ITEMS.filter((it) => ['hem', 'tapet', 'golv'].includes(it.slot) && PR.owns(it.id));
@@ -116,9 +137,14 @@
     const fish = list.map((fid, k) => `<image href="${img(fid)}" x="${spots[k][0]}" y="${spots[k][1]}" width="30" height="26" preserveAspectRatio="xMidYMid meet"/>`).join('');
     return `<svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMax meet" aria-hidden="true">${furn(id)[1]}${fish}</svg>`;
   };
+  let badgeCount = 0;
+  const badgeShelf = () => {
+    const medals = Array.from({ length: Math.min(7, badgeCount) }, (_, k) => `<circle cx="${18 + k * 11}" cy="52" r="5" fill="#E5B53A" stroke="#C9A227" stroke-width="1.5"/>`).join('');
+    return `<svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMax meet" aria-hidden="true">${furn('m-markeshylla')[1]}${medals}</svg>`;
+  };
   const itemHtml = (it, i, edit) => {
     const w = it.id === 'tavla' ? 10 : furn(it.id)[0];
-    const inner = it.id === 'tavla' ? TAVLA(it.pk) : AQ[it.id] ? aquarium(it.id) : svgOf(it.id);
+    const inner = it.id === 'tavla' ? TAVLA(it.pk) : AQ[it.id] ? aquarium(it.id) : it.id === 'm-markeshylla' ? badgeShelf() : svgOf(it.id);
     return `<span class="hus-item${edit ? ' drag' : ''}${it.flip ? ' flip' : ''}" data-i="${i}" style="left:${it.x}%;top:${it.y}%;width:${w}%">${inner}</span>`;
   };
   const roomHtml = (h, which, pets, edit) => {
@@ -153,12 +179,19 @@
     const adv = advOf(PR.key('adventure'));
     const pets = petsOf(house, which, adv);
     fishIds = Object.keys(((adv.extra || {}).fish || {}).book || {}).map(Number).filter((id) => BY_ID.has(id));
+    badgeCount = (adv.badges || []).length;
     const count = {};
     [...house.items, ...roomOf(house, 'ute').items].forEach((it) => { count[it.id] = (count[it.id] || 0) + 1; });
     const free = owned().filter((it) => it.slot === 'hem' && (count[it.id] || 0) < MAXCOPY && (!it.season || isXmas() || count[it.id]));
     const walls = owned().filter((it) => it.slot === 'tapet'), floors = owned().filter((it) => it.slot === 'golv');
     const others = (() => { try { return (JSON.parse(localStorage.getItem('svantedex-profiles') || '{}').list || []).filter((p) => String(p.id) !== String(PR.activeId())); } catch (e) { return []; } })();
     const notes = Array.isArray(house.notes) ? house.notes : [];
+    house.sets = Array.isArray(house.sets) ? house.sets : [];
+    const setDone = SETS.find(([sid, , parts]) => !house.sets.includes(sid) && parts.every((pid) => count[pid]));
+    if (setDone) {
+      house.sets.push(setDone[0]); save();
+      setTimeout(() => { const c = SD.earn(setDone[3], 'adv'); const t = `${setDone[1]} är klar! ${setDone[4]} Du fick ${c} mynt.`; toast(t); speak(t); }, 400);
+    }
     const caught = (adv.caught || []).filter((id) => BY_ID.has(id));
     const selIt = sel !== null ? R.items[sel] : null;
     view.innerHTML = `
@@ -174,6 +207,7 @@
       <div class="hus-tools">
         ${selIt ? `<div class="hus-row"><span>Vald sak</span><div class="hus-inv"><button type="button" class="btn" id="flip">Vänd</button><button type="button" class="btn" id="putAway">Lägg undan</button><button type="button" class="btn" id="unsel">Klar</button></div></div>` : ''}
         <div class="hus-row"><span>Möbler</span><div class="hus-inv">${free.length ? free.map((it) => `<button type="button" class="hus-inv-btn" data-add="${it.id}">${svgOf(it.id)}<b>${esc(it.name)}</b>${count[it.id] ? '<i>en till</i>' : ''}</button>`).join('') : '<p class="hint">Alla dina möbler står ute. Köp fler under Hem i byarna!</p>'}</div></div>
+        <div class="hus-row"><span>Möbelset</span><div class="hus-inv">${SETS.map(([sid, nm, parts, coins]) => { const n = parts.filter((pid) => count[pid]).length; return `<span class="hus-set${house.sets.includes(sid) ? ' done' : ''}"><b>${nm}</b> ${house.sets.includes(sid) ? 'Klar!' : `${n} av ${parts.length} · ${coins} mynt`}</span>`; }).join('')}</div></div>
         <div class="hus-row"><span>Tavlor</span><div class="hus-inv">${caught.length ? `<button type="button" class="btn" id="addTavla">Sätt upp en tavla</button><p class="hint">En tavla med en Pokémon du har fångat.</p>` : '<p class="hint">Fånga Pokémon i äventyret, så kan du sätta upp tavlor.</p>'}</div></div>
         ${which === 'inne' && (walls.length || floors.length) ? `<div class="hus-row"><span>Tapet och golv</span><div class="hus-inv">
           <button type="button" class="hus-col" data-wall="${DEF.wall}" style="background:${DEF.wall}" aria-label="Vanlig tapet"></button>
@@ -212,6 +246,32 @@
     }));
     if (sel !== null) { const el = view.querySelector(`.hus-item[data-i="${sel}"]`); if (el) el.classList.add('sel'); }
     bindDrag(R);
+  };
+
+  // Effekter för roliga möbler
+  const FUN = {
+    'm-discokula': () => { const r = $('#room', view); r.classList.add('disco'); SFX('catch'); setTimeout(() => r.classList.remove('disco'), 3000); return 'Disco! Alla Pokémon dansar!'; },
+    'm-trampolin': () => { view.querySelectorAll('.hus-pet').forEach((p) => { p.classList.add('bounce'); setTimeout(() => p.classList.remove('bounce'), 2400); }); SFX('throw'); return 'Boing, boing! Pokémon hoppar studsmatta.'; },
+    'm-rutschkana': () => { SFX('throw'); return 'Wiiii! Ner för rutschkanan.'; },
+    'm-raket': (el) => { if (!el) return ''; el.classList.add('launch'); SFX('throw'); setTimeout(() => el.classList.remove('launch'), 2200); return '3, 2, 1, start! Raketen åker till månen och tillbaka.'; },
+    'u-pool': () => { SFX('splash'); return 'Plask! Vattnet är skönt.'; },
+    'u-fontan': () => { SFX('splash'); return 'Fontänen sprutar vatten högt upp!'; },
+    'm-trumma': () => { SFX('wrong'); return 'Bom, bom, bom!'; },
+    'm-piano': () => { SFX('catch'); return 'Pling plong! En fin melodi.'; },
+    'm-godisautomat': () => {
+      const R = roomOf(house, which);
+      if (house.candy === today()) return 'Automaten är tom. Kom tillbaka i morgon!';
+      house.candy = today();
+      R.pets.forEach((uid) => { const e = house.happy[uid] && house.happy[uid].day === today() ? house.happy[uid] : { v: happyOf(house, uid), day: today(), did: [] }; e.v = Math.min(5, happyOf(house, uid) + 1); e.day = today(); house.happy[uid] = e; });
+      save(); SFX('coin'); setTimeout(render, 900);
+      return R.pets.length ? 'Godis till alla! Alla Pokémon här får ett hjärta.' : 'Ett godis! Det smakar gott, men inga Pokémon bor här än.';
+    }
+  };
+  const SFX = (n) => { if (window.Sfx) window.Sfx.play(n); };
+  const fun = (it) => {
+    const f = FUN[it.id]; if (!f) return;
+    const el = view.querySelector('.hus-item.sel');
+    const t = f(el); if (t) { toast(t); speak(t); }
   };
 
   // Pokémon går också att dra. Ett kort tryck öppnar omsorgen.
@@ -265,6 +325,7 @@
           save();
           sel = moved ? null : R.items.length - 1;
           render();
+          if (!moved) setTimeout(() => fun(it), 50);
         };
         el.addEventListener('pointermove', move); el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
       });
@@ -341,6 +402,7 @@
     if (!prof) { render(); return; }
     const hk = `svantedex-p${pid}-house`;
     const h = readHouse(hk), adv = advOf(`svantedex-p${pid}-adventure`);
+    badgeCount = (adv.badges || []).length;
     fishIds = Object.keys(((adv.extra || {}).fish || {}).book || {}).map(Number).filter((id) => BY_ID.has(id));
     view.innerHTML = `
       <div class="bar"><button type="button" class="btn" id="back">${I.back}Mitt hus</button></div>

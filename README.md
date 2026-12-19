@@ -55,11 +55,15 @@ En Pokédex med spel för Svante (6 år) och Selma (9 år) på iPad. Allt är p�
 - **Rum och trädgård** som man inreder fritt genom att dra möbler med fingret.
 - Möbler, tapeter och golv köps under **Hem** i byarna. Det finns tavlor med egna Pokémon, och i december julgran och tomteluvor.
 - **Sex Pokémon** kan bo i huset, och man kan mata, leka och borsta dem. Glada Pokémon får mer erfarenhet och hittar ibland en present.
+- **Kök, Pokéboll-lampa, Pokéboll-matta och märkeshylla.** Hyllan visar de märken man har vunnit.
+- **Roliga möbler** gör något när man trycker på dem: discokulan tänder färgljus, studsmattan får Pokémon att hoppa, raketen åker upp och godisautomaten ger alla Pokémon i rummet ett hjärta en gång om dagen. Pool, fontän, trumma, piano och rutschkana låter.
+- **Möbelset:** Köket, Lekplatsen och Festen. Har man alla fyra delarna framme får man mynt en gång.
 - På kvällen sover de.
 - Man kan **hälsa på hos syskonet** och lämna ett hjärta, en stjärna, en blomma eller en Pokéboll.
 
 ### Spel och läsning
-- **Sagor:** tio sagor med text på flera nivåer och två frågor efteråt. I en av dem är barnets egen tränare med.
+- **Sagor:** fjorton sagor med text på flera nivåer och två frågor efteråt. Några handlar om familjen (Morfar Anders, Farmor Lotta) och en julsaga visas bara i december.
+- **Kapitelboken** "Svantes/Selmas stora resa": fem kapitel där barnets tränare är huvudperson. Ett nytt kapitel öppnas varje dag.
 - **Sifferjakten** (räknespel):
   - Pokémon-butiken: räkna ihop och ge tillbaka växel.
   - Räkna Pokémon.
@@ -98,7 +102,7 @@ En Pokédex med spel för Svante (6 år) och Selma (9 år) på iPad. Allt är p�
 | `aventyr.js` | Äventyret, alla områden och sidostigar, fiske och Professor Carl |
 | `byn.js` | Byarnas affärer och garderoben |
 | `hus.js` | Mitt hus |
-| `berattelser.js` | Sagor |
+| `berattelser.js` | Sagor och kapitelboken |
 | `matte.js` | Sifferjakten |
 | `sfx.js` | Ljudeffekter |
 | `sw.js` | Offline och uppdateringar (höj `APP` vid varje ändring) |
@@ -108,6 +112,7 @@ En Pokédex med spel för Svante (6 år) och Selma (9 år) på iPad. Allt är p�
 ---
 
 ## Idéer för nästa steg
+- Fler kapitelböcker (till exempel en resa i Mörka djupet).
 - Byta Pokémon mellan syskonen och syskonkamp.
 - Läsrapport på föräldrarsidan.
 - Pokémon-ägg som kläcks, medaljer och klistermärkesalbum.

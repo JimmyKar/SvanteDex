@@ -119,29 +119,127 @@
         [132, "{namn} gillar Ditto.", "{namn} säger: Jag gillar dig precis som du är, lilla Ditto!", "{namn} sätter sig på huk och säger: Jag gillar dig precis som du är, lilla lila Ditto. Du behöver inte vara någon annan."],
         [132, "Nu är Ditto glad!", "Ditto blir så glad att den hoppar upp i famnen. Nu är de vänner.", "Ditto blir så glad att den studsar rakt upp i famnen på {namn}. Från den dagen är de bästa vänner."]
       ],
-      questions: [["Vad kan Ditto göra?", "Förvandla sig", "Flyga", "Simma fort"], ["Vem gillade Ditto som den var?", "{namn}", "Clefable", "Onix"]] }
+      questions: [["Vad kan Ditto göra?", "Förvandla sig", "Flyga", "Simma fort"], ["Vem gillade Ditto som den var?", "{namn}", "Clefable", "Onix"]] },
+    { id: "jul-kakor", title: "Snorlax och tomtens kakor", cover: 143, season: "jul",
+      pages: [
+        [143, "Det är julafton.", "Det är julafton. Tomten har bakat kakor.", "Det är julafton, och tomten har bakat tusen pepparkakor till alla Pokémon i hela världen."],
+        [143, "Kakorna är borta!", "Men kakorna är borta! Vem har tagit dem?", "Men när tomten ska packa släden är kakorna borta! Bara några smulor ligger kvar på golvet."],
+        [25, "Pikachu följer smulorna.", "Pikachu följer smulorna genom snön.", "Pikachu nosar och följer smulorna i snön, förbi granen och bort mot ett stort, runt snöberg."],
+        [143, "Det är Snorlax!", "Det är inget snöberg. Det är Snorlax, med kakor på magen!", "Men det är inget snöberg. Det är Snorlax, som sover med pepparkakssmulor över hela magen."],
+        [143, "Snorlax blir ledsen.", "Snorlax vaknar och blir ledsen. Den var bara så hungrig.", "Snorlax vaknar och skäms. Förlåt, säger den, jag var bara så hungrig att jag inte kunde låta bli."],
+        [143, "Alla bakar nya kakor.", "Alla hjälps åt att baka nya kakor. Snorlax smakar bara en!", "Alla Pokémon hjälps åt att baka nya kakor hela natten. Snorlax får smaka en enda, och den är den godaste."]
+      ],
+      questions: [["Vem hade ätit kakorna?", "Snorlax", "Pikachu", "Tomten"], ["Vad gjorde alla till slut?", "Bakade nya kakor", "Åkte pulka", "Sov"]] },
+    { id: "morfar-boll", title: "Morfar Anders och den försvunna Pokébollen", cover: 52,
+      pages: [
+        [25, "Morfar har tappat en boll.", "Morfar Anders har tappat sin gamla Pokéboll.", "Morfar Anders har tappat sin allra första Pokéboll, den som han fick när han var liten."],
+        [25, "Pikachu vill hjälpa.", "Pikachu vill hjälpa morfar att leta.", "Pikachu spetsar öronen och säger: Pika! Den vill gärna hjälpa morfar att leta överallt."],
+        [54, "Psyduck minns inget.", "De frågar Psyduck. Men Psyduck har bara ont i huvudet.", "De frågar Psyduck vid sjön, men Psyduck håller sig för huvudet och minns ingenting alls."],
+        [52, "Meowth har något blankt.", "Då ser de Meowth. Den leker med något blankt.", "Bakom en buske sitter Meowth och leker med något runt och blankt, som glittrar i solen."],
+        [52, "Det är bollen!", "Det är morfars boll! Meowth tyckte bara att den var fin.", "Det är morfars boll! Meowth älskar saker som glänser och tänkte bara låna den en liten stund."],
+        [25, "Morfar blir glad.", "Morfar blir så glad. Han ger Meowth en egen blank knapp.", "Morfar blir så glad att han skrattar högt. Han ger Meowth en blank knapp att leka med i stället."]
+      ],
+      questions: [["Vad hade morfar tappat?", "En Pokéboll", "En mössa", "En nyckel"], ["Vem hade bollen?", "Meowth", "Psyduck", "Pikachu"]] },
+    { id: "lotta-paj", title: "Farmor Lottas pajtävling", cover: 1,
+      pages: [
+        [1, "Farmor Lotta bakar paj.", "Farmor Lotta ska vara med i en pajtävling.", "I byn är det pajtävling, och Farmor Lotta vill baka den godaste bärpajen någonsin."],
+        [1, "Bulbasaur hämtar bär.", "Bulbasaur hjälper till och hämtar bär med sina rankor.", "Bulbasaur hjälper till. Med sina långa rankor plockar den bär från de högsta buskarna."],
+        [4, "Charmander värmer ugnen.", "Charmander värmer ugnen med sin låga.", "Ugnen är kall, så Charmander håller sin svanslåga nära, tills ugnen är varm och skön."],
+        [143, "Snorlax är domare.", "Snorlax är domare. Den ska smaka alla pajer.", "Domaren är Snorlax, för ingen är bättre på att smaka mat. Den ska prova alla pajer i hela tävlingen."],
+        [143, "Snorlax äter allt.", "Snorlax smakar och smakar. Till slut har den ätit alla pajer!", "Snorlax smakar en bit, och en till, och en till. Till slut har den ätit upp alla pajer, med fat och allt."],
+        [1, "Alla vinner!", "Snorlax säger: Alla vinner! Och alla får medalj.", "Snorlax klappar sig på magen och säger: Alla pajer var bäst! Så alla vinner, och alla får en medalj."]
+      ],
+      questions: [["Vem var domare?", "Snorlax", "Bulbasaur", "Charmander"], ["Vem värmde ugnen?", "Charmander", "Squirtle", "Pikachu"]] },
+    { id: "gengar", title: "Gengar som var mörkrädd", cover: 94,
+      pages: [
+        [94, "Gengar bor i skuggor.", "Gengar bor i skuggorna. Men den är rädd för mörkret!", "Gengar är ett spöke som bor i skuggorna. Men den har en hemlighet: den är rädd för mörkret."],
+        [94, "Gengar gömmer sig.", "När natten kommer gömmer sig Gengar under en filt.", "När solen går ner och allt blir svart, gömmer sig Gengar under en filt och darrar."],
+        [92, "Gastly skrattar.", "Gastly skrattar lite. Ett spöke som är mörkrädd?", "Lilla Gastly fnissar. Ett spöke som är mörkrädd, det har jag aldrig hört förut!"],
+        [35, "Clefairy kommer.", "Då kommer Clefairy med en lykta.", "Då kommer Clefairy svävande. Den har med sig en liten lykta som lyser varmt och gult."],
+        [35, "Titta på stjärnorna.", "Clefairy säger: Titta upp! Mörkret är fullt av stjärnor.", "Clefairy pekar upp mot himlen och säger: Titta! Utan mörkret skulle vi aldrig kunna se stjärnorna."],
+        [94, "Nu gillar Gengar natten.", "Gengar tittar upp och ler. Nu tycker den om natten.", "Gengar tittar upp mot tusen blinkande stjärnor och ler sitt största leende. Natten är ju vacker."]
+      ],
+      questions: [["Vad var Gengar rädd för?", "Mörkret", "Vatten", "Snö"], ["Vad fanns i mörkret?", "Stjärnor", "Kakor", "Bollar"]] }
   ];
+
+  const CHKEY = PR.key('chapters');
+  const today = () => { const d = new Date(); return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; };
+  const readCh = () => { try { const v = JSON.parse(localStorage.getItem(CHKEY) || 'null'); const r = v && v.resa ? v.resa : {}; return { n: +r.n || 0, day: r.day || '' }; } catch (e) { return { n: 0, day: '' }; } };
+  const saveCh = (c) => { try { localStorage.setItem(CHKEY, JSON.stringify({ resa: c })); } catch (e) {} };
+  const inSeason = (st) => !st.season || (st.season === 'jul' && (new Date().getMonth() === 11 || (new Date().getMonth() === 0 && new Date().getDate() <= 6)));
+
+  // Kapitelbok: ett nytt kapitel per dag. Framsteg i svantedex-p<id>-chapters: { resa: { n, day } }
+  const BOOK = { id: 'resa', cover: 25, chapters: [
+    { title: "Resan börjar", pages: [
+      [25, "{namn} packar en väska.", "{namn} packar en väska. I dag börjar en stor resa!", "{namn} packar ner en karta, en flaska vatten och fem stjärnbollar. I dag börjar den stora resan genom alla områdena."],
+      [25, "Pikachu vill följa med.", "Pikachu hoppar upp på axeln. Den vill följa med!", "Pikachu skuttar fram och hoppar upp på axeln. Den har bestämt sig: den här resan vill den inte missa."],
+      [10, "I skogen bor Caterpie.", "I skogen träffar de en liten Caterpie. Den har tappat sitt löv.", "Inne i den gröna skogen sitter en liten Caterpie och gråter. Den har tappat bort sitt favoritlöv, det största i hela skogen."],
+      [25, "De hittar lövet.", "{namn} och Pikachu letar och hittar lövet under en sten.", "{namn} och Pikachu letar under buskar och bakom träd. Till slut hittar de lövet under en mossig sten."],
+      [10, "Caterpie blir glad.", "Caterpie blir glad och säger tack. Nu kan resan fortsätta!", "Caterpie blir så glad att den dansar en liten dans. Tack, säger den. Och så fortsätter resan mot havet."]
+    ], questions: [["Vem följde med på resan?", "Pikachu", "Snorlax", "Onix"], ["Vad hade Caterpie tappat?", "Ett löv", "En boll", "En mössa"]] },
+    { title: "Vid havet", pages: [
+      [7, "Vid havet bor Squirtle.", "Vid havet möter de Squirtle. Den surfar på vågorna.", "Vid den långa stranden möter de Squirtle, som surfar på de höga vågorna och skrattar högt."],
+      [129, "Magikarp sitter fast.", "Plötsligt ser de en Magikarp som sitter fast i ett nät.", "Plötsligt ser de något som plaskar och sprattlar nära stranden. Det är en Magikarp som har fastnat i ett gammalt nät."],
+      [7, "Squirtle hjälper till.", "Squirtle simmar ut och knuffar nätet till land.", "Squirtle dyker ner i vattnet och knuffar försiktigt nätet hela vägen in till land."],
+      [25, "{namn} öppnar nätet.", "{namn} öppnar nätet försiktigt. Magikarp är fri!", "{namn} pillar försiktigt upp knuten. Med ett stort plask hoppar Magikarp tillbaka ut i havet."],
+      [129, "Magikarp säger tack.", "Magikarp hoppar högt och plaskar. Det betyder tack!", "Magikarp hoppar så högt att det glittrar i solen. Det är dess sätt att säga tack."]
+    ], questions: [["Vem hade fastnat i nätet?", "Magikarp", "Squirtle", "Pikachu"], ["Vem simmade ut och hjälpte?", "Squirtle", "Magikarp", "Caterpie"]] },
+    { title: "I den mörka grottan", pages: [
+      [74, "Grottan är mörk.", "Grottan är mörk och kall. Pikachu lyser med sina kinder.", "Inne i grottan är det mörkt och kallt. Pikachu låter kinderna gnistra, så att de ser vägen."],
+      [41, "Zubat flyger förbi.", "Många Zubat flyger förbi. Fladder, fladder!", "En hel flock Zubat fladdrar förbi ovanför deras huvuden. Pikachu blir lite rädd och kryper närmare."],
+      [74, "Geodude vet vägen.", "En snäll Geodude visar vägen genom grottan.", "En snäll Geodude rullar fram och säger: Följ mig, jag vet den hemliga vägen genom grottan."],
+      [35, "De hittar en kristall.", "Längst in hittar de en kristall som lyser lila.", "Längst in i grottan glittrar en stor kristall i lila och rosa. Den lyser upp hela väggen."],
+      [25, "Nu är grottan fin.", "Med kristallen är grottan inte läskig längre.", "Med kristallens ljus är grottan inte alls läskig längre. Den är faktiskt riktigt vacker."]
+    ], questions: [["Vem visade vägen?", "Geodude", "Zubat", "Squirtle"], ["Vilken färg hade kristallen?", "Lila", "Grön", "Svart"]] },
+    { title: "Eld och snö", pages: [
+      [77, "Vid vulkanen är det varmt.", "Vid vulkanen är det varmt. Ponyta springer med sin eldman.", "Vid vulkanen är det så varmt att luften dallrar. Ponyta springer förbi med sin lysande eldman."],
+      [4, "Charmander fryser.", "Men högre upp blir det kallt. En liten Charmander fryser.", "Men högre upp på berget börjar det snöa. Där sitter en liten Charmander och fryser, och svanslågan är svag."],
+      [25, "{namn} ger sin halsduk.", "{namn} ger Charmander sin halsduk.", "{namn} tar av sig sin varma halsduk och virar den runt Charmander. Genast blir lågan lite starkare."],
+      [4, "Lågan blir stor.", "Charmander blir varm. Lågan blir stor och fin igen.", "Charmander blir varm ända in i hjärtat. Lågan på svansen växer sig stor och klar igen."],
+      [86, "Seel vinkar hej då.", "En Seel vinkar från isen när de går vidare.", "En glad Seel vinkar med fenan från isen när de fortsätter sin resa upp mot molnen."]
+    ], questions: [["Vem frös i snön?", "Charmander", "Ponyta", "Seel"], ["Vad gav {namn} till Charmander?", "En halsduk", "En mössa", "En boll"]] },
+    { title: "Uppe bland molnen", pages: [
+      [16, "Pidgey bär dem upp.", "En stor flock Pidgey lyfter dem upp till molnen.", "En stor flock Pidgey kommer flygande. Tillsammans lyfter de {namn} och Pikachu ända upp till molnen."],
+      [35, "Där är det fest!", "Uppe bland molnen är det fest. Alla Pokémon är där!", "Uppe bland molnen pågår en stor fest. Där är Caterpie, Magikarp, Geodude, Charmander och alla andra vänner."],
+      [10, "Alla säger tack.", "Alla Pokémon som {namn} har hjälpt säger tack.", "En efter en kommer alla Pokémon som {namn} har hjälpt på resan och säger tack."],
+      [25, "Pikachu ger en present.", "Pikachu ger {namn} en present. Det är en gyllene stjärnboll!", "Till sist ger Pikachu {namn} en present. Det är en gyllene stjärnboll, som bara de modigaste tränarna får."],
+      [25, "Slut på resan. Eller?", "Resan är slut. Men nästa äventyr väntar redan!", "Solen går ner bakom molnen. Resan är slut, men {namn} vet att nästa äventyr redan väntar någonstans."]
+    ], questions: [["Vem lyfte dem upp till molnen?", "Pidgey", "Zubat", "Squirtle"], ["Vad fick {namn} av Pikachu?", "En gyllene stjärnboll", "En kaka", "En karta"]] }
+  ] };
 
   const book = '<svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h7"/></svg>';
 
   const renderList = () => {
     stopSpeaking();
-    const done = readList();
+    const done = readList(), ch = readCh(), total = BOOK.chapters.length;
+    const chOpen = ch.n < total && (ch.n === 0 || ch.day !== today());
+    const chText = ch.n >= total ? 'Hela boken är läst!' : chOpen ? `Kapitel ${ch.n + 1} av ${total} väntar!` : 'Nästa kapitel kommer i morgon';
+    const list = STORIES.filter(inSeason);
     view.innerHTML = `
       <div class="bar"><a class="btn" href="#spel">${I.back}Spel</a></div>
       <div class="quiz">
         <h1>Sagor <button type="button" class="btn round" id="sayS" aria-label="Läs upp">${I.speaker}</button></h1>
         <p class="lead">Välj en saga att läsa. Tryck på ett ord om du vill höra det.</p>
         <div class="story-list">
-          ${STORIES.map((s) => `<button type="button" class="story-card" data-s="${s.id}">
+          <button type="button" class="story-card story-book" id="bookBtn">
+            <span class="story-pic" style="background:${tint('electric', 30)}"><img src="${img(BOOK.cover)}" alt=""></span>
+            <span class="display">${esc(PR.genitive(SD.ME.name))} stora resa</span><span class="hint">Kapitelbok · ${chText}</span>
+            ${ch.n >= total ? '<span class="story-done">Läst</span>' : chOpen ? '<span class="story-new">Nytt!</span>' : ''}
+          </button>
+          ${list.map((s) => `<button type="button" class="story-card" data-s="${s.id}">
             <span class="story-pic" style="background:${tint(BY_ID.get(s.cover).types[0], 30)}"><img src="${img(s.cover)}" alt=""></span>
             <span class="display">${esc(NM(s.title))}</span>
             ${done.includes(s.id) ? '<span class="story-done">Läst</span>' : ''}
           </button>`).join('')}
         </div>
       </div>`;
-    $('#sayS', view).addEventListener('click', () => speak(`Sagor. ${STORIES.map((s) => NM(s.title)).join('. ')}`));
+    $('#sayS', view).addEventListener('click', () => speak(`Sagor. ${PR.genitive(SD.ME.name)} stora resa. ${chText}. ${list.map((s) => NM(s.title)).join('. ')}`));
     view.querySelectorAll('[data-s]').forEach((b) => b.addEventListener('click', () => renderStory(STORIES.find((s) => s.id === b.dataset.s), 0)));
+    $('#bookBtn', view).addEventListener('click', () => {
+      if (!chOpen && ch.n < total) { speak('Nästa kapitel kommer i morgon. Då får du veta vad som händer!'); SD.toast('Nästa kapitel kommer i morgon!'); return; }
+      const k = ch.n >= total ? 0 : ch.n, c = BOOK.chapters[k];
+      renderStory({ id: `resa-${k + 1}`, title: `Kapitel ${k + 1}: ${c.title}`, cover: BOOK.cover, pages: c.pages, questions: c.questions, chapter: k + 1 }, 0);
+    });
   };
 
   const NM = (t) => String(t).replace(/\{namn\}/g, SD.ME.name);
@@ -203,6 +301,7 @@
       if (k + 1 < st.questions.length) { renderQuestions(st, k + 1, rf); return; }
       const first = !readList().includes(st.id);
       markRead(st.id);
+      if (st.chapter) { const c = readCh(); if (st.chapter === c.n + 1) saveCh({ n: c.n + 1, day: today() }); }
       const coins = rf === st.questions.length ? SD.earn(5, 'mini') : 0;
       view.innerHTML = `
         <div class="bar"><button type="button" class="btn" id="toList">${I.back}Sagor</button></div>

@@ -434,3 +434,16 @@ svg { flex: none; }
 .mt-grid { display: inline-grid; gap: 6px; margin: 6px 0; }
 .mt-runner img { width: 60px; height: 60px; object-fit: contain; }
 .race-track.mt-track { background: linear-gradient(170deg, #E9F3DE 0 55%, #CDEBB8 55%); }
+
+.story-new { position: absolute; top: 12px; right: 12px; background: #E8483B; color: #fff; font-weight: 800; font-size: 14px; padding: 3px 10px; border-radius: 12px; }
+.story-book { box-shadow: 0 0 0 3px #F2C318, 0 4px 0 rgba(29,35,66,.08); }
+
+.hus-set { display: inline-flex; gap: 6px; align-items: center; padding: 6px 12px; border-radius: 14px; background: #fff; font-weight: 700; }
+.hus-set.done { background: #DFF3D8; }
+.hus-room.disco::before { content: ''; position: absolute; inset: 0; z-index: 3; pointer-events: none; mix-blend-mode: multiply; animation: husDisco .5s steps(1) infinite; }
+@keyframes husDisco { 0% { background: rgba(232,72,59,.25); } 25% { background: rgba(61,139,234,.25); } 50% { background: rgba(247,208,44,.25); } 75% { background: rgba(123,79,214,.25); } }
+.hus-pet.bounce { animation: husBounce .4s ease-in-out 6; }
+@keyframes husBounce { 50% { transform: translate(-50%, -135%); } }
+.hus-item.launch { animation: husLaunch 2.2s ease-in-out; }
+@keyframes husLaunch { 0% { transform: translate(-50%, -100%); } 45% { transform: translate(-50%, -600%); } 55% { transform: translate(-50%, -600%); } 100% { transform: translate(-50%, -100%); } }
+@media (prefers-reduced-motion: reduce) { .hus-room.disco::before, .hus-pet.bounce, .hus-item.launch { animation: none; } }

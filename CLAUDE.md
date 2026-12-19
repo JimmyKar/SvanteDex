@@ -13,7 +13,8 @@ En ny version av koden får aldrig göra att gamla sparningar slutar fungera.
    - `svantedex-p<id>-seen`, `-fav`, `-memory` – SvanteDex för varje tränare
    - `svantedex-p<id>-adventure` – äventyret (har fältet `v`, just nu `v: 2`; fältet `deep` och området `djupet` hör till Mörka djupet; fältet `extra` hör till sidostigar och hyddor)
    - `svantedex-p<id>-stories` – lästa sagor (lista med saga-id:n, standard `[]`)
-   - `svantedex-p<id>-house` – Mitt hus (möbler, tapet, golv, Pokémon som bor där och deras glädje; standard är en säng och en matta)
+   - `svantedex-p<id>-chapters` – kapitelboken (`{ resa: { n: lästa kapitel, day: dag för senaste } }`, ett nytt kapitel per dag)
+   - `svantedex-p<id>-house` – Mitt hus (möbler, tapet, golv, Pokémon som bor där och deras glädje, `sets` för klara möbelset och `candy` för dagens godis; standard är en säng och en matta)
    - `svantedex-p<id>-wallet` – mynt och köpta saker (`owned` är en lista med sak-id:n)
    - `svantedex-p<id>-skill` – läs- och mattesteg som anpassar sig (`read` 0–4, `math` 0–5, `hist`, `lock` från föräldrarsidan). Startar från tränarens läsnivå om nyckeln saknas.
    - `svantedex-p<id>-matte` – Sifferjakten (`best`: rekord i Räkneracet, sekunder)

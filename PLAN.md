@@ -281,3 +281,10 @@ A1 → A2 → C1 → C2 → C3 → B1 → B2 → B3 → C4.
 - ✅ Äventyret: var tredje fångstfråga är matte (`makeMath`, steg 0–5, bilder att räkna på steg 0). Läsfrågor, spår, sagor och grävspelet rapporterar resultat.
 - ✅ Minispelet Sifferjakten (`matte.js`, `#matte`; hette först Pokémon-matte): Butiken, Räkna Pokémon och Räknerace med tid och rekord. Ger mynt inom dagstaket.
 - ✅ Gissa vem?, Sant eller falskt? (två påståenden i samma mening på steg 3–4) och Bokstavsjakt ("Lagom för dig") följer och rapporterar till motorn.
+
+## Plan 10 ✅ KLART: fler sagor och roligare möbler
+- Kapitelboken "{namn}s stora resa" (`BOOK` i `berattelser.js`): fem kapitel, ett nytt per dag. Sparas i `svantedex-p<id>-chapters`.
+- Nya sagor: julsagan (bara i december, `season: 'jul'`), Morfar Anders och bollen, Farmor Lottas paj och Gengar.
+- Femton nya möbler: kök (kylskåp, spis, matbord, fruktskål), Pokéboll-lampa, Pokéboll-matta, märkeshylla som visar märkena, studsmatta, rutschkana, discokula, godisautomat, raket, fontän, pool och lekslott.
+- Roliga möbler reagerar på tryck (`FUN` i `hus.js`). Godisautomaten ger ett hjärta en gång per dag (`house.candy`).
+- Möbelset (`SETS` i `hus.js`): Köket 30, Lekplatsen 40 och Festen 50 mynt, en gång var (`house.sets`).
