@@ -3,6 +3,25 @@
 Allt nedan ska byggas. Bygg ett steg i taget. Varje steg är litet nog för en kort arbetsstund.
 Läs CLAUDE.md först. Följ reglerna där, särskilt om sparade framsteg.
 
+## Nästa session: steg 2 (Pikachu-spåret)
+
+Börja här. Läs CLAUDE.md och steg 1-koden i `aventyr.js` (sök på `PLAN.md steg 1`).
+
+1. **Data:** lägg till `trails: [{ id: 'skog-pika', from: 5, x: .., y: .., prize: [25, 6], who: 'Hugo' }]` i Skogen. Kusinen Hugo står vid spårets början och berättar om de gula fotspåren.
+2. **Kartan:** rita spåret som en prickad sidostig från stopp `from`, på samma sätt som Trädkojan (`side-road`). Stoppet ritas med gula fotspår. Lägg klickhanteraren på egen data-attribut, inte på `.stop`, och testa att `.stop[data-i]` inte krockar.
+3. **Spåret:** en egen skärm `renderTrail(trail)` med 3 steg. Varje steg har en kort ledtråd och 2–3 vägval som bilder eller ord.
+   - Lätt: 2 val och ett ord att läsa, till exempel "träd".
+   - Mellan: 2–3 val och en mening.
+   - Svår: 3 val och två meningar.
+   - Fel val: "Hoppsan, spåren tar slut här. Försök igen!"
+   - Allt ska kunna läsas upp.
+4. **Slutet:** Pikachu sitter och väntar. Använd den vanliga fångstfrågan (`renderWild`-flödet, eller `makeQuestion` och samma kast). Pikachu ska alltid gå att fånga, och man får försöka igen om man missar.
+5. **Sparning:** `state.extra.trail['skog-pika'] = true` när spåret är klart. Efteråt står det "Spåret är klart" vid stoppet.
+6. **Test:** gammal sparning utan `extra`, gammal sparning med `extra.quest.lotta`, och en hel runda genom spåret. Kontrollera också att inga fel syns i appen.
+7. **Avslut:** höj `APP` i `sw.js`, bocka av steg 2 här och spara till GitHub.
+
+Om det finns tid kvar efteråt, gör steg 3 (Snorlax) med samma sidostigsmotor.
+
 ## Grundidé
 
 - Huvudstigen (12 stopp per område) ändras inte. Stoppens nummer får inte flyttas, eftersom `beaten` och `opened` sparar dem.
