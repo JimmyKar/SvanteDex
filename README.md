@@ -5,13 +5,18 @@ Svantes egen Pokédex för iPad: bilder och lättlästa fakta om de första 151 
 - **Sök** på namn eller nummer, och **filtrera** på typ.
 - **Läs högt** med iPadens svenska röst. Orden markeras medan de läses, och man kan trycka på ett ord för att höra just det.
 - **Favoriter** sparas på enheten med hjärtat.
-- **Gissa vem?** visar en skuggbild och tre namn att välja mellan.
-- **Memory** i tre nivåer (12, 16 eller 20 kort). Bästa resultatet sparas.
-- **Vem är störst?** Två Pokémon: vem är längst eller tyngst? Svaret visas med storlek och staplar.
+- **Samla:** appen räknar hur många Pokémon man har sett ("Du har sett 37 av 151"), och filtret *Inte sett än* visar resten.
+- **Spel** (egen meny):
+  - **Gissa vem?** visar en skuggbild och tre namn att välja mellan, bland alla, sedda eller favoriter.
+  - **Memory** i tre nivåer (12, 16 eller 20 kort). Bästa resultatet sparas.
+  - **Vem är störst?** Två Pokémon: vem är längst eller tyngst? Svaret visas med storlek och staplar.
+
+  - **Bokstavsjakt:** bygg Pokémon-namnet med bokstavsbrickor, i tre nivåer.
+- **Utan internet:** knappen längst ner sparar alla bilder, så att appen fungerar i bilen.
 
 Öppna sidan i Safari och välj Dela → Lägg till på hemskärmen för att få en app-ikon.
 
 Fakta och bilder kommer från [PokéAPI](https://pokeapi.co). Texterna är skrivna på enkel svenska för den här appen.
 Pokémon och alla tillhörande namn och bilder tillhör Nintendo, Creatures Inc. och GAME FREAK inc. Det här är ett privat fanprojekt.
 
-Filerna: `index.html`, `style.css`, `app.js` (logiken), `data.js` (fakta och texter).
+Filerna: `index.html`, `style.css`, `app.js` (logiken), `data.js` (fakta och texter), `sw.js` (sparar appen och bilderna för användning utan internet).

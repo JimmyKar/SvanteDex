@@ -137,7 +137,7 @@ svg { flex: none; }
 .quiz { display: flex; flex-direction: column; align-items: center; gap: 18px; text-align: center; }
 .quiz h1 { margin: 0; font-size: 44px; display: flex; align-items: center; gap: 12px; }
 .score { font-weight: 800; font-size: 20px; display: flex; align-items: center; gap: 8px; }
-.quiz-pic { width: min(380px, 80vw); aspect-ratio: 1 / 1; border-radius: 40px; background: #fff; box-shadow: 0 3px 0 var(--line); display: flex; align-items: center; justify-content: center; position: relative; }
+.quiz-pic { width: min(380px, 80vw, 42vh); aspect-ratio: 1 / 1; border-radius: 40px; background: #fff; box-shadow: 0 3px 0 var(--line); display: flex; align-items: center; justify-content: center; position: relative; }
 .quiz-pic img { width: 84%; height: 84%; object-fit: contain; filter: brightness(0); transition: filter .6s; }
 .quiz-pic.shown img { filter: none; }
 .options { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 14px; width: 100%; max-width: 900px; }
@@ -197,3 +197,41 @@ svg { flex: none; }
 /* Rättelser */
 .search input::-webkit-search-cancel-button { -webkit-appearance: none; display: none; }
 .w:focus-visible, .title h1 button:focus-visible { outline: 4px solid #3D8BEA; outline-offset: 2px; }
+
+/* Samla */
+.progress-line { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-weight: 700; }
+.pbar { width: 120px; height: 10px; border-radius: 5px; background: #DDE3F2; overflow: hidden; display: inline-block; }
+.pbar span { display: block; height: 100%; width: 0; background: var(--yellow); border-radius: 5px; transition: width .6s; }
+.seen-mark { position: absolute; top: 18px; left: 18px; width: 34px; height: 34px; border-radius: 17px; background: #fff; display: flex; align-items: center; justify-content: center; }
+.seen-mark svg { width: 22px; height: 22px; }
+.btn.big { min-height: 60px; padding: 0 28px; font-size: 21px; }
+
+/* Utan internet */
+.offline { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 12px; }
+.offline .hint { font-size: 16px; }
+.btn:disabled { opacity: .7; }
+
+/* Spelmeny */
+.games { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 18px; width: 100%; max-width: 980px; }
+.game { background: #fff; border-radius: 30px; box-shadow: 0 4px 0 var(--line); padding: 26px 18px; display: flex; flex-direction: column; align-items: center; gap: 8px; font-weight: 700; font-size: 18px; color: var(--muted); }
+.game .display { font-size: 32px; color: var(--ink); line-height: 1.1; }
+.game .gicon { width: 76px; height: 76px; border-radius: 38px; background: var(--yellow); color: var(--ink); display: flex; align-items: center; justify-content: center; }
+.game .gicon svg { width: 40px; height: 40px; }
+.game:active { transform: translateY(2px); }
+.chips.pool { justify-content: center; flex-wrap: wrap; overflow: visible; }
+.chip:disabled { opacity: .45; }
+
+/* Bokstavsjakt */
+.spell-pic { width: min(300px, 60vw, 34vh); aspect-ratio: 1 / 1; border-radius: 36px; display: flex; align-items: center; justify-content: center; }
+.spell-pic img { width: 84%; height: 84%; object-fit: contain; }
+.slots { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+.slot { width: clamp(40px, 6vw, 60px); height: clamp(56px, 8vw, 76px); border-radius: 14px; background: #fff; box-shadow: inset 0 -4px 0 var(--line); display: flex; align-items: center; justify-content: center; font-family: Fredoka, sans-serif; font-weight: 600; font-size: clamp(30px, 4.4vw, 44px); }
+.slot .ghost { color: #C5CBDD; }
+.slot.filled { background: #CDEFD2; box-shadow: inset 0 -4px 0 #8CCB96; animation: pop .3s; }
+.tiles { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; max-width: 1100px; }
+.tile { width: clamp(58px, 7.5vw, 78px); height: clamp(64px, 8.5vw, 86px); border: 0; border-radius: 18px; background: var(--yellow); box-shadow: 0 4px 0 #D9A41E; font-family: Fredoka, sans-serif; font-weight: 600; font-size: clamp(32px, 4.6vw, 46px); color: var(--ink); }
+.tile:active { transform: translateY(2px); box-shadow: 0 2px 0 #D9A41E; }
+.tile:disabled { background: #E7EAF3; box-shadow: none; color: #A9AFC4; }
+.tile.nope { background: #FFD9D5; box-shadow: 0 4px 0 #F0A69E; animation: shake .4s; }
+.tile.tipflash { animation: flash .5s 3; }
+@keyframes flash { 50% { transform: scale(1.15); box-shadow: 0 0 0 6px #3D8BEA; } }
