@@ -11,6 +11,7 @@ Svantes egen Pokédex för iPad: bilder och lättlästa fakta om de första 151 
   - **Memory** i tre nivåer (12, 16 eller 20 kort). Bästa resultatet sparas.
   - **Vem är störst?** Två Pokémon: vem är längst eller tyngst? Svaret visas med storlek och staplar.
 
+  - **Sant eller falskt?** Läs ett kort påstående och svara med tummen upp eller ner.
   - **Bokstavsjakt:** bygg Pokémon-namnet med bokstavsbrickor, i tre nivåer.
 - **Utan internet:** knappen längst ner sparar alla bilder, så att appen fungerar i bilen.
 

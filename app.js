@@ -42,6 +42,7 @@
     play: '<svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="6"/><path d="M7 10v4M5 12h4"/><circle cx="15.5" cy="11" r=".8" fill="currentColor"/><circle cx="17.5" cy="13.5" r=".8" fill="currentColor"/></svg>',
     abc: '<svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l3.5-10L10 17M4.2 13.5h4.6"/><path d="M13 7v10h3.2a2.6 2.6 0 0 0 0-5.2H13M13 11.8h2.6a2.4 2.4 0 0 0 0-4.8H13"/></svg>',
     bulb: '<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>',
+    thumb: '<svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10v11H3V10z"/><path d="M7 10l4-8a3 3 0 0 1 3 3v4h5.5a2 2 0 0 1 2 2.3l-1.4 8A2 2 0 0 1 18.1 21H7"/></svg>',
     q: '<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7"/><circle cx="12" cy="17" r=".6"/></svg>',
     search: '<svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#4A5170" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>',
     x: '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
@@ -627,11 +628,162 @@
     $('#again', view).addEventListener('click', () => { stopSpeaking(); renderSize(); scrollTo(0, 0); });
   };
 
+
+  // ---------- Sant eller falskt? ----------
+  // [id, påstående, sant?, förklaring]
+  const TF_FACTS = [
+    [25, 'Pikachu har röda kinder.', true, 'Ja! Pikachu samlar el i sina röda kinder.'],
+    [143, 'Snorlax sover mycket.', true, 'Ja! Snorlax äter och sover jättemycket.'],
+    [129, 'Magikarp är jättestark.', false, 'Nej! Magikarp kan bara plaska.'],
+    [4, 'Charmander har en eld på svansen.', true, 'Ja! Elden på svansen visar hur den mår.'],
+    [7, 'Squirtle har vingar.', false, 'Nej! Squirtle har ett skal på ryggen.'],
+    [1, 'Bulbasaur har ett frö på ryggen.', true, 'Ja! Fröet växer när den får sol.'],
+    [39, 'Jigglypuff sjunger så att man somnar.', true, 'Ja! Alla som lyssnar blir sömniga.'],
+    [41, 'Zubat har stora ögon.', false, 'Nej! Zubat har inga ögon alls.'],
+    [54, 'Psyduck har ofta ont i huvudet.', true, 'Ja! Stackars Psyduck.'],
+    [68, 'Machamp har fyra armar.', true, 'Ja! Fyra starka armar.'],
+    [85, 'Dodrio har två huvuden.', false, 'Nej! Dodrio har tre huvuden.'],
+    [84, 'Doduo har två huvuden.', true, 'Ja! Doduo har två huvuden.'],
+    [92, 'Gastly är gjord av sten.', false, 'Nej! Gastly är nästan bara gas.'],
+    [95, 'Onix är en orm av sten.', true, 'Ja! Onix är lång och gjord av sten.'],
+    [132, 'Ditto kan förvandla sig.', true, 'Ja! Ditto kan bli nästan vad som helst.'],
+    [52, 'Meowth älskar mynt.', true, 'Ja! Meowth letar efter mynt på natten.'],
+    [131, 'Lapras bär människor över havet.', true, 'Ja! Lapras är snäll och simmar långt.'],
+    [130, 'Gyarados var en gång en Magikarp.', true, 'Ja! Magikarp blir Gyarados.'],
+    [37, 'Vulpix har sex svansar.', true, 'Ja! Sex vackra svansar.'],
+    [38, 'Ninetales har tre svansar.', false, 'Nej! Ninetales har nio svansar.'],
+    [50, 'Diglett bor i träden.', false, 'Nej! Diglett bor under jorden.'],
+    [151, 'Mew är jättevanlig.', false, 'Nej! Mew är jätteovanlig.'],
+    [79, 'Slowpoke är väldigt snabb.', false, 'Nej! Slowpoke är väldigt långsam.'],
+    [104, 'Cubone har en hjälm av ben.', true, 'Ja! Cubone bär en hjälm av ben.'],
+    [83, "Farfetch'd bär på en purjolök.", true, 'Ja! Den använder löken som ett svärd.'],
+    [115, 'Kangaskhan bär sin unge i en ficka.', true, 'Ja! Ungen sitter i fickan på magen.'],
+    [102, 'Exeggcute är sex ägg.', true, 'Ja! Sex ägg som hör ihop.'],
+    [108, 'Lickitung har en kort tunga.', false, 'Nej! Tungan är jättelång.'],
+    [74, 'Geodude ser ut som en sten.', true, 'Ja! En sten med armar.'],
+    [86, 'Seel bor i varma hav.', false, 'Nej! Seel bor i kalla hav.'],
+    [63, 'Abra sover nästan hela dagen.', true, 'Ja! Abra sover jättemycket.'],
+    [72, 'Tentacool är en manet.', true, 'Ja! En manet som flyter i havet.'],
+    [77, 'Ponyta har en man av eld.', true, 'Ja! Manen brinner.'],
+    [98, 'Krabby har stora klor.', true, 'Ja! Krabby är en krabba.'],
+    [12, 'Butterfree är en larv.', false, 'Nej! Butterfree är en fjäril.'],
+    [10, 'Caterpie är en fjäril.', false, 'Nej! Caterpie är en larv.'],
+    [16, 'Pidgey är en fisk.', false, 'Nej! Pidgey är en fågel.'],
+    [118, 'Goldeen är en fisk.', true, 'Ja! En vacker fisk med ett horn.'],
+    [94, 'Gengar gömmer sig i skuggor.', true, 'Ja! Gengar älskar skuggor.'],
+    [113, 'Chansey är elak.', false, 'Nej! Chansey är snäll och vill hjälpa.'],
+    [27, 'Sandshrew bor i öknen.', true, 'Ja! Sandshrew trivs i sanden.'],
+    [133, 'Eevee kan bara bli en sak.', false, 'Nej! Eevee kan utvecklas på många sätt.']
+  ];
+  const TYPE_NOUN = (t) => `en ${TYPES[t][0]}-Pokémon`;
+  const makeStatement = () => {
+    const kind = Math.random();
+    if (kind < 0.45) {
+      const [id, text, truth, why] = TF_FACTS[Math.floor(Math.random() * TF_FACTS.length)];
+      return { id, text, truth, why };
+    }
+    const p = BY_ID.get(randId());
+    if (kind < 0.65) {
+      const truth = Math.random() < 0.5;
+      const t = truth ? p.types[Math.floor(Math.random() * p.types.length)]
+        : TYPE_ORDER.filter((x) => !p.types.includes(x))[Math.floor(Math.random() * (TYPE_ORDER.length - p.types.length))];
+      return { id: p.id, text: `${p.name} är ${TYPE_NOUN(t)}.`, truth,
+        why: truth ? `Ja! ${p.name} är ${TYPE_NOUN(t)}.` : `Nej! ${p.name} är ${p.types.map(TYPE_NOUN).join(' och ')}.` };
+    }
+    if (kind < 0.8) {
+      if (p.h > 130 || p.h < 100) {
+        const truth = p.h > 130;
+        return { id: p.id, text: `${p.name} är längre än du.`, truth,
+          why: `${truth ? 'Ja' : 'Nej'}! ${p.name} är ${heightText(p.h)} lång.` };
+      }
+      if (p.w > 30 || p.w < 15) {
+        const truth = p.w > 30;
+        return { id: p.id, text: `${p.name} är tyngre än du.`, truth,
+          why: `${truth ? 'Ja' : 'Nej'}! ${p.name} väger ${fmt(p.w)} kg.` };
+      }
+      return makeStatement();
+    }
+    // Utveckling
+    const flat = p.evo.flat();
+    const stage = p.evo.findIndex((s) => s.includes(p.id));
+    const later = stage >= 0 && p.evo[stage + 1] ? p.evo[stage + 1] : [];
+    if (!later.length) return makeStatement();
+    const truth = Math.random() < 0.5;
+    const target = truth ? later[Math.floor(Math.random() * later.length)] : randId(flat);
+    const tn = BY_ID.get(target).name;
+    return { id: p.id, text: `${p.name} kan bli ${tn}.`, truth,
+      why: truth ? `Ja! ${p.name} utvecklas till ${tn}.` : `Nej! ${p.name} blir ${later.map((x) => BY_ID.get(x).name).join(' eller ')}.` };
+  };
+  const tf = { right: 0, streak: 0, last: '' };
+  const renderTF = () => {
+    let s;
+    do { s = makeStatement(); } while (s.text === tf.last);
+    tf.last = s.text;
+    const p = BY_ID.get(s.id);
+    let answered = false;
+
+    view.innerHTML = `
+      <div class="bar">
+        <a class="btn" href="#spel">${I.back}Tillbaka</a>
+        <div class="score" aria-live="polite">${I.star(true)}<span id="score">Rätt: ${tf.right}</span></div>
+      </div>
+      <div class="quiz">
+        <h1>Sant eller falskt?</h1>
+        <div class="tf-card">
+          <div class="tf-pic" style="background:${tint(p.types[0], 30)}"><img src="${img(p.id)}" alt="Bild på ${esc(p.name)}"></div>
+          <div class="tf-text">
+            <p class="read-text" id="stmt">${wordsHtml(s.text)}</p>
+            <button type="button" class="btn" id="read">${I.speaker}<span>Läs högt</span></button>
+          </div>
+        </div>
+        <div class="tf-buttons">
+          <button type="button" class="tf-btn yes" data-a="1">${I.thumb}<span>Sant</span></button>
+          <button type="button" class="tf-btn no" data-a="0"><span class="flip">${I.thumb}</span><span>Falskt</span></button>
+        </div>
+        <div class="feedback" id="fb" aria-live="polite"></div>
+        <div class="after" id="after" hidden>
+          <a class="btn" href="#p-${p.id}">Läs om ${esc(p.name)}</a>
+          <button type="button" class="btn yellow" id="again">Nästa ${I.next}</button>
+        </div>
+      </div>`;
+
+    const words = [...view.querySelectorAll('.w')];
+    const clearHl = () => words.forEach((w) => w.classList.remove('hl'));
+    $('#read', view).addEventListener('click', () => speak(s.text, {
+      onWord: (ci) => { clearHl(); let cur = words[0]; for (const w of words) if (+w.dataset.i <= ci) cur = w; cur && cur.classList.add('hl'); },
+      onEnd: clearHl
+    }));
+    words.forEach((w) => w.addEventListener('click', () => { clearHl(); w.classList.add('hl'); speak(w.dataset.word, { rate: 0.75, onEnd: () => w.classList.remove('hl') }); }));
+    view.querySelectorAll('.tf-btn').forEach((b) => b.addEventListener('click', () => {
+      if (answered) return;
+      answered = true;
+      const ok = (b.dataset.a === '1') === s.truth;
+      view.querySelectorAll('.tf-btn').forEach((x) => { x.disabled = x !== b; });
+      b.classList.add(ok ? 'right' : 'wrong-ans');
+      const fb = $('#fb', view);
+      if (ok) {
+        tf.right++; tf.streak++;
+        $('#score', view).textContent = `Rätt: ${tf.right}`;
+        fb.className = 'feedback good';
+        fb.textContent = (tf.streak >= 3 ? `${tf.streak} rätt i rad! ` : '') + s.why;
+        speak('Rätt! ' + s.why);
+      } else {
+        tf.streak = 0;
+        fb.className = 'feedback';
+        fb.textContent = s.why;
+        speak('Inte riktigt. ' + s.why);
+      }
+      $('#after', view).hidden = false;
+    }));
+    $('#again', view).addEventListener('click', () => { stopSpeaking(); renderTF(); scrollTo(0, 0); });
+  };
+
   // ---------- Spelmeny ----------
   const GAMES = [
     ['gissa', 'Gissa vem?', 'Vem är skuggan?', 'q'],
     ['memory', 'Memory', 'Hitta två likadana.', 'cards'],
     ['storst', 'Vem är störst?', 'Längst eller tyngst?', 'bars'],
+    ['sant', 'Sant eller falskt?', 'Läs och svara.', 'thumb'],
     ['bokstav', 'Bokstavsjakt', 'Bygg namnet med bokstäver.', 'abc']
   ];
   const renderGames = () => {
@@ -768,13 +920,14 @@
     const h = location.hash.replace('#', '');
     const m = h.match(/^p-(\d{1,3})$/);
     if (m && BY_ID.has(+m[1])) {
-      if (lastRoute === 'gissa' || lastRoute === 'bokstav') backTo = '#' + lastRoute;
+      if (['gissa', 'bokstav', 'sant'].includes(lastRoute)) backTo = '#' + lastRoute;
       else if (!lastRoute.startsWith('p-')) backTo = '#';
       show(() => renderDetail(+m[1]), BY_ID.get(+m[1]).name);
     } else if (h === 'spel') show(renderGames, 'Spel');
     else if (h === 'storst') show(renderSize, 'Vem är störst?');
     else if (h === 'memory') show(renderMemoryStart, 'Memory');
     else if (h === 'bokstav') show(renderSpellStart, 'Bokstavsjakt');
+    else if (h === 'sant') show(renderTF, 'Sant eller falskt?');
     else if (h === 'gissa') show(renderQuiz, 'Gissa vem?');
     else {
       view.hidden = true; view.innerHTML = ''; home.hidden = false;

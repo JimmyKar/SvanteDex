@@ -235,3 +235,20 @@ svg { flex: none; }
 .tile.nope { background: #FFD9D5; box-shadow: 0 4px 0 #F0A69E; animation: shake .4s; }
 .tile.tipflash { animation: flash .5s 3; }
 @keyframes flash { 50% { transform: scale(1.15); box-shadow: 0 0 0 6px #3D8BEA; } }
+
+/* Sant eller falskt */
+.tf-card { display: flex; align-items: center; gap: 24px; background: #fff; border-radius: 30px; box-shadow: 0 4px 0 var(--line); padding: 20px; width: 100%; max-width: 980px; text-align: left; flex-wrap: wrap; }
+.tf-pic { width: min(240px, 30vh); aspect-ratio: 1 / 1; border-radius: 24px; display: flex; align-items: center; justify-content: center; flex: none; margin: 0 auto; }
+.tf-pic img { width: 86%; height: 86%; object-fit: contain; }
+.tf-text { flex: 1 1 320px; display: flex; flex-direction: column; gap: 14px; align-items: flex-start; }
+.tf-text .read-text { font-size: clamp(30px, 3.6vw, 40px); line-height: 1.35; }
+.tf-buttons { display: flex; gap: 20px; width: 100%; max-width: 760px; }
+.tf-btn { flex: 1; min-height: 96px; border: 0; border-radius: 30px; display: flex; align-items: center; justify-content: center; gap: 14px; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 38px; color: var(--ink); }
+.tf-btn svg { width: 44px; height: 44px; }
+.tf-btn.yes { background: #CDEFD2; box-shadow: 0 5px 0 #8CCB96; }
+.tf-btn.no { background: #FFE0C2; box-shadow: 0 5px 0 #E9B27C; }
+.tf-btn .flip { display: flex; transform: rotate(180deg); }
+.tf-btn:active { transform: translateY(3px); }
+.tf-btn:disabled { opacity: .35; }
+.tf-btn.right { outline: 5px solid var(--green); outline-offset: 3px; }
+.tf-btn.wrong-ans { outline: 5px solid #C0392B; outline-offset: 3px; }
