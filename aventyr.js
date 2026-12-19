@@ -82,6 +82,21 @@
       leader: ['Vulkanledaren Saga', [[78, 20], [59, 21], [6, 22]]], badge: 'Eldmärket' }
   ];
   const AREA = Object.fromEntries(AREAS.map((a) => [a.id, a]));
+  // Motståndarnas utseende
+  const TRAINER_LOOK = {
+    'Tränare Ella': { skin: '#F6D2B8', hairStyle: 'langt', hair: '#E0A43A', head: 'mossa', headColor: '#E8679E', shirt: '#E8679E', pants: '#3D5A8A' },
+    'Tränare Max': { skin: '#E3B08B', hairStyle: 'kort', hair: '#6B4423', head: 'keps', headColor: '#3D8BEA', shirt: '#5FAE48', pants: '#1D2342' },
+    'Skogsledaren Ida': { skin: '#B97C55', hairStyle: 'langt', hair: '#2B2B2B', head: 'keps', headColor: '#2F6E22', headEmblem: 'blad', shirt: '#5FAE48', shirtPattern: 'stjarna', pants: '#6B4423', back: '#2F6E22', backType: 'cape' },
+    'Tränare Lo': { skin: '#FBE0CC', hairStyle: 'tofs', hair: '#C8553D', head: 'solhatt', headColor: '#F6E7B8', shirt: '#2EC4B6', pants: '#2EC4B6', pantsStyle: 'shorts' },
+    'Tränare Sam': { skin: '#7A4A2C', hairStyle: 'kort', hair: '#2B2B2B', head: null, face: 'solglas', shirt: '#FFFFFF', shirtPattern: 'randbla', pants: '#3D5A8A', pantsStyle: 'shorts' },
+    'Strandledaren Mira': { skin: '#E3B08B', hairStyle: 'lockigt', hair: '#2B2B2B', head: 'harband', headColor: '#2EC4B6', shirt: '#3D8BEA', shirtPattern: 'stjarna', pants: '#1D2342', back: '#3D8BEA', backType: 'cape' },
+    'Tränare Bo': { skin: '#F6D2B8', hairStyle: 'kort', hair: '#A86B3C', head: 'hjalm', headColor: '#F2C318', shirt: '#8E6C4A', shirtPattern: 'zigzag', pants: '#6B5A30' },
+    'Tränare Nils': { skin: '#E3B08B', hairStyle: 'kort', hair: '#E0A43A', head: 'mossa', headColor: '#7B4FD6', shirt: '#3D8BEA', pants: '#2B2B2B', neck: '#E8483B' },
+    'Grottledaren Sten': { skin: '#B97C55', hairStyle: 'kort', hair: '#6B4423', head: 'hjalm', headColor: '#9B7FE6', shirt: '#9B7FE6', shirtPattern: 'stjarna', pants: '#2B2B2B', back: '#7B4FD6', backType: 'cape', face: 'glasogon' },
+    'Tränare Kim': { skin: '#FBE0CC', hairStyle: 'kort', hair: '#2B2B2B', head: 'keps', headColor: '#E8613B', headEmblem: 'stjarna', shirt: '#2B2B2B', pants: '#2B2B2B' },
+    'Tränare Alva': { skin: '#F6D2B8', hairStyle: 'flator', hair: '#6B4423', head: 'mossa', headColor: '#C0392B', shirt: '#E8483B', shirtPattern: 'flammor', pants: '#1D2342' },
+    'Vulkanledaren Saga': { skin: '#E3B08B', hairStyle: 'langt', hair: '#C8553D', head: 'krona', headColor: '#E5B53A', shirt: '#E8483B', shirtPattern: 'flammor', pants: '#2B2B2B', back: '#C0392B', backType: 'cape' }
+  };
   const stopsOf = (a) => {
     let t = 0;
     return KINDS.map((kind, i) => {
@@ -162,10 +177,11 @@
     </div>`;
 
   // Ruta som visas ovanpå skärmen. Returnerar vilken knapp som trycktes.
-  const modal = ({ title, text, pic, buttons = [['ok', 'Okej!', 'yellow']], say = true, big = false }) => new Promise((resolve) => {
+  const modal = ({ title, text, pic, fig, buttons = [['ok', 'Okej!', 'yellow']], say = true, big = false }) => new Promise((resolve) => {
     const box = document.createElement('div');
     box.className = 'adv-modal';
     box.innerHTML = `<div class="adv-card${big ? ' big' : ''}" role="dialog" aria-modal="true" aria-label="${esc(title)}">
+ ${fig ? `<div class="adv-modal-fig">${fig}</div>` : ''}
         ${pic ? `<div class="adv-modal-pic" style="background:${tint(BY_ID.get(pic).types[0], 30)}"><img src="${img(pic)}" alt=""></div>` : ''}
         <h2>${esc(title)}</h2>
         ${text ? `<p>${esc(text)}</p>` : ''}
@@ -337,7 +353,7 @@
 
   const stopBattle = (i) => {
     const s = stopsOf(area())[i];
-    return { kind: s.kind, who: s.who, team: s.team, stopIndex: i, badge: s.badge };
+    return { kind: s.kind, who: s.who, team: s.team, stopIndex: i, badge: s.badge, look: TRAINER_LOOK[s.who] };
   };
 
   const arrive = async (i) => {
@@ -357,7 +373,7 @@
       save(); renderMap();
       await modal({ title: 'Pokémon-center', text: 'Alla i laget är pigga igen!' });
     } else if (s.kind === 'trainer' || s.kind === 'leader') {
-      await modal({ title: `${s.who} vill kämpa!`, text: s.kind === 'leader' ? `Vinn för att få ${s.badge}!` : '', buttons: [['ok', 'Kör!', 'yellow']] });
+      await modal({ title: `${s.who} vill kämpa!`, fig: TRAINER_LOOK[s.who] ? PR.avatar(TRAINER_LOOK[s.who], 130) : '', text: s.kind === 'leader' ? `Vinn för att få ${s.badge}!` : '', buttons: [['ok', 'Kör!', 'yellow']] });
       startBattle(stopBattle(i));
     }
   };
@@ -502,9 +518,11 @@
         if (!state.caught.includes(wild.id)) state.caught.push(wild.id);
         save();
         const newCoins = isNew ? SD.earn(5, 'adv') : 0;
+        const rw = PR.checkRewards();
         const ans = await modal({ title: `Hurra! Du fångade ${p.name}!`, pic: wild.id, big: wild.w <= 2,
           text: (wild.w <= 2 ? 'Den är supersällsynt! ' : '') + (toTeam ? `${p.name} är nu med i ditt lag.` : `Laget är fullt, så ${p.name} får vila i lådan.`) + (newCoins ? ` Du fick ${newCoins} mynt för en ny Pokémon!` : ''),
           buttons: [[`#p-${wild.id}`, `Läs om ${esc(p.name)}`], ['ok', 'Till stigen', 'yellow']] });
+        if (rw.length) await modal({ title: 'En belöning!', text: `Du har fångat 50 olika Pokémon och fick ${rw.join(' och ')}!`, fig: PR.avatar(PR.wear(ME.look, PR.ITEMS.find((it) => it.name === rw[0])), 130), big: true });
         if (ans === 'ok') renderMap();
       } else {
         ball.classList.remove('throw', 'wiggle'); mon.classList.remove('inside');
@@ -533,7 +551,7 @@
         <div class="f-info"><div class="f-top"><b class="display">${esc(name(m))}</b><span>Nivå ${m.lvl}</span></div>${hpBar(m)}
           <span class="f-sub">${who === 'foe' ? esc(cfg.who) : `${m.hp} / ${maxHp(m)}`}</span></div>
         <div class="f-pic" id="${who}Pic"><img src="${img(m.id)}" alt="${esc(name(m))}"></div>
-        ${who === 'mine' ? `<span class="trainer-fig">${PR.avatar(ME.look, 86)}</span>` : ''}
+        ${who === 'mine' ? `<span class="trainer-fig">${PR.avatar(ME.look, 86)}</span>` : cfg.look ? `<span class="trainer-fig">${PR.avatar(cfg.look, 86)}</span>` : ''}
       </div>`;
     const draw = (msg) => {
       const foe = foes[fi];
@@ -662,6 +680,8 @@
       if (cfg.kind === 'leader' && !state.badges.includes(area().id)) state.badges.push(area().id);
       save();
       await evolveCheck();
+      const rw = PR.checkRewards();
+      if (rw.length) await modal({ title: 'En belöning!', text: `Du fick ${rw.join(' och ')}! Titta i garderoben i byn.`, fig: PR.avatar(PR.wear(ME.look, PR.ITEMS.find((it) => it.name === rw[0])), 130), big: true });
       if (cfg.kind === 'leader') {
         const nextArea = AREAS[AREAS.indexOf(area()) + 1];
         if (nextArea) {

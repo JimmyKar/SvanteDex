@@ -2,13 +2,13 @@
 
 Svantes egen Pokédex för iPad: bilder och lättlästa fakta om de första 151 Pokémon.
 
-- **Spelare:** varje spelare skapar en egen tränare med namn, utseende och läsnivå (Lätt, Mellan eller Svår). Varje tränare har egen SvanteDex, egna favoriter och ett eget äventyr. Föräldrarsidan (med lösenord) kan byta namn och ta bort tränare.
+- **Spelare:** varje spelare skapar en egen tränare med namn, utseende och läsnivå (Lätt, Mellan eller Svår). Varje tränare har egen SvanteDex, egna favoriter och ett eget äventyr. Föräldrarsidan (med lösenord) kan byta namn, ta bort tränare och spara eller läsa in en säkerhetskopia.
 
 - **Sök** på namn eller nummer, och **filtrera** på typ.
 - **Läs högt** med iPadens svenska röst. Orden markeras medan de läses, och man kan trycka på ett ord för att höra just det.
 - **Favoriter** sparas på enheten med hjärtat.
 - **Samla:** appen räknar hur många Pokémon man har sett ("Du har sett 37 av 151"), och filtret *Inte sett än* visar resten.
-- **Mynt och byn:** man får mynt i äventyret (10 per tränare, 50 per ledare, 5 per ny Pokémon) och i minispelen (högst 50 mynt per dag). I Lövbyn köper man kläder, glasögon, hårband, ryggsäck och Följeslagaren, och i garderoben byter man kläder.
+- **Mynt och byn:** man får mynt i äventyret (10 per tränare, 50 per ledare, 5 per ny Pokémon) och i minispelen (högst 50 mynt per dag). Fyra byar (Lövbyn, Strandbyn, Grottbyn, Eldbyn) öppnas med märkena och säljer kläder, frisyrer och en lyxsak var: Följeslagaren, Surfbrädan, Kristallkronan och Guldkepsen. Mästarkepsen (alla fyra märken) och den Pikachu-gula tröjan (50 fångade) får man som belöning. I garderoben byter man kläder.
 - **Spel** (egen meny):
   - **Äventyret:** välj Bulbasaur, Charmander eller Squirtle och gå stigen genom fyra områden: Skogen, Stranden, Grottan och Vulkanen. Fånga vilda Pokémon genom att läsa och svara rätt, träna genom att kämpa, se dem utvecklas och vinn fyra märken av ledarna. Allt sparas på enheten.
   - **Gissa vem?** visar en skuggbild och tre namn att välja mellan, bland alla, sedda eller favoriter.

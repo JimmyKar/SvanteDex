@@ -5,13 +5,17 @@
   const { ME, PR, BY_ID, img, esc, speak, stopSpeaking, view, $, I } = SD;
 
   const VILLAGES = [
-    { id: 'skog', name: 'Lövbyn', keeper: 'Bertil', need: null },
-    { id: 'strand', name: 'Strandbyn', keeper: 'Sally', need: ['skog', 'Lövmärket'] },
-    { id: 'grotta', name: 'Grottbyn', keeper: 'Gruvis', need: ['strand', 'Vågmärket'] },
-    { id: 'vulkan', name: 'Eldbyn', keeper: 'Glöd', need: ['grotta', 'Stenmärket'] }
+    { id: 'skog', name: 'Lövbyn', keeper: 'Bertil', bg: '#E9F3DE', need: null,
+      look: { skin: '#E3B08B', hairStyle: 'kort', hair: '#2B2B2B', head: 'solhatt', headColor: '#F6E7B8', shirt: '#5FAE48', pants: '#6B4423' } },
+    { id: 'strand', name: 'Strandbyn', keeper: 'Sally', bg: '#FFF1CF', need: ['skog', 'Lövmärket'],
+      look: { skin: '#F6D2B8', hairStyle: 'lockigt', hair: '#E0A43A', head: 'harband', headColor: '#2EC4B6', face: 'solglas', shirt: '#FFFFFF', shirtPattern: 'randbla', pants: '#2EC4B6', pantsStyle: 'shorts' } },
+    { id: 'grotta', name: 'Grottbyn', keeper: 'Gruvis', bg: '#ECE6F5', need: ['strand', 'Vågmärket'],
+      look: { skin: '#B97C55', hairStyle: 'kort', hair: '#6B4423', head: 'hjalm', headColor: '#F2C318', shirt: '#8E6C4A', shirtPattern: 'zigzag', pants: '#6B5A30', neck: '#E8483B' } },
+    { id: 'vulkan', name: 'Eldbyn', keeper: 'Glöd', bg: '#FDE6DA', need: ['grotta', 'Stenmärket'],
+      look: { skin: '#FBE0CC', hairStyle: 'flator', hair: '#C8553D', head: null, shirt: '#E8483B', shirtPattern: 'flammor', pants: '#2B2B2B', back: '#7B4FD6', backType: 'cape' } }
   ];
-  const CATS = [['head', 'Huvud'], ['shirt', 'Tröjor'], ['pants', 'Byxor'], ['extra', 'Extra'], ['lyx', 'Lyxhyllan']];
-  const inCat = (it, cat) => cat === 'extra' ? (it.slot === 'face' || it.slot === 'back') : it.slot === cat;
+  const CATS = [['head', 'Huvud'], ['hair', 'Hår'], ['shirt', 'Tröjor'], ['pants', 'Byxor'], ['extra', 'Extra'], ['lyx', 'Lyxhyllan']];
+  const inCat = (it, cat) => cat === 'extra' ? ['face', 'back', 'neck', 'feet'].includes(it.slot) : it.slot === cat;
   const coinIcon = (s = 24) => `<svg aria-hidden="true" width="${s}" height="${s}" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#F6C443" stroke="#B8861B" stroke-width="2"/><circle cx="12" cy="12" r="6" fill="none" stroke="#B8861B" stroke-width="1.5"/></svg>`;
   const adventure = () => { try { return JSON.parse(localStorage.getItem(PR.key('adventure')) || 'null') || {}; } catch (e) { return {}; } };
   const badges = () => adventure().badges || [];
@@ -25,15 +29,18 @@
     const look = ME.look;
     const w = PR.wallet();
     const v = VILLAGES.find((x) => x.id === ui.village);
+    const newRewards = PR.checkRewards();
+    if (newRewards.length) { SD.toast(`Belöning: ${newRewards.join(' och ')}!`); speak(`Grattis! Du fick ${newRewards.join(' och ')}!`); }
     const items = PR.ITEMS.filter((it) => ui.tab === 'shop'
-      ? it.village === ui.village && it.price > 0 && (ui.cat === 'lyx' ? it.lyx : inCat(it, ui.cat))
-      : PR.owns(it.id) && !it.lyx && inCat(it, ui.cat));
+      ? it.village === ui.village && it.price > 0 && (ui.cat === 'lyx' ? it.lyx : !it.lyx && inCat(it, ui.cat))
+      : PR.owns(it.id) && it.set && inCat(it, ui.cat));
+    const rewards = PR.ITEMS.filter((it) => it.reward);
     const picked = ui.pick ? PR.ITEM[ui.pick] : null;
     const preview = picked && picked.set ? PR.wear(look, picked) : look;
     const hasPet = PR.owns('x-foljeslagare');
     const caught = (adventure().caught || []).filter((id) => BY_ID.has(id));
 
-    let say = `Hej ${ME.name}! Välkommen till ${v.name}. Tryck på något för att prova.`;
+    let say = `Hej ${ME.name}! Jag heter ${v.keeper}. Välkommen till ${v.name}! Tryck på något för att prova.`;
     if (ui.tab === 'wardrobe') say = 'Tryck på det du vill ha på dig.';
     if (picked && ui.tab === 'shop') {
       if (PR.owns(picked.id)) say = `Den där har du redan, ${ME.name}!`;
@@ -63,6 +70,14 @@
       else action = `<button type="button" class="btn big" disabled>Du behöver ${picked.price - w.coins} mynt till</button>`;
     }
 
+    const rewardSection = ui.tab === 'shop' && ui.cat === 'lyx' ? `
+      <h2 class="shop-h2">Belöningar som inte går att köpa</h2>
+      <div class="shop-grid">
+        ${rewards.map((it) => `<div class="shop-item reward${PR.owns(it.id) ? ' got' : ''}">
+          <span class="shop-prev">${PR.avatar(PR.wear(look, it), 64)}</span>
+          <span class="shop-name">${esc(it.name)}</span>
+          <span class="${PR.owns(it.id) ? 'shop-owned' : 'shop-wear'}">${PR.owns(it.id) ? 'Din!' : esc(it.reward)}</span></div>`).join('')}
+      </div>` : '';
     const petSection = ui.tab === 'wardrobe' && ui.cat === 'extra' && hasPet ? `
       <h2 class="shop-h2">Följeslagare</h2>
       <div class="shop-grid">
@@ -80,8 +95,8 @@
       <div class="village">
         <div class="village-left">
           <div class="adv-head"><h1>${esc(v.name)}</h1></div>
-          <div class="bubble"><p>${esc(say)}</p><button type="button" class="btn round" id="sayB" aria-label="Läs högt">${I.speaker}</button></div>
-          <div class="mirror">
+          <div class="bubble"><span class="keeper">${PR.face(v.look, 52)}<b>${esc(v.keeper)}</b></span><p>${esc(say)}</p><button type="button" class="btn round" id="sayB" aria-label="Läs högt">${I.speaker}</button></div>
+          <div class="mirror" style="background:${v.bg}">
             ${PR.avatar(preview, 210)}
             ${look.companion ? `<img class="mirror-pet" src="${img(look.companion)}" alt="">` : ''}
           </div>
@@ -99,6 +114,7 @@
             ${CATS.filter(([k]) => ui.tab === 'shop' || k !== 'lyx').map(([k, l]) => `<button type="button" class="chip${k === ui.cat ? ' on' : ''}" data-cat="${k}">${l}</button>`).join('')}
           </div>
           ${items.length ? `<div class="shop-grid">${cards}</div>` : `<p class="hint">${ui.tab === 'shop' ? (ui.village === 'skog' ? 'Här finns inget just nu.' : 'Affären öppnar snart!') : 'Här har du inget än. Köp något i affären!'}</p>`}
+          ${rewardSection}
           ${petSection}
           <div class="shop-action">${action}</div>
         </div>

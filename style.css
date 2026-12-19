@@ -331,3 +331,8 @@ svg { flex: none; }
 .shop-wear { font-weight: 800; color: var(--muted); font-size: 15px; }
 .shop-h2 { margin: 6px 0 0; font-size: 24px; }
 .shop-action { min-height: 64px; display: flex; justify-content: flex-end; }
+.keeper { display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 13px; flex: none; }
+.shop-item.reward { opacity: .75; }
+.shop-item.reward.got { opacity: 1; background: #FFF5D1; }
+.parent-backup { display: flex; gap: 12px; flex-wrap: wrap; }
+.parent-backup label.btn { cursor: pointer; }
