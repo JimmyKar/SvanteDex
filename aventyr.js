@@ -63,23 +63,23 @@
     { id: 'skog', name: 'Skogen', base: 2, layout: LAYOUT_A, mirror: false, bg: '#D3EDC6', deco: '#B4DE9E', road: '#F3E3B5',
       wildLabel: 'Gräs', wildColor: '#5FAE48', wildIcon: 'leaf',
       wild: [[10, 30], [13, 30], [16, 25], [19, 25], [21, 12], [43, 15], [69, 15], [46, 10], [48, 10], [29, 8], [32, 8], [23, 8], [25, 3]],
-      trainers: [['Tränare Ella', [[19, 4]]], ['Tränare Max', [[16, 5], [10, 5]]]],
-      leader: ['Skogsledaren Ida', [[70, 6], [12, 7]]], badge: 'Lövmärket' },
+      trainers: [['Tränare Ella', [[19, 6], [21, 6]]], ['Tränare Max', [[16, 7], [13, 7], [10, 8]]]],
+      leader: ['Skogsledaren Ida', [[69, 8], [12, 9], [70, 9]]], badge: 'Lövmärket' },
     { id: 'strand', name: 'Stranden', base: 6, layout: LAYOUT_A, mirror: true, bg: '#F6E7B8', deco: '#BFE3F5', road: '#FFF6DC',
       wildLabel: 'Vatten', wildColor: '#3D8BEA', wildIcon: 'drop',
       wild: [[129, 30], [72, 25], [98, 25], [118, 22], [60, 20], [54, 15], [116, 15], [120, 12], [90, 12], [79, 9], [86, 9], [7, 2], [131, 2], [144, 1]],
-      trainers: [['Tränare Lo', [[129, 7], [118, 8]]], ['Tränare Sam', [[72, 8], [98, 9]]]],
+      trainers: [['Tränare Lo', [[129, 10], [118, 10], [72, 11]]], ['Tränare Sam', [[98, 11], [21, 11], [72, 11]]]],
       leader: ['Strandledaren Mira', [[118, 10], [55, 11], [121, 12]]], badge: 'Vågmärket' },
     { id: 'grotta', name: 'Grottan', base: 10, layout: LAYOUT_B, mirror: false, bg: '#DCD5E8', deco: '#C3B8D6', road: '#F0EAF7',
       wildLabel: 'Grotta', wildColor: '#7B6A9E', wildIcon: 'rock',
       wild: [[41, 30], [74, 28], [50, 22], [27, 20], [66, 15], [92, 15], [46, 12], [104, 10], [35, 9], [95, 9], [111, 6], [138, 2], [140, 2], [142, 1]],
-      trainers: [['Tränare Bo', [[41, 12], [74, 12]]], ['Tränare Nils', [[66, 13], [104, 13]]]],
-      leader: ['Grottledaren Sten', [[75, 15], [95, 16], [93, 16]]], badge: 'Stenmärket' },
+      trainers: [['Tränare Bo', [[41, 17], [74, 17], [50, 18]]], ['Tränare Nils', [[66, 18], [104, 18], [95, 19]]]],
+      leader: ['Grottledaren Sten', [[75, 20], [111, 20], [95, 21], [93, 22]]], badge: 'Stenmärket' },
     { id: 'vulkan', name: 'Vulkanen', base: 14, layout: LAYOUT_B, mirror: true, bg: '#F7D2C0', deco: '#EDAE92', road: '#FDEBDF',
       wildLabel: 'Lava', wildColor: '#E8613B', wildIcon: 'flame',
       wild: [[37, 25], [58, 25], [77, 22], [109, 18], [88, 15], [81, 15], [100, 12], [126, 9], [125, 6], [4, 2], [146, 1]],
-      trainers: [['Tränare Kim', [[58, 17], [77, 17]]], ['Tränare Alva', [[126, 18], [110, 18]]]],
-      leader: ['Vulkanledaren Saga', [[78, 20], [59, 21], [6, 22]]], badge: 'Eldmärket' }
+      trainers: [['Tränare Kim', [[58, 22], [77, 22], [37, 23]]], ['Tränare Alva', [[126, 23], [110, 23], [88, 24]]]],
+      leader: ['Vulkanledaren Saga', [[78, 26], [126, 26], [59, 27], [6, 28]]], badge: 'Eldmärket' }
   ];
   const AREA = Object.fromEntries(AREAS.map((a) => [a.id, a]));
   // Motståndarnas utseende
@@ -595,7 +595,8 @@
     const attack = async (att, def, mv, defWho) => {
       await say(`${name(att)} använder ${mv.name}!`, 1000);
       const e = effect(mv.type, BY_ID.get(def.id).types);
-      const dmg = Math.max(2, Math.round((4 + att.lvl * 1.2) * mv.power * e * Math.sqrt(atkStat(att) / defStat(def)) * (0.85 + Math.random() * 0.15)));
+      const boost = att !== me && !state.team.includes(att) && !wildFight ? (cfg.kind === 'leader' ? 1.2 : 1.35) : 1;
+      const dmg = Math.max(2, Math.round((4 + att.lvl * 1.2) * mv.power * e * boost * Math.sqrt(atkStat(att) / defStat(def)) * (0.85 + Math.random() * 0.15)));
       await hit(defWho);
       def.hp = Math.max(0, def.hp - dmg);
       refresh();
@@ -604,7 +605,10 @@
     };
     const enemyTurn = async () => {
       const foe = foes[fi];
-      await attack(foe, me, pick(movesFor(foe.id)), 'mine');
+      const foeMoves = movesFor(foe.id);
+      const smart = !wildFight && Math.random() < (cfg.kind === 'leader' ? 0.75 : 0.6);
+      const mv = smart ? foeMoves.map((m) => ({ m, v: effect(m.type, BY_ID.get(me.id).types) * m.power })).sort((x, y) => y.v - x.v)[0].m : pick(foeMoves);
+      await attack(foe, me, mv, 'mine');
       if (me.hp <= 0) {
         await say(`${name(me)} är trött och behöver vila.`, 1500);
         const next = state.team.find((m) => m.hp > 0);
