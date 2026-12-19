@@ -39,30 +39,31 @@ Nya kläder som belöning läggs till sist i `ITEMS` och ges via `checkRewards()
 - I slutet finns en Pikachu som alltid går att fånga, med en vanlig läsfråga.
 
 **Steg 3 – Skogen: Snorlax-avstickaren.**
-- Snorlax (143) sover på en sidostig. Man väcker den genom att svara på en läsfråga och kan sedan kämpa och fånga den.
+- Skogvaktare Olle varnar för Snorlax (143), som sover på en sidostig. Man väcker den genom att svara på en läsfråga och kan sedan kämpa och fånga den.
 
 **Steg 4 – Stranden: Fiskarstugan och fiskespelet.**
 - Fiskar-Fabbe lånar ut sitt metspö.
 - Fiskespelet: flötet guppar, man trycker när det dyker och svarar sedan på en läsfråga för att få upp fisken. Fångsten är en vatten-Pokémon från Strandens lista.
 
 **Steg 5 – Stranden: båten till ön.**
-- En sidostig med en båt. På ön finns Lapras (131), som går att fånga.
+- Kapten Sara kör båten. En sidostig med en båt. På ön finns Lapras (131), som går att fånga.
 
 **Steg 6 – Grottan: Gruvhyddan och fossilerna.**
-- Gruvis bror gräver efter fossiler. Ett litet grävspel där man trycker på stenar.
+- Farfar Stefan gräver efter fossiler. Ett litet grävspel där man trycker på stenar.
 - Man väljer att få Omanyte (138) eller Kabuto (140).
 
 **Steg 7 – Grottan: kristallspåret.**
 - Använder spårmotorn från steg 2, men med glittrande kristaller i mörkret. Spåret leder till Clefairy (35).
 
 **Steg 8 – Vulkanen: Varma källan.**
-- Laget blir piggt gratis. Ibland, ungefär var femte gång, badar en Eevee (133) där och går att fånga.
+- Moster Signe sköter källan. Laget blir piggt gratis. Ibland, ungefär var femte gång, badar en Eevee (133) där och går att fånga.
 
 **Steg 9 – Vulkanen: Glödhyddan och typpusslet.**
-- 3 frågor om vilken typ som är bra mot vilken.
+- Hannes bor i Glödhyddan. 3 frågor om vilken typ som är bra mot vilken.
 - Belöningen är en ny sak, Glödhatt (`r-glodhatt`), som läggs till i `ITEMS`.
 
 **Steg 10 – Dagens spår.**
+- Morfar Anders ger Dagens spår. Han är speciell för barnen, så han ska vara varm och glad och säga barnets namn.
 - Dyker upp en gång per dag i ett slumpat öppet område och använder spårmotorn.
 - Belöningen är 15 mynt och en ovanlig Pokémon från området.
 
@@ -87,5 +88,17 @@ Nya kläder som belöning läggs till sist i `ITEMS` och ges via `checkRewards()
 
 Personer i barnens närhet. Använd dem till figurer i spelet. Bara förnamn eller smeknamn, eftersom repot är öppet.
 
-- **Lotta** – Farmor Lotta i Trädkojan (Skogen)
-- **Fabbe** – Fiskar-Fabbe i Fiskarstugan (Stranden)
+Roller som redan är bestämda:
+- **Farmor Lotta** – Trädkojan i Skogen (steg 1)
+- **Fiskar-Fabbe** – Fiskarstugan på Stranden (steg 4)
+- **Morfar Anders** – speciell för barnen. Ger Dagens spår (steg 10) och kan dyka upp vid stora ögonblick, till exempel när man vinner sista märket.
+- **Farfar Stefan** – gräver fossiler i Gruvhyddan (steg 6)
+- **Moster Signe** – sköter Varma källan (steg 8)
+- **Kapten Sara** – kör båten till ön (steg 5)
+- **Hannes** – bor i Glödhyddan (steg 9)
+- **Skogvaktare Olle** – varnar för Snorlax (steg 3)
+
+Ännu utan roll, kan bli tränare på sidostigar och i Dagens spår:
+- Kusinerna **Hugo**, **Nanna** och **Sixten** – till exempel en kusin vid varje spår
+- Kompisarna **Signe**, **Hedda**, **Ville** och **Alicia** (kompisen Signe är inte Moster Signe)
+- Kompisen **Sam** – finns redan som Tränare Sam på Stranden
