@@ -1,30 +1,121 @@
 # SvanteDex
 
-Svantes egen Pokédex för iPad: bilder och lättlästa fakta om de första 151 Pokémon.
+En Pokédex med spel för Svante (6 år) och Selma (9 år) på iPad. Allt är på enkel svenska, och mycket kan läsas upp.
 
-- **Spelare:** varje spelare skapar en egen tränare med namn, utseende och läsnivå (Lätt, Mellan eller Svår). Varje tränare har egen SvanteDex, egna favoriter och ett eget äventyr. Föräldrarsidan (med lösenord) kan byta namn, ta bort tränare och spara eller läsa in en säkerhetskopia.
+**Appen:** https://jimmykar.github.io/SvanteDex/. Öppna den i Safari och välj Dela → Lägg till på hemskärmen.
 
-- **Sök** på namn eller nummer, och **filtrera** på typ.
-- **Läs högt** med iPadens svenska röst. Orden markeras medan de läses, och man kan trycka på ett ord för att höra just det.
-- **Favoriter** sparas på enheten med hjärtat.
-- **Samla:** appen räknar hur många Pokémon man har sett ("Du har sett 37 av 151"), och filtret *Inte sett än* visar resten.
-- **Professor Carl** ger tips i äventyret via lampknappen: vad man ska göra nu (anpassat efter hur långt man har kommit), bästa attacken i striden, vilka Pokémon som finns i området och hur typerna fungerar. Hjälp med en fångstfråga kostar 5 mynt.
-- **Mynt och byn:** man får mynt i äventyret (10 per tränare, 50 per ledare, 5 per ny Pokémon) och i minispelen (högst 50 mynt per dag). Fyra byar (Lövbyn, Strandbyn, Grottbyn, Eldbyn) öppnas med märkena och säljer kläder, frisyrer och en lyxsak var: Följeslagaren, Surfbrädan, Kristallkronan och Guldkepsen. Mästarkepsen (alla fyra märken) och den Pikachu-gula tröjan (50 fångade) får man som belöning. I garderoben byter man kläder, frisyr och hårfärg. Gratis frisyrer: kort, långt, tofs, page, knut och två tofsar. I byarna kan man köpa spretigt, lockigt, långt lockigt och flätor, och hårfärgerna rosa, blått, lila och silver.
-- **Spel** (egen meny):
-  - **Mitt hus:** inred ett eget rum med möbler från byarna (dra dem dit du vill), låt upp till tre Pokémon bo där och mata, lek och borsta dem. Glada Pokémon får extra erfarenhet. Man kan hälsa på i syskonets hus.
-  - **Sagor:** sex sagor om Pokémon med text på tre läsnivåer, Läs högt och två frågor efteråt.
-  - **Äventyret:** välj Bulbasaur, Charmander eller Squirtle och gå stigen genom sju områden: Skogen, Stranden, Grottan, Vulkanen Snöberget (med Snöbyn, Igloon och Pulkabacken) Himlaskogen (med Molnbyn, Luftballongen och Fågelholken) och Spökskogen (med Spökbyn, Hemsökta huset och Lyktspåret). Alla sju märken ger Stjärnmästarkepsen. Alla 151 Pokémon går att få: Mewtwo bakom den hemliga dörren i Mörka djupet (efter fem märken) och Mew i Dagens spår när man har fångat 145. Den som fångar alla 151 får en fest och Mew-kronan. Fler sätt att fånga: fiske vid Bäcken, Fiskarstugan, Underjordiska sjön och Isfisket (tio fiskar ger Fiskehatten), glittrande gräs varje dag, kvälls-Pokémon efter klockan 18 och Safariparken (från Områden, två märken). Nya sidostigar: Bikupan, Sandslottet, Gruvvagnen, Lavastenarna, Regnbågsbron och Månskensgläntan (bara på kvällen). Fånga vilda Pokémon genom att läsa och svara rätt, träna genom att kämpa, se dem utvecklas och vinn fyra märken av ledarna. Allt sparas på enheten. I Grottan finns en hemlighet: marken rasar och man ramlar ner i **Mörka djupet** (sparas som `deep` i äventyret), där man måste vinna mot Skuggtränaren vid utgången för att komma upp. Första gången ger det belöningen Skuggcape. Efteråt syns hålet på kartan och man kan hoppa ner igen. Varje område har också sidostigar med figurer: Farmor Lottas trädkoja, Pikachu-spåret med kusin Hugo och Snorlax med skogvaktare Olle i Skogen; Fiskar-Fabbe med fiskespel och Kapten Saras båt till Lapras på Stranden; Farfar Stefans fossilgrävning och kristallspåret med kusin Sixten i Grottan; Moster Signes Varma källan och Hannes typpussel i Vulkanen. Morfar Anders gömmer ett nytt Dagens spår varje dag.
-  - **Gissa vem?** visar en skuggbild och tre namn att välja mellan, bland alla, sedda eller favoriter.
-  - **Memory** i tre nivåer (12, 16 eller 20 kort). Bästa resultatet sparas.
-  - **Vem är störst?** Två Pokémon: vem är längst eller tyngst? Svaret visas med storlek och staplar.
+> **Senast uppdaterad:** 19 december 2026. Den här filen hålls aktuell vid varje ändring, så att arbetet kan fortsätta i en ny session.
 
-  - **Sant eller falskt?** Läs ett kort påstående och svara med tummen upp eller ner.
-  - **Bokstavsjakt:** bygg Pokémon-namnet med bokstavsbrickor, i tre nivåer.
-- **Utan internet:** knappen längst ner sparar alla bilder, så att appen fungerar i bilen.
+---
 
-Öppna sidan i Safari och välj Dela → Lägg till på hemskärmen för att få en app-ikon.
+## Fortsätta bygga i en ny session
+
+1. Starta en ny chatt med repot `JimmyKar/SvanteDex`.
+2. Skriv till exempel: *"Fortsätt bygga SvanteDex. Läs CLAUDE.md, README.md och PLAN.md först."*
+3. **CLAUDE.md** innehåller reglerna som skyddar barnens sparade framsteg. Läs den alltid först.
+4. **PLAN.md** innehåller allt som har byggts, steg för steg, och idéer för nästa steg.
+5. Efter varje ändring: höj `APP` i `sw.js`, testa med en gammal sparning, uppdatera README.md och PLAN.md och spara till GitHub.
+
+---
+
+## Vad som finns i appen
+
+### Uppslagsverket
+- Alla **151 Pokémon** från första generationen, med bild, fakta, styrkor och utveckling.
+- Lättlästa texter. **Läs högt** markerar varje ord, och man kan trycka på ett ord för att höra det.
+- Sök, filter på typ, favoriter och en samling med de Pokémon man har sett ("Du har sett 37 av 151").
+- **Var finns den?** visar var Pokémon går att fånga i äventyret.
+
+### Tränare, mynt och byar
+- Varje barn har en **egen tränare** med namn, utseende och läsnivå, och egna framsteg.
+- **Mynt** fås i äventyret (utan tak) och i minispelen (högst 50 per dag).
+- **Sju byar** med kläder, frisyrer, hårfärger, möbler och en lyxsak var: Lövbyn, Strandbyn, Grottbyn, Eldbyn, Snöbyn, Molnbyn och Spökbyn.
+- I **garderoben** byter man kläder, frisyr och hårfärg, och väljer en följeslagare.
+- **Hemliga belöningar:** Mästarkeps, Pikachu-gul tröja, Skuggcape, Glödhatt, Fiskehatt, Stjärnmästarkeps och Mew-kronan.
+
+### Äventyret
+- Man väljer **Bulbasaur, Charmander eller Squirtle** och går stigen genom **sju områden**: Skogen, Stranden, Grottan, Vulkanen, Snöberget, Himlaskogen och Spökskogen.
+- Man fångar Pokémon genom att läsa och svara rätt. **Var tredje fråga är en räknefråga.**
+- Strider mot tränare och ledare. **Sju märken.**
+- **Mörka djupet:** en hemlighet i Grottan, där man måste kämpa sig ut. Där finns också Mewtwo, bakom den hemliga dörren efter fem märken.
+- **Safariparken** (från Områden, efter två märken): inga strider, egna safaribollar.
+- **Ungefär 20 sidostigar** med släkt och vänner. Några exempel: Farmor Lottas trädkoja, Pikachu-spåret med kusin Hugo, Snorlax, Kapten Saras båt till Lapras, Farfar Stefans fossiler, kristallspåret, Varma källan med Moster Signe, Hannes typpussel, Igloon, Pulkabacken, Luftballongen med Morfar Anders, Fågelholken, Hemsökta huset, Lyktspåret, Bikupan, Sandslottet, Gruvvagnen, Lavastenarna, Regnbågsbron och Månskensgläntan (bara på kvällen).
+- **Fiske** på fyra platser: Bäcken, Havet (Fiskar-Fabbe), Underjordiska sjön och Isfisket.
+  - Fiskskuggor visar hur ovanlig fisken är.
+  - Spöna blir bättre efter 10 och 25 fiskar.
+  - Varje fisk vägs, och rekordfisken sparas.
+  - I fiskeboken finns Fabbes utmaningar och en fisketävling mellan syskonen.
+  - På kvällen nappar andra fiskar.
+- **Varje dag:** glittrande gräs med en ovanlig Pokémon och Morfar Anders Dagens spår.
+- **Kvälls-Pokémon** efter klockan 18.
+- **Alla 151 går att fånga.** Den som har alla får en fest och Mew-kronan.
+- **Professor Carl** ger tips via lampknappen.
+
+### Mitt hus
+- **Rum och trädgård** som man inreder fritt genom att dra möbler med fingret.
+- Möbler, tapeter och golv köps under **Hem** i byarna. Det finns tavlor med egna Pokémon, och i december julgran och tomteluvor.
+- **Sex Pokémon** kan bo i huset, och man kan mata, leka och borsta dem. Glada Pokémon får mer erfarenhet och hittar ibland en present.
+- På kvällen sover de.
+- Man kan **hälsa på hos syskonet** och lämna ett hjärta, en stjärna, en blomma eller en Pokéboll.
+
+### Spel och läsning
+- **Sagor:** tio sagor med text på flera nivåer och två frågor efteråt. I en av dem är barnets egen tränare med.
+- **Sifferjakten** (räknespel):
+  - Pokémon-butiken: räkna ihop och ge tillbaka växel.
+  - Räkna Pokémon.
+  - Räknerace med tid och rekord.
+- **Gissa vem?**, **Memory**, **Vem är störst?**, **Sant eller falskt?** och **Bokstavsjakt**.
+
+### Svårighet som anpassar sig
+- Läsning (fem steg) och räkning (sex steg) blir **tyst lättare eller svårare** efter de senaste tio svaren: minst 8 rätt på första försöket ger ett steg upp, och högst 4 rätt ger ett steg ner.
+- Läs högt får användas fritt och påverkar inte.
+- På **föräldrarsidan** kan man välja Automatisk eller låsa ett steg, för läsning och räkning separat.
+
+### För föräldrar och övrigt
+- **Föräldrarsidan** har lösenord. Där kan man byta namn på tränare, ta bort tränare, välja nivå och spara eller läsa in en **säkerhetskopia**.
+- **Ljudeffekter** kan stängas av under Spel.
+- **Utan internet:** appen fungerar offline efter första gången, och bilderna kan sparas med knappen längst ner.
+
+---
+
+## Viktigt om sparade data
+- Allt barnen samlar sparas **bara på iPaden** (`localStorage`), inte på GitHub. Alla sparnycklar finns i CLAUDE.md.
+- **Ta inte bort ikonen från hemskärmen**, eftersom det kan radera det sparade.
+- Gör en **säkerhetskopia** på föräldrarsidan ibland.
+- Uppdateringar kommer när appen startas om: svep bort den och öppna den igen.
+
+---
+
+## Filer
+
+| Fil | Innehåll |
+|---|---|
+| `index.html` | Sidan som laddar allt |
+| `style.css`, `aventyr.css` | Utseende |
+| `data.js` | Fakta och svenska texter för 151 Pokémon |
+| `tranare.js` | Tränare, figurer, kläder, mynt, föräldrarsida och motorn för anpassad svårighet |
+| `app.js` | Uppslagsverket, minispelen och navigeringen |
+| `aventyr.js` | Äventyret, alla områden och sidostigar, fiske och Professor Carl |
+| `byn.js` | Byarnas affärer och garderoben |
+| `hus.js` | Mitt hus |
+| `berattelser.js` | Sagor |
+| `matte.js` | Sifferjakten |
+| `sfx.js` | Ljudeffekter |
+| `sw.js` | Offline och uppdateringar (höj `APP` vid varje ändring) |
+| `CLAUDE.md` | Regler för den som bygger vidare |
+| `PLAN.md` | Allt som har byggts och idéer för nästa steg |
+
+---
+
+## Idéer för nästa steg
+- Byta Pokémon mellan syskonen och syskonkamp.
+- Läsrapport på föräldrarsidan.
+- Pokémon-ägg som kläcks, medaljer och klistermärkesalbum.
+- Högtider som påsk, sommar och halloween.
+- Generation 2 (Pokémon 152–251) med nya områden.
+- Dela upp `aventyr.js` i mindre filer, eftersom den har blivit stor.
+
+---
 
 Fakta och bilder kommer från [PokéAPI](https://pokeapi.co). Texterna är skrivna på enkel svenska för den här appen.
 Pokémon och alla tillhörande namn och bilder tillhör Nintendo, Creatures Inc. och GAME FREAK inc. Det här är ett privat fanprojekt.
-
-Filerna: `index.html`, `tranare.js` (spelare, tränarfigur, kläder och mynt), `byn.js` (affären och garderoben), `style.css`, `app.js` (logiken), `data.js` (fakta och texter), `aventyr.js` och `aventyr.css` (äventyret), `sw.js` (sparar appen och bilderna för användning utan internet).

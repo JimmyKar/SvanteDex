@@ -26,9 +26,19 @@ En ny version av koden får aldrig göra att gamla sparningar slutar fungera.
 6. **Testa alltid med en gammal sparning** innan ändringen sparas: lägg in sparade data i det gamla formatet, öppna appen och kontrollera att allt finns kvar.
 7. **Byt inte namn på repot och flytta inte appen till en annan adress.** Sparade data hör till adressen och skulle se ut att försvinna.
 
+## Efter varje ändring
+
+1. Höj `APP` i `sw.js`.
+2. Testa med en gammal sparning.
+3. **Uppdatera README.md** så att den beskriver appen som den är nu (avsnitten om innehåll, filer och idéer), och ändra datumet under "Senast uppdaterad".
+4. Skriv vad som gjordes i PLAN.md och bocka av.
+5. Spara till GitHub (commit och push).
+
+README.md är det som används för att fortsätta i en ny session, så den måste alltid stämma.
+
 ## Bra att veta
 
-- **Planerat:** se `PLAN.md` för nästa utbyggnad (sidostigar, hyddor och spår). Bygg ett steg i taget.
+- **Planerat:** se `PLAN.md` för allt som har byggts och nästa utbyggnad. Bygg ett steg i taget.
 - **Filer:** `index.html`, `style.css`, `app.js` (SvanteDex och minispelen), `data.js` (fakta och svenska texter för 151 Pokémon), `tranare.js` (tränare, figur, kläder, mynt, föräldrarsida), `aventyr.js` + `aventyr.css` (äventyret och Professor Carl), `byn.js` (affärer och garderob), `berattelser.js` (Pokémon-sagor), `hus.js` (Mitt hus), `sfx.js` (ljudeffekter), `matte.js` (Sifferjakten, räknespelet; filen och nyckeln heter fortfarande matte), `sw.js` (offline).
 - **Höj `APP`-versionen i `sw.js`** vid varje ändring, och lägg till nya filer i `SHELL`, annars får iPaden inte den nya koden.
 - **Klassnamn i CSS** får inte krocka mellan skärmarna. Kontrollera att ett nytt klassnamn inte redan används någon annanstans.
