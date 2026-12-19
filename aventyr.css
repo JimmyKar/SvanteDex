@@ -244,3 +244,12 @@
 .race-opt.wrong { border-color: #D9534F; opacity: .5; }
 
 .nest-dot { display: inline-block; width: 16px; height: 16px; border-radius: 50%; margin-right: 8px; vertical-align: -2px; border: 2px solid #1D2342; }
+
+/* Glittrande gräs och kväll */
+.glitter { position: absolute; transform: translate(-50%, -50%); width: 64px; height: 64px; padding: 0; border: 0; background: none; cursor: pointer; z-index: 3; }
+.glitter span { position: absolute; width: 20px; height: 20px; background: #FFD23C; filter: drop-shadow(0 0 4px #fff); clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); animation: glitterTwinkle 1.4s ease-in-out infinite; }
+.glitter span:nth-child(1) { left: 4px; top: 22px; } .glitter span:nth-child(2) { left: 26px; top: 0; width: 30px; height: 30px; animation-delay: .4s; } .glitter span:nth-child(3) { left: 32px; top: 38px; animation-delay: .8s; }
+@keyframes glitterTwinkle { 50% { transform: scale(.4); opacity: .5; } }
+.adv-map.night-map::after { content: ''; position: absolute; inset: 0; background: rgba(24, 28, 80, .22); pointer-events: none; }
+.adv-head .night-chip, .night-chip { display: inline-block; vertical-align: middle; font-size: 18px; background: #1D2342; color: #FFE27A; padding: 4px 12px; border-radius: 14px; font-weight: 800; }
+@media (prefers-reduced-motion: reduce) { .glitter span { animation: none; } }

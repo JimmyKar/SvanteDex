@@ -642,8 +642,12 @@
   const prog = () => (state.areas[state.area] = state.areas[state.area] || { pos: 0, beaten: [], opened: [] });
   const unlocked = (a) => { const i = AREAS.indexOf(a); return i === 0 || state.badges.includes(AREAS[i - 1].id); };
 
+  // Kväll (18–06): fler Pokémon som gillar mörker (PLAN.md plan 3 steg 3)
+  const isNight = () => { const h = new Date().getHours(); return h >= 18 || h < 6; };
+  const NIGHT = [[41, 20], [92, 14], [43, 14], [48, 12], [35, 5], [39, 5]];
   const rollWild = (pool) => {
-    const list = pool || area().wild, total = list.reduce((s, [, w]) => s + w, 0);
+    const a0 = area();
+    const list = pool || (isNight() && !a0.deep && !a0.safari && a0.id !== 'spok' ? a0.wild.concat(NIGHT) : a0.wild), total = list.reduce((s, [, w]) => s + w, 0);
     let r = Math.random() * total, hit = list[0];
     for (const it of list) { r -= it[1]; if (r <= 0) { hit = it; break; } }
     const [id, w] = hit;
@@ -843,6 +847,11 @@
       + (a.deep ? [[36, 12], [70, 80], [86, 40], [18, 86], [55, 8]].map(([x, y], k) => `<span class="deep-eyes" style="left:${x}%;top:${y}%;animation-delay:${k * 1.3}s"><i></i><i></i></span>`).join('') : '');
     // Hålet syns i Grottan när man har varit nere en gång
     const last = STOPS[STOPS.length - 1];
+    const day = todayStr(), gl = EX().glitter && EX().glitter.day === day ? EX().glitter : { day, done: [] };
+    const grassIdx = STOPS.map((st, i) => st.kind === 'grass' ? i : -1).filter((i) => i >= 0);
+    const gi = grassIdx[[...(day + a.id)].reduce((h, ch) => h + ch.charCodeAt(0), 0) % grassIdx.length];
+    const glitterBtn = !a.deep && !a.safari && !gl.done.includes(a.id) && gi <= pos
+      ? `<button type="button" class="glitter" id="glitterBtn" style="left:${mx(STOPS[gi].x + 5)}%;top:${my(STOPS[gi].y - 10)}%" aria-label="Glittrande gräs"><span></span><span></span><span></span></button>` : '';
     const doorBtn = a.deep && pos === STOPS.length - 1 && P.beaten.includes(pos) && doorOpen()
       ? `<button type="button" class="stop side-hut" id="doorBtn" style="left:${mx(last.x + 1)}%;top:${my(last.y + 30)}%" aria-label="Den hemliga dörren"><span class="dotbig" style="background:#120E1F">${DOOR}</span><span class="stop-label">Hemliga dörren</span></button>` : '';
     const holeBtn = a.id === 'grotta' && deepInfo().done ? `<button type="button" class="deep-spot" id="deepSpot" style="left:${mx(53)}%;top:${my(64)}%" aria-label="Svarta hålet"><span></span><span class="stop-label">Hålet</span></button>` : '';
@@ -891,8 +900,8 @@
         <a class="btn" href="#spel">${I.back}Spel</a>
         <div class="adv-foot-btns">${dailyOpen(a) ? `<button type="button" class="btn daily-btn" id="dailyBtn">${PR.face(ANDERS_LOOK, 30)}Dagens spår</button>` : ''}<button type="button" class="btn tipbtn" id="tipBtn">${ICON.bulb}Tips</button>${stats()}</div>
       </div>
-      <div class="adv-head"><h1>${a.name}</h1>${a.deep ? '<span>Kämpa dig ut!</span>' : `<div class="adv-foot-btns"><a class="btn" href="#byn">${SD.coinIcon(24)}Byn</a><button type="button" class="btn" id="worldBtn">${ICON.world}Områden</button></div>`}</div>
-      <div class="adv-map${a.deep ? ' deep-map' : ''}" style="background:${a.bg}">
+      <div class="adv-head"><h1>${a.name}${isNight() && !a.deep ? ' <span class="night-chip">Kväll</span>' : ''}</h1>${a.deep ? '<span>Kämpa dig ut!</span>' : `<div class="adv-foot-btns"><a class="btn" href="#byn">${SD.coinIcon(24)}Byn</a><button type="button" class="btn" id="worldBtn">${ICON.world}Områden</button></div>`}</div>
+      <div class="adv-map${a.deep ? ' deep-map' : ''}${isNight() && !a.deep ? ' night-map' : ''}" style="background:${a.bg}">
         ${deco}${holeBtn}
         <svg class="road" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
           <path d="${d}" fill="none" stroke="${a.road}" stroke-width="30" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
@@ -910,7 +919,7 @@
               <span class="stop-label">${label}</span>
             </button>`;
         }).join('')}
-        ${sides}${berries}${doorBtn}
+        ${sides}${berries}${doorBtn}${glitterBtn}
         <span class="me" style="left:${mx(cur.x)}%;top:${my(cur.y)}%"><span class="me-name">${esc(ME.name)}</span><span class="me-row">${PR.avatar(ME.look, 44)}${ME.look.companion ? `<img class="me-pet" src="${img(ME.look.companion)}" alt="">` : ''}</span></span>
       </div>
       <div class="adv-foot">
@@ -925,6 +934,12 @@
     $('#tipBtn', view).addEventListener('click', () => Carl.open({ where: 'map' }));
     if ($('#dailyBtn', view)) $('#dailyBtn', view).addEventListener('click', startDaily);
     if ($('#doorBtn', view)) $('#doorBtn', view).addEventListener('click', startMewtwo);
+    if ($('#glitterBtn', view)) $('#glitterBtn', view).addEventListener('click', async () => {
+      EX().glitter = { day, done: [...gl.done, a.id] }; save();
+      const rare = a.wild.filter(([, w]) => w >= 2 && w <= 12), [id, w] = rare[Math.floor(Math.random() * rare.length)];
+      await modal({ title: 'Det glittrar i gräset!', text: 'Något ovanligt gömmer sig här. Den här gången är det lättare att fånga!', buttons: [['ok', 'Titta!', 'yellow']] });
+      renderWild({ id, w, lvl: a.base + 3, chance: 0.9, label: 'Glittrande!' });
+    });
     if ($('#worldBtn', view)) $('#worldBtn', view).addEventListener('click', renderWorld);
     view.querySelectorAll('[data-side]').forEach((b) => b.addEventListener('click', () => {
       const sd = (a.sides || []).find((x) => x.id === b.dataset.side);
@@ -1087,7 +1102,7 @@
     const wild = forced || rollWild();
     const p = BY_ID.get(wild.id);
     const sure = !!(forced && forced.sure);
-    const [rareText, chance] = sure ? ['Spårets Pokémon', 1] : rarity(wild.w);
+    const [rareText, chance] = sure ? ['Spårets Pokémon', 1] : forced && forced.chance ? [forced.label || rarity(wild.w)[0], forced.chance] : rarity(wild.w);
     const isNew = !state.caught.includes(wild.id);
     markSeen(wild.id);
     let wrong = 0, busy = false, helped = false, question = makeQuestion(wild.id);
@@ -1493,6 +1508,7 @@
     const w = PR.wallet();
     if (w.coins >= 20 && !w.owned.some((id) => !PR.ITEM[id] || PR.ITEM[id].price > 0)) lines.push(`Du har ${w.coins} mynt! Tryck på Byn och köp något nytt att ha på dig.`);
     if (sideLeft) lines.push('Titta vid sidan av stigen! Där finns en prickad väg till något spännande.');
+    if (isNight() && !a.deep) lines.push('Det är kväll! Nu är andra Pokémon ute, till exempel Zubat, Gastly och Clefairy.');
     if (dailyOpen(a)) lines.push(caughtCount() >= 145 && !state.caught.includes(151) ? 'Någon har sett en rosa Pokémon! Tryck på Dagens spår och följ Morfar Anders.' : 'Morfar Anders har gömt ett spår åt dig idag. Tryck på Dagens spår!');
     if (doorOpen() && (a.id === 'grotta' || a.deep)) lines.push('Det sägs att det finns en hemlig dörr långt nere i Mörka djupet. Där bor den starkaste Pokémon av alla.');
     if (!lines.length) lines.push(`Gå vidare på stigen! Du kan också trycka på ${a.wildLabel.toLowerCase()} som du har gått förbi för att fånga fler Pokémon.`);
