@@ -233,3 +233,12 @@ A1 → A2 → C1 → C2 → C3 → B1 → B2 → B3 → C4.
    - Vulkanen: Lavastenarna
    - Himlaskogen: Regnbågsbron
    - Spökskogen: Månskensgläntan (bara på kvällen)
+
+## Plan 4: bättre fiske ✅ KLART
+- Varje fiskeplats har eget utseende (`t-skog`, `t-strand`, `t-grotta`, `t-sno`) och egen lista i `FISH_POOLS`.
+- Fiskskuggor simmar i vattnet. Skuggan under flötet visar hur ovanlig fisken är.
+- Spön: Metspö, Bra spö efter 10 fiskar och Superspö efter 25. Bättre spö gör ovanliga fiskar vanligare.
+- Fiskebok (`renderFishBook`) med alla fiskar per plats, antal och största vikt.
+- Varje fisk vägs. Rekordfisken sparas.
+- Plask-animation när man drar upp.
+- Allt sparas i `state.extra.fish = { n, rod, book, record }`.

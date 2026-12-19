@@ -315,52 +315,109 @@
   // Fiskar-Fabbe och fiskespelet (PLAN.md steg 4)
   const FABBE_LOOK = { skin: '#E3B08B', hairStyle: 'kort', hair: '#D5D8E0', head: 'mossa', headColor: '#E8483B', shirt: '#FFC93C', pants: '#3D5A8A', neck: '#3D8BEA' };
   const ROD = '<svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M4 21L18 4"/><path d="M18 4v11"/><circle cx="18" cy="17" r="2" fill="#E8483B" stroke="#fff"/></svg>';
-  // Fiskeplatser: egna listor per plats (PLAN.md plan 3). Fiske räknas i state.extra.fish.
+  // ---------- Fisket (PLAN.md plan 3 och 4) ----------
+  // Varje plats har egna fiskar och eget utseende. Allt sparas i state.extra.fish:
+  // { n: antal fångade, rod: 'vanligt'|'bra'|'super', book: { id: { c: antal, best: kg } }, record: { id, kg } }
   const FISH_POOLS = {
-    skog: [[129, 30], [118, 25], [60, 22], [54, 15], [79, 8], [119, 3]],
-    strand: null,
+    skog: [[129, 30], [118, 25], [60, 22], [54, 15], [79, 8], [119, 3], [61, 2]],
+    strand: [[129, 25], [72, 22], [118, 20], [116, 15], [120, 12], [98, 12], [90, 10], [86, 8], [73, 4], [121, 2], [131, 1]],
     grotta: [[129, 25], [118, 22], [98, 18], [90, 14], [119, 8], [99, 4], [130, 1]],
     sno: [[86, 25], [90, 22], [129, 18], [87, 8], [91, 5], [131, 2]]
   };
-  const fishDone = () => { const f = EX().fish = EX().fish || { n: 0 }; f.n++; };
-  const renderFish = (pool) => {
+  const FISH_PLACE = { skog: 'Bäcken i Skogen', strand: 'Havet vid Stranden', grotta: 'Underjordiska sjön', sno: 'Isfisket i Snöberget' };
+  const RODS = { vanligt: ['Metspö', 1], bra: ['Bra spö', 2], super: ['Superspö', 3] };
+  const FISH = () => { const f = EX().fish = EX().fish || { n: 0 }; f.rod = f.rod || 'vanligt'; f.book = f.book || {}; return f; };
+  const kgText = (kg) => String(kg).replace('.', ',');
+  const fishDone = (id, kg) => {
+    const f = FISH(), nm = BY_ID.get(id).name;
+    f.n++;
+    const e = f.book[id] = f.book[id] || { c: 0, best: 0 };
+    e.c++; if (kg > e.best) e.best = kg;
+    let note = `${nm} väger ${kgText(kg)} kg!`;
+    if (!f.record || kg > f.record.kg) { if (f.record) note += ' Det är din nya rekordfisk!'; f.record = { id, kg }; }
+    if (f.n >= 25 && f.rod !== 'super') { f.rod = 'super'; note += ' Fiskar-Fabbe skickar dig ett Superspö! Nu nappar ännu fler ovanliga fiskar.'; }
+    else if (f.n >= 10 && f.rod === 'vanligt') { f.rod = 'bra'; note += ' Fiskar-Fabbe skickar dig ett Bra spö! Nu nappar fler ovanliga fiskar.'; }
+    return note;
+  };
+  const fishPool = (id) => {
+    const mult = RODS[FISH().rod][1];
+    return (FISH_POOLS[id] || area().wild).map(([fid, w]) => [fid, w <= 8 ? w * mult : w]);
+  };
+  const renderFish = () => {
     stopSpeaking();
-    let phase = 'wait', t = null;
+    const aid = FISH_POOLS[area().id] ? area().id : 'strand', f = FISH();
+    let phase = 'wait', t = null, hooked = null;
     view.innerHTML = `
-      <div class="bar"><button type="button" class="btn" id="back">${I.back}Till stigen</button><div class="adv-stats">${pill(`${ICON.ball(26)}<span>${state.balls}</span> kvar`)}</div></div>
+      <div class="bar"><button type="button" class="btn" id="back">${I.back}Till stigen</button>
+        <div class="adv-foot-btns"><button type="button" class="btn" id="book">Fiskebok</button>${pill(`${ICON.ball(26)}<span>${state.balls}</span> kvar`)}</div></div>
       <div class="ask">
-        <h1>Fiska med Fabbes metspö</h1>
-        <div class="fish-pond"><span class="fish-line"></span><span class="fish-float" id="float"></span></div>
+        <h1>${FISH_PLACE[aid]}</h1>
+        <p class="fish-rod">${RODS[f.rod][0]} · ${f.n} fiskar fångade${f.record ? ` · Rekord: ${esc(BY_ID.get(f.record.id).name)} ${kgText(f.record.kg)} kg` : ''}</p>
+        <div class="fish-pond t-${aid}">
+          <span class="fish-deco"></span>
+          <span class="fish-shadow s1"></span><span class="fish-shadow s2"></span><span class="fish-shadow s3"></span>
+          <span class="fish-line"></span>
+          <span class="fish-hook" id="hook"></span>
+          <span class="fish-float" id="float"></span>
+          <span class="fish-splash" id="splash"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        </div>
         <p class="lead fish-msg" id="fb">Vänta tills flötet doppar. Tryck då snabbt på Dra upp!</p>
         <button type="button" class="btn yellow big" id="pull">Dra upp!</button>
       </div>`;
-    const fl = $('#float', view), fb = $('#fb', view);
+    const fl = $('#float', view), fb = $('#fb', view), hook = $('#hook', view);
     const alive = () => view.contains(fl);
-    const say = (txt) => { fb.textContent = txt; speak(txt); };
+    const say = (txt, talk = true) => { fb.textContent = txt; if (talk) speak(txt); };
     const arm = () => {
-      phase = 'wait'; fl.classList.remove('dip');
+      phase = 'wait'; fl.classList.remove('dip'); hook.className = 'fish-hook';
+      hooked = rollWild(fishPool(aid));
       t = setTimeout(() => {
         if (!alive()) return;
-        phase = 'dip'; fl.classList.add('dip');
-        t = setTimeout(() => { if (!alive()) return; say('Fisken simmade iväg. Vänta på nästa!'); arm(); }, LEVEL === 'latt' ? 1900 : 1400);
-      }, 1500 + Math.random() * 3000);
+        hook.className = `fish-hook ${hooked.w <= 3 ? 'huge' : hooked.w <= 9 ? 'big' : 'small'} show`;
+        if (hooked.w <= 9) say(hooked.w <= 3 ? 'Oj, en jättestor skugga!' : 'En stor skugga simmar fram …', false);
+        t = setTimeout(() => {
+          if (!alive()) return;
+          phase = 'dip'; fl.classList.add('dip');
+          t = setTimeout(() => { if (!alive()) return; say('Fisken simmade iväg. Vänta på nästa!'); arm(); }, LEVEL === 'latt' ? 1900 : 1400);
+        }, 900 + Math.random() * 900);
+      }, 1200 + Math.random() * 2500);
     };
     $('#back', view).addEventListener('click', () => { clearTimeout(t); renderMap(); });
+    $('#book', view).addEventListener('click', () => { clearTimeout(t); renderFishBook(renderFish); });
     $('#pull', view).addEventListener('click', async () => {
       if (phase === 'done') return;
       clearTimeout(t);
       if (phase === 'wait') { say('För tidigt! Vänta tills flötet doppar.'); arm(); return; }
       phase = 'done'; say('Det nappar!');
-      await wait(reduced() ? 200 : 900);
-      if (alive()) { const w = rollWild(pool || FISH_POOLS[area().id] || undefined); w.done = fishDone; w.fished = true; renderWild(w); }
+      $('#splash', view).classList.add('go'); fl.classList.add('up'); hook.classList.remove('show');
+      await wait(reduced() ? 200 : 1100);
+      if (!alive()) return;
+      const p = BY_ID.get(hooked.id), kg = Math.max(0.1, Math.round(p.w * (0.7 + Math.random() * 0.7) * 10) / 10);
+      const w = hooked; w.done = () => { w.note = fishDone(w.id, kg); };
+      renderWild(w);
     });
     speak('Vänta tills flötet doppar. Tryck då snabbt på Dra upp!');
     arm();
   };
+  const renderFishBook = (back) => {
+    stopSpeaking();
+    const f = FISH();
+    const places = Object.keys(FISH_POOLS);
+    view.innerHTML = `
+      <div class="bar"><button type="button" class="btn" id="back">${I.back}Tillbaka</button>${pill(`${f.n} fiskar`)}</div>
+      <div class="quiz fishbook">
+        <h1>Fiskebok</h1>
+        <p class="lead">${f.record ? `Din rekordfisk: ${esc(BY_ID.get(f.record.id).name)}, ${kgText(f.record.kg)} kg. ` : ''}Du fiskar med: ${RODS[f.rod][0]}.${f.rod === 'vanligt' ? ' Efter 10 fiskar får du ett Bra spö.' : f.rod === 'bra' ? ' Efter 25 fiskar får du ett Superspö.' : ''}</p>
+        ${places.map((pl) => `<h2 class="fb-place">${FISH_PLACE[pl]}</h2>
+          <div class="fb-grid">${FISH_POOLS[pl].map(([id]) => { const e = f.book[id]; return `<span class="fb-card${e ? '' : ' unknown'}">
+            <img src="${img(id)}" alt=""><b>${e ? esc(BY_ID.get(id).name) : '?'}</b><span>${e ? `${e.c} st · störst ${kgText(e.best)} kg` : 'Inte fångad än'}</span></span>`; }).join('')}</div>`).join('')}
+      </div>`;
+    $('#back', view).addEventListener('click', back || renderMap);
+  };
   const visitSpot = async (sd) => {
-    const n = (EX().fish || {}).n || 0;
-    const ans = await modal({ title: sd.label, pic: (FISH_POOLS[area().id] || [[129]])[0][0], text: `${sd.text} Du har fiskat upp ${n} Pokémon totalt.${n < 10 ? ` Fiska upp ${10 - n} till, så får du en present av Fiskar-Fabbe!` : ''}`, buttons: [['nej', 'Inte nu'], ['ja', 'Fiska!', 'yellow']] });
-    if (ans === 'ja') renderFish(FISH_POOLS[area().id]);
+    const n = FISH().n;
+    const ans = await modal({ title: sd.label, pic: (FISH_POOLS[area().id] || [[129]])[0][0], text: `${sd.text} Du har fiskat upp ${n} Pokémon totalt.`, buttons: [['nej', 'Inte nu'], ['bok', 'Fiskebok'], ['ja', 'Fiska!', 'yellow']] });
+    if (ans === 'ja') renderFish();
+    if (ans === 'bok') renderFishBook(renderMap);
   };
   const visitFish = async () => {
     const q = EX().quest.fabbe = EX().quest.fabbe || { rod: false };
@@ -374,8 +431,10 @@
       await modal({ title: 'Fiskar-Fabbe', fig, text: `Hej ${ME.name}! Jag är Fiskar-Fabbe. Här får du låna mitt metspö. Kom hit när du vill fiska!`, buttons: [['ok', 'Tack, Fabbe!', 'yellow']] });
       renderMap();
     }
-    const ans = await modal({ title: 'Fiskar-Fabbe', fig, text: 'Vill du fiska? Vänta tills flötet doppar. Tryck då snabbt!', buttons: [['nej', 'Inte nu'], ['ja', 'Fiska!', 'yellow']] });
+    const f = FISH();
+    const ans = await modal({ title: 'Fiskar-Fabbe', fig, text: f.n ? `Du har fiskat upp ${f.n} Pokémon med ditt ${RODS[f.rod][0].toLowerCase()}. Ska vi fiska i havet?` : 'Vill du fiska? Vänta tills flötet doppar. Tryck då snabbt!', buttons: [['nej', 'Inte nu'], ['bok', 'Fiskebok'], ['ja', 'Fiska!', 'yellow']] });
     if (ans === 'ja') renderFish();
+    if (ans === 'bok') renderFishBook(renderMap);
   };
 
   // Farfar Stefan och fossilerna (PLAN.md steg 6)
@@ -1291,7 +1350,7 @@
         const newCoins = isNew ? SD.earn(5, 'adv') : 0;
         const rw = PR.checkRewards();
         const ans = await modal({ title: `Hurra! Du fångade ${p.name}!`, pic: wild.id, big: wild.w <= 2,
-          text: (wild.w <= 2 ? 'Den är supersällsynt! ' : '') + (toTeam ? `${p.name} är nu med i ditt lag.` : `Laget är fullt, så ${p.name} får vila i lådan.`) + (newCoins ? ` Du fick ${newCoins} mynt för en ny Pokémon!` : ''),
+          text: (wild.w <= 2 ? 'Den är supersällsynt! ' : '') + (toTeam ? `${p.name} är nu med i ditt lag.` : `Laget är fullt, så ${p.name} får vila i lådan.`) + (newCoins ? ` Du fick ${newCoins} mynt för en ny Pokémon!` : '') + (forced && forced.note ? ` ${forced.note}` : ''),
           buttons: [[`#p-${wild.id}`, `Läs om ${esc(p.name)}`], ['ok', 'Till stigen', 'yellow']] });
         if (rw.length) await modal({ title: 'En belöning!', text: `Du har fångat 50 olika Pokémon och fick ${rw.join(' och ')}!`, fig: PR.avatar(PR.wear(ME.look, PR.ITEMS.find((it) => it.name === rw[0])), 130), big: true });
         if (ans === 'ok') renderMap();

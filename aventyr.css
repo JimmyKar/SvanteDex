@@ -255,3 +255,37 @@
 @media (prefers-reduced-motion: reduce) { .glitter span { animation: none; } }
 
 .safari-card { margin-top: 16px; width: 100%; }
+
+/* Fisket: platser, skuggor, plask och fiskebok */
+.fish-rod { margin: -6px 0 6px; font-weight: 800; color: var(--muted); }
+.fish-pond.t-skog { background: linear-gradient(#CDEBB8 0 18%, #7FC4E8 18% 100%); }
+.fish-pond.t-strand { background: linear-gradient(#FFE9B0 0 12%, #BFE3F5 12% 20%, #3D8BEA 20% 100%); }
+.fish-pond.t-grotta { background: linear-gradient(#2A2340 0 18%, #1F3A5F 18% 100%); }
+.fish-pond.t-grotta .fish-line { border-color: #C9B6FF; }
+.fish-pond.t-sno { background: radial-gradient(ellipse 34% 40% at 50% 58%, #1F4F7A 0 70%, #BFE3F5 72% 80%, #FFFFFF 82%); }
+.fish-deco { position: absolute; inset: 0; pointer-events: none; }
+.t-skog .fish-deco { background: radial-gradient(ellipse 7% 5% at 12% 88%, #8C8A80 0 95%, transparent), radial-gradient(ellipse 9% 6% at 84% 92%, #9E9C90 0 95%, transparent), radial-gradient(ellipse 5% 4% at 70% 84%, #8C8A80 0 95%, transparent); }
+.t-strand .fish-deco { background: repeating-linear-gradient(180deg, transparent 0 34px, rgba(255,255,255,.1) 34px 36px); background-position: 0 0; animation: fishWaves 4s linear infinite; top: 20%; }
+.t-grotta .fish-deco { background: radial-gradient(circle at 15% 8%, #C9B6FF 0 3px, transparent 4px), radial-gradient(circle at 78% 12%, #C9B6FF 0 2px, transparent 3px), radial-gradient(circle at 60% 5%, #9B7FE6 0 3px, transparent 4px); }
+@keyframes fishWaves { to { background-position: 0 58px; } }
+.fish-shadow { position: absolute; width: 60px; height: 22px; border-radius: 50%; background: rgba(10,30,60,.28); animation: fishSwim 9s ease-in-out infinite; }
+.fish-shadow.s1 { top: 62%; left: 10%; } .fish-shadow.s2 { top: 78%; left: 60%; width: 44px; height: 16px; animation-duration: 7s; animation-delay: -3s; } .fish-shadow.s3 { top: 40%; left: 75%; width: 36px; height: 13px; animation-duration: 11s; animation-delay: -6s; }
+.t-sno .fish-shadow { display: none; }
+@keyframes fishSwim { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(120px) scaleX(-1); } }
+.fish-hook { position: absolute; left: 50%; top: 58%; width: 40px; height: 16px; margin-left: -20px; border-radius: 50%; background: rgba(5,15,35,.5); opacity: 0; transform: scale(.5); transition: opacity .6s, transform .8s; }
+.fish-hook.show { opacity: 1; transform: scale(1); }
+.fish-hook.big.show { transform: scale(1.8); } .fish-hook.huge.show { transform: scale(2.8); background: rgba(5,15,35,.62); }
+.fish-float.up { animation: none; transform: translateY(-120px); transition: transform .5s ease-out; }
+.fish-splash { position: absolute; left: 50%; top: 52%; width: 0; height: 0; }
+.fish-splash i { position: absolute; width: 12px; height: 12px; border-radius: 50%; background: #fff; opacity: 0; }
+.fish-splash.go i { animation: fishDrop .9s ease-out forwards; }
+.fish-splash.go i:nth-child(1) { --dx: -70px; --dy: -80px; } .fish-splash.go i:nth-child(2) { --dx: -30px; --dy: -110px; } .fish-splash.go i:nth-child(3) { --dx: 10px; --dy: -120px; }
+.fish-splash.go i:nth-child(4) { --dx: 45px; --dy: -100px; } .fish-splash.go i:nth-child(5) { --dx: 75px; --dy: -70px; } .fish-splash.go i:nth-child(6) { --dx: 0px; --dy: -60px; }
+@keyframes fishDrop { 0% { opacity: 1; transform: translate(0, 0) scale(1); } 100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(.4); } }
+.fishbook .fb-place { margin: 18px 0 8px; font-size: 24px; text-align: left; width: 100%; }
+.fb-grid { width: 100%; display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; }
+.fb-card { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 10px; border-radius: 20px; background: #fff; text-align: center; font-size: 14px; }
+.fb-card img { width: 80px; height: 80px; object-fit: contain; }
+.fb-card b { font-size: 17px; }
+.fb-card.unknown img { filter: brightness(0) opacity(.25); }
+@media (prefers-reduced-motion: reduce) { .fish-shadow, .t-strand .fish-deco { animation: none; } }
