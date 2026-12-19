@@ -7,7 +7,7 @@ Svantes egen Pokédex för iPad: bilder och lättlästa fakta om de första 151 
 - **Favoriter** sparas på enheten med hjärtat.
 - **Samla:** appen räknar hur många Pokémon man har sett ("Du har sett 37 av 151"), och filtret *Inte sett än* visar resten.
 - **Spel** (egen meny):
-  - **Svantes äventyr:** välj Bulbasaur, Charmander eller Squirtle och gå stigen genom Skogen. Fånga vilda Pokémon genom att läsa och svara rätt, kämpa mot tränare och vinn Lövmärket av Skogsledaren Ida. Allt sparas på enheten.
+  - **Svantes äventyr:** välj Bulbasaur, Charmander eller Squirtle och gå stigen genom fyra områden: Skogen, Stranden, Grottan och Vulkanen. Fånga vilda Pokémon genom att läsa och svara rätt, träna genom att kämpa, se dem utvecklas och vinn fyra märken av ledarna. Allt sparas på enheten.
   - **Gissa vem?** visar en skuggbild och tre namn att välja mellan, bland alla, sedda eller favoriter.
   - **Memory** i tre nivåer (12, 16 eller 20 kort). Bästa resultatet sparas.
   - **Vem är störst?** Två Pokémon: vem är längst eller tyngst? Svaret visas med storlek och staplar.
