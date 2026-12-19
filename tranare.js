@@ -30,8 +30,8 @@
 
   // ---------- Utseende ----------
   const SKIN = ['#FBE0CC', '#F6D2B8', '#E3B08B', '#B97C55', '#7A4A2C'];
-  const HAIR = ['#2B2B2B', '#6B4423', '#A86B3C', '#E0A43A', '#C8553D'];
-  const STYLES = [['kort', 'Kort'], ['langt', 'Långt'], ['tofs', 'Tofs']];
+  const HAIR = ['#2B2B2B', '#6B4423', '#A86B3C', '#E0A43A', '#F3D27C', '#C8553D'];
+  const STYLES = [['kort', 'Kort'], ['langt', 'Långt'], ['tofs', 'Tofs'], ['lugg', 'Page'], ['knut', 'Knut'], ['tvatofsar', 'Två tofsar']];
   const HEADS = [['keps', '#E8483B', 'Röd keps'], ['keps', '#3D8BEA', 'Blå keps'], ['mossa', '#5FAE48', 'Grön mössa'], [null, null, 'Inget']];
   const SHIRT = ['#3D8BEA', '#E8483B', '#5FAE48', '#FFC93C'];
   const PANTS = ['#1D2342', '#3D5A8A', '#6B4423'];
@@ -51,12 +51,47 @@
   //       shirt, shirtPattern (rand|stjarna|null), pants, pantsStyle (shorts|null), face (glasogon|null), back (färg|null)
   const avatar = (look, w = 120) => {
     const L = Object.assign({ skin: SKIN[1], hairStyle: 'kort', hair: HAIR[1], head: 'keps', headColor: '#E8483B', shirt: SHIRT[0], pants: PANTS[0] }, look || {});
-    let hairBack = L.hairStyle === 'langt' ? `<path d="M30 56c0-20 12-32 30-32s30 12 30 32v32h-10V56c-6-8-14-11-20-11s-14 3-20 11v32H30z" fill="${L.hair}"/>` : '';
-    if (L.hairStyle === 'flator') hairBack = `<path d="M33 50q-5 22 1 40M87 50q5 22-1 40" fill="none" stroke="${L.hair}" stroke-width="9" stroke-linecap="round"/><circle cx="34" cy="92" r="4" fill="#E8483B"/><circle cx="86" cy="92" r="4" fill="#E8483B"/>`;
-    let hairFront = L.hairStyle === 'lockigt'
-      ? `<g fill="${L.hair}"><circle cx="37" cy="46" r="9"/><circle cx="46" cy="35" r="10"/><circle cx="60" cy="30" r="11"/><circle cx="74" cy="35" r="10"/><circle cx="83" cy="46" r="9"/></g>`
-      : `<path d="M32 50c0-18 12-28 28-28s28 10 28 28c-6-8-16-12-28-12s-22 4-28 12z" fill="${L.hair}"/>`;
-    if (L.hairStyle === 'tofs') hairFront += `<path d="M86 40c12 2 16 14 12 30-4-6-8-10-14-12z" fill="${L.hair}"/>`;
+    // Hår: hairBack ritas bakom ansiktet, hairFront framför. Mössor och kepsar ritas sist, ovanpå.
+    const hat = ['keps', 'mossa', 'hjalm', 'solhatt'].includes(L.head);
+    const tie = '#E8483B';
+    const fringe = `<path d="M32 50c0-18 12-28 28-28s28 10 28 28c-6-8-16-12-28-12s-22 4-28 12z" fill="${L.hair}"/>`;
+    let hairBack = '', hairFront = fringe;
+    switch (L.hairStyle) {
+      case 'langt':
+        hairBack = `<path d="M60 22c-20 0-32 14-32 34v42c0 5 4 8 9 8h9V64h28v42h9c5 0 9-3 9-8V56c0-20-12-34-32-34z" fill="${L.hair}"/>`;
+        break;
+      case 'flator':
+        hairBack = `<path d="M33 50q-5 22 1 40M87 50q5 22-1 40" fill="none" stroke="${L.hair}" stroke-width="9" stroke-linecap="round"/><circle cx="34" cy="92" r="4" fill="${tie}"/><circle cx="86" cy="92" r="4" fill="${tie}"/>`;
+        break;
+      case 'tofs':
+        hairBack = `<path d="M80 34c18-4 28 12 23 34-2 10-8 17-14 20 3-12 1-24-9-34z" fill="${L.hair}"/>`;
+        hairFront += `<circle cx="85" cy="37" r="4.5" fill="${tie}"/>`;
+        break;
+      case 'lugg':
+        hairBack = `<path d="M30 54c0-20 12-32 30-32s30 12 30 32v24c0 4-3 6-7 6H37c-4 0-7-2-7-6z" fill="${L.hair}"/>`;
+        hairFront = `<path d="M33 48c0-16 11-26 27-26s27 10 27 26z" fill="${L.hair}"/>`;
+        break;
+      case 'knut':
+        if (!hat) hairBack = `<circle cx="60" cy="21" r="11" fill="${L.hair}"/><rect x="51" y="28" width="18" height="5" rx="2.5" fill="${tie}"/>`;
+        break;
+      case 'tvatofsar':
+        hairFront += `<path d="M35 40c-14-2-21 12-17 28 5-6 10-10 17-12z" fill="${L.hair}"/><path d="M85 40c14-2 21 12 17 28-5-6-10-10-17-12z" fill="${L.hair}"/><circle cx="34" cy="43" r="4" fill="${tie}"/><circle cx="86" cy="43" r="4" fill="${tie}"/>`;
+        break;
+      case 'spretigt':
+        hairFront = `<path d="M31 50l1-15 7 6 3-15 8 9 4-13 6 11 6-11 4 13 8-9 3 15 7-6 1 15c-6-8-16-12-28-12s-22 4-29 12z" fill="${L.hair}"/>`;
+        break;
+      case 'lockigt':
+        hairFront = hat
+          ? `<g fill="${L.hair}"><circle cx="35" cy="48" r="9"/><circle cx="85" cy="48" r="9"/><circle cx="34" cy="60" r="7"/><circle cx="86" cy="60" r="7"/></g>`
+          : `<g fill="${L.hair}"><circle cx="37" cy="46" r="9"/><circle cx="46" cy="35" r="10"/><circle cx="60" cy="30" r="11"/><circle cx="74" cy="35" r="10"/><circle cx="83" cy="46" r="9"/></g>`;
+        break;
+      case 'langlockigt':
+        hairBack = `<g fill="${L.hair}"><circle cx="34" cy="50" r="10"/><circle cx="86" cy="50" r="10"/><circle cx="32" cy="66" r="10"/><circle cx="88" cy="66" r="10"/><circle cx="34" cy="82" r="10"/><circle cx="86" cy="82" r="10"/><circle cx="38" cy="96" r="9"/><circle cx="82" cy="96" r="9"/></g>`;
+        hairFront = hat
+          ? `<g fill="${L.hair}"><circle cx="35" cy="48" r="9"/><circle cx="85" cy="48" r="9"/></g>`
+          : `<g fill="${L.hair}"><circle cx="37" cy="46" r="9"/><circle cx="46" cy="35" r="10"/><circle cx="60" cy="30" r="11"/><circle cx="74" cy="35" r="10"/><circle cx="83" cy="46" r="9"/></g>`;
+        break;
+    }
     const emblem = L.headEmblem === 'blad' ? `<path d="M55 36c0-7 4-11 11-12-1 7-4 11-11 12z" fill="#B9E79A"/>`
       : L.headEmblem === 'stjarna' ? `<path d="M60 25l2.2 4.6 5 .7-3.6 3.5.9 5L60 36.4 55.5 38.8l.9-5-3.6-3.5 5-.7z" fill="#FFE27A"/>`
       : L.headEmblem === 'glitter' ? '<path d="M50 30l1.5 3.5L55 35l-3.5 1.5L50 40l-1.5-3.5L45 35l3.5-1.5zM68 26l1 2.5 2.5 1-2.5 1-1 2.5-1-2.5-2.5-1 2.5-1z" fill="#fff"/><circle cx="62" cy="36" r="1.6" fill="#fff"/>'
@@ -111,7 +146,7 @@
 
   // ---------- Kläder ----------
   // slot: head | shirt | pants | face | back | lyx. set: vad som ändras på figuren.
-  const SLOT_KEYS = { head: ['head', 'headColor', 'headEmblem'], hair: ['hairStyle'], shirt: ['shirt', 'shirtPattern'], pants: ['pants', 'pantsStyle'], face: ['face'], back: ['back', 'backType'], neck: ['neck'], feet: ['feet'] };
+  const SLOT_KEYS = { head: ['head', 'headColor', 'headEmblem'], hair: ['hairStyle'], hairColor: ['hair'], shirt: ['shirt', 'shirtPattern'], pants: ['pants', 'pantsStyle'], face: ['face'], back: ['back', 'backType'], neck: ['neck'], feet: ['feet'] };
   const TOGGLE = ['face', 'back', 'neck', 'feet'];
   const ITEMS = [
     // Gratis från början
@@ -151,11 +186,26 @@
     { id: 'hs-kort', name: 'Kort hår', slot: 'hair', price: 0, set: { hairStyle: 'kort' } },
     { id: 'hs-langt', name: 'Långt hår', slot: 'hair', price: 0, set: { hairStyle: 'langt' } },
     { id: 'hs-tofs', name: 'Tofs', slot: 'hair', price: 0, set: { hairStyle: 'tofs' } },
+    { id: 'hs-lugg', name: 'Page med lugg', slot: 'hair', price: 0, set: { hairStyle: 'lugg' } },
+    { id: 'hs-knut', name: 'Knut', slot: 'hair', price: 0, set: { hairStyle: 'knut' } },
+    { id: 'hs-tvatofsar', name: 'Två tofsar', slot: 'hair', price: 0, set: { hairStyle: 'tvatofsar' } },
+    // Gratis hårfärger
+    { id: 'hc-svart', name: 'Svart hår', slot: 'hairColor', price: 0, set: { hair: '#2B2B2B' } },
+    { id: 'hc-brun', name: 'Brunt hår', slot: 'hairColor', price: 0, set: { hair: '#6B4423' } },
+    { id: 'hc-ljusbrun', name: 'Ljusbrunt hår', slot: 'hairColor', price: 0, set: { hair: '#A86B3C' } },
+    { id: 'hc-blond', name: 'Blont hår', slot: 'hairColor', price: 0, set: { hair: '#E0A43A' } },
+    { id: 'hc-ljusblond', name: 'Ljusblont hår', slot: 'hairColor', price: 0, set: { hair: '#F3D27C' } },
+    { id: 'hc-rod', name: 'Rött hår', slot: 'hairColor', price: 0, set: { hair: '#C8553D' } },
+    // Lövbyn: hår
+    { id: 'hs-spretigt', name: 'Spretigt hår', slot: 'hair', price: 30, village: 'skog', set: { hairStyle: 'spretigt' } },
+    { id: 'hc-rosa', name: 'Rosa hår', slot: 'hairColor', price: 40, village: 'skog', set: { hair: '#F48FB1' } },
     // Strandbyn
     { id: 'h-solhatt', name: 'Solhatt', slot: 'head', price: 40, village: 'strand', set: { head: 'solhatt', headColor: '#F6E7B8' } },
     { id: 'h-harbandturkos', name: 'Turkost hårband', slot: 'head', price: 30, village: 'strand', set: { head: 'harband', headColor: '#2EC4B6' } },
     { id: 'h-harbandgul', name: 'Gult hårband', slot: 'head', price: 30, village: 'strand', set: { head: 'harband', headColor: '#FFC93C' } },
     { id: 'hs-lockigt', name: 'Lockigt hår', slot: 'hair', price: 50, village: 'strand', set: { hairStyle: 'lockigt' } },
+    { id: 'hs-langlockigt', name: 'Långt lockigt hår', slot: 'hair', price: 60, village: 'strand', set: { hairStyle: 'langlockigt' } },
+    { id: 'hc-bla', name: 'Blått hår', slot: 'hairColor', price: 40, village: 'strand', set: { hair: '#4FA3F7' } },
     { id: 'f-solglas', name: 'Solglasögon', slot: 'face', price: 45, village: 'strand', set: { face: 'solglas' } },
     { id: 's-sjoman', name: 'Sjömanströja', slot: 'shirt', price: 40, village: 'strand', set: { shirt: '#FFFFFF', shirtPattern: 'randbla' } },
     { id: 's-turkos', name: 'Turkos tröja', slot: 'shirt', price: 25, village: 'strand', set: { shirt: '#2EC4B6' } },
@@ -166,6 +216,7 @@
     { id: 'h-hjalm', name: 'Hjälm med lampa', slot: 'head', price: 60, village: 'grotta', set: { head: 'hjalm', headColor: '#F2C318' } },
     { id: 'h-lilamossa', name: 'Lila mössa', slot: 'head', price: 25, village: 'grotta', set: { head: 'mossa', headColor: '#7B4FD6' } },
     { id: 'hs-flator', name: 'Flätor', slot: 'hair', price: 50, village: 'grotta', set: { hairStyle: 'flator' } },
+    { id: 'hc-lila', name: 'Lila hår', slot: 'hairColor', price: 40, village: 'grotta', set: { hair: '#9B7FE6' } },
     { id: 'n-halsdukrod', name: 'Röd halsduk', slot: 'neck', price: 35, village: 'grotta', set: { neck: '#E8483B' } },
     { id: 'n-halsdukbla', name: 'Blå halsduk', slot: 'neck', price: 35, village: 'grotta', set: { neck: '#3D8BEA' } },
     { id: 's-mysig', name: 'Mysig tröja', slot: 'shirt', price: 35, village: 'grotta', set: { shirt: '#8E6C4A', shirtPattern: 'zigzag' } },
@@ -175,6 +226,7 @@
     // Eldbyn
     { id: 'h-eldkeps', name: 'Eldkeps', slot: 'head', price: 50, village: 'vulkan', set: { head: 'keps', headColor: '#E8613B', headEmblem: 'stjarna' } },
     { id: 'h-rodmossa', name: 'Röd mössa', slot: 'head', price: 25, village: 'vulkan', set: { head: 'mossa', headColor: '#C0392B' } },
+    { id: 'hc-silver', name: 'Silverhår', slot: 'hairColor', price: 40, village: 'vulkan', set: { hair: '#D5D8E0' } },
     { id: 's-eld', name: 'Eldtröja', slot: 'shirt', price: 60, village: 'vulkan', set: { shirt: '#E8483B', shirtPattern: 'flammor' } },
     { id: 's-svart', name: 'Svart tröja', slot: 'shirt', price: 25, village: 'vulkan', set: { shirt: '#2B2B2B' } },
     { id: 'p-svart', name: 'Svarta byxor', slot: 'pants', price: 20, village: 'vulkan', set: { pants: '#2B2B2B' } },
@@ -299,12 +351,12 @@
               <label class="name-field"><span>Vad heter du?</span>
                 <input id="nm" type="text" maxlength="14" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" placeholder="Skriv ditt namn" value="${esc(name)}"></label>
               <div class="orow"><span>Hud</span><div>${SKIN.map((c) => swatch('skin', c, look.skin === c)).join('')}</div></div>
-              <div class="orow"><span>Hår</span><div>${STYLES.map(([v, l]) => optBtn('hairStyle', v, l, avatar({ ...look, hairStyle: v, head: null }, 46), look.hairStyle === v)).join('')}
-                <span class="gap"></span>${HAIR.map((c) => swatch('hair', c, look.hair === c)).join('')}</div></div>
+              <div class="orow"><span>Hår</span><div>${STYLES.map(([v, l]) => optBtn('hairStyle', v, l, avatar({ ...look, hairStyle: v, head: null }, 46), look.hairStyle === v)).join('')}</div></div>
+              <div class="orow"><span>Hårfärg</span><div>${HAIR.map((c) => swatch('hair', c, look.hair === c)).join('')}</div></div>
               <div class="orow"><span>Huvud</span><div>${HEADS.map(([h, c, l], i) => optBtn('head', String(i), l, avatar({ ...look, head: h, headColor: c }, 46), look.head === h && (h === null || look.headColor === c))).join('')}</div></div>
               <div class="orow"><span>Tröja</span><div>${SHIRT.map((c) => swatch('shirt', c, look.shirt === c)).join('')}</div></div>
               <div class="orow"><span>Byxor</span><div>${PANTS.map((c) => swatch('pants', c, look.pants === c)).join('')}</div></div>
-              <p class="hint">Fler kläder kan du köpa i byarna när du har samlat mynt.</p>
+              <p class="hint">Fler kläder och frisyrer kan du köpa i byarna. Hår och hårfärg kan du byta i garderoben.</p>
               <div class="create-btns"><button type="button" class="btn" id="rnd">Slumpa</button><button type="button" class="btn yellow big" id="next">Nästa</button></div>
             </div>
           </div>`;

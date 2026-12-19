@@ -15,7 +15,7 @@
       look: { skin: '#FBE0CC', hairStyle: 'flator', hair: '#C8553D', head: null, shirt: '#E8483B', shirtPattern: 'flammor', pants: '#2B2B2B', back: '#7B4FD6', backType: 'cape' } }
   ];
   const CATS = [['head', 'Huvud'], ['hair', 'Hår'], ['shirt', 'Tröjor'], ['pants', 'Byxor'], ['extra', 'Extra'], ['lyx', 'Lyxhyllan']];
-  const inCat = (it, cat) => cat === 'extra' ? ['face', 'back', 'neck', 'feet'].includes(it.slot) : it.slot === cat;
+  const inCat = (it, cat) => cat === 'extra' ? ['face', 'back', 'neck', 'feet'].includes(it.slot) : cat === 'hair' ? it.slot === 'hair' || it.slot === 'hairColor' : it.slot === cat;
   const coinIcon = (s = 24) => `<svg aria-hidden="true" width="${s}" height="${s}" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#F6C443" stroke="#B8861B" stroke-width="2"/><circle cx="12" cy="12" r="6" fill="none" stroke="#B8861B" stroke-width="1.5"/></svg>`;
   const adventure = () => { try { return JSON.parse(localStorage.getItem(PR.key('adventure')) || 'null') || {}; } catch (e) { return {}; } };
   const badges = () => adventure().badges || [];
