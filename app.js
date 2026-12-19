@@ -1,4 +1,10 @@
 {
+  // ---------- Spelare ----------
+  const PR = window.Profiles;
+  const ME = PR.current();
+  const K = (n) => PR.key(n);
+  const LEVEL = ME ? ME.level : 'mellan';
+
   // ---------- Grunddata ----------
   const TYPES = {
     normal:   ['Normal',    '#A8A77A'],
@@ -54,13 +60,13 @@
 
   // ---------- Favoriter ----------
   let favs = new Set();
-  try { favs = new Set(JSON.parse(localStorage.getItem('svantedex-fav') || '[]')); } catch (e) {}
-  const saveFavs = () => { try { localStorage.setItem('svantedex-fav', JSON.stringify([...favs])); } catch (e) {} };
+  try { favs = new Set(JSON.parse(localStorage.getItem(K('fav')) || '[]')); } catch (e) {}
+  const saveFavs = () => { try { localStorage.setItem(K('fav'), JSON.stringify([...favs])); } catch (e) {} };
 
   // ---------- Sedda Pokémon (samla) ----------
   let seen = new Set();
-  try { seen = new Set(JSON.parse(localStorage.getItem('svantedex-seen') || '[]')); } catch (e) {}
-  const saveSeen = () => { try { localStorage.setItem('svantedex-seen', JSON.stringify([...seen])); } catch (e) {} };
+  try { seen = new Set(JSON.parse(localStorage.getItem(K('seen')) || '[]')); } catch (e) {}
+  const saveSeen = () => { try { localStorage.setItem(K('seen'), JSON.stringify([...seen])); } catch (e) {} };
   const MILESTONES = { 10: 'Du har sett 10 Pokémon!', 25: 'Wow, 25 Pokémon!', 50: 'Halvvägs till 100! 50 Pokémon!', 75: '75 Pokémon! Snyggt!', 100: '100 Pokémon! Du är en riktig expert!', 125: '125 Pokémon! Nästan alla!', 151: 'ALLA 151! Du är en Pokémon-mästare!' };
 
   // ---------- Toast ----------
@@ -139,6 +145,7 @@
         <div class="brand"><img src="icon-180.png" alt=""><div><h1>SvanteDex</h1>
           <p class="progress-line"><span id="seenText"></span><span class="pbar" aria-hidden="true"><span id="seenBar"></span></span></p></div></div>
         <div class="actions">
+          <button type="button" class="btn who-btn" id="whoBtn" aria-label="Byt spelare, nu ${esc(ME.name)}">${PR.face(ME.look, 40)}<span>${esc(ME.name)}</span></button>
           <button type="button" class="btn" id="favBtn" aria-pressed="false">${I.heart(false)}<span>Favoriter</span></button>
           <a class="btn yellow big" href="#spel">${I.play}Spel</a>
         </div>
@@ -167,6 +174,7 @@
       home.querySelectorAll('.chip').forEach((x) => { const on = x === c; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on); });
       filter();
     }));
+    $('#whoBtn', home).addEventListener('click', () => PR.chooseAgain());
     $('#favBtn', home).addEventListener('click', () => {
       state.favOnly = !state.favOnly;
       const b = $('#favBtn', home);
@@ -401,7 +409,8 @@
     quiz.nextId = randFrom(pool, [id]); preload(quiz.nextId);
     const p = BY_ID.get(id);
     const others = [];
-    while (others.length < 2) others.push(pool.length >= 3 ? randFrom(pool, [id, ...others]) : randId([id, ...others]));
+    const nOthers = LEVEL === 'svar' ? 3 : 2;
+    while (others.length < nOthers) others.push(pool.length > nOthers ? randFrom(pool, [id, ...others]) : randId([id, ...others]));
     const opts = shuffle([id, ...others]);
     let solved = false;
 
@@ -466,7 +475,7 @@
   // ---------- Memory ----------
   const LEVELS = { latt: ['Lätt', 6, 4], mellan: ['Mellan', 8, 4], svar: ['Svår', 10, 5] };
   let best = {};
-  try { best = JSON.parse(localStorage.getItem('svantedex-memory') || '{}'); } catch (e) {}
+  try { best = JSON.parse(localStorage.getItem(K('memory')) || '{}'); } catch (e) {}
   const backSvg = '<svg aria-hidden="true" width="44%" viewBox="0 0 24 24" fill="#FFC93C" stroke="#FFC93C" stroke-width="1.5" stroke-linejoin="round"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z"/></svg>';
 
   const renderMemoryStart = () => {
@@ -536,7 +545,7 @@
         matched++;
         if (matched === pairs) {
           const record = !best[level] || moves < best[level];
-          if (record) { best[level] = moves; try { localStorage.setItem('svantedex-memory', JSON.stringify(best)); } catch (e) {} }
+          if (record) { best[level] = moves; try { localStorage.setItem(K('memory'), JSON.stringify(best)); } catch (e) {} }
           const msg = `Du hittade alla! ${moves} drag.` + (record ? ' Nytt rekord!' : '');
           $('#wonText', view).textContent = msg;
           $('#won', view).hidden = false;
@@ -781,7 +790,7 @@
 
   // ---------- Spelmeny ----------
   const GAMES = [
-    ['aventyr', 'Svantes äventyr', 'Fånga Pokémon och kämpa!', 'map'],
+    ['aventyr', `${ME ? PR.genitive(ME.name) : 'Ditt'} äventyr`, 'Fånga Pokémon och kämpa!', 'map'],
     ['gissa', 'Gissa vem?', 'Vem är skuggan?', 'q'],
     ['memory', 'Memory', 'Hitta två likadana.', 'cards'],
     ['storst', 'Vem är störst?', 'Längst eller tyngst?', 'bars'],
@@ -907,7 +916,7 @@
   });
 
   // Hjälpfunktioner som äventyret (aventyr.js) använder
-  window.SD = { POKEMON, BY_ID, TYPES, img, tint, esc, speak, stopSpeaking, I, wordsHtml, shuffle, randId, preload, markSeen, view, toast, heightText, heightCmp, fmt, $ };
+  window.SD = { ME, LEVEL, PR, POKEMON, BY_ID, TYPES, img, tint, esc, speak, stopSpeaking, I, wordsHtml, shuffle, randId, preload, markSeen, view, toast, heightText, heightCmp, fmt, $ };
 
   // ---------- Navigering ----------
   let onHome = true;
@@ -933,7 +942,7 @@
     else if (h === 'memory') show(renderMemoryStart, 'Memory');
     else if (h === 'bokstav') show(renderSpellStart, 'Bokstavsjakt');
     else if (h === 'sant') show(renderTF, 'Sant eller falskt?');
-    else if (h === 'aventyr') show(() => window.Aventyr && window.Aventyr.render(), 'Svantes äventyr');
+    else if (h === 'aventyr') show(() => window.Aventyr && window.Aventyr.render(), 'Äventyret');
     else if (h === 'gissa') show(renderQuiz, 'Gissa vem?');
     else {
       view.hidden = true; view.innerHTML = ''; home.hidden = false;
@@ -944,10 +953,16 @@
     lastRoute = h;
   };
 
-  buildHome();
-  filter();
-  addEventListener('hashchange', route);
-  route();
+  if (!ME) {
+    // Ingen spelare vald än: visa Vem är du? eller Skapa tränare.
+    home.hidden = true; view.hidden = false;
+    PR.renderStart(view);
+  } else {
+    buildHome();
+    filter();
+    addEventListener('hashchange', route);
+    route();
+  }
 
   // ---------- Spara appen för användning utan internet ----------
   if ('serviceWorker' in navigator && location.protocol !== 'file:') {

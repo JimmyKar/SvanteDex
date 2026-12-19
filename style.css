@@ -252,3 +252,49 @@ svg { flex: none; }
 .tf-btn:disabled { opacity: .35; }
 .tf-btn.right { outline: 5px solid var(--green); outline-offset: 3px; }
 .tf-btn.wrong-ans { outline: 5px solid #C0392B; outline-offset: 3px; }
+
+/* Spelare och tränare */
+.face { display: inline-block; overflow: hidden; border-radius: 50%; background: #EEF1FA; flex: none; position: relative; }
+.face svg { position: absolute; left: 50%; top: -4%; transform: translateX(-50%); }
+.who-btn { padding: 0 18px 0 8px; }
+.who-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 20px; width: 100%; max-width: 1000px; }
+.who-card { border: 0; border-radius: 32px; background: #fff; box-shadow: 0 4px 0 var(--line); padding: 18px; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.who-card:active { transform: translateY(2px); }
+.who-fig { width: 100%; height: 220px; border-radius: 24px; background: #DDF0D2; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 6px; }
+.who-card .display { font-size: 34px; }
+.who-sub { font-weight: 800; color: var(--muted); font-size: 16px; }
+.who-card.new { background: transparent; box-shadow: none; border: 4px dashed #C5CDE3; justify-content: center; min-height: 300px; color: var(--muted); }
+.who-card .plus { font-size: 64px; line-height: 1; font-weight: 800; }
+.small-link { margin-top: 12px; min-height: 48px; font-size: 16px; }
+.create-h { margin: 0; font-size: 40px; }
+.create { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
+@media (min-width: 900px) { .create { grid-template-columns: 330px minmax(0, 1fr); } }
+.create-fig { border-radius: 32px; background: #DDF0D2; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding: 18px; gap: 8px; min-height: 300px; }
+.create-fig .display { font-size: 32px; }
+@media (max-width: 899px) { .create-fig #fig svg { width: 160px; height: auto; } }
+.create-opts { display: flex; flex-direction: column; gap: 14px; }
+.name-field { display: flex; flex-direction: column; gap: 6px; font-weight: 800; font-size: 20px; }
+.name-field input { min-height: 62px; border: 3px solid var(--line); border-radius: 20px; padding: 0 18px; font-weight: 700; font-size: 26px; background: #fff; }
+.name-field input.need { border-color: #E8483B; animation: shake .4s; }
+.orow { display: flex; align-items: center; gap: 14px; }
+.orow > span { width: 70px; flex: none; font-weight: 800; font-size: 18px; }
+.orow > div { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.orow .gap { width: 8px; }
+.sw { width: 50px; height: 50px; border-radius: 25px; border: 0; box-shadow: 0 3px 0 rgba(0,0,0,.15); }
+.sw.on { box-shadow: 0 0 0 4px #fff, 0 0 0 8px var(--ink); }
+.opt { width: 88px; height: 96px; border: 0; border-radius: 20px; background: #fff; box-shadow: 0 3px 0 var(--line); display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding-bottom: 6px; font-weight: 800; font-size: 14px; overflow: hidden; }
+.opt svg { flex: none; }
+.opt.on { background: #FFF5D1; box-shadow: 0 0 0 4px var(--yellow); }
+.create-btns { display: flex; justify-content: flex-end; gap: 12px; }
+.lvl-fig { margin-bottom: -8px; }
+.level.on { background: #FFF5D1; box-shadow: 0 0 0 4px var(--yellow); }
+.lvl-what { font-size: 15px; color: var(--muted); }
+.pw { display: flex; gap: 12px; align-items: flex-end; flex-wrap: wrap; justify-content: center; }
+.pw label { display: flex; flex-direction: column; gap: 6px; font-weight: 800; text-align: left; }
+.pw input { min-height: 56px; border: 3px solid var(--line); border-radius: 18px; padding: 0 16px; font-size: 22px; width: 260px; }
+.parent-list { display: flex; flex-direction: column; gap: 12px; }
+.parent-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.parent-row input { flex: 1; min-width: 160px; min-height: 50px; border: 3px solid var(--line); border-radius: 16px; padding: 0 14px; font-size: 20px; font-weight: 700; }
+.lvl-tag { font-weight: 800; color: var(--muted); }
+.btn.danger { color: #B42318; }
+.big-read { font-size: clamp(32px, 3.8vw, 40px) !important; }

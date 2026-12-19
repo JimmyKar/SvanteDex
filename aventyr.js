@@ -1,9 +1,11 @@
-// Svantes äventyr – Skogen, Stranden, Grottan och Vulkanen.
+// Äventyret – Skogen, Stranden, Grottan och Vulkanen. Varje spelare har ett eget äventyr.
 // Använder hjälpfunktioner som app.js lägger i window.SD.
 (() => {
   const SD = window.SD;
+  if (!SD || !SD.ME) return; // ingen spelare vald än
+  const { ME, LEVEL, PR, fmt } = SD;
   const { BY_ID, TYPES, img, tint, esc, speak, stopSpeaking, I, wordsHtml, shuffle, markSeen, view, toast, heightText, heightCmp, $ } = SD;
-  const KEY = 'svantedex-adventure';
+  const KEY = PR.key('adventure');
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
   const pick = (a) => a[Math.floor(Math.random() * a.length)];
@@ -206,8 +208,8 @@
     view.innerHTML = `
       <div class="bar"><a class="btn" href="#spel">${I.back}Tillbaka</a></div>
       <div class="quiz">
-        <h1>Svantes äventyr</h1>
-        <p class="lead">Välj din första Pokémon! <button type="button" class="btn round" id="sayStart" aria-label="Läs upp">${I.speaker}</button></p>
+        <h1>${esc(PR.genitive(ME.name))} äventyr</h1>
+        <p class="lead">Välj din första Pokémon, ${esc(ME.name)}! <button type="button" class="btn round" id="sayStart" aria-label="Läs upp">${I.speaker}</button></p>
         <div class="starters">
           ${STARTERS.map(([id, txt]) => { const p = BY_ID.get(id); return `
             <button type="button" class="starter" data-id="${id}">
@@ -303,7 +305,7 @@
               <span class="stop-label">${label}</span>
             </button>`;
         }).join('')}
-        <span class="me" style="left:${mx(cur.x)}%;top:${my(cur.y)}%"><span>Svante</span></span>
+        <span class="me" style="left:${mx(cur.x)}%;top:${my(cur.y)}%"><span class="me-name">${esc(ME.name)}</span>${PR.avatar(ME.look, 44)}</span>
       </div>
       <div class="adv-foot">
         <p>${esc(hint)}${canSearch ? `<br><span class="small">Tryck på ${a.wildLabel.toLowerCase()} du har gått förbi för att leta efter fler Pokémon.</span>` : ''}${state.team.some((m) => m.hp < maxHp(m)) && STOPS.some((s, i) => s.kind === 'center' && i <= pos) ? '<br><span class="small">Trötta Pokémon? Tryck på Center för att vila.</span>' : ''}</p>
@@ -367,31 +369,42 @@
     const parts = p.text.match(/[^.!?]+[.!?]/g) || [p.text];
     return parts.slice(0, n).map((s) => s.trim().split(p.name).join('Den')).join(' ').replace(/Den Den/g, 'Den');
   };
+  // Läsnivå: Lätt = en mening och två svar, Mellan = som förut, Svår = längre text och fyra svar.
+  const NOPT = LEVEL === 'latt' ? 2 : LEVEL === 'svar' ? 4 : 3;
+  const NSENT = LEVEL === 'latt' ? 1 : LEVEL === 'svar' ? 3 : 2;
   const makeQuestion = (id) => {
     const p = BY_ID.get(id);
     const kind = pick(['type', 'size', 'truth', 'who']);
+    const extra = (n) => n > 0 ? ' ' + firstSentences(p, n) : '';
     if (kind === 'type') {
       const t = p.types[0];
-      const others = shuffle(TYPE_LIST.filter((x) => !p.types.includes(x))).slice(0, 2);
-      return { kind, text: `${p.name} är en ${typeName(t)}-Pokémon. ${firstSentences(p, 1)}`, q: `Vilken typ är ${p.name}?`,
+      const others = shuffle(TYPE_LIST.filter((x) => !p.types.includes(x))).slice(0, NOPT - 1);
+      return { kind, text: `${p.name} är en ${typeName(t)}-Pokémon.${extra(NSENT - 1)}`, q: `Vilken typ är ${p.name}?`,
         options: shuffle([t, ...others].map(typeName)), answer: typeName(t) };
     }
     if (kind === 'size') {
-      const right = heightText(p.h);
+      const weight = LEVEL === 'svar' && Math.random() < 0.5;
+      const right = weight ? `${fmt(p.w)} kg` : heightText(p.h);
       const alts = new Set([right]);
-      for (const f of shuffle([0.3, 0.5, 2, 3, 5])) { const h = Math.max(10, Math.round(p.h * f / 10) * 10); alts.add(heightText(h)); if (alts.size === 3) break; }
-      return { kind, text: `${p.name} är ${right} lång. ${heightCmp(p.h)}.`, q: `Hur lång är ${p.name}?`,
-        options: shuffle([...alts]), answer: right };
+      for (const f of shuffle([0.2, 0.3, 0.5, 2, 3, 5, 8])) {
+        alts.add(weight ? `${fmt(Math.max(0.1, Math.round(p.w * f * 10) / 10))} kg` : heightText(Math.max(10, Math.round(p.h * f / 10) * 10)));
+        if (alts.size === NOPT) break;
+      }
+      const text = LEVEL === 'latt' ? `${p.name} är ${heightText(p.h)} lång.`
+        : LEVEL === 'svar' ? `${p.name} är ${heightText(p.h)} lång och väger ${fmt(p.w)} kg. ${heightCmp(p.h)}.${extra(1)}`
+        : `${p.name} är ${right} lång. ${heightCmp(p.h)}.`;
+      return { kind, text, q: weight ? `Hur mycket väger ${p.name}?` : `Hur lång är ${p.name}?`, options: shuffle([...alts]), answer: right };
     }
     if (kind === 'truth') {
       const truth = Math.random() < 0.5;
       const t = truth ? p.types[0] : pick(TYPE_LIST.filter((x) => !p.types.includes(x)));
-      return { kind, text: `${firstSentences(p, 1)} ${p.name} är en ${typeName(t)}-Pokémon.`, q: 'Är det sant?',
+      const before = LEVEL === 'latt' ? '' : firstSentences(p, NSENT - 1) + ' ';
+      return { kind, text: `${before}${p.name} är en ${typeName(t)}-Pokémon.`, q: 'Är det sant?',
         options: ['Sant', 'Falskt'], answer: truth ? 'Sant' : 'Falskt' };
     }
     const others = [];
-    while (others.length < 2) others.push(SD.randId([id, ...others]));
-    return { kind: 'who', text: firstSentences(p, 2), q: 'Vem handlar det om?',
+    while (others.length < NOPT - 1) others.push(SD.randId([id, ...others]));
+    return { kind: 'who', text: firstSentences(p, NSENT), q: 'Vem handlar det om?',
       options: shuffle([id, ...others].map((x) => BY_ID.get(x).name)), answer: p.name, hideName: true };
   };
 
@@ -428,7 +441,7 @@
             <div class="panel ask-card">
               <div class="ask-top"><span>Läs och svara rätt, så får du kasta!</span>
                 <button type="button" class="btn" id="read">${I.speaker}<span>Läs högt</span></button></div>
-              <p class="read-text" id="qtext">${wordsHtml(question.text)}</p>
+              <p class="read-text${LEVEL === 'latt' ? ' big-read' : ''}" id="qtext">${wordsHtml(question.text)}</p>
               <p class="ask-q">${esc(question.q)}</p>
             </div>
             <div class="ask-opts">${question.options.map((o) => `<button type="button" class="pick" data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div>
@@ -519,6 +532,7 @@
         <div class="f-info"><div class="f-top"><b class="display">${esc(name(m))}</b><span>Nivå ${m.lvl}</span></div>${hpBar(m)}
           <span class="f-sub">${who === 'foe' ? esc(cfg.who) : `${m.hp} / ${maxHp(m)}`}</span></div>
         <div class="f-pic" id="${who}Pic"><img src="${img(m.id)}" alt="${esc(name(m))}"></div>
+        ${who === 'mine' ? `<span class="trainer-fig">${PR.avatar(ME.look, 86)}</span>` : ''}
       </div>`;
     const draw = (msg) => {
       const foe = foes[fi];
