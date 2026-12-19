@@ -421,3 +421,16 @@ svg { flex: none; }
 
 .parent-lvl { display: inline-flex; align-items: center; gap: 6px; font-weight: 800; }
 .parent-lvl select { font: inherit; font-weight: 600; padding: 6px 8px; border-radius: 10px; border: 2px solid #D5D8E0; background: #fff; }
+
+/* ---------- Pokémon-matte ---------- */
+.mt-customer { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 6px; }
+.mt-pic { display: grid; place-items: center; width: 96px; height: 96px; border-radius: 50%; }
+.mt-pic img { width: 82%; height: 82%; object-fit: contain; }
+.mt-coins { display: flex; flex-wrap: wrap; gap: 4px; }
+.mt-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 6px 0; }
+.mt-row b { font-size: 34px; }
+.mt-group { display: inline-flex; flex-wrap: wrap; gap: 4px; }
+.mt-group img, .mt-grid img { width: 52px; height: 52px; object-fit: contain; }
+.mt-grid { display: inline-grid; gap: 6px; margin: 6px 0; }
+.mt-runner img { width: 60px; height: 60px; object-fit: contain; }
+.race-track.mt-track { background: linear-gradient(170deg, #E9F3DE 0 55%, #CDEBB8 55%); }

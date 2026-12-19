@@ -39,6 +39,7 @@
 
   // ---------- Ikoner ----------
   const I = {
+    plus: '<svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 4v6M4 7h6M14 7h6M4 17h6M14 15l6 6M20 15l-6 6"/></svg>',
     house: '<svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg>',
     book: '<svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h7"/></svg>',
     back: '<svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>',
@@ -817,6 +818,7 @@
     ['byn', 'Byn', 'Köp kläder för dina mynt.', 'shop'],
     ['hus', 'Mitt hus', 'Inred och ta hand om Pokémon.', 'house'],
     ['berattelser', 'Sagor', 'Läs sagor om Pokémon.', 'book'],
+    ['matte', 'Pokémon-matte', 'Butiken, räkna och race.', 'plus'],
     ['gissa', 'Gissa vem?', 'Vem är skuggan?', 'q'],
     ['memory', 'Memory', 'Hitta två likadana.', 'cards'],
     ['storst', 'Vem är störst?', 'Längst eller tyngst?', 'bars'],
@@ -972,6 +974,7 @@
     else if (h === 'byn') show(() => window.Byn && window.Byn.render(lastRoute === 'aventyr' ? '#aventyr' : lastRoute === 'hus' ? '#hus' : lastRoute === '' ? '#' : '#spel'), 'Byn');
     else if (h === 'aventyr') show(() => window.Aventyr && window.Aventyr.render(), 'Äventyret');
     else if (h === 'gissa') show(renderQuiz, 'Gissa vem?');
+    else if (h === 'matte') show(() => window.Matte && window.Matte.render(), 'Pokémon-matte');
     else if (h === 'hus') show(() => window.Hus && window.Hus.render(), 'Mitt hus');
     else if (h === 'berattelser') show(() => window.Berattelser && window.Berattelser.render(), 'Sagor');
     else {
