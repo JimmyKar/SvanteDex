@@ -279,5 +279,5 @@ A1 → A2 → C1 → C2 → C3 → B1 → B2 → B3 → C4.
 - ✅ Motor i `tranare.js`: `PR.step('read'|'math')`, `PR.textLevel()`, `PR.skillResult(kind, rättFörstaFörsöket)`. Sparas i `svantedex-p<id>-skill`. Tio svar: minst 8 rätt ger steg upp, högst 4 ger steg ner. Tyst för barnen.
 - ✅ Föräldrarsidan: Läsning och Matte kan vara Automatisk eller låsta på ett steg.
 - ✅ Äventyret: var tredje fångstfråga är matte (`makeMath`, steg 0–5, bilder att räkna på steg 0). Läsfrågor, spår, sagor och grävspelet rapporterar resultat.
-- ✅ Minispelet Pokémon-matte (`matte.js`, `#matte`): Butiken, Räkna Pokémon och Räknerace med tid och rekord. Ger mynt inom dagstaket.
-- Senare: fler minispel (Sant eller falskt, Bokstavsjakt) kan rapportera till motorn.
+- ✅ Minispelet Sifferjakten (`matte.js`, `#matte`; hette först Pokémon-matte): Butiken, Räkna Pokémon och Räknerace med tid och rekord. Ger mynt inom dagstaket.
+- ✅ Gissa vem?, Sant eller falskt? (två påståenden i samma mening på steg 3–4) och Bokstavsjakt ("Lagom för dig") följer och rapporterar till motorn.

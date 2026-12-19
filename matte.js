@@ -1,4 +1,4 @@
-// Pokémon-matte: Butiken, Räkna Pokémon och Räknerace. Svårigheten följer PR.step('math').
+// Sifferjakten: Butiken, Räkna Pokémon och Räknerace. Svårigheten följer PR.step('math').
 // Rekord i räkneracet sparas i svantedex-p<id>-matte: { best: sekunder }
 (() => {
   const SD = window.SD;
@@ -24,7 +24,7 @@
     const choices = opts(ans, spread);
     let tries = 0;
     view.innerHTML = `
-      <div class="bar"><button type="button" class="btn" id="back">${I.back}Pokémon-matte</button>${bar || ''}</div>
+      <div class="bar"><button type="button" class="btn" id="back">${I.back}Sifferjakten</button>${bar || ''}</div>
       <div class="ask">
         <h1>${title}</h1>
         <div class="panel ask-card">
@@ -126,7 +126,7 @@
       const [expr, ans, spread] = raceTask(), choices = opts(ans, spread);
       let first = true;
       view.innerHTML = `
-        <div class="bar"><button type="button" class="btn" id="back">${I.back}Pokémon-matte</button><span class="adv-pill" id="clock">0 s</span></div>
+        <div class="bar"><button type="button" class="btn" id="back">${I.back}Sifferjakten</button><span class="adv-pill" id="clock">0 s</span></div>
         <div class="ask">
           <h1>Räknerace</h1>
           <div class="race-track mt-track"><span class="race-sled mt-runner" style="left:${4 + k / N * 84}%"><img src="${img(runner)}" alt=""></span><span class="race-goal">Mål</span></div>
@@ -149,7 +149,7 @@
         if (record) { m.best = secs; saveM(m); }
         const c = SD.earn(record ? 10 : 5, 'mini');
         view.innerHTML = `
-          <div class="bar"><button type="button" class="btn" id="back">${I.back}Pokémon-matte</button></div>
+          <div class="bar"><button type="button" class="btn" id="back">${I.back}Sifferjakten</button></div>
           <div class="quiz story-end"><span class="story-pic big" style="background:${tint(BY_ID.get(runner).types[0], 30)}"><img src="${img(runner)}" alt=""></span>
             <h1>I mål på ${secs} sekunder!</h1>
             <p class="lead">${record ? 'Det är ditt nya rekord!' : `Ditt rekord är ${m.best} sekunder.`}${c ? ` Du fick ${c} mynt.` : ''}</p>
@@ -168,7 +168,7 @@
     const c = score ? SD.earn(score, 'mini') : 0;
     const who = pick(FRIENDS);
     view.innerHTML = `
-      <div class="bar"><button type="button" class="btn" id="back">${I.back}Pokémon-matte</button></div>
+      <div class="bar"><button type="button" class="btn" id="back">${I.back}Sifferjakten</button></div>
       <div class="quiz story-end"><span class="story-pic big" style="background:${tint(BY_ID.get(who).types[0], 30)}"><img src="${img(who)}" alt=""></span>
         <h1>Bra räknat, ${esc(ME.name)}!</h1>
         <p class="lead">Du hade ${score} av ${of} rätt på första försöket.${c ? ` Du fick ${c} mynt.` : ''}</p>
@@ -189,12 +189,12 @@
     view.innerHTML = `
       <div class="bar"><a class="btn" href="#spel">${I.back}Spel</a></div>
       <div class="quiz">
-        <h1>Pokémon-matte <button type="button" class="btn round" id="sayM" aria-label="Läs upp">${I.speaker}</button></h1>
+        <h1>Sifferjakten <button type="button" class="btn round" id="sayM" aria-label="Läs upp">${I.speaker}</button></h1>
         <div class="story-list">${MODES.map(([k, name, desc, pic]) => `<button type="button" class="story-card" data-mode="${k}">
           <span class="story-pic" style="background:${tint(BY_ID.get(pic).types[0], 30)}"><img src="${img(pic)}" alt=""></span>
           <span class="display">${name}</span><span class="hint">${desc}${k === 'race' && m.best ? ` Rekord: ${m.best} s.` : ''}</span></button>`).join('')}</div>
       </div>`;
-    $('#sayM', view).addEventListener('click', () => say(`Pokémon-matte. ${MODES.map((x) => `${x[1]}. ${x[2]}`).join(' ')}`));
+    $('#sayM', view).addEventListener('click', () => say(`Sifferjakten. ${MODES.map((x) => `${x[1]}. ${x[2]}`).join(' ')}`));
     view.querySelectorAll('[data-mode]').forEach((b) => b.addEventListener('click', () => ({ shop: () => playShop(), count: () => playCount(), race: playRace })[b.dataset.mode]()));
   };
 

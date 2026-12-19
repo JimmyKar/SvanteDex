@@ -435,7 +435,7 @@
     const nOthers = [1, 2, 2, 3, 3][PR.step('read')];
     while (others.length < nOthers) others.push(pool.length > nOthers ? randFrom(pool, [id, ...others]) : randId([id, ...others]));
     const opts = shuffle([id, ...others]);
-    let solved = false;
+    let solved = false, recd = false;
 
     view.innerHTML = `
       <div class="bar">
@@ -470,6 +470,7 @@
     view.querySelectorAll('.pick').forEach((b) => b.addEventListener('click', () => {
       if (solved || b.classList.contains('wrong')) return;
       const choice = +b.dataset.id;
+      if (!recd) { recd = true; PR.skillResult('read', choice === id); }
       const fb = $('#fb', view);
       if (choice === id) {
         solved = true;
@@ -749,9 +750,21 @@
       why: truth ? `Ja! ${p.name} utvecklas till ${tn}.` : `Nej! ${p.name} blir ${later.map((x) => BY_ID.get(x).name).join(' eller ')}.` };
   };
   const tf = { right: 0, streak: 0, last: '' };
+  // Steg 0: bara enkla faktameningar. Steg 3–4: ibland två påståenden i samma mening, båda måste stämma.
+  const makeAdaptive = () => {
+    const step = PR.step('read');
+    if (step === 0) { const [id, text, truth, why] = TF_FACTS[Math.floor(Math.random() * TF_FACTS.length)]; return { id, text, truth, why }; }
+    const a = makeStatement();
+    if (step >= 3 && Math.random() < (step === 4 ? 0.6 : 0.35)) {
+      let b2; do { b2 = makeStatement(); } while (b2.text === a.text);
+      return { id: a.id, text: `${a.text.replace(/\.$/, '')}, och ${b2.text}`, truth: a.truth && b2.truth,
+        why: !a.truth ? a.why : !b2.truth ? b2.why : `Ja! Båda delarna stämmer.` };
+    }
+    return a;
+  };
   const renderTF = () => {
     let s;
-    do { s = makeStatement(); } while (s.text === tf.last);
+    do { s = makeAdaptive(); } while (s.text === tf.last);
     tf.last = s.text;
     const p = BY_ID.get(s.id);
     let answered = false;
@@ -792,6 +805,7 @@
       if (answered) return;
       answered = true;
       const ok = (b.dataset.a === '1') === s.truth;
+      PR.skillResult('read', ok);
       view.querySelectorAll('.tf-btn').forEach((x) => { x.disabled = x !== b; });
       b.classList.add(ok ? 'right' : 'wrong-ans');
       const fb = $('#fb', view);
@@ -818,7 +832,7 @@
     ['byn', 'Byn', 'Köp kläder för dina mynt.', 'shop'],
     ['hus', 'Mitt hus', 'Inred och ta hand om Pokémon.', 'house'],
     ['berattelser', 'Sagor', 'Läs sagor om Pokémon.', 'book'],
-    ['matte', 'Pokémon-matte', 'Butiken, räkna och race.', 'plus'],
+    ['matte', 'Sifferjakten', 'Butik, räkna och race med Pokémon.', 'plus'],
     ['gissa', 'Gissa vem?', 'Vem är skuggan?', 'q'],
     ['memory', 'Memory', 'Hitta två likadana.', 'cards'],
     ['storst', 'Vem är störst?', 'Längst eller tyngst?', 'bars'],
@@ -855,6 +869,7 @@
         <h1>Bokstavsjakt <button type="button" class="btn round" id="sayS" aria-label="Läs instruktionen">${I.speaker}</button></h1>
         <p class="lead">Tryck på bokstäverna i rätt ordning så att namnet blir rätt!</p>
         <div class="levels">
+          <button type="button" class="level" data-level="auto"><span class="display">Lagom för dig</span><span>Blir svårare när du blir bättre</span></button>
           ${Object.entries(SPELL_LEVELS).map(([k, [label, desc]]) => `
             <button type="button" class="level" data-level="${k}"><span class="display">${label}</span><span>${desc}</span></button>`).join('')}
         </div>
@@ -863,13 +878,16 @@
     view.querySelectorAll('.level').forEach((b) => b.addEventListener('click', () => { stopSpeaking(); renderSpell(b.dataset.level); }));
   };
   const LETTERS = 'ABCDEFGHIJKLMNOPRSTUVY';
-  const renderSpell = (level) => {
+  const renderSpell = (chosen) => {
+    const auto = chosen === 'auto', step = PR.step('read');
+    const level = auto ? ['latt', 'latt', 'mellan', 'svar', 'svar'][step] : chosen;
+    let miss = 0;
     const id = randFrom(spellPool[level], spell.last ? [spell.last] : []);
     spell.last = id;
     const p = BY_ID.get(id);
     const word = p.name.toUpperCase();
     const tiles = word.split('');
-    if (level === 'svar') for (let k = 0; k < 2; k++) tiles.push(LETTERS[Math.floor(Math.random() * LETTERS.length)]);
+    if (level === 'svar') for (let k = 0; k < (auto && step === 4 ? 3 : 2); k++) tiles.push(LETTERS[Math.floor(Math.random() * LETTERS.length)]);
     shuffle(tiles);
     let pos = 0, done = false;
 
@@ -916,6 +934,7 @@
         if (pos === word.length) {
           done = true;
           spell.right++; earn(2);
+          PR.skillResult('read', miss <= 1);
           $('#score', view).textContent = `Rätt: ${spell.right}`;
           fb.className = 'feedback good';
           fb.textContent = `Rätt! Det är ${p.name}!`;
@@ -927,13 +946,14 @@
           speak(t.dataset.ch.toLowerCase(), { rate: 0.9 });
         }
       } else {
+        miss++;
         t.classList.remove('nope'); void t.offsetWidth; t.classList.add('nope');
         setTimeout(() => t.classList.remove('nope'), 600);
         fb.className = 'feedback';
         fb.textContent = 'Prova en annan bokstav!';
       }
     }));
-    $('#again', view).addEventListener('click', () => { stopSpeaking(); renderSpell(level); scrollTo(0, 0); });
+    $('#again', view).addEventListener('click', () => { stopSpeaking(); renderSpell(chosen); scrollTo(0, 0); });
   };
 
   view.addEventListener('click', (e) => {
@@ -974,7 +994,7 @@
     else if (h === 'byn') show(() => window.Byn && window.Byn.render(lastRoute === 'aventyr' ? '#aventyr' : lastRoute === 'hus' ? '#hus' : lastRoute === '' ? '#' : '#spel'), 'Byn');
     else if (h === 'aventyr') show(() => window.Aventyr && window.Aventyr.render(), 'Äventyret');
     else if (h === 'gissa') show(renderQuiz, 'Gissa vem?');
-    else if (h === 'matte') show(() => window.Matte && window.Matte.render(), 'Pokémon-matte');
+    else if (h === 'matte') show(() => window.Matte && window.Matte.render(), 'Sifferjakten');
     else if (h === 'hus') show(() => window.Hus && window.Hus.render(), 'Mitt hus');
     else if (h === 'berattelser') show(() => window.Berattelser && window.Berattelser.render(), 'Sagor');
     else {
