@@ -7,6 +7,7 @@ Svantes egen Pokédex för iPad: bilder och lättlästa fakta om de första 151 
 - **Favoriter** sparas på enheten med hjärtat.
 - **Gissa vem?** visar en skuggbild och tre namn att välja mellan.
 - **Memory** i tre nivåer (12, 16 eller 20 kort). Bästa resultatet sparas.
+- **Vem är störst?** Två Pokémon: vem är längst eller tyngst? Svaret visas med storlek och staplar.
 
 Öppna sidan i Safari och välj Dela → Lägg till på hemskärmen för att få en app-ikon.
 

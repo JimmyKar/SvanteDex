@@ -34,6 +34,7 @@
     arrow: '<svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>',
     heart: (on, size = 26) => `<svg aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24" fill="${on ? '#E8483B' : 'none'}" stroke="#E8483B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg>`,
     cards: '<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><rect x="3" y="5" width="10" height="14" rx="2"/><path d="M16 6.5l3.6 1a2 2 0 0 1 1.4 2.4l-2.4 8.7a2 2 0 0 1-2.4 1.4L14 19.4"/></svg>',
+    bars: '<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 20v-5M12 20V10M19 20V4"/></svg>',
     q: '<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7"/><circle cx="12" cy="17" r=".6"/></svg>',
     search: '<svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#4A5170" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>',
     x: '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
@@ -122,6 +123,7 @@
           <button type="button" class="btn" id="favBtn" aria-pressed="false">${I.heart(false)}<span>Favoriter</span></button>
           <a class="btn yellow" href="#gissa">${I.q}Gissa vem?</a>
           <a class="btn yellow" href="#memory">${I.cards}Memory</a>
+          <a class="btn yellow" href="#storst">${I.bars}Vem är störst?</a>
         </div>
       </div>
       <label class="search">${I.search}<span class="sr">Sök Pokémon</span>
@@ -445,6 +447,84 @@
     $('#replay', view).addEventListener('click', () => { stopSpeaking(); renderMemory(level); scrollTo(0, 0); });
   };
 
+
+  // ---------- Vem är störst? ----------
+  const size = { right: 0, streak: 0 };
+  const pickDuel = (q) => {
+    const key = q === 'h' ? 'h' : 'w';
+    for (;;) {
+      const a = BY_ID.get(randId()), b = BY_ID.get(randId([a.id]));
+      const hi = Math.max(a[key], b[key]), lo = Math.min(a[key], b[key]);
+      if (hi / lo >= 1.4) return [a, b];
+    }
+  };
+  const renderSize = () => {
+    const q = Math.random() < 0.5 ? 'h' : 'w';
+    const key = q;
+    const word = q === 'h' ? 'längst' : 'tyngst';
+    const question = q === 'h' ? 'Vem är längst?' : 'Vem är tyngst?';
+    const pair = pickDuel(q);
+    const winner = pair[0][key] > pair[1][key] ? pair[0] : pair[1];
+    const max = Math.max(pair[0][key], pair[1][key]);
+    let answered = false;
+
+    view.innerHTML = `
+      <div class="bar">
+        <a class="btn" href="#">${I.back}Tillbaka</a>
+        <div class="score" aria-live="polite">${I.star(true)}<span id="score">Rätt: ${size.right}</span></div>
+      </div>
+      <div class="quiz">
+        <h1>${question} <button type="button" class="btn round" id="sayQ" aria-label="Läs frågan">${I.speaker}</button></h1>
+        <div class="duel">
+          ${pair.map((p, i) => `
+            ${i === 1 ? '<div class="or">eller</div>' : ''}
+            <button type="button" class="duel-card" data-id="${p.id}" style="--tint:${tint(p.types[0], 30)}">
+              <span class="duel-pic"><img src="${img(p.id)}" alt=""></span>
+              <span class="display duel-name">${esc(p.name)}</span>
+              <span class="duel-result" hidden>
+                <span class="duel-value">${q === 'h' ? heightText(p.h) : fmt(p.w) + ' kg'}</span>
+                <span class="wbar"><span style="width:${Math.max(4, Math.round(p[key] / max * 100))}%"></span></span>
+                <span class="cmp">${q === 'h' ? heightCmp(p.h) : weightCmp(p.w)}</span>
+              </span>
+            </button>`).join('')}
+        </div>
+        <div class="feedback" id="fb" aria-live="polite"></div>
+        <div class="after" id="after" hidden>
+          <button type="button" class="btn yellow" id="again">Nästa ${I.next}</button>
+        </div>
+      </div>`;
+
+    $('#sayQ', view).addEventListener('click', () => speak(question));
+    view.querySelectorAll('.duel-card').forEach((c) => c.addEventListener('click', () => {
+      const p = BY_ID.get(+c.dataset.id);
+      if (answered) { speak(p.name); return; }
+      answered = true;
+      const ok = p.id === winner.id;
+      view.querySelectorAll('.duel-card').forEach((d) => {
+        const dp = BY_ID.get(+d.dataset.id);
+        d.classList.add(dp.id === winner.id ? 'win' : 'lose');
+        $('.duel-result', d).hidden = false;
+        if (q === 'h') $('.duel-pic img', d).style.height = Math.max(14, Math.round(dp.h / max * 100)) + '%';
+      });
+      c.classList.add('picked');
+      const fb = $('#fb', view);
+      if (ok) {
+        size.right++; size.streak++;
+        $('#score', view).textContent = `Rätt: ${size.right}`;
+        fb.className = 'feedback good';
+        fb.textContent = size.streak >= 3 ? `Rätt! ${size.streak} i rad!` : `Rätt! ${winner.name} är ${word}!`;
+        speak(`Rätt! ${winner.name} är ${word}!`);
+      } else {
+        size.streak = 0;
+        fb.className = 'feedback';
+        fb.textContent = `Nästan! ${winner.name} är ${word}.`;
+        speak(`Nästan! ${winner.name} är ${word}.`);
+      }
+      $('#after', view).hidden = false;
+    }));
+    $('#again', view).addEventListener('click', () => { stopSpeaking(); renderSize(); scrollTo(0, 0); });
+  };
+
   // ---------- Navigering ----------
   let onHome = true;
   const route = () => {
@@ -457,6 +537,11 @@
       onHome = false; home.hidden = true; view.hidden = false;
       renderDetail(+m[1]); scrollTo(0, 0);
       document.title = `${BY_ID.get(+m[1]).name} – SvanteDex`;
+    } else if (h === 'storst') {
+      if (onHome) homeScroll = scrollY;
+      onHome = false; home.hidden = true; view.hidden = false;
+      renderSize(); scrollTo(0, 0);
+      document.title = 'Vem är störst? – SvanteDex';
     } else if (h === 'memory') {
       if (onHome) homeScroll = scrollY;
       onHome = false; home.hidden = true; view.hidden = false;

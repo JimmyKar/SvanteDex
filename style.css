@@ -176,3 +176,20 @@ svg { flex: none; }
 .mcard .front img { width: 100%; flex: 1; min-height: 0; object-fit: contain; }
 .mcard .mname { font-weight: 800; font-size: clamp(13px, 1.6vw, 19px); line-height: 1.2; overflow-wrap: anywhere; }
 .mcard.done .front { outline: 4px solid var(--green); outline-offset: -4px; }
+
+/* Vem är störst? */
+.duel { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: stretch; gap: 16px; width: 100%; max-width: 940px; }
+.or { align-self: center; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 26px; color: var(--muted); }
+.duel-card { border: 0; border-radius: 30px; background: #fff; box-shadow: 0 4px 0 var(--line); padding: 14px; display: flex; flex-direction: column; align-items: center; gap: 8px; transition: transform .2s; }
+.duel-card:active { transform: scale(.98); }
+.duel-pic { width: 100%; height: min(300px, 34vh); border-radius: 22px; background: var(--tint); display: flex; align-items: flex-end; justify-content: center; padding: 12px; }
+.duel-pic img { height: 100%; max-width: 100%; object-fit: contain; object-position: bottom; transition: height .8s ease; }
+.duel-name { font-size: clamp(24px, 3vw, 32px); line-height: 1.1; overflow-wrap: anywhere; }
+.duel-result { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 100%; }
+.duel-value { font-family: Fredoka, sans-serif; font-weight: 600; font-size: 34px; line-height: 1.1; }
+.wbar { width: 100%; height: 16px; border-radius: 8px; background: #EEF1FA; overflow: hidden; display: block; }
+.wbar span { display: block; height: 100%; border-radius: 8px; background: var(--muted); transition: width .8s ease; }
+.duel-card .cmp { font-size: 17px; color: var(--muted); font-weight: 700; }
+.duel-card.win { box-shadow: 0 0 0 5px var(--green), 0 4px 0 var(--line); }
+.duel-card.win .wbar span { background: var(--green); }
+.duel-card.lose { opacity: .85; }
