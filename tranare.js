@@ -47,22 +47,38 @@
   };
 
   // Tränarfiguren, ritad i SVG (egen design).
+  // look: skin, hairStyle, hair, head (keps|mossa|harband|null), headColor, headEmblem (blad|stjarna|null),
+  //       shirt, shirtPattern (rand|stjarna|null), pants, pantsStyle (shorts|null), face (glasogon|null), back (färg|null)
   const avatar = (look, w = 120) => {
-    const L = Object.assign({ skin: SKIN[1], hairStyle: 'kort', hair: HAIR[1], head: 'keps', headColor: '#E8483B', shirt: SHIRT[0], pants: PANTS[0], extra: null }, look || {});
+    const L = Object.assign({ skin: SKIN[1], hairStyle: 'kort', hair: HAIR[1], head: 'keps', headColor: '#E8483B', shirt: SHIRT[0], pants: PANTS[0] }, look || {});
     const hairBack = L.hairStyle === 'langt' ? `<path d="M30 56c0-20 12-32 30-32s30 12 30 32v32h-10V56c-6-8-14-11-20-11s-14 3-20 11v32H30z" fill="${L.hair}"/>` : '';
     let hairFront = `<path d="M32 50c0-18 12-28 28-28s28 10 28 28c-6-8-16-12-28-12s-22 4-28 12z" fill="${L.hair}"/>`;
     if (L.hairStyle === 'tofs') hairFront += `<path d="M86 40c12 2 16 14 12 30-4-6-8-10-14-12z" fill="${L.hair}"/>`;
+    const emblem = L.headEmblem === 'blad' ? `<path d="M55 36c0-7 4-11 11-12-1 7-4 11-11 12z" fill="#B9E79A"/>`
+      : L.headEmblem === 'stjarna' ? `<path d="M60 25l2.2 4.6 5 .7-3.6 3.5.9 5L60 36.4 55.5 38.8l.9-5-3.6-3.5 5-.7z" fill="#FFE27A"/>`
+      : '<circle cx="60" cy="32" r="5" fill="#fff"/>';
     let head = '';
-    if (L.head === 'keps') head = `<path d="M32 44c0-16 12-24 28-24s28 8 28 24z" fill="${L.headColor}"/><path d="M60 40h42c0 6-6 8-14 8H60z" fill="${L.headColor}"/><circle cx="60" cy="32" r="5" fill="#fff"/>`;
+    if (L.head === 'keps') head = `<path d="M32 44c0-16 12-24 28-24s28 8 28 24z" fill="${L.headColor}"/><path d="M60 40h42c0 6-6 8-14 8H60z" fill="${L.headColor}"/>${emblem}`;
     else if (L.head === 'mossa') head = `<path d="M32 46c0-18 12-28 28-28s28 10 28 28z" fill="${L.headColor}"/><rect x="30" y="40" width="60" height="9" rx="4" fill="#fff" opacity=".85"/><circle cx="60" cy="16" r="7" fill="#fff"/>`;
+    else if (L.head === 'harband') head = `<path d="M35 42Q60 18 85 42" fill="none" stroke="${L.headColor}" stroke-width="7" stroke-linecap="round"/><circle cx="81" cy="33" r="5" fill="${L.headColor}"/><circle cx="88" cy="30" r="4" fill="${L.headColor}"/>`;
+    const pattern = L.shirtPattern === 'rand' ? '<rect x="35" y="88" width="50" height="5" fill="#fff" opacity=".75"/><rect x="35" y="100" width="50" height="5" fill="#fff" opacity=".75"/><rect x="36" y="112" width="48" height="5" fill="#fff" opacity=".75"/>'
+      : L.shirtPattern === 'stjarna' ? '<path d="M60 86l4 8.2 9 1.3-6.5 6.3 1.5 9L60 106.6l-8 4.2 1.5-9-6.5-6.3 9-1.3z" fill="#FFC93C"/>'
+      : '<circle cx="60" cy="98" r="7" fill="#fff" opacity=".9"/>';
+    const legs = L.pantsStyle === 'shorts'
+      ? `<rect x="44" y="128" width="11" height="20" rx="5" fill="${L.skin}"/><rect x="65" y="128" width="11" height="20" rx="5" fill="${L.skin}"/><rect x="42" y="116" width="15" height="17" rx="6" fill="${L.pants}"/><rect x="63" y="116" width="15" height="17" rx="6" fill="${L.pants}"/>`
+      : `<rect x="42" y="116" width="15" height="32" rx="6" fill="${L.pants}"/><rect x="63" y="116" width="15" height="32" rx="6" fill="${L.pants}"/>`;
+    const pack = L.back ? `<rect x="78" y="80" width="22" height="38" rx="8" fill="${L.back}"/><rect x="82" y="96" width="14" height="10" rx="3" fill="#000" opacity=".12"/>` : '';
+    const straps = L.back ? '<path d="M44 80v40M76 80v40" stroke="#6B4423" stroke-width="3.5" opacity=".7"/>' : '';
+    const glasses = L.face === 'glasogon' ? '<circle cx="50" cy="56" r="7" fill="none" stroke="#1D2342" stroke-width="2.5"/><circle cx="70" cy="56" r="7" fill="none" stroke="#1D2342" stroke-width="2.5"/><path d="M57 56h6" stroke="#1D2342" stroke-width="2.5"/>' : '';
     return `<svg aria-hidden="true" width="${w}" height="${Math.round(w * 160 / 120)}" viewBox="0 0 120 160" class="avatar">
       <ellipse cx="60" cy="154" rx="34" ry="5" fill="#000" opacity=".1"/>
-      <rect x="42" y="116" width="15" height="32" rx="6" fill="${L.pants}"/><rect x="63" y="116" width="15" height="32" rx="6" fill="${L.pants}"/>
+      ${pack}
+      ${legs}
       <ellipse cx="49" cy="149" rx="11" ry="5" fill="#2B2B2B"/><ellipse cx="71" cy="149" rx="11" ry="5" fill="#2B2B2B"/>
       <rect x="24" y="82" width="14" height="34" rx="7" fill="${L.shirt}"/><rect x="82" y="82" width="14" height="34" rx="7" fill="${L.shirt}"/>
       <circle cx="31" cy="118" r="7" fill="${L.skin}"/><circle cx="89" cy="118" r="7" fill="${L.skin}"/>
       <rect x="34" y="78" width="52" height="46" rx="16" fill="${L.shirt}"/>
-      <circle cx="60" cy="98" r="7" fill="#fff" opacity=".9"/>
+      ${pattern}${straps}
       <rect x="54" y="70" width="12" height="12" rx="4" fill="${L.skin}"/>
       ${hairBack}
       <circle cx="60" cy="54" r="27" fill="${L.skin}"/>
@@ -70,9 +86,92 @@
       <circle cx="50" cy="56" r="3.5" fill="#1D2342"/><circle cx="70" cy="56" r="3.5" fill="#1D2342"/>
       <circle cx="44" cy="64" r="4" fill="#F49A9A" opacity=".6"/><circle cx="76" cy="64" r="4" fill="#F49A9A" opacity=".6"/>
       <path d="M52 66c4 4 12 4 16 0" fill="none" stroke="#1D2342" stroke-width="2.5" stroke-linecap="round"/>
+      ${glasses}
       ${head}
     </svg>`;
   };
+
+  // ---------- Kläder ----------
+  // slot: head | shirt | pants | face | back | lyx. set: vad som ändras på figuren.
+  const SLOT_KEYS = { head: ['head', 'headColor', 'headEmblem'], shirt: ['shirt', 'shirtPattern'], pants: ['pants', 'pantsStyle'], face: ['face'], back: ['back'] };
+  const ITEMS = [
+    // Gratis från början
+    { id: 'h-rodkeps', name: 'Röd keps', slot: 'head', price: 0, set: { head: 'keps', headColor: '#E8483B' } },
+    { id: 'h-blakeps', name: 'Blå keps', slot: 'head', price: 0, set: { head: 'keps', headColor: '#3D8BEA' } },
+    { id: 'h-gronmossa', name: 'Grön mössa', slot: 'head', price: 0, set: { head: 'mossa', headColor: '#5FAE48' } },
+    { id: 'h-inget', name: 'Inget på huvudet', slot: 'head', price: 0, set: { head: null } },
+    { id: 's-bla', name: 'Blå tröja', slot: 'shirt', price: 0, set: { shirt: '#3D8BEA' } },
+    { id: 's-rod', name: 'Röd tröja', slot: 'shirt', price: 0, set: { shirt: '#E8483B' } },
+    { id: 's-gron', name: 'Grön tröja', slot: 'shirt', price: 0, set: { shirt: '#5FAE48' } },
+    { id: 's-gul', name: 'Gul tröja', slot: 'shirt', price: 0, set: { shirt: '#FFC93C' } },
+    { id: 'p-mork', name: 'Mörkblå byxor', slot: 'pants', price: 0, set: { pants: '#1D2342' } },
+    { id: 'p-jeans', name: 'Jeans', slot: 'pants', price: 0, set: { pants: '#3D5A8A' } },
+    { id: 'p-brun', name: 'Bruna byxor', slot: 'pants', price: 0, set: { pants: '#6B4423' } },
+    // Lövbyn
+    { id: 'h-lilakeps', name: 'Lila keps', slot: 'head', price: 20, village: 'skog', set: { head: 'keps', headColor: '#7B4FD6' } },
+    { id: 'h-svartkeps', name: 'Svart keps', slot: 'head', price: 30, village: 'skog', set: { head: 'keps', headColor: '#2B2B2B', headEmblem: 'stjarna' } },
+    { id: 'h-gulmossa', name: 'Gul mössa', slot: 'head', price: 25, village: 'skog', set: { head: 'mossa', headColor: '#FFC93C' } },
+    { id: 'h-rosamossa', name: 'Rosa mössa', slot: 'head', price: 25, village: 'skog', set: { head: 'mossa', headColor: '#E8679E' } },
+    { id: 'h-harbandrod', name: 'Rött hårband', slot: 'head', price: 30, village: 'skog', set: { head: 'harband', headColor: '#E8483B' } },
+    { id: 'h-harbandbla', name: 'Blått hårband', slot: 'head', price: 30, village: 'skog', set: { head: 'harband', headColor: '#3D8BEA' } },
+    { id: 'h-lovkeps', name: 'Lövkeps', slot: 'head', price: 60, village: 'skog', set: { head: 'keps', headColor: '#2F6E22', headEmblem: 'blad' } },
+    { id: 's-lila', name: 'Lila tröja', slot: 'shirt', price: 20, village: 'skog', set: { shirt: '#7B4FD6' } },
+    { id: 's-rosa', name: 'Rosa tröja', slot: 'shirt', price: 20, village: 'skog', set: { shirt: '#E8679E' } },
+    { id: 's-orange', name: 'Orange tröja', slot: 'shirt', price: 20, village: 'skog', set: { shirt: '#F08A3C' } },
+    { id: 's-vit', name: 'Vit tröja', slot: 'shirt', price: 25, village: 'skog', set: { shirt: '#F2F2F2' } },
+    { id: 's-rand', name: 'Randig tröja', slot: 'shirt', price: 40, village: 'skog', set: { shirt: '#3D8BEA', shirtPattern: 'rand' } },
+    { id: 's-stjarna', name: 'Stjärntröja', slot: 'shirt', price: 50, village: 'skog', set: { shirt: '#1D2342', shirtPattern: 'stjarna' } },
+    { id: 'p-gra', name: 'Grå byxor', slot: 'pants', price: 15, village: 'skog', set: { pants: '#8A90A8' } },
+    { id: 'p-rod', name: 'Röda byxor', slot: 'pants', price: 20, village: 'skog', set: { pants: '#C0392B' } },
+    { id: 'p-shorts', name: 'Gröna shorts', slot: 'pants', price: 30, village: 'skog', set: { pants: '#5FAE48', pantsStyle: 'shorts' } },
+    { id: 'p-jeansshorts', name: 'Jeansshorts', slot: 'pants', price: 30, village: 'skog', set: { pants: '#3D5A8A', pantsStyle: 'shorts' } },
+    { id: 'f-glasogon', name: 'Glasögon', slot: 'face', price: 40, village: 'skog', set: { face: 'glasogon' } },
+    { id: 'b-ryggsack', name: 'Ryggsäck', slot: 'back', price: 40, village: 'skog', set: { back: '#F2A541' } },
+    { id: 'x-foljeslagare', name: 'Följeslagare', slot: 'lyx', price: 500, village: 'skog', lyx: true, text: 'En av dina Pokémon följer med dig överallt.' }
+  ];
+  const ITEM = Object.fromEntries(ITEMS.map((i) => [i.id, i]));
+  const FREE = ITEMS.filter((i) => i.price === 0).map((i) => i.id);
+  const isOn = (look, it) => {
+    if (!it.set) return false;
+    const keys = SLOT_KEYS[it.slot] || Object.keys(it.set);
+    return keys.every((k) => (look[k] ?? null) === (it.set[k] ?? null));
+  };
+  const wear = (look, it) => {
+    const L = { ...look };
+    if (!it.set) return L;
+    const keys = SLOT_KEYS[it.slot] || [];
+    if ((it.slot === 'face' || it.slot === 'back') && isOn(look, it)) { keys.forEach((k) => { L[k] = null; }); return L; }
+    keys.forEach((k) => { L[k] = it.set[k] ?? null; });
+    return L;
+  };
+
+  // ---------- Mynt ----------
+  const DAILY_MINI = 50;
+  const today = () => { const d = new Date(); return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; };
+  const wallet = () => {
+    const w = Object.assign({ coins: 0, owned: [], day: '', dayMini: 0 }, readJSON(key('wallet'), {}));
+    if (w.day !== today()) { w.day = today(); w.dayMini = 0; }
+    return w;
+  };
+  const saveWallet = (w) => { try { localStorage.setItem(key('wallet'), JSON.stringify(w)); } catch (e) {} };
+  // kind: 'mini' (minispel, tak per dag) eller 'adv' (äventyret, inget tak). Returnerar hur många mynt man fick.
+  const earn = (n, kind = 'adv') => {
+    if (!activeId()) return 0;
+    const w = wallet();
+    let got = n;
+    if (kind === 'mini') { got = Math.max(0, Math.min(n, DAILY_MINI - w.dayMini)); w.dayMini += got; }
+    w.coins += got; saveWallet(w);
+    return got;
+  };
+  const spend = (n) => { const w = wallet(); if (w.coins < n) return false; w.coins -= n; saveWallet(w); return true; };
+  const owns = (id) => FREE.includes(id) || wallet().owned.includes(id);
+  const buy = (id) => {
+    const it = ITEM[id], w = wallet();
+    if (!it || owns(id) || w.coins < it.price) return false;
+    w.coins -= it.price; w.owned.push(id); saveWallet(w); return true;
+  };
+  const setLook = (look) => { const p = current(); if (!p) return; p.look = look; store(data); };
+
   // Bara huvudet, för små platser som sidhuvudet.
   const face = (look, s = 44) => `<span class="face" style="width:${s}px;height:${s}px">${avatar(look, s * 1.25)}</span>`;
 
@@ -256,6 +355,7 @@
 
   window.Profiles = {
     activeId, current, key, avatar, face, genitive, chooseAgain, LEVELS,
+    ITEMS, ITEM, isOn, wear, wallet, earn, spend, owns, buy, setLook, DAILY_MINI,
     renderStart: (root) => { if (data.list.length) renderPicker(root); else renderCreate(root); }
   };
 })();

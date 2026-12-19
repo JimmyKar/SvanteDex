@@ -97,14 +97,14 @@
 .hp span { display: block; height: 100%; border-radius: 7px; transition: width .6s; }
 .msg { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .msg p { margin: 0; font-size: 26px; font-weight: 800; min-height: 1.4em; }
-.actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1.4fr)) repeat(2, minmax(0, 1fr)); gap: 12px; }
-@media (max-width: 899px) { .actions { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+#view .actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1.4fr)) repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 899px) { #view .actions { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .move, .act { min-height: 88px; border: 0; border-radius: 26px; box-shadow: 0 4px 0 rgba(0,0,0,.12); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; }
 .move .display { font-size: 28px; }
 .move .mt { display: flex; align-items: center; gap: 6px; font-weight: 800; font-size: 15px; }
 .move .dot { width: 12px; height: 12px; border-radius: 6px; }
 .act { background: #fff; box-shadow: 0 4px 0 var(--line); font-weight: 800; font-size: 19px; flex-direction: row; gap: 8px; }
-.actions button:disabled { opacity: .5; }
+#view .actions button:disabled { opacity: .5; }
 
 /* Laget */
 .team-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 14px; }
@@ -150,3 +150,6 @@
 .me svg { display: block; filter: drop-shadow(0 2px 0 rgba(0,0,0,.15)); }
 .trainer-fig { align-self: flex-end; }
 @media (max-width: 899px) { .trainer-fig svg { width: 64px; height: auto; } }
+.me-row { display: flex; align-items: flex-end; gap: 2px; }
+.me-pet { width: 40px; height: 40px; object-fit: contain; }
+.me .me-row { background: none; padding: 0; border-radius: 0; }

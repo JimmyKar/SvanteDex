@@ -286,7 +286,7 @@
         <a class="btn" href="#spel">${I.back}Spel</a>
         ${stats()}
       </div>
-      <div class="adv-head"><h1>${a.name}</h1><button type="button" class="btn" id="worldBtn">${ICON.world}Områden</button></div>
+      <div class="adv-head"><h1>${a.name}</h1><div class="adv-foot-btns"><a class="btn" href="#byn">${SD.coinIcon(24)}Byn</a><button type="button" class="btn" id="worldBtn">${ICON.world}Områden</button></div></div>
       <div class="adv-map" style="background:${a.bg}">
         ${deco}
         <svg class="road" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
@@ -305,7 +305,7 @@
               <span class="stop-label">${label}</span>
             </button>`;
         }).join('')}
-        <span class="me" style="left:${mx(cur.x)}%;top:${my(cur.y)}%"><span class="me-name">${esc(ME.name)}</span>${PR.avatar(ME.look, 44)}</span>
+        <span class="me" style="left:${mx(cur.x)}%;top:${my(cur.y)}%"><span class="me-name">${esc(ME.name)}</span><span class="me-row">${PR.avatar(ME.look, 44)}${ME.look.companion ? `<img class="me-pet" src="${img(ME.look.companion)}" alt="">` : ''}</span></span>
       </div>
       <div class="adv-foot">
         <p>${esc(hint)}${canSearch ? `<br><span class="small">Tryck på ${a.wildLabel.toLowerCase()} du har gått förbi för att leta efter fler Pokémon.</span>` : ''}${state.team.some((m) => m.hp < maxHp(m)) && STOPS.some((s, i) => s.kind === 'center' && i <= pos) ? '<br><span class="small">Trötta Pokémon? Tryck på Center för att vila.</span>' : ''}</p>
@@ -501,8 +501,9 @@
         (toTeam ? state.team : state.box).push(m);
         if (!state.caught.includes(wild.id)) state.caught.push(wild.id);
         save();
+        const newCoins = isNew ? SD.earn(5, 'adv') : 0;
         const ans = await modal({ title: `Hurra! Du fångade ${p.name}!`, pic: wild.id, big: wild.w <= 2,
-          text: (wild.w <= 2 ? 'Den är supersällsynt! ' : '') + (toTeam ? `${p.name} är nu med i ditt lag.` : `Laget är fullt, så ${p.name} får vila i lådan.`),
+          text: (wild.w <= 2 ? 'Den är supersällsynt! ' : '') + (toTeam ? `${p.name} är nu med i ditt lag.` : `Laget är fullt, så ${p.name} får vila i lådan.`) + (newCoins ? ` Du fick ${newCoins} mynt för en ny Pokémon!` : ''),
           buttons: [[`#p-${wild.id}`, `Läs om ${esc(p.name)}`], ['ok', 'Till stigen', 'yellow']] });
         if (ans === 'ok') renderMap();
       } else {
@@ -657,6 +658,7 @@
       P.beaten.push(cfg.stopIndex);
       state.team.forEach((m) => { if (m.hp > 0) m.hp = Math.min(maxHp(m), m.hp + Math.round(maxHp(m) * 0.3)); });
       state.balls += cfg.kind === 'leader' ? 4 : 2;
+      const coins = SD.earn(cfg.kind === 'leader' ? 50 : 10, 'adv');
       if (cfg.kind === 'leader' && !state.badges.includes(area().id)) state.badges.push(area().id);
       save();
       await evolveCheck();
@@ -664,14 +666,14 @@
         const nextArea = AREAS[AREAS.indexOf(area()) + 1];
         if (nextArea) {
           const ans = await modal({ title: `Du fick ${cfg.badge}!`, big: true,
-            text: `Du vann mot ${cfg.who} och fick 4 stjärnbollar. Nu kan du gå till ${nextArea.name}!`,
+            text: `Du vann mot ${cfg.who} och fick 4 stjärnbollar och ${coins} mynt. Nu kan du gå till ${nextArea.name}!`,
             buttons: [['stay', 'Stanna här'], ['go', `Till ${nextArea.name}`, 'yellow']] });
           if (ans === 'go') { state.area = nextArea.id; prog(); save(); }
         } else {
           await modal({ title: 'Du har alla fyra märken!', big: true, text: 'Du är en riktig Pokémon-mästare! Fortsätt fånga tills du har alla 151.', buttons: [['ok', 'Hurra!', 'yellow']] });
         }
       } else {
-        await modal({ title: 'Du vann!', text: `${cfg.who} gav dig 2 stjärnbollar.` });
+        await modal({ title: 'Du vann!', text: `${cfg.who} gav dig 2 stjärnbollar och ${coins} mynt.` });
       }
       renderMap();
     };

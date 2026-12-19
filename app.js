@@ -50,6 +50,7 @@
     bulb: '<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>',
     thumb: '<svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10v11H3V10z"/><path d="M7 10l4-8a3 3 0 0 1 3 3v4h5.5a2 2 0 0 1 2 2.3l-1.4 8A2 2 0 0 1 18.1 21H7"/></svg>',
     map: '<svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg>',
+    shop: '<svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v10h16V10"/><path d="M2 10l2-6h16l2 6c0 1.7-1.3 3-3 3s-3-1.3-3-3c0 1.7-1.3 3-3 3s-3-1.3-3-3c0 1.7-1.3 3-3 3s-3-1.3-3-3z"/><path d="M10 20v-5h4v5"/></svg>',
     q: '<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7"/><circle cx="12" cy="17" r=".6"/></svg>',
     search: '<svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#4A5170" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>',
     x: '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
@@ -68,6 +69,22 @@
   try { seen = new Set(JSON.parse(localStorage.getItem(K('seen')) || '[]')); } catch (e) {}
   const saveSeen = () => { try { localStorage.setItem(K('seen'), JSON.stringify([...seen])); } catch (e) {} };
   const MILESTONES = { 10: 'Du har sett 10 Pokémon!', 25: 'Wow, 25 Pokémon!', 50: 'Halvvägs till 100! 50 Pokémon!', 75: '75 Pokémon! Snyggt!', 100: '100 Pokémon! Du är en riktig expert!', 125: '125 Pokémon! Nästan alla!', 151: 'ALLA 151! Du är en Pokémon-mästare!' };
+
+  // ---------- Mynt ----------
+  const coinIcon = (s = 24) => `<svg aria-hidden="true" width="${s}" height="${s}" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#F6C443" stroke="#B8861B" stroke-width="2"/><circle cx="12" cy="12" r="6" fill="none" stroke="#B8861B" stroke-width="1.5"/></svg>`;
+  let capTold = false;
+  const earn = (n, kind = 'mini') => {
+    const got = PR.earn(n, kind);
+    if (got > 0) {
+      const el = document.createElement('div');
+      el.className = 'coinpop'; el.innerHTML = `${coinIcon(28)}<span>+${got} mynt</span>`;
+      document.body.appendChild(el); setTimeout(() => el.remove(), 1600);
+    } else if (kind === 'mini' && !capTold) {
+      capTold = true;
+      toast(`Du har fått ${PR.DAILY_MINI} mynt från minispelen idag. Fler mynt finns i äventyret!`);
+    }
+    return got;
+  };
 
   // ---------- Toast ----------
   let toastTimer;
@@ -146,6 +163,7 @@
           <p class="progress-line"><span id="seenText"></span><span class="pbar" aria-hidden="true"><span id="seenBar"></span></span></p></div></div>
         <div class="actions">
           <button type="button" class="btn who-btn" id="whoBtn" aria-label="Byt spelare, nu ${esc(ME.name)}">${PR.face(ME.look, 40)}<span>${esc(ME.name)}</span></button>
+          <a class="btn coin-btn" href="#byn" aria-label="Mynt, gå till byn">${coinIcon(26)}<span id="homeCoins">${PR.wallet().coins}</span></a>
           <button type="button" class="btn" id="favBtn" aria-pressed="false">${I.heart(false)}<span>Favoriter</span></button>
           <a class="btn yellow big" href="#spel">${I.play}Spel</a>
         </div>
@@ -452,7 +470,7 @@
         solved = true;
         b.classList.add('right');
         $('#qpic', view).classList.add('shown');
-        quiz.right++; quiz.streak++;
+        quiz.right++; quiz.streak++; earn(1);
         $('#score', view).textContent = `Rätt: ${quiz.right}`;
         fb.className = 'feedback good';
         fb.textContent = quiz.streak >= 3 ? `Rätt! ${quiz.streak} i rad!` : `Rätt! Det är ${p.name}!`;
@@ -544,6 +562,7 @@
         a.classList.add('done'); b.classList.add('done'); label2(a, name); label2(b, name);
         matched++;
         if (matched === pairs) {
+          earn({ latt: 3, mellan: 5, svar: 8 }[level]);
           const record = !best[level] || moves < best[level];
           if (record) { best[level] = moves; try { localStorage.setItem(K('memory'), JSON.stringify(best)); } catch (e) {} }
           const msg = `Du hittade alla! ${moves} drag.` + (record ? ' Nytt rekord!' : '');
@@ -622,7 +641,7 @@
       c.classList.add('picked');
       const fb = $('#fb', view);
       if (ok) {
-        size.right++; size.streak++;
+        size.right++; size.streak++; earn(1);
         $('#score', view).textContent = `Rätt: ${size.right}`;
         fb.className = 'feedback good';
         fb.textContent = size.streak >= 3 ? `Rätt! ${size.streak} i rad!` : `Rätt! ${winner.name} är ${word}!`;
@@ -772,7 +791,7 @@
       b.classList.add(ok ? 'right' : 'wrong-ans');
       const fb = $('#fb', view);
       if (ok) {
-        tf.right++; tf.streak++;
+        tf.right++; tf.streak++; earn(1);
         $('#score', view).textContent = `Rätt: ${tf.right}`;
         fb.className = 'feedback good';
         fb.textContent = (tf.streak >= 3 ? `${tf.streak} rätt i rad! ` : '') + s.why;
@@ -791,6 +810,7 @@
   // ---------- Spelmeny ----------
   const GAMES = [
     ['aventyr', `${ME ? PR.genitive(ME.name) : 'Ditt'} äventyr`, 'Fånga Pokémon och kämpa!', 'map'],
+    ['byn', 'Byn', 'Köp kläder för dina mynt.', 'shop'],
     ['gissa', 'Gissa vem?', 'Vem är skuggan?', 'q'],
     ['memory', 'Memory', 'Hitta två likadana.', 'cards'],
     ['storst', 'Vem är störst?', 'Längst eller tyngst?', 'bars'],
@@ -799,7 +819,7 @@
   ];
   const renderGames = () => {
     view.innerHTML = `
-      <div class="bar"><a class="btn" href="#">${I.back}Tillbaka</a></div>
+      <div class="bar"><a class="btn" href="#">${I.back}Tillbaka</a><a class="adv-pill" href="#byn">${coinIcon(26)}<span>${PR.wallet().coins} mynt</span></a></div>
       <div class="quiz">
         <h1>Spel <button type="button" class="btn round" id="sayG" aria-label="Läs upp spelen">${I.speaker}</button></h1>
         <div class="games">
@@ -886,7 +906,7 @@
         pos++;
         if (pos === word.length) {
           done = true;
-          spell.right++;
+          spell.right++; earn(2);
           $('#score', view).textContent = `Rätt: ${spell.right}`;
           fb.className = 'feedback good';
           fb.textContent = `Rätt! Det är ${p.name}!`;
@@ -916,7 +936,7 @@
   });
 
   // Hjälpfunktioner som äventyret (aventyr.js) använder
-  window.SD = { ME, LEVEL, PR, POKEMON, BY_ID, TYPES, img, tint, esc, speak, stopSpeaking, I, wordsHtml, shuffle, randId, preload, markSeen, view, toast, heightText, heightCmp, fmt, $ };
+  window.SD = { ME, LEVEL, PR, earn, coinIcon, POKEMON, BY_ID, TYPES, img, tint, esc, speak, stopSpeaking, I, wordsHtml, shuffle, randId, preload, markSeen, view, toast, heightText, heightCmp, fmt, $ };
 
   // ---------- Navigering ----------
   let onHome = true;
@@ -942,10 +962,13 @@
     else if (h === 'memory') show(renderMemoryStart, 'Memory');
     else if (h === 'bokstav') show(renderSpellStart, 'Bokstavsjakt');
     else if (h === 'sant') show(renderTF, 'Sant eller falskt?');
+    else if (h === 'byn') show(() => window.Byn && window.Byn.render(lastRoute === 'aventyr' ? '#aventyr' : '#spel'), 'Byn');
     else if (h === 'aventyr') show(() => window.Aventyr && window.Aventyr.render(), 'Äventyret');
     else if (h === 'gissa') show(renderQuiz, 'Gissa vem?');
     else {
       view.hidden = true; view.innerHTML = ''; home.hidden = false;
+      const hc = $('#homeCoins', home); if (hc) hc.textContent = PR.wallet().coins;
+      const wb = $('#whoBtn .face', home); if (wb) wb.outerHTML = PR.face(ME.look, 40);
       if (!onHome) requestAnimationFrame(() => scrollTo(0, homeScroll));
       onHome = true;
       document.title = 'SvanteDex';

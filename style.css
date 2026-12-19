@@ -298,3 +298,36 @@ svg { flex: none; }
 .lvl-tag { font-weight: 800; color: var(--muted); }
 .btn.danger { color: #B42318; }
 .big-read { font-size: clamp(32px, 3.8vw, 40px) !important; }
+
+/* Mynt och byn */
+.coin-btn { gap: 6px; padding: 0 16px; }
+.coinpop { position: fixed; right: 24px; top: 90px; z-index: 30; display: flex; align-items: center; gap: 8px; background: #FFF5D1; border: 3px solid #F6C443; border-radius: 22px; padding: 6px 14px; font-weight: 800; font-size: 22px; animation: coinup 1.6s ease-out forwards; pointer-events: none; }
+@keyframes coinup { 0% { transform: translateY(16px) scale(.8); opacity: 0; } 15% { transform: none; opacity: 1; } 80% { opacity: 1; } 100% { transform: translateY(-30px); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .coinpop { animation: none; } }
+.village { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; }
+@media (min-width: 900px) { .village { grid-template-columns: 330px minmax(0, 1fr); } }
+.village-left { display: flex; flex-direction: column; gap: 12px; }
+.bubble { position: relative; background: #fff; border-radius: 24px; padding: 14px 16px; box-shadow: 0 3px 0 var(--line); display: flex; gap: 10px; align-items: flex-start; }
+.bubble p { margin: 0; font-size: 19px; font-weight: 700; line-height: 1.4; flex: 1; }
+.bubble .btn.round { width: 48px; min-height: 48px; }
+.mirror { position: relative; border-radius: 30px; background: #E9F3DE; min-height: 320px; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 12px; }
+.mirror-pet { position: absolute; right: 14px; bottom: 14px; width: 110px; height: 110px; object-fit: contain; }
+.mirror-name { text-align: center; font-size: 30px; }
+@media (max-width: 899px) { .mirror { min-height: 0; } .mirror svg { width: 150px; height: auto; } }
+.village-right { display: flex; flex-direction: column; gap: 14px; }
+.vtabs { display: flex; gap: 8px; flex-wrap: wrap; }
+.vtabs .chip[aria-disabled="true"] { opacity: .5; }
+.tabs2 { display: flex; gap: 10px; }
+.shop-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+.shop-item { border: 0; border-radius: 22px; background: #fff; box-shadow: 0 3px 0 var(--line); padding: 10px; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.shop-item.picked { box-shadow: 0 0 0 4px #3D8BEA; }
+.shop-item.on { background: #FFF5D1; box-shadow: 0 0 0 4px var(--yellow); }
+.shop-prev { width: 100%; height: 100px; border-radius: 16px; background: #F2F6FF; display: flex; align-items: flex-end; justify-content: center; overflow: hidden; }
+.shop-pet { width: 90px; height: 90px; object-fit: contain; align-self: center; }
+.nopet { align-self: center; font-weight: 800; color: var(--muted); }
+.shop-name { font-family: Fredoka, sans-serif; font-weight: 600; font-size: 19px; text-align: center; line-height: 1.15; }
+.shop-price { display: inline-flex; align-items: center; gap: 4px; background: var(--yellow); border-radius: 14px; padding: 2px 10px; font-weight: 800; }
+.shop-owned { font-weight: 800; color: var(--green); font-size: 15px; }
+.shop-wear { font-weight: 800; color: var(--muted); font-size: 15px; }
+.shop-h2 { margin: 6px 0 0; font-size: 24px; }
+.shop-action { min-height: 64px; display: flex; justify-content: flex-end; }

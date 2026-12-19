@@ -1,0 +1,147 @@
+// Byarna: klädaffären och garderoben. Lövbyn är öppen från början.
+(() => {
+  const SD = window.SD;
+  if (!SD || !SD.ME) return;
+  const { ME, PR, BY_ID, img, esc, speak, stopSpeaking, view, $, I } = SD;
+
+  const VILLAGES = [
+    { id: 'skog', name: 'Lövbyn', keeper: 'Bertil', need: null },
+    { id: 'strand', name: 'Strandbyn', keeper: 'Sally', need: ['skog', 'Lövmärket'] },
+    { id: 'grotta', name: 'Grottbyn', keeper: 'Gruvis', need: ['strand', 'Vågmärket'] },
+    { id: 'vulkan', name: 'Eldbyn', keeper: 'Glöd', need: ['grotta', 'Stenmärket'] }
+  ];
+  const CATS = [['head', 'Huvud'], ['shirt', 'Tröjor'], ['pants', 'Byxor'], ['extra', 'Extra'], ['lyx', 'Lyxhyllan']];
+  const inCat = (it, cat) => cat === 'extra' ? (it.slot === 'face' || it.slot === 'back') : it.slot === cat;
+  const coinIcon = (s = 24) => `<svg aria-hidden="true" width="${s}" height="${s}" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#F6C443" stroke="#B8861B" stroke-width="2"/><circle cx="12" cy="12" r="6" fill="none" stroke="#B8861B" stroke-width="1.5"/></svg>`;
+  const adventure = () => { try { return JSON.parse(localStorage.getItem(PR.key('adventure')) || 'null') || {}; } catch (e) { return {}; } };
+  const badges = () => adventure().badges || [];
+  const open = (v) => !v.need || badges().includes(v.need[0]);
+
+  const ui = { tab: 'shop', cat: 'head', pick: null, village: 'skog', back: '#spel' };
+
+  const render = (back) => {
+    if (back) ui.back = back;
+    stopSpeaking();
+    const look = ME.look;
+    const w = PR.wallet();
+    const v = VILLAGES.find((x) => x.id === ui.village);
+    const items = PR.ITEMS.filter((it) => ui.tab === 'shop'
+      ? it.village === ui.village && it.price > 0 && (ui.cat === 'lyx' ? it.lyx : inCat(it, ui.cat))
+      : PR.owns(it.id) && !it.lyx && inCat(it, ui.cat));
+    const picked = ui.pick ? PR.ITEM[ui.pick] : null;
+    const preview = picked && picked.set ? PR.wear(look, picked) : look;
+    const hasPet = PR.owns('x-foljeslagare');
+    const caught = (adventure().caught || []).filter((id) => BY_ID.has(id));
+
+    let say = `Hej ${ME.name}! Välkommen till ${v.name}. Tryck på något för att prova.`;
+    if (ui.tab === 'wardrobe') say = 'Tryck på det du vill ha på dig.';
+    if (picked && ui.tab === 'shop') {
+      if (PR.owns(picked.id)) say = `Den där har du redan, ${ME.name}!`;
+      else if (w.coins >= picked.price) say = `${picked.name} passar dig! Den kostar ${picked.price} mynt.`;
+      else say = `${picked.name} kostar ${picked.price} mynt. Du behöver ${picked.price - w.coins} mynt till. Spela och samla mer!`;
+    }
+
+    const cards = items.map((it) => {
+      const on = it.set && PR.isOn(look, it);
+      const owned = PR.owns(it.id);
+      const prev = it.id === 'x-foljeslagare'
+        ? `<img src="${img(caught[0] || 25)}" alt="" class="shop-pet">`
+        : PR.avatar(PR.wear(look, it), 64);
+      return `<button type="button" class="shop-item${ui.pick === it.id ? ' picked' : ''}${on ? ' on' : ''}" data-id="${it.id}">
+          <span class="shop-prev">${prev}</span>
+          <span class="shop-name">${esc(it.name)}</span>
+          ${ui.tab === 'shop'
+            ? (owned ? '<span class="shop-owned">Har redan</span>' : `<span class="shop-price">${coinIcon(18)}${it.price}</span>`)
+            : (on ? '<span class="shop-owned">På dig</span>' : '<span class="shop-wear">Ta på</span>')}
+        </button>`;
+    }).join('');
+
+    let action = '';
+    if (ui.tab === 'shop' && picked) {
+      if (PR.owns(picked.id)) action = `<button type="button" class="btn big" id="wearNow">Ta på ${esc(picked.name)}</button>`;
+      else if (w.coins >= picked.price) action = `<button type="button" class="btn yellow big" id="buy">${coinIcon(26)} Köp ${esc(picked.name)} för ${picked.price}</button>`;
+      else action = `<button type="button" class="btn big" disabled>Du behöver ${picked.price - w.coins} mynt till</button>`;
+    }
+
+    const petSection = ui.tab === 'wardrobe' && ui.cat === 'extra' && hasPet ? `
+      <h2 class="shop-h2">Följeslagare</h2>
+      <div class="shop-grid">
+        <button type="button" class="shop-item${!look.companion ? ' on' : ''}" data-pet="0"><span class="shop-prev"><span class="nopet">Ingen</span></span><span class="shop-name">Ingen</span></button>
+        ${caught.map((id) => `<button type="button" class="shop-item${look.companion === id ? ' on' : ''}" data-pet="${id}">
+          <span class="shop-prev"><img src="${img(id)}" alt="" class="shop-pet"></span><span class="shop-name">${esc(BY_ID.get(id).name)}</span></button>`).join('')}
+      </div>
+      ${caught.length ? '' : '<p class="hint">Fånga Pokémon i äventyret så kan de följa med dig.</p>'}` : '';
+
+    view.innerHTML = `
+      <div class="bar">
+        <a class="btn" href="${ui.back}">${I.back}Tillbaka</a>
+        <span class="adv-pill">${coinIcon(26)}<span id="coins">${w.coins}</span> mynt</span>
+      </div>
+      <div class="village">
+        <div class="village-left">
+          <div class="adv-head"><h1>${esc(v.name)}</h1></div>
+          <div class="bubble"><p>${esc(say)}</p><button type="button" class="btn round" id="sayB" aria-label="Läs högt">${I.speaker}</button></div>
+          <div class="mirror">
+            ${PR.avatar(preview, 210)}
+            ${look.companion ? `<img class="mirror-pet" src="${img(look.companion)}" alt="">` : ''}
+          </div>
+          <span class="mirror-name display">${esc(ME.name)}</span>
+        </div>
+        <div class="village-right">
+          <div class="vtabs">
+            ${VILLAGES.map((x) => `<button type="button" class="chip${x.id === ui.village ? ' on' : ''}" data-v="${x.id}" ${open(x) ? '' : 'aria-disabled="true"'}>${esc(x.name)}${open(x) ? '' : ' (låst)'}</button>`).join('')}
+          </div>
+          <div class="tabs2">
+            <button type="button" class="btn${ui.tab === 'shop' ? ' on' : ''}" data-tab="shop">Affären</button>
+            <button type="button" class="btn${ui.tab === 'wardrobe' ? ' on' : ''}" data-tab="wardrobe">Min garderob</button>
+          </div>
+          <div class="chips">
+            ${CATS.filter(([k]) => ui.tab === 'shop' || k !== 'lyx').map(([k, l]) => `<button type="button" class="chip${k === ui.cat ? ' on' : ''}" data-cat="${k}">${l}</button>`).join('')}
+          </div>
+          ${items.length ? `<div class="shop-grid">${cards}</div>` : `<p class="hint">${ui.tab === 'shop' ? (ui.village === 'skog' ? 'Här finns inget just nu.' : 'Affären öppnar snart!') : 'Här har du inget än. Köp något i affären!'}</p>`}
+          ${petSection}
+          <div class="shop-action">${action}</div>
+        </div>
+      </div>`;
+
+    $('#sayB', view).addEventListener('click', () => speak(say));
+    view.querySelectorAll('[data-v]').forEach((b) => b.addEventListener('click', () => {
+      const x = VILLAGES.find((y) => y.id === b.dataset.v);
+      if (!open(x)) { speak(`${x.name} öppnas när du har vunnit ${x.need[1]} i äventyret.`); SD.toast(`${x.name} öppnas med ${x.need[1]}`); return; }
+      ui.village = x.id; ui.pick = null; render();
+    }));
+    view.querySelectorAll('[data-tab]').forEach((b) => b.addEventListener('click', () => { ui.tab = b.dataset.tab; ui.pick = null; if (ui.tab === 'wardrobe' && ui.cat === 'lyx') ui.cat = 'head'; render(); }));
+    view.querySelectorAll('[data-cat]').forEach((b) => b.addEventListener('click', () => { ui.cat = b.dataset.cat; ui.pick = null; render(); }));
+    view.querySelectorAll('.shop-item[data-id]').forEach((b) => b.addEventListener('click', () => {
+      const it = PR.ITEM[b.dataset.id];
+      speak(it.name);
+      if (ui.tab === 'wardrobe') { PR.setLook(PR.wear(ME.look, it)); render(); return; }
+      ui.pick = it.id; render();
+    }));
+    view.querySelectorAll('[data-pet]').forEach((b) => b.addEventListener('click', () => {
+      const id = +b.dataset.pet;
+      PR.setLook({ ...ME.look, companion: id || null });
+      if (id) speak(`${BY_ID.get(id).name} följer med dig!`);
+      render();
+    }));
+    const buyBtn = $('#buy', view);
+    if (buyBtn) buyBtn.addEventListener('click', () => {
+      const it = picked;
+      if (!PR.buy(it.id)) return;
+      if (it.set) PR.setLook(PR.wear(ME.look, it));
+      speak(`Tack! Nu är ${it.name} din.`);
+      SD.toast(`Du köpte ${it.name}!`);
+      if (it.id === 'x-foljeslagare') { ui.tab = 'wardrobe'; ui.cat = 'extra'; }
+      ui.pick = null; render();
+    });
+    const wearBtn = $('#wearNow', view);
+    if (wearBtn) wearBtn.addEventListener('click', () => {
+      if (picked.set) PR.setLook(PR.wear(ME.look, picked));
+      else { ui.tab = 'wardrobe'; ui.cat = 'extra'; }
+      ui.pick = null; render();
+    });
+  };
+
+  window.Byn = { render };
+  if (location.hash === '#byn') render('#spel');
+})();
