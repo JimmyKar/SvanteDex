@@ -3,7 +3,7 @@
 Allt nedan ska byggas. Bygg ett steg i taget. Varje steg är litet nog för en kort arbetsstund.
 Läs CLAUDE.md först. Följ reglerna där, särskilt om sparade framsteg.
 
-## Status: Plan 1 (steg 1–11) är klar. Nästa: Plan 2 längst ner, börja med steg A1.
+## Status: Plan 1 (steg 1–11) är klar. Nästa: Plan 2 längst ner, i ordningen A1 → A2 → C1 → C2 → C3 → B1 → B2 → B3 → C4.
 
 Börja här. Läs CLAUDE.md och steg 1-koden i `aventyr.js` (sök på `PLAN.md steg 1`).
 
@@ -124,71 +124,94 @@ Roller som redan är bestämda:
 
 ---
 
-# Plan 2: berättelser, alla 151 och Snöberget
+# Plan 2: berättelser, alla 151 och tre nya områden
 
 Bygg ett steg i taget, i den här ordningen. Följ CLAUDE.md. Varje steg ska höja `APP` i `sw.js`, testas med gamla sparningar och bockas av här.
 
 ## Del A – Pokémon-berättelser (lästräning)
 
-**Steg A1 – Motor och två berättelser.**
-- Ny fil `berattelser.js`, som läggs in i `index.html` och i `SHELL` i `sw.js`.
-- Ny skärm `#berattelser`, som öppnas från spelmenyn och har en lista med berättelser.
-- En berättelse har 5–8 sidor. Varje sida har en Pokémon-bild och text i tre versioner: Lätt (1 kort mening), Mellan (1–2 meningar) och Svår (2–3 meningar).
-- Läs högt markerar orden, och man kan trycka på ett ord för att höra det, som i resten av appen. Det finns knappar för Nästa och Tillbaka.
-- Efter berättelsen kommer två frågor om vad som hände. Två rätt svar ger 5 mynt, med samma dagstak som minispelen (`kind: 'mini'`).
-- Lästa berättelser sparas i den nya nyckeln `svantedex-p<id>-stories` (en lista med id:n). Lägg till nyckeln i CLAUDE.md. Läs den med standardvärdet `[]`.
-- Bocken "Läst" visas i listan.
-- Första berättelserna: "Farmor Lottas paj" (Pikachu hjälper till att plocka bär) och "Snorlax som inte ville vakna".
+Sagorna handlar om **Pokémon**. Släkten kan vara med lite i bakgrunden.
 
-**Steg A2 – Fyra berättelser till**, med släkten och vännerna:
-- "Fiskar-Fabbe och den stora Magikarpen"
-- "Morfar Anders och de gula spåren"
-- "Kapten Sara och Lapras i stormen"
-- "Farfar Stefans fossil som vaknade"
+**Steg A1 – Motor och två sagor.**
+- Ny fil `berattelser.js`, som läggs in i `index.html` och i `SHELL` i `sw.js`.
+- Ny skärm `#berattelser`, som öppnas från spelmenyn och visar en lista med sagor.
+- En saga har 5–8 sidor. Varje sida har en Pokémon-bild och text i tre versioner: Lätt (1 kort mening), Mellan (1–2 meningar) och Svår (2–3 meningar).
+- Läs högt markerar orden, och man kan trycka på ett ord för att höra det. Det finns knappar för Nästa och Tillbaka.
+- Efter sagan kommer två frågor om vad som hände. Två rätt svar ger 5 mynt, med samma dagstak som minispelen (`kind: 'mini'`).
+- Lästa sagor sparas i den nya nyckeln `svantedex-p<id>-stories` (en lista med id:n). Lägg till nyckeln i CLAUDE.md. Läs den med standardvärdet `[]`.
+- Bocken "Läst" visas i listan.
+- Sagor: "Snorlax som inte ville vakna" och "Magikarp som ville flyga". I den andra blir Magikarp till slut Gyarados.
+
+**Steg A2 – Fyra sagor till:**
+- "Pikachu och åskvädret"
+- "Eevee som inte kunde välja"
+- "Charmanders lilla låga"
+- "Psyduck och huvudvärken"
 
 ## Del B – Jakten på alla 151
 
 **Steg B1 – Se till att alla 151 går att få.**
 - Skriv ett skript som listar vilka id:n som inte går att få. En Pokémon går att få om den finns i en vild lista, i ett pris, genom utveckling eller i Mörka djupet.
-- Lägg till de som saknas i passande vilda listor med låg vikt. Exempel: Farfetch'd, Kangaskhan, Tauros, Mr. Mime, Scyther, Pinsir, Chansey, Tangela, Lickitung, Hitmonlee, Hitmonchan, Porygon, Jynx och Zapdos.
-- Mewtwo och Mew läggs **inte** i någon lista. De kommer i steg B2 och B3.
+- Lägg till de som saknas i de vilda listorna, främst i de nya områdena i Del C. Exempel: Farfetch'd, Kangaskhan, Tauros, Mr. Mime, Scyther, Pinsir, Chansey, Tangela, Lickitung, Hitmonlee, Hitmonchan, Porygon, Jynx och Zapdos.
+- Gör B1 **efter** C1–C3, så att de nya områdenas listor redan finns.
+- Mewtwo och Mew läggs **inte** i någon lista.
 
 **Steg B2 – Mewtwo i Mörka djupet.**
-- När man har alla märken och hoppar ner i hålet finns en ny dörr, **Den hemliga dörren**, vid utgången.
+- När man har **fem märken** (Snöberget klart) och hoppar ner i hålet finns **Den hemliga dörren** vid utgången.
 - Bakom dörren väntar Mewtwo i en stark strid, på ungefär nivå 40. Den som vinner får fånga Mewtwo med en läsfråga, och fångsten är säker.
 - Sparas i `state.deep.mewtwo = true`, med standardvärdet `false`.
 
 **Steg B3 – Mew och firandet.**
-- När man har fångat minst 145 olika Pokémon berättar Professor Carl om en rosa Pokémon som har setts.
-- Nästa Dagens spår har då Mew som pris. Spara att det har hänt.
+- När man har fångat minst 145 olika berättar Professor Carl om en rosa Pokémon som har setts.
+- Nästa Dagens spår har då Mew som pris.
 - När alla 151 är fångade kommer en stor fest-skärm med Morfar Anders och Professor Carl.
-- Belöningen är en ny sak, **Mew-kronan** (`r-mewkrona`), som ges via `checkRewards`.
+- Belöningen är en ny sak, **Mew-kronan** (`r-mewkrona`).
 
-## Del C – Femte området: Snöberget
+## Del C – Tre nya områden
 
-**Steg C1 – Området.**
-- Lägg till `sno` sist i `AREAS`: namn Snöberget, nivå 18–24, ljus och isblå färg, `wildLabel` "Snö" och en ny ikon i form av en snöflinga.
+Ordning: Vulkanen → **Snöberget** → **Himlaskogen** → **Spökskogen**. Det blir sju märken totalt.
+
+**Viktigt för sparningar och texter:**
+- Nya områden läggs **sist** i `AREAS`. `prog()` skapar deras läge.
+- Mästarkepsen ges fortfarande vid 4 märken. Ändra aldrig det villkoret.
+- En ny belöning, **Stjärnmästarkepsen** (`r-sjumarken`), ges vid alla 7 märken.
+- Texter med "alla fyra märken" och visningen `/4` ska räkna med `AREAS.length`.
+- Morfar Anders gratulerar vid sista märket.
+- Kör balanssimuleringen för varje ledare.
+
+**Steg C1 – Snöberget** (nivå 18–24, öppnas med Eldmärket)
 - **Vilda Pokémon:** Seel, Dewgong, Shellder, Cloyster, Jynx, Dratini och Dragonair. Supersällsynta: Lapras och Articuno.
 - **Tränare:** kusin Nanna och kompisen Ville.
-- **Ledare:** Snöledaren Alicia, som ger **Ismärket**. Hennes lag är ungefär Dewgong, Cloyster, Jynx och Lapras, på nivå 30–32. Kör balanssimuleringen (se tidigare sessioner).
-- Öppnas med Eldmärket.
-- **Viktigt för sparningar:**
-  - `state.areas.sno` skapas av `prog()`.
-  - Mästarkepsen ges fortfarande vid 4 märken. Ändra aldrig det villkoret, eftersom barn redan kan ha fått den.
-  - Texter som säger "alla fyra märken" och visningen `/4` ändras till 5.
-  - Efter Vulkanen ska man kunna gå vidare till Snöberget.
-- Morfar Anders gratulerar då vid det femte märket i stället.
+- **Ledare:** Snöledaren Alicia, som ger **Ismärket**. Lag: Dewgong, Cloyster, Jynx och Lapras, nivå 30–32.
+- **By:** Snöbyn med köpmannen Frost. Säljer vinterkläder. Lyxsaken är Snöflingekronan (1 200 mynt).
+- **Sidostigar:**
+  - **Pulkabacken** med kompisen Hedda: ett läsrace där man läser ett ord snabbt och väljer rätt tre gånger.
+  - **Igloon** med kompisen Signe: tre snöbollar längs stigen ger varm choklad (drycker och mynt).
 
-**Steg C2 – Snöbyn.**
-- Ny by i `byn.js`, som öppnas med Eldmärket. Köpmannen heter **Frost**.
-- Säljer vinterkläder: mössa, vantar som halsduk och en vinterjacka som tröja.
-- Lyxsaken är **Snöflingekronan** för 1 200 mynt.
-- Nya sak-id:n läggs sist i `ITEMS`.
+**Steg C2 – Himlaskogen** (nivå 22–28, öppnas med Ismärket)
+- En skog uppe bland molnen, med flygande och psykiska Pokémon.
+- **Vilda Pokémon:** Pidgeotto, Fearow, Doduo, Farfetch'd, Butterfree, Abra, Drowzee, Jigglypuff, Mr. Mime, Scyther och Porygon. Supersällsynta: Zapdos och Dragonite.
+- **Tränare:** kompisarna Signe och Hedda.
+- **Ledare:** Himlaledaren Sam, som ger **Molnmärket**. Det blir kul att Sam från Stranden har blivit ledare.
+- **By:** Molnbyn med köpmannen Fjäder. Lyxsaken är Änglavingar, en ny `backType`.
+- **Sidostigar:**
+  - **Luftballongen:** ett spår genom molnen som leder till Dratini.
+  - **Fågelholken:** hjälp Pidgey-ungar hem, ett läsuppdrag.
 
-**Steg C3 – Sidostigar i Snöberget.**
-- **Pulkabacken med kompisen Hedda:** ett läsrace. Man läser ett ord snabbt och väljer rätt, tre gånger. Belöningen är mynt.
-- **Igloon med kompisen Signe:** hon ber om tre snöbollar längs stigen, som Farmor Lottas bär. Belöningen är varm choklad, alltså 2 drycker och mynt.
-- Kompisen Sam kan dyka upp som extratränare i Pulkabacken. Han finns redan som Tränare Sam på Stranden.
+**Steg C3 – Spökskogen** (nivå 26–32, öppnas med Molnmärket, sista området)
+- En mörk skog med lyktor. Spännande, men snäll, inte läskig.
+- **Vilda Pokémon:** Gastly, Haunter, Zubat, Golbat, Venonat, Venomoth, Gloom, Parasect, Cubone, Marowak, Hypno och Kangaskhan. Supersällsynt: Gengar.
+- **Tränare:** kusinerna Hugo och Sixten.
+- **Ledare:** bestäms senare. Fråga barnen!
+- **By:** Spökbyn med ett snällt spöke som köpman. Lyxsaken är en Spökcape som lyser.
+- **Sidostigar:**
+  - **Det hemsökta huset:** Gastly leker kurragömma, och man läser ledtrådar för att hitta den.
+  - **Lyktspåret:** ett spår där man tänder lyktor.
 
 **Steg C4 – Avslut.**
-- Carl-tips för Snöberget, README, test hela vägen med gamla sparningar, och spara till GitHub.
+- Carl-tips för de nya områdena och Dagens spår-platser (`DAILY_PLACES`) för dem.
+- README, test hela vägen med gamla sparningar, och spara till GitHub.
+
+## Ordning att bygga
+
+A1 → A2 → C1 → C2 → C3 → B1 → B2 → B3 → C4.
