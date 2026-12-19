@@ -294,6 +294,19 @@
     { id: 'm-spoklykta', name: 'Spöklykta', slot: 'hem', price: 40, village: 'spok', set: {} },
     { id: 'm-klocka', name: 'Gammal klocka', slot: 'hem', price: 45, village: 'spok', set: {} },
     { id: 't-lila', name: 'Lila tapet', slot: 'tapet', price: 30, village: 'spok', set: { wall: '#D9CCF2' } },
+    // Mitt hus: julpynt (gratis), leksaker och trädgård
+    { id: 'm-julgran', name: 'Julgran', slot: 'hem', price: 0, season: 'jul', set: {} },
+    { id: 'm-julstjarna', name: 'Julstjärna', slot: 'hem', price: 0, season: 'jul', set: {} },
+    { id: 'u-trad', name: 'Äppelträd', slot: 'hem', price: 0, set: {} },
+    { id: 'm-kudde', name: 'Pokéboll-kudde', slot: 'hem', price: 25, village: 'skog', set: {} },
+    { id: 'u-buske', name: 'Blommande buske', slot: 'hem', price: 20, village: 'skog', set: {} },
+    { id: 'u-blommor', name: 'Blomrabatt', slot: 'hem', price: 15, village: 'skog', set: {} },
+    { id: 'u-staket', name: 'Staket', slot: 'hem', price: 25, village: 'skog', set: {} },
+    { id: 'u-bank', name: 'Parkbänk', slot: 'hem', price: 35, village: 'skog', set: {} },
+    { id: 'm-boll', name: 'Badboll', slot: 'hem', price: 15, village: 'strand', set: {} },
+    { id: 'u-damm', name: 'Damm', slot: 'hem', price: 50, village: 'strand', set: {} },
+    { id: 'm-tv', name: 'TV', slot: 'hem', price: 80, village: 'himmel', set: {} },
+    { id: 'm-piano', name: 'Piano', slot: 'hem', price: 120, village: 'spok', set: {} },
     { id: 'r-glodhatt', name: 'Glödhatt', slot: 'head', price: 0, reward: 'Lös Hannes pussel i Vulkanen', set: { head: 'solhatt', headColor: '#E8613B' } }
   ];
   const ITEM = Object.fromEntries(ITEMS.map((i) => [i.id, i]));

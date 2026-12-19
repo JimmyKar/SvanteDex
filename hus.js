@@ -56,6 +56,41 @@
   };
   const furn = (id) => F[id] || F['m-matta'];
   const svgOf = (id) => `<svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMax meet" aria-hidden="true">${furn(id)[1]}</svg>`;
+  // Nya möbler (julpynt, leksaker och trädgård)
+  Object.assign(F, {
+    'm-julgran': [16, '<path d="M50 4l10 8-4 2 14 18h-8l16 22H66l18 24H16l18-24H22l16-22h-8l14-18-4-2z" fill="#2F6E22"/><rect x="44" y="78" width="12" height="16" fill="#6B4423"/><path d="M50 2l3 6 6 1-4 4 1 6-6-3-6 3 1-6-4-4 6-1z" fill="#FFE27A"/><circle cx="40" cy="40" r="4" fill="#E8483B"/><circle cx="60" cy="52" r="4" fill="#3D8BEA"/><circle cx="36" cy="64" r="4" fill="#F7D02C"/><circle cx="64" cy="70" r="4" fill="#E8483B"/><circle cx="52" cy="28" r="3.5" fill="#F7D02C"/>'],
+    'm-julstjarna': [9, '<path d="M50 4l11 25 27 3-20 18 6 27-24-14-24 14 6-27-20-18 27-3z" fill="#FFE27A" stroke="#E5B53A" stroke-width="3"/>'],
+    'm-tv': [16, '<rect x="6" y="14" width="88" height="62" rx="8" fill="#2B2B2B"/><rect x="12" y="20" width="76" height="50" rx="4" fill="#5BA8D9"/><path d="M44 34l16 11-16 11z" fill="#fff"/><rect x="40" y="76" width="20" height="10" fill="#2B2B2B"/><rect x="26" y="86" width="48" height="8" rx="3" fill="#2B2B2B"/>'],
+    'm-boll': [7, '<circle cx="50" cy="66" r="30" fill="#fff" stroke="#1D2342" stroke-width="3"/><path d="M50 36a30 30 0 0 1 28 20L50 66z" fill="#E8483B"/><path d="M22 56a30 30 0 0 1 28-20v30z" fill="#3D8BEA"/><path d="M50 96a30 30 0 0 1-28-20l28-10z" fill="#F7D02C"/>'],
+    'm-kudde': [9, '<ellipse cx="50" cy="72" rx="42" ry="24" fill="#E8483B"/><path d="M8 72h84a42 24 0 0 1-84 0z" fill="#fff"/><rect x="8" y="69" width="84" height="6" fill="#1D2342"/><circle cx="50" cy="72" r="9" fill="#fff" stroke="#1D2342" stroke-width="3"/>'],
+    'm-piano': [24, '<rect x="6" y="18" width="88" height="56" rx="6" fill="#2B2B2B"/><rect x="10" y="50" width="80" height="14" fill="#fff"/><path d="M18 50v8M28 50v8M42 50v8M52 50v8M62 50v8M76 50v8" stroke="#2B2B2B" stroke-width="5"/><rect x="12" y="74" width="8" height="22" fill="#2B2B2B"/><rect x="80" y="74" width="8" height="22" fill="#2B2B2B"/><path d="M30 30c4-6 10-6 12 0M58 26v12" stroke="#FFE27A" stroke-width="3" fill="none"/>'],
+    'u-trad': [26, '<rect x="44" y="56" width="12" height="40" fill="#8E6C4A"/><circle cx="50" cy="36" r="30" fill="#5FAE48"/><circle cx="30" cy="48" r="16" fill="#4E9A3B"/><circle cx="70" cy="46" r="17" fill="#4E9A3B"/><circle cx="38" cy="30" r="5" fill="#E8483B"/><circle cx="62" cy="38" r="5" fill="#E8483B"/>'],
+    'u-buske': [16, '<circle cx="30" cy="70" r="22" fill="#5FAE48"/><circle cx="62" cy="64" r="28" fill="#4E9A3B"/><circle cx="82" cy="76" r="16" fill="#5FAE48"/><circle cx="50" cy="58" r="4" fill="#F4A6C8"/><circle cx="72" cy="70" r="4" fill="#F4A6C8"/>'],
+    'u-blommor': [14, '<path d="M20 96V70M40 96V62M60 96V66M80 96V72" stroke="#2F6E22" stroke-width="4"/><circle cx="20" cy="66" r="8" fill="#E8483B"/><circle cx="40" cy="58" r="9" fill="#F7D02C"/><circle cx="60" cy="62" r="8" fill="#E8679E"/><circle cx="80" cy="68" r="8" fill="#7B4FD6"/>'],
+    'u-staket': [26, '<path d="M4 60h92M4 80h92" stroke="#F3E3B5" stroke-width="7"/><path d="M14 96V44l6-8 6 8v52M38 96V44l6-8 6 8v52M62 96V44l6-8 6 8v52M86 96V44l6-8 6 8v52" fill="#FFF6DC" stroke="#E0C88A" stroke-width="2"/>'],
+    'u-bank': [20, '<rect x="6" y="40" width="88" height="10" rx="3" fill="#A86B3C"/><rect x="6" y="58" width="88" height="10" rx="3" fill="#A86B3C"/><rect x="12" y="68" width="8" height="28" fill="#6B4423"/><rect x="80" y="68" width="8" height="28" fill="#6B4423"/>'],
+    'u-damm': [30, '<ellipse cx="50" cy="80" rx="48" ry="16" fill="#8E8A80"/><ellipse cx="50" cy="80" rx="42" ry="12" fill="#5BA8D9"/><ellipse cx="34" cy="78" rx="8" ry="3" fill="#5FAE48"/><path d="M68 76c4-6 10-6 14 0" stroke="#fff" stroke-width="2" fill="none"/>']
+  });
+  const TAVLA = (pk) => `<svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><rect x="8" y="14" width="84" height="80" rx="4" fill="#C89B3C"/><rect x="15" y="21" width="70" height="66" fill="#FFF6DC"/><image href="${img(pk)}" x="17" y="23" width="66" height="62" preserveAspectRatio="xMidYMid meet"/></svg>`;
+  const SANTA = '<svg class="hus-santa" viewBox="0 0 60 50" aria-hidden="true"><path d="M6 40c4-22 18-34 36-30 8 2 12 10 10 18-4-6-8-8-12-6z" fill="#E8483B"/><rect x="2" y="36" width="44" height="10" rx="5" fill="#fff"/><circle cx="52" cy="30" r="6" fill="#fff"/></svg>';
+  const STICKERS = { hjarta: ['Ett hjärta', '#E8483B', '<path d="M12 21l-8-8a5 5 0 0 1 8-6 5 5 0 0 1 8 6z"/>'], stjarna: ['En stjärna', '#F2C318', '<path d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21l1.4-7L2 9.3l7-.8z"/>'], blomma: ['En blomma', '#E8679E', '<circle cx="12" cy="6" r="4"/><circle cx="18" cy="12" r="4"/><circle cx="12" cy="18" r="4"/><circle cx="6" cy="12" r="4"/><circle cx="12" cy="12" r="3" fill="#F7D02C"/>'], boll: ['En Pokéboll', '#E8483B', '<path d="M2 12a10 10 0 0 1 20 0z"/><path d="M2 12a10 10 0 0 0 20 0z" fill="#fff" stroke="#1D2342"/><circle cx="12" cy="12" r="3" fill="#fff" stroke="#1D2342" stroke-width="1.5"/>'] };
+  const sticker = (k, s = 34) => { const [, c, d] = STICKERS[k] || STICKERS.hjarta; return `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="${c}" aria-hidden="true">${d}</svg>`; };
+  const isNight = () => { const hh = new Date().getHours(); return hh >= 18 || hh < 6; };
+  const isXmas = () => { const d = new Date(); return d.getMonth() === 11 || (d.getMonth() === 0 && d.getDate() <= 6); };
+
+  // Två rum: inne (fälten direkt i house) och ute (house.garden). Möbler kan stå i båda.
+  const GARDEN = { items: [{ id: 'u-trad', x: 18, y: 72 }], pets: [], petPos: {} };
+  const roomOf = (h, which) => {
+    if (which !== 'ute') return h;
+    const g = h.garden && typeof h.garden === 'object' ? h.garden : JSON.parse(JSON.stringify(GARDEN));
+    g.items = Array.isArray(g.items) ? g.items : []; g.pets = Array.isArray(g.pets) ? g.pets : []; g.petPos = g.petPos && typeof g.petPos === 'object' ? g.petPos : {};
+    h.garden = g;
+    return g;
+  };
+  const allPets = (h) => [...h.pets, ...roomOf(h, 'ute').pets];
+  const MAXP = 3;
+  const MAXCOPY = 2;
+
   const owned = () => PR.ITEMS.filter((it) => ['hem', 'tapet', 'golv'].includes(it.slot) && PR.owns(it.id));
 
   // Förhandsbild i byns affär
@@ -63,42 +98,65 @@
     : `<span class="hus-prev"><span class="hus-swatch" style="background:${it.slot === 'tapet' ? it.set.wall : it.set.floor}"></span></span>`;
 
   // ---------- Rummet ----------
-  const roomHtml = (h, pets, edit) => `
-    <div class="hus-room" id="room" style="--wall:${h.wall};--floor:${h.floor}">
+  const itemHtml = (it, i, edit) => {
+    const w = it.id === 'tavla' ? 10 : furn(it.id)[0];
+    const inner = it.id === 'tavla' ? TAVLA(it.pk) : svgOf(it.id);
+    return `<span class="hus-item${edit ? ' drag' : ''}${it.flip ? ' flip' : ''}" data-i="${i}" style="left:${it.x}%;top:${it.y}%;width:${w}%">${inner}</span>`;
+  };
+  const roomHtml = (h, which, pets, edit) => {
+    const R = roomOf(h, which), night = isNight(), santa = isXmas() && h.xmas !== false;
+    const gifts = edit && h.gifts && h.gifts.day === today() ? h.gifts : { day: today(), got: [] };
+    return `
+    <div class="hus-room${which === 'ute' ? ' ute' : ''}${night ? ' night' : ''}" id="room" style="--wall:${h.wall};--floor:${h.floor}">
       <span class="hus-wall"></span><span class="hus-floor"></span>
-      <span class="hus-window"><span></span></span>
-      ${h.items.filter((it) => F[it.id]).map((it, i) => `<span class="hus-item${edit ? ' drag' : ''}" data-i="${i}" style="left:${it.x}%;top:${it.y}%;width:${furn(it.id)[0]}%">${svgOf(it.id)}</span>`).join('')}
-      ${pets.map((m, k) => { const pp = h.petPos[m.uid] || [30 + k * 22, 86 - (k % 2) * 6]; return `<button type="button" class="hus-pet${edit ? ' drag' : ''}" data-uid="${m.uid}" style="left:${pp[0]}%;top:${pp[1]}%" ${edit ? '' : 'disabled'}>
-        <img src="${img(m.id)}" alt="${esc(BY_ID.get(m.id).name)}"><span class="hus-hearts">${'♥'.repeat(happyOf(h, m.uid))}${'♡'.repeat(5 - happyOf(h, m.uid))}</span></button>`; }).join('')}
+      ${which === 'ute' ? `<span class="hus-sun">${night ? '' : ''}</span>` : '<span class="hus-window"><span></span></span>'}
+      ${R.items.filter((it) => it.id === 'tavla' ? BY_ID.has(it.pk) : F[it.id]).map((it, i) => itemHtml(it, R.items.indexOf(it), edit)).join('')}
+      ${pets.map((m, k) => {
+        const pp = R.petPos[m.uid] || [30 + k * 22, 86 - (k % 2) * 6], hv = happyOf(h, m.uid);
+        const gift = edit && hv >= 3 && !gifts.got.includes(m.uid) && ([...(today() + m.uid)].reduce((a, c) => a + c.charCodeAt(0), 0) % 2 === 0);
+        return `<button type="button" class="hus-pet${edit ? ' drag' : ''}" data-uid="${m.uid}" style="left:${pp[0]}%;top:${pp[1]}%" ${edit ? '' : 'disabled'}>
+          ${santa ? SANTA : ''}${night ? '<span class="hus-zzz">Zzz</span>' : ''}
+          <img src="${img(m.id)}" alt="${esc(BY_ID.get(m.id).name)}"><span class="hus-hearts">${'♥'.repeat(hv)}${'♡'.repeat(5 - hv)}</span></button>
+          ${gift ? `<button type="button" class="hus-gift" data-gift="${m.uid}" style="left:${pp[0] + 6}%;top:${pp[1] - 4}%" aria-label="En present">${sticker('stjarna', 30)}</button>` : ''}`;
+      }).join('')}
     </div>`;
-
-  const petsOf = (h, adv) => {
-    const all = [...(adv.team || []), ...(adv.box || [])];
-    return h.pets.map((uid) => all.find((m) => m.uid === uid)).filter((m) => m && BY_ID.has(m.id));
   };
 
-  let sel = null;
+  const petsOf = (h, which, adv) => {
+    const all = [...(adv.team || []), ...(adv.box || [])];
+    return roomOf(h, which).pets.map((uid) => all.find((m) => m.uid === uid)).filter((m) => m && BY_ID.has(m.id));
+  };
+
+  let sel = null, which = 'inne';
   const render = () => {
     stopSpeaking();
     house = readHouse(KEY);
+    const R = roomOf(house, which);
     const adv = advOf(PR.key('adventure'));
-    const pets = petsOf(house, adv);
-    const placed = new Set(house.items.map((it) => it.id));
-    const free = owned().filter((it) => it.slot === 'hem' && !placed.has(it.id));
+    const pets = petsOf(house, which, adv);
+    const count = {};
+    [...house.items, ...roomOf(house, 'ute').items].forEach((it) => { count[it.id] = (count[it.id] || 0) + 1; });
+    const free = owned().filter((it) => it.slot === 'hem' && (count[it.id] || 0) < MAXCOPY && (!it.season || isXmas() || count[it.id]));
     const walls = owned().filter((it) => it.slot === 'tapet'), floors = owned().filter((it) => it.slot === 'golv');
-    const others = (() => { try { return (JSON.parse(localStorage.getItem('svantedex-profiles') || '{}').list || []).filter((p) => p.id !== ME.id && String(p.id) !== String(PR.activeId())); } catch (e) { return []; } })();
+    const others = (() => { try { return (JSON.parse(localStorage.getItem('svantedex-profiles') || '{}').list || []).filter((p) => String(p.id) !== String(PR.activeId())); } catch (e) { return []; } })();
+    const notes = Array.isArray(house.notes) ? house.notes : [];
+    const caught = (adv.caught || []).filter((id) => BY_ID.has(id));
+    const selIt = sel !== null ? R.items[sel] : null;
     view.innerHTML = `
       <div class="bar"><a class="btn" href="#">${I.back}Hem</a>
         <div class="adv-foot-btns">${others.map((p) => `<button type="button" class="btn" data-visit="${esc(String(p.id))}">${PR.face(p.look, 30)}Hälsa på ${esc(p.name)}</button>`).join('')}
         <a class="btn" href="#byn">${SD.coinIcon(24)}${PR.wallet().coins} mynt</a></div></div>
       <div class="hus-head"><h1>${esc(PR.genitive(ME.name))} hus</h1>
-        <button type="button" class="btn round" id="sayH" aria-label="Läs upp">${I.speaker}</button></div>
-      ${roomHtml(house, pets, true)}
-      <p class="hus-tip">Dra möblerna och Pokémon dit du vill. Tryck på en Pokémon för att ta hand om den.</p>
+        <button type="button" class="btn round" id="sayH" aria-label="Läs upp">${I.speaker}</button>
+        <span class="hus-tabs"><button type="button" class="btn${which === 'inne' ? ' on' : ''}" data-room="inne">Rummet</button><button type="button" class="btn${which === 'ute' ? ' on' : ''}" data-room="ute">Trädgården</button></span></div>
+      ${notes.length ? `<div class="hus-notes">${notes.map((n) => `<span class="hus-note">${sticker(n.s, 28)}<b>${esc(n.from)}</b></span>`).join('')}<span>har hälsat på hos dig!</span><button type="button" class="btn" id="thanks">Tack!</button></div>` : ''}
+      ${roomHtml(house, which, pets, true)}
+      <p class="hus-tip">Dra möblerna och Pokémon dit du vill. Tryck på en Pokémon för att ta hand om den.${isNight() ? ' Det är kväll, så Pokémon sover.' : ''}</p>
       <div class="hus-tools">
-        <div class="hus-row" id="selRow" ${sel === null ? 'hidden' : ''}><span>Vald möbel</span><button type="button" class="btn" id="putAway">Lägg undan</button><button type="button" class="btn" id="unsel">Klar</button></div>
-        <div class="hus-row"><span>Möbler</span><div class="hus-inv">${free.length ? free.map((it) => `<button type="button" class="hus-inv-btn" data-add="${it.id}">${svgOf(it.id)}<b>${esc(it.name)}</b></button>`).join('') : '<p class="hint">Alla dina möbler står i rummet. Köp fler under Hem i byarna!</p>'}</div></div>
-        ${walls.length || floors.length ? `<div class="hus-row"><span>Tapet och golv</span><div class="hus-inv">
+        ${selIt ? `<div class="hus-row"><span>Vald sak</span><div class="hus-inv"><button type="button" class="btn" id="flip">Vänd</button><button type="button" class="btn" id="putAway">Lägg undan</button><button type="button" class="btn" id="unsel">Klar</button></div></div>` : ''}
+        <div class="hus-row"><span>Möbler</span><div class="hus-inv">${free.length ? free.map((it) => `<button type="button" class="hus-inv-btn" data-add="${it.id}">${svgOf(it.id)}<b>${esc(it.name)}</b>${count[it.id] ? '<i>en till</i>' : ''}</button>`).join('') : '<p class="hint">Alla dina möbler står ute. Köp fler under Hem i byarna!</p>'}</div></div>
+        <div class="hus-row"><span>Tavlor</span><div class="hus-inv">${caught.length ? `<button type="button" class="btn" id="addTavla">Sätt upp en tavla</button><p class="hint">En tavla med en Pokémon du har fångat.</p>` : '<p class="hint">Fånga Pokémon i äventyret, så kan du sätta upp tavlor.</p>'}</div></div>
+        ${which === 'inne' && (walls.length || floors.length) ? `<div class="hus-row"><span>Tapet och golv</span><div class="hus-inv">
           <button type="button" class="hus-col" data-wall="${DEF.wall}" style="background:${DEF.wall}" aria-label="Vanlig tapet"></button>
           ${walls.map((it) => `<button type="button" class="hus-col" data-wall="${it.set.wall}" style="background:${it.set.wall}" aria-label="${esc(it.name)}"></button>`).join('')}
           <span class="gap"></span>
@@ -106,25 +164,39 @@
           ${floors.map((it) => `<button type="button" class="hus-col" data-floor="${it.set.floor}" style="background:${it.set.floor}" aria-label="${esc(it.name)}"></button>`).join('')}
         </div></div>` : ''}
         <div class="hus-row"><span>Pokémon</span><div class="hus-inv">
-          <button type="button" class="btn" id="choosePets">${pets.length ? 'Byt Pokémon som bor här' : 'Välj Pokémon som bor här'}</button>
-          <p class="hint">Tryck på en Pokémon i rummet för att mata, leka eller borsta. Glada Pokémon (tre hjärtan eller fler) får extra erfarenhet i äventyret.</p>
+          <button type="button" class="btn" id="choosePets">${pets.length ? `Byt Pokémon i ${which === 'ute' ? 'trädgården' : 'rummet'}` : `Välj Pokémon till ${which === 'ute' ? 'trädgården' : 'rummet'}`}</button>
+          ${isXmas() ? `<button type="button" class="btn" id="xmas">${house.xmas === false ? 'Sätt på tomteluvor' : 'Ta av tomteluvor'}</button>` : ''}
+          <p class="hint">Tre Pokémon får bo i rummet och tre i trädgården. Glada Pokémon (tre hjärtan eller fler) får extra erfarenhet i äventyret och hittar ibland en present åt dig.</p>
         </div></div>
       </div>`;
     $('#sayH', view).addEventListener('click', () => speak(`${PR.genitive(ME.name)} hus. Dra möblerna dit du vill. Tryck på en Pokémon för att ta hand om den.`));
+    view.querySelectorAll('[data-room]').forEach((b) => b.addEventListener('click', () => { which = b.dataset.room; sel = null; render(); }));
     view.querySelectorAll('[data-visit]').forEach((b) => b.addEventListener('click', () => renderVisit(b.dataset.visit)));
-    view.querySelectorAll('[data-add]').forEach((b) => b.addEventListener('click', () => { house.items.push({ id: b.dataset.add, x: 15 + (house.items.length * 17) % 70, y: 78 + (house.items.length % 3) * 7 }); save(); sel = house.items.length - 1; render(); }));
+    view.querySelectorAll('[data-add]').forEach((b) => b.addEventListener('click', () => { R.items.push({ id: b.dataset.add, x: 15 + (R.items.length * 17) % 70, y: 78 + (R.items.length % 3) * 7 }); save(); sel = R.items.length - 1; render(); }));
     view.querySelectorAll('[data-wall]').forEach((b) => b.addEventListener('click', () => { house.wall = b.dataset.wall; save(); render(); }));
     view.querySelectorAll('[data-floor]').forEach((b) => b.addEventListener('click', () => { house.floor = b.dataset.floor; save(); render(); }));
     $('#choosePets', view).addEventListener('click', () => renderPetPicker(adv));
-    if ($('#putAway', view)) $('#putAway', view).addEventListener('click', () => { if (sel !== null) house.items.splice(sel, 1); sel = null; save(); render(); });
+    if ($('#addTavla', view)) $('#addTavla', view).addEventListener('click', () => renderTavlaPicker(caught));
+    if ($('#xmas', view)) $('#xmas', view).addEventListener('click', () => { house.xmas = house.xmas === false; save(); render(); });
+    if ($('#thanks', view)) $('#thanks', view).addEventListener('click', () => { house.notes = []; save(); speak('Tack för besöket!'); render(); });
+    if ($('#flip', view)) $('#flip', view).addEventListener('click', () => { if (selIt) { selIt.flip = !selIt.flip; save(); render(); } });
+    if ($('#putAway', view)) $('#putAway', view).addEventListener('click', () => { if (sel !== null) R.items.splice(sel, 1); sel = null; save(); render(); });
     if ($('#unsel', view)) $('#unsel', view).addEventListener('click', () => { sel = null; render(); });
-    view.querySelectorAll('.hus-pet.drag').forEach((b) => bindPet(b, pets.find((m) => String(m.uid) === b.dataset.uid)));
+    view.querySelectorAll('.hus-pet.drag').forEach((b) => bindPet(b, pets.find((m) => String(m.uid) === b.dataset.uid), R));
+    view.querySelectorAll('[data-gift]').forEach((b) => b.addEventListener('click', () => {
+      const uid = +b.dataset.gift, m = pets.find((x) => x.uid === uid);
+      house.gifts = house.gifts && house.gifts.day === today() ? house.gifts : { day: today(), got: [] };
+      house.gifts.got.push(uid); save();
+      const c = SD.earn(5, 'adv');
+      const t = `${BY_ID.get(m.id).name} hittade en present åt dig! Du fick ${c} mynt.`;
+      toast(t); speak(t); render();
+    }));
     if (sel !== null) { const el = view.querySelector(`.hus-item[data-i="${sel}"]`); if (el) el.classList.add('sel'); }
-    bindDrag();
+    bindDrag(R);
   };
 
   // Pokémon går också att dra. Ett kort tryck öppnar omsorgen.
-  const bindPet = (el, m) => {
+  const bindPet = (el, m, R) => {
     const room = $('#room', view);
     el.addEventListener('click', (e) => e.preventDefault());
     el.addEventListener('pointerdown', (e) => {
@@ -142,7 +214,7 @@
       };
       const up = () => {
         el.removeEventListener('pointermove', move); el.removeEventListener('pointerup', up); el.removeEventListener('pointercancel', up);
-        if (moved) { house.petPos[m.uid] = [Math.round(parseFloat(el.style.left) * 10) / 10, Math.round(parseFloat(el.style.top) * 10) / 10]; save(); }
+        if (moved) { R.petPos[m.uid] = [Math.round(parseFloat(el.style.left) * 10) / 10, Math.round(parseFloat(el.style.top) * 10) / 10]; save(); render(); }
         else renderCare(m);
       };
       el.addEventListener('pointermove', move); el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
@@ -150,13 +222,13 @@
   };
 
   // Dra möbler med fingret. Ett kort tryck väljer möbeln.
-  const bindDrag = () => {
+  const bindDrag = (R) => {
     const room = $('#room', view);
     view.querySelectorAll('.hus-item.drag').forEach((el) => {
       el.addEventListener('pointerdown', (e) => {
         e.preventDefault();
         const i = +el.dataset.i, r = room.getBoundingClientRect(), sx = e.clientX, sy = e.clientY;
-        const ox = house.items[i].x, oy = house.items[i].y;
+        const ox = R.items[i].x, oy = R.items[i].y;
         let moved = false;
         el.setPointerCapture(e.pointerId);
         el.classList.add('moving');
@@ -164,16 +236,15 @@
           const dx = ev.clientX - sx, dy = ev.clientY - sy;
           if (Math.abs(dx) + Math.abs(dy) > 6) moved = true;
           const x = Math.max(3, Math.min(97, ox + dx / r.width * 100)), y = Math.max(28, Math.min(100, oy + dy / r.height * 100));
-          house.items[i].x = Math.round(x * 10) / 10; house.items[i].y = Math.round(y * 10) / 10;
-          el.style.left = house.items[i].x + '%'; el.style.top = house.items[i].y + '%';
+          R.items[i].x = Math.round(x * 10) / 10; R.items[i].y = Math.round(y * 10) / 10;
+          el.style.left = R.items[i].x + '%'; el.style.top = R.items[i].y + '%';
         };
         const up = () => {
           el.removeEventListener('pointermove', move); el.removeEventListener('pointerup', up); el.removeEventListener('pointercancel', up);
           el.classList.remove('moving');
-          // Den som dras sist hamnar längst fram
-          const [it] = house.items.splice(i, 1); house.items.push(it);
+          const [it] = R.items.splice(i, 1); R.items.push(it);
           save();
-          sel = moved ? null : house.items.length - 1;
+          sel = moved ? null : R.items.length - 1;
           render();
         };
         el.addEventListener('pointermove', move); el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
@@ -181,21 +252,36 @@
     });
   };
 
+  const renderTavlaPicker = (caught) => {
+    view.innerHTML = `
+      <div class="bar"><button type="button" class="btn" id="back">${I.back}Huset</button></div>
+      <div class="quiz"><h1>Vilken Pokémon ska vara på tavlan?</h1>
+        <div class="hus-pick">${caught.map((id) => `<button type="button" class="hus-pick-btn" data-pk="${id}" style="background:${tint(BY_ID.get(id).types[0], 30)}"><img src="${img(id)}" alt=""><b>${esc(BY_ID.get(id).name)}</b></button>`).join('')}</div></div>`;
+    $('#back', view).addEventListener('click', render);
+    view.querySelectorAll('[data-pk]').forEach((b) => b.addEventListener('click', () => {
+      const R = roomOf(house, which);
+      if (R.items.filter((it) => it.id === 'tavla').length >= 6) { toast('Det får plats sex tavlor.'); speak('Det får plats sex tavlor.'); return; }
+      R.items.push({ id: 'tavla', pk: +b.dataset.pk, x: 20 + (R.items.length * 13) % 60, y: 45 });
+      save(); sel = R.items.length - 1; render();
+    }));
+  };
+
   const renderPetPicker = (adv) => {
+    const R = roomOf(house, which), other = roomOf(house, which === 'ute' ? 'inne' : 'ute');
     const all = [...(adv.team || []), ...(adv.box || [])].filter((m) => BY_ID.has(m.id));
     view.innerHTML = `
       <div class="bar"><button type="button" class="btn" id="back">${I.back}Huset</button></div>
-      <div class="quiz"><h1>Vem ska bo i huset?</h1><p class="lead">Välj upp till tre Pokémon.</p>
-        ${all.length ? `<div class="hus-pick">${all.map((m) => `<button type="button" class="hus-pick-btn${house.pets.includes(m.uid) ? ' on' : ''}" data-uid="${m.uid}" style="background:${tint(BY_ID.get(m.id).types[0], 30)}">
-          <img src="${img(m.id)}" alt=""><b>${esc(BY_ID.get(m.id).name)}</b><span>Nivå ${m.lvl}</span></button>`).join('')}</div>`
+      <div class="quiz"><h1>Vem ska bo i ${which === 'ute' ? 'trädgården' : 'rummet'}?</h1><p class="lead">Välj upp till tre Pokémon.</p>
+        ${all.length ? `<div class="hus-pick">${all.map((m) => `<button type="button" class="hus-pick-btn${R.pets.includes(m.uid) ? ' on' : ''}" data-uid="${m.uid}" style="background:${tint(BY_ID.get(m.id).types[0], 30)}">
+          <img src="${img(m.id)}" alt=""><b>${esc(BY_ID.get(m.id).name)}</b><span>${other.pets.includes(m.uid) ? (which === 'ute' ? 'Bor i rummet' : 'Bor i trädgården') : `Nivå ${m.lvl}`}</span></button>`).join('')}</div>`
         : '<p class="hint">Fånga Pokémon i äventyret först, så kan de flytta in.</p>'}
       </div>`;
     $('#back', view).addEventListener('click', render);
     view.querySelectorAll('.hus-pick-btn').forEach((b) => b.addEventListener('click', () => {
       const uid = +b.dataset.uid;
-      if (house.pets.includes(uid)) house.pets = house.pets.filter((u) => u !== uid);
-      else if (house.pets.length >= 3) { toast('Det får bara bo tre Pokémon i huset.'); speak('Det får bara bo tre Pokémon i huset.'); return; }
-      else house.pets.push(uid);
+      if (R.pets.includes(uid)) R.pets = R.pets.filter((u) => u !== uid);
+      else if (R.pets.length >= MAXP) { toast('Det får bara bo tre Pokémon här.'); speak('Det får bara bo tre Pokémon här.'); return; }
+      else { other.pets = other.pets.filter((u) => u !== uid); R.pets.push(uid); }
       save(); renderPetPicker(adv);
     }));
   };
@@ -212,7 +298,7 @@
         <div class="hus-care-pic" id="carePic" style="background:${tint(p.types[0], 30)}"><img src="${img(m.id)}" alt=""></div>
         <h1>${esc(p.name)}</h1>
         <p class="hus-hearts big">${'♥'.repeat(v)}${'♡'.repeat(5 - v)}</p>
-        <p class="lead" id="careMsg">${v >= 3 ? `${esc(p.name)} är glad och får extra erfarenhet i äventyret!` : `Ta hand om ${esc(p.name)} så blir den gladare.`}</p>
+        <p class="lead" id="careMsg">${isNight() ? `${esc(p.name)} är sömnig, men vill gärna bli borstad. ` : ''}${v >= 3 ? `${esc(p.name)} är glad och får extra erfarenhet i äventyret!` : `Ta hand om ${esc(p.name)} så blir den gladare.`}</p>
         <div class="hus-care-btns">${CARE.map(([k, l]) => `<button type="button" class="btn big${(e.did || []).includes(k) ? '' : ' yellow'}" data-care="${k}">${l}</button>`).join('')}</div>
         <p class="hint">Man kan mata, leka och borsta en gång var per dag.</p>
       </div>`;
@@ -228,24 +314,36 @@
     }));
   };
 
-  // Hälsa på syskonet: bara titta, inte ändra.
-  const renderVisit = (pid) => {
+  // Hälsa på syskonet: titta och lämna en hälsning, men inte ändra något.
+  const renderVisit = (pid, room = 'inne') => {
     stopSpeaking();
     let prof = null;
     try { prof = (JSON.parse(localStorage.getItem('svantedex-profiles') || '{}').list || []).find((p) => String(p.id) === String(pid)); } catch (e) {}
     if (!prof) { render(); return; }
-    const h = readHouse(`svantedex-p${pid}-house`), adv = advOf(`svantedex-p${pid}-adventure`);
+    const hk = `svantedex-p${pid}-house`;
+    const h = readHouse(hk), adv = advOf(`svantedex-p${pid}-adventure`);
     view.innerHTML = `
       <div class="bar"><button type="button" class="btn" id="back">${I.back}Mitt hus</button></div>
-      <div class="hus-head"><h1>${esc(PR.genitive(prof.name))} hus</h1>${PR.face(prof.look, 44)}</div>
-      ${roomHtml(h, petsOf(h, adv), false)}
-      <p class="lead">Du hälsar på hos ${esc(prof.name)}. Här kan du titta, men bara ${esc(prof.name)} kan flytta sakerna.</p>`;
-    speak(`Du hälsar på hos ${prof.name}.`);
+      <div class="hus-head"><h1>${esc(PR.genitive(prof.name))} hus</h1>${PR.face(prof.look, 44)}
+        <span class="hus-tabs"><button type="button" class="btn${room === 'inne' ? ' on' : ''}" data-vroom="inne">Rummet</button><button type="button" class="btn${room === 'ute' ? ' on' : ''}" data-vroom="ute">Trädgården</button></span></div>
+      ${roomHtml(h, room, petsOf(h, room, adv), false)}
+      <p class="lead">Du hälsar på hos ${esc(prof.name)}. Lämna en hälsning, så ser ${esc(prof.name)} den nästa gång!</p>
+      <div class="hus-stickers">${Object.keys(STICKERS).map((k) => `<button type="button" class="hus-sticker" data-st="${k}" aria-label="${STICKERS[k][0]}">${sticker(k, 44)}</button>`).join('')}</div>`;
+    speak(`Du hälsar på hos ${prof.name}. Lämna gärna en hälsning!`);
     $('#back', view).addEventListener('click', render);
+    view.querySelectorAll('[data-vroom]').forEach((b) => b.addEventListener('click', () => renderVisit(pid, b.dataset.vroom)));
+    view.querySelectorAll('[data-st]').forEach((b) => b.addEventListener('click', () => {
+      const hh = readHouse(hk);
+      hh.notes = (Array.isArray(hh.notes) ? hh.notes : []).concat([{ from: ME.name, s: b.dataset.st, day: today() }]).slice(-8);
+      try { localStorage.setItem(hk, JSON.stringify(hh)); } catch (e) {}
+      const t = `Du lämnade ${STICKERS[b.dataset.st][0].toLowerCase()} till ${prof.name}!`;
+      toast(t); speak(t);
+      b.classList.add('sent');
+    }));
   };
 
   // Används av äventyret: vilka Pokémon är glada (minst tre hjärtan)?
-  const happyUids = () => { const h = readHouse(KEY); return h.pets.filter((uid) => happyOf(h, uid) >= 3); };
+  const happyUids = () => { const h = readHouse(KEY); return allPets(h).filter((uid) => happyOf(h, uid) >= 3); };
 
   window.Hus = { render, preview, happyUids };
   if (location.hash === '#hus') render();

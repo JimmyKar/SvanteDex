@@ -392,3 +392,25 @@ svg { flex: none; }
 @media (prefers-reduced-motion: reduce) { .hus-pet, .hus-care-pic.hop { animation: none; } }
 
 .hus-tip { margin: 8px 0 0; font-weight: 700; color: var(--muted); }
+
+.hus-tabs { margin-left: auto; display: flex; gap: 8px; }
+.hus-tabs .btn.on { background: #1D2342; color: #fff; }
+.hus-item.flip svg { transform: scaleX(-1); }
+.hus-room.ute .hus-wall { background: linear-gradient(#9CD3F0, #DDF1FB); }
+.hus-room.ute .hus-floor { background: #8FCB6E; box-shadow: inset 0 6px 0 rgba(0,0,0,.06); }
+.hus-sun { position: absolute; right: 8%; top: 10%; width: 11%; aspect-ratio: 1 / 1; border-radius: 50%; background: #FFE27A; box-shadow: 0 0 0 10px rgba(255,226,122,.35); }
+.hus-room.night::after { content: ''; position: absolute; inset: 0; background: rgba(20,24,70,.32); pointer-events: none; }
+.hus-room.night .hus-window { background: linear-gradient(#1D2342, #3D4A8A); }
+.hus-room.night.ute .hus-wall { background: linear-gradient(#1D2342, #3D4A8A); }
+.hus-room.night .hus-sun { background: #F4F2FA; box-shadow: 0 0 0 10px rgba(244,242,250,.2); }
+.hus-zzz { position: absolute; right: -6px; top: -10px; font-weight: 800; color: #fff; text-shadow: 0 2px 0 #1D2342; font-size: 16px; z-index: 2; }
+.hus-santa { position: absolute; left: 16%; top: -16%; width: 60%; z-index: 2; }
+.hus-gift { position: absolute; transform: translate(-50%, -100%); padding: 0; border: 0; background: none; cursor: pointer; z-index: 6; animation: husGift 1.2s ease-in-out infinite; }
+@keyframes husGift { 50% { transform: translate(-50%, -115%) scale(1.15); } }
+.hus-notes { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin: 0 0 10px; padding: 10px 14px; border-radius: 18px; background: #FFF1CF; font-weight: 800; }
+.hus-note { display: inline-flex; align-items: center; gap: 4px; }
+.hus-stickers { display: flex; gap: 14px; flex-wrap: wrap; }
+.hus-sticker { width: 76px; height: 76px; border: 0; border-radius: 22px; background: #fff; box-shadow: 0 3px 0 rgba(29,35,66,.08); cursor: pointer; display: grid; place-items: center; }
+.hus-sticker.sent { box-shadow: 0 0 0 4px #3FA34D; }
+.hus-inv-btn i { font-style: normal; font-size: 12px; color: var(--muted); }
+@media (prefers-reduced-motion: reduce) { .hus-gift { animation: none; } }

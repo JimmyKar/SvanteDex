@@ -251,3 +251,13 @@ A1 → A2 → C1 → C2 → C3 → B1 → B2 → B3 → C4.
 - Glada Pokémon (minst tre hjärtan) får 25 % mer erfarenhet i äventyret (`Hus.happyUids()` i `gainXp`).
 - Man kan hälsa på i syskonets hus, men bara titta.
 - Idéer: fler möbler per by, väggtavlor med Pokémon man har fångat, flera rum.
+
+## Plan 6: mer i huset ✅ KLART
+- Julpynt: Julgran och Julstjärna (gratis, `season: 'jul'`, syns i december till 6 januari) och tomteluvor på Pokémon (`house.xmas`).
+- Tavlor med fångade Pokémon (`{ id: 'tavla', pk }`, högst sex per rum).
+- Två av varje möbel (`MAXCOPY`), Vänd-knapp (`flip`).
+- Nya möbler: Pokéboll-kudde, Badboll, TV, Piano. Trädgårdssaker: Äppelträd (gratis), buske, blomrabatt, staket, parkbänk, damm.
+- Trädgården: ett andra rum (`house.garden = { items, pets, petPos }`) med tre egna Pokémon.
+- Kväll: rummet blir mörkare och Pokémon sover (Zzz).
+- Presenter: glada Pokémon hittar ibland en present (5 mynt), högst en per Pokémon och dag (`house.gifts`).
+- Hälsningar: vid besök kan man lämna hjärta, stjärna, blomma eller Pokéboll (`house.notes` hos syskonet). Syns tills man trycker Tack.
