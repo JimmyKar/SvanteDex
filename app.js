@@ -43,6 +43,7 @@
     abc: '<svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l3.5-10L10 17M4.2 13.5h4.6"/><path d="M13 7v10h3.2a2.6 2.6 0 0 0 0-5.2H13M13 11.8h2.6a2.4 2.4 0 0 0 0-4.8H13"/></svg>',
     bulb: '<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>',
     thumb: '<svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10v11H3V10z"/><path d="M7 10l4-8a3 3 0 0 1 3 3v4h5.5a2 2 0 0 1 2 2.3l-1.4 8A2 2 0 0 1 18.1 21H7"/></svg>',
+    map: '<svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg>',
     q: '<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7"/><circle cx="12" cy="17" r=".6"/></svg>',
     search: '<svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#4A5170" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>',
     x: '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
@@ -780,6 +781,7 @@
 
   // ---------- Spelmeny ----------
   const GAMES = [
+    ['aventyr', 'Svantes äventyr', 'Fånga Pokémon och kämpa!', 'map'],
     ['gissa', 'Gissa vem?', 'Vem är skuggan?', 'q'],
     ['memory', 'Memory', 'Hitta två likadana.', 'cards'],
     ['storst', 'Vem är störst?', 'Längst eller tyngst?', 'bars'],
@@ -793,7 +795,7 @@
         <h1>Spel <button type="button" class="btn round" id="sayG" aria-label="Läs upp spelen">${I.speaker}</button></h1>
         <div class="games">
           ${GAMES.map(([k, name, desc, icon]) => `
-            <a class="game" href="#${k}"><span class="gicon">${I[icon]}</span><span class="display">${name}</span><span>${desc}</span></a>`).join('')}
+            <a class="game${k === 'aventyr' ? ' featured' : ''}" href="#${k}"><span class="gicon">${I[icon]}</span><span class="display">${name}</span><span>${desc}</span></a>`).join('')}
         </div>
       </div>`;
     $('#sayG', view).addEventListener('click', () => speak(GAMES.map((g) => g[1]).join('. ')));
@@ -904,6 +906,9 @@
     scrollTo(0, 0);
   });
 
+  // Hjälpfunktioner som äventyret (aventyr.js) använder
+  window.SD = { POKEMON, BY_ID, TYPES, img, tint, esc, speak, stopSpeaking, I, wordsHtml, shuffle, randId, preload, markSeen, view, toast, heightText, heightCmp, fmt, $ };
+
   // ---------- Navigering ----------
   let onHome = true;
   let backTo = '#';
@@ -920,7 +925,7 @@
     const h = location.hash.replace('#', '');
     const m = h.match(/^p-(\d{1,3})$/);
     if (m && BY_ID.has(+m[1])) {
-      if (['gissa', 'bokstav', 'sant'].includes(lastRoute)) backTo = '#' + lastRoute;
+      if (['gissa', 'bokstav', 'sant', 'aventyr'].includes(lastRoute)) backTo = '#' + lastRoute;
       else if (!lastRoute.startsWith('p-')) backTo = '#';
       show(() => renderDetail(+m[1]), BY_ID.get(+m[1]).name);
     } else if (h === 'spel') show(renderGames, 'Spel');
@@ -928,6 +933,7 @@
     else if (h === 'memory') show(renderMemoryStart, 'Memory');
     else if (h === 'bokstav') show(renderSpellStart, 'Bokstavsjakt');
     else if (h === 'sant') show(renderTF, 'Sant eller falskt?');
+    else if (h === 'aventyr') show(() => window.Aventyr && window.Aventyr.render(), 'Svantes äventyr');
     else if (h === 'gissa') show(renderQuiz, 'Gissa vem?');
     else {
       view.hidden = true; view.innerHTML = ''; home.hidden = false;
