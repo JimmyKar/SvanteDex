@@ -3,7 +3,7 @@
 Allt nedan ska byggas. Bygg ett steg i taget. Varje steg är litet nog för en kort arbetsstund.
 Läs CLAUDE.md först. Följ reglerna där, särskilt om sparade framsteg.
 
-## Status: hela planen (steg 1–11) är klar. Nästa idéer: fler sidostigar, en roll åt kusin Nanna och kompisarna, och ett femte område.
+## Status: Plan 1 (steg 1–11) är klar. Nästa: Plan 2 längst ner, börja med steg A1.
 
 Börja här. Läs CLAUDE.md och steg 1-koden i `aventyr.js` (sök på `PLAN.md steg 1`).
 
@@ -121,3 +121,74 @@ Roller som redan är bestämda:
 - Kusin **Hugo** (Pikachu-spåret) och kusin **Sixten** (kristallspåret) har roller. Kusin **Nanna** har ingen roll än
 - Kompisarna **Signe**, **Hedda**, **Ville** och **Alicia** (kompisen Signe är inte Moster Signe)
 - Kompisen **Sam** – finns redan som Tränare Sam på Stranden
+
+---
+
+# Plan 2: berättelser, alla 151 och Snöberget
+
+Bygg ett steg i taget, i den här ordningen. Följ CLAUDE.md. Varje steg ska höja `APP` i `sw.js`, testas med gamla sparningar och bockas av här.
+
+## Del A – Pokémon-berättelser (lästräning)
+
+**Steg A1 – Motor och två berättelser.**
+- Ny fil `berattelser.js`, som läggs in i `index.html` och i `SHELL` i `sw.js`.
+- Ny skärm `#berattelser`, som öppnas från spelmenyn och har en lista med berättelser.
+- En berättelse har 5–8 sidor. Varje sida har en Pokémon-bild och text i tre versioner: Lätt (1 kort mening), Mellan (1–2 meningar) och Svår (2–3 meningar).
+- Läs högt markerar orden, och man kan trycka på ett ord för att höra det, som i resten av appen. Det finns knappar för Nästa och Tillbaka.
+- Efter berättelsen kommer två frågor om vad som hände. Två rätt svar ger 5 mynt, med samma dagstak som minispelen (`kind: 'mini'`).
+- Lästa berättelser sparas i den nya nyckeln `svantedex-p<id>-stories` (en lista med id:n). Lägg till nyckeln i CLAUDE.md. Läs den med standardvärdet `[]`.
+- Bocken "Läst" visas i listan.
+- Första berättelserna: "Farmor Lottas paj" (Pikachu hjälper till att plocka bär) och "Snorlax som inte ville vakna".
+
+**Steg A2 – Fyra berättelser till**, med släkten och vännerna:
+- "Fiskar-Fabbe och den stora Magikarpen"
+- "Morfar Anders och de gula spåren"
+- "Kapten Sara och Lapras i stormen"
+- "Farfar Stefans fossil som vaknade"
+
+## Del B – Jakten på alla 151
+
+**Steg B1 – Se till att alla 151 går att få.**
+- Skriv ett skript som listar vilka id:n som inte går att få. En Pokémon går att få om den finns i en vild lista, i ett pris, genom utveckling eller i Mörka djupet.
+- Lägg till de som saknas i passande vilda listor med låg vikt. Exempel: Farfetch'd, Kangaskhan, Tauros, Mr. Mime, Scyther, Pinsir, Chansey, Tangela, Lickitung, Hitmonlee, Hitmonchan, Porygon, Jynx och Zapdos.
+- Mewtwo och Mew läggs **inte** i någon lista. De kommer i steg B2 och B3.
+
+**Steg B2 – Mewtwo i Mörka djupet.**
+- När man har alla märken och hoppar ner i hålet finns en ny dörr, **Den hemliga dörren**, vid utgången.
+- Bakom dörren väntar Mewtwo i en stark strid, på ungefär nivå 40. Den som vinner får fånga Mewtwo med en läsfråga, och fångsten är säker.
+- Sparas i `state.deep.mewtwo = true`, med standardvärdet `false`.
+
+**Steg B3 – Mew och firandet.**
+- När man har fångat minst 145 olika Pokémon berättar Professor Carl om en rosa Pokémon som har setts.
+- Nästa Dagens spår har då Mew som pris. Spara att det har hänt.
+- När alla 151 är fångade kommer en stor fest-skärm med Morfar Anders och Professor Carl.
+- Belöningen är en ny sak, **Mew-kronan** (`r-mewkrona`), som ges via `checkRewards`.
+
+## Del C – Femte området: Snöberget
+
+**Steg C1 – Området.**
+- Lägg till `sno` sist i `AREAS`: namn Snöberget, nivå 18–24, ljus och isblå färg, `wildLabel` "Snö" och en ny ikon i form av en snöflinga.
+- **Vilda Pokémon:** Seel, Dewgong, Shellder, Cloyster, Jynx, Dratini och Dragonair. Supersällsynta: Lapras och Articuno.
+- **Tränare:** kusin Nanna och kompisen Ville.
+- **Ledare:** Snöledaren Alicia, som ger **Ismärket**. Hennes lag är ungefär Dewgong, Cloyster, Jynx och Lapras, på nivå 30–32. Kör balanssimuleringen (se tidigare sessioner).
+- Öppnas med Eldmärket.
+- **Viktigt för sparningar:**
+  - `state.areas.sno` skapas av `prog()`.
+  - Mästarkepsen ges fortfarande vid 4 märken. Ändra aldrig det villkoret, eftersom barn redan kan ha fått den.
+  - Texter som säger "alla fyra märken" och visningen `/4` ändras till 5.
+  - Efter Vulkanen ska man kunna gå vidare till Snöberget.
+- Morfar Anders gratulerar då vid det femte märket i stället.
+
+**Steg C2 – Snöbyn.**
+- Ny by i `byn.js`, som öppnas med Eldmärket. Köpmannen heter **Frost**.
+- Säljer vinterkläder: mössa, vantar som halsduk och en vinterjacka som tröja.
+- Lyxsaken är **Snöflingekronan** för 1 200 mynt.
+- Nya sak-id:n läggs sist i `ITEMS`.
+
+**Steg C3 – Sidostigar i Snöberget.**
+- **Pulkabacken med kompisen Hedda:** ett läsrace. Man läser ett ord snabbt och väljer rätt, tre gånger. Belöningen är mynt.
+- **Igloon med kompisen Signe:** hon ber om tre snöbollar längs stigen, som Farmor Lottas bär. Belöningen är varm choklad, alltså 2 drycker och mynt.
+- Kompisen Sam kan dyka upp som extratränare i Pulkabacken. Han finns redan som Tränare Sam på Stranden.
+
+**Steg C4 – Avslut.**
+- Carl-tips för Snöberget, README, test hela vägen med gamla sparningar, och spara till GitHub.
