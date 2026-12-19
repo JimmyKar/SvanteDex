@@ -86,8 +86,17 @@
       wild: [[37, 25], [58, 25], [77, 22], [109, 18], [88, 15], [81, 15], [100, 12], [126, 9], [125, 6], [4, 2], [146, 1]],
       sides: [{ id: 'vulkan-kalla', type: 'spring', from: 3, x: 96, y: 91 }, { id: 'vulkan-glod', type: 'quiz', from: 8, x: 48, y: 90 }],
       trainers: [['Tränare Kim', [[58, 22], [77, 22], [37, 23]]], ['Tränare Alva', [[126, 23], [110, 23], [88, 24]]]],
-      leader: ['Vulkanledaren Saga', [[78, 26], [126, 26], [59, 27], [6, 28]]], badge: 'Eldmärket' }
+      leader: ['Vulkanledaren Saga', [[78, 26], [126, 26], [59, 27], [6, 28]]], badge: 'Eldmärket' },
+    { id: 'sno', name: 'Snöberget', base: 18, layout: LAYOUT_A, mirror: false, bg: '#DDEFFA', deco: '#F7FBFF', road: '#FFFFFF', sky: '#CFE6FF',
+      wildLabel: 'Snö', wildColor: '#5BA8D9', wildIcon: 'snow',
+      wild: [[86, 25], [90, 25], [87, 18], [124, 15], [55, 12], [61, 12], [91, 8], [147, 6], [148, 3], [131, 2], [144, 1]],
+      sides: [{ id: 'sno-igloo', type: 'collect', quest: 'signe', from: 3, x: 19, y: 36 }, { id: 'sno-pulka', type: 'race', from: 7, x: 57, y: 88 }],
+      berries: [[2, 31, 92], [6, 57, 52], [9, 96, 80]],
+      trainers: [['Kusin Nanna', [[87, 23], [91, 24], [124, 24]]], ['Tränare Ville', [[55, 25], [148, 25], [61, 26]]]],
+      leader: ['Snöledaren Alicia', [[87, 26], [124, 27], [91, 27], [131, 29]]], badge: 'Ismärket' }
   ];
+  const COUNT_WORD = { 4: 'fyra', 5: 'fem', 6: 'sex', 7: 'sju', 8: 'åtta' };
+  const allBadges = () => COUNT_WORD[AREAS.length] || String(AREAS.length);
   // Hemligt område under Grottan. Man ramlar ner och måste kämpa sig ut.
   const DEEP_AT = 5; // steget i Grottan där marken rasar
   const DEEP = { id: 'djupet', name: 'Mörka djupet', base: 12, deep: true, mirror: false,
@@ -340,7 +349,7 @@
 
   // Morfar Anders och Dagens spår (PLAN.md steg 10)
   const ANDERS_LOOK = { skin: '#F6D2B8', hairStyle: 'kort', hair: '#D5D8E0', head: 'keps', headColor: '#3D5A8A', face: 'glasogon', shirt: '#5FAE48', shirtPattern: 'rand', pants: '#6B4423' };
-  const DAILY_PLACES = { skog: ['Trädet', 'Stubben', 'Bäcken', 'Busken'], strand: ['Fyren', 'Båten', 'Klippan', 'Snäckan'], grotta: ['Sjön', 'Tunneln', 'Stegen', 'Kristallen'], vulkan: ['Lavan', 'Stenen', 'Röken', 'Bron'] };
+  const DAILY_PLACES = { skog: ['Trädet', 'Stubben', 'Bäcken', 'Busken'], strand: ['Fyren', 'Båten', 'Klippan', 'Snäckan'], grotta: ['Sjön', 'Tunneln', 'Stegen', 'Kristallen'], vulkan: ['Lavan', 'Stenen', 'Röken', 'Bron'], sno: ['Igloon', 'Granen', 'Isen', 'Pulkan'] };
   const todayStr = () => { const d = new Date(); return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; };
   const dailyOpen = (a) => !a.deep && !!DAILY_PLACES[a.id] && !(EX().daily && EX().daily.day === todayStr() && EX().daily.done);
   const startDaily = async () => {
@@ -357,6 +366,68 @@
       EX().daily = { day: todayStr(), done: true };
       const c = SD.earn(15, 'adv'); toast(`Morfar ger dig ${c} mynt!`);
     } });
+  };
+
+  // Snöberget: Igloon med Signe och Pulkabacken med Hedda (PLAN.md steg C1)
+  const SIGNEK_LOOK = { skin: '#F6D2B8', hairStyle: 'langt', hair: '#6B4423', head: 'mossa', headColor: '#E8483B', shirt: '#FFFFFF', shirtPattern: 'rand', pants: '#3D5A8A', neck: '#E8483B' };
+  const HEDDA_LOOK = { skin: '#FBE0CC', hairStyle: 'tofs', hair: '#C8553D', head: 'mossa', headColor: '#5FAE48', shirt: '#FFC93C', pants: '#1D2342', neck: '#5FAE48' };
+  const IGLOO = '<svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#1D2342" stroke-width="2" stroke-linejoin="round"><path d="M2 19a10 10 0 0 1 20 0z" fill="#fff"/><path d="M9 19v-4a3 3 0 0 1 6 0v4M5 14h14M8 10h8"/></svg>';
+  const SLED = '<svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15h15l3-3"/><path d="M6 15v-4h10v4M3 18h16a2 2 0 0 0 2-2"/></svg>';
+  const visitCollect = async () => {
+    const q = EX().quest.signe = EX().quest.signe || { got: [], done: false, started: false };
+    const fig = PR.avatar(SIGNEK_LOOK, 120), n = q.got.length;
+    if (q.done) { await modal({ title: 'Signe', fig, text: `Hej ${ME.name}! Kom in i värmen. Igloon är vår hemliga koja!` }); return; }
+    if (!q.started) {
+      q.started = true; save();
+      await modal({ title: 'Signe', fig, text: `Hej ${ME.name}! Jag bygger en snögubbe men har för lite snö. Kan du hitta tre snöbollar längs stigen?`, buttons: [['ok', 'Ja, det gör jag!', 'yellow']] });
+      renderMap(); return;
+    }
+    if (n < 3) { await modal({ title: 'Signe', fig, text: `Du har hittat ${n} av 3 snöbollar. Titta längs stigen!` }); return; }
+    q.done = true; state.potions += 2;
+    const c = SD.earn(30, 'adv'); save();
+    await modal({ title: 'Tack så mycket!', fig, big: true, text: `Nu blir snögubben klar! Här får du varm choklad, alltså 2 drycker, och ${c} mynt.`, buttons: [['ok', 'Tack, Signe!', 'yellow']] });
+    renderMap();
+  };
+  const renderRace = () => {
+    stopSpeaking();
+    const ROUNDS = 5, start = Date.now();
+    const pool = SD.POKEMON.map((p) => p.id).filter((id) => LEVEL === 'latt' ? BY_ID.get(id).name.length <= 6 : true);
+    let k = 0, busy = false;
+    const draw = () => {
+      const pick = shuffle(pool.slice()).slice(0, LEVEL === 'latt' ? 2 : 3), target = pick[0], opts = shuffle(pick.slice());
+      view.innerHTML = `
+        <div class="bar"><button type="button" class="btn" id="back">${I.back}Till stigen</button>${pill(`${k} av ${ROUNDS}`)}</div>
+        <div class="ask">
+          <h1>Pulkarace med Hedda</h1>
+          <div class="race-track"><span class="race-sled" style="left:${4 + k / ROUNDS * 84}%">${SLED.replace('#fff', '#1D2342')}</span><span class="race-goal">Mål</span></div>
+          <div class="panel ask-card"><div class="ask-top"><span>Läs namnet och tryck på rätt Pokémon!</span></div>
+            <p class="race-word display">${esc(BY_ID.get(target).name)}</p></div>
+          <div class="race-opts">${opts.map((id) => `<button type="button" class="race-opt" data-id="${id}" style="background:${tint(BY_ID.get(id).types[0], 30)}"><img src="${img(id)}" alt=""></button>`).join('')}</div>
+          <div class="feedback" id="fb" aria-live="polite"></div>
+        </div>`;
+      $('#back', view).addEventListener('click', renderMap);
+      view.querySelectorAll('.race-opt').forEach((b) => b.addEventListener('click', async () => {
+        if (busy) return;
+        const fb = $('#fb', view);
+        if (+b.dataset.id !== target) { b.classList.add('wrong'); fb.className = 'feedback'; fb.textContent = 'Inte den. Läs igen!'; speak('Inte den!'); return; }
+        busy = true; b.classList.add('right'); markSeen(target); speak(BY_ID.get(target).name);
+        await wait(reduced() ? 150 : 500); busy = false;
+        if (++k < ROUNDS) { draw(); return; }
+        const secs = Math.round((Date.now() - start) / 1000);
+        const q = EX().quest.hedda = EX().quest.hedda || { best: 0 };
+        const record = !q.best || secs < q.best;
+        if (record) q.best = secs;
+        const c = SD.earn(record ? 15 : 5, 'adv'); save();
+        const again = await modal({ title: 'I mål!', fig: PR.avatar(HEDDA_LOOK, 120), big: record, text: `Du åkte på ${secs} sekunder.${record ? ' Det är ditt nya rekord!' : ` Ditt rekord är ${q.best} sekunder.`} Du fick ${c} mynt.`, buttons: [['igen', 'Åk igen'], ['ok', 'Till stigen', 'yellow']] });
+        if (again === 'igen') renderRace(); else renderMap();
+      }));
+    };
+    draw();
+  };
+  const visitRace = async () => {
+    const fig = PR.avatar(HEDDA_LOOK, 120), q = EX().quest.hedda || {};
+    const ans = await modal({ title: 'Hedda', fig, text: q.best ? `Hej ${ME.name}! Ditt rekord i backen är ${q.best} sekunder. Vill du försöka slå det?` : `Hej ${ME.name}! Jag är Hedda. Vill du åka pulka? Läs namnen snabbt, så åker pulkan fortare!`, buttons: [['nej', 'Inte nu'], ['ja', 'Ja, vi åker!', 'yellow']] });
+    if (ans === 'ja') renderRace();
   };
 
   const visitTrail = async (sd) => {
@@ -412,6 +483,9 @@
     'Tränare Alva': { skin: '#F6D2B8', hairStyle: 'flator', hair: '#6B4423', head: 'mossa', headColor: '#C0392B', shirt: '#E8483B', shirtPattern: 'flammor', pants: '#1D2342' },
     'Grottforskaren Gry': { skin: '#F6D2B8', hairStyle: 'flator', hair: '#C8553D', head: 'hjalm', headColor: '#F2C318', shirt: '#E9A23B', pants: '#6B5A30', back: '#8E6C4A', backType: 'pack' },
     'Skuggtränaren': { skin: '#E3B08B', hairStyle: 'kort', hair: '#2B2B2B', head: 'mossa', headColor: '#2B2240', face: 'solglas', shirt: '#3B2A5C', shirtPattern: 'stjarna', pants: '#1D1830', back: '#5B3E99', backType: 'cape' },
+    'Kusin Nanna': { skin: '#FBE0CC', hairStyle: 'tvatofsar', hair: '#E0A43A', head: 'mossa', headColor: '#E8679E', shirt: '#7B4FD6', pants: '#1D2342', neck: '#E8679E' },
+    'Tränare Ville': { skin: '#E3B08B', hairStyle: 'spretigt', hair: '#6B4423', head: 'mossa', headColor: '#3D8BEA', shirt: '#E8483B', shirtPattern: 'zigzag', pants: '#1D2342', neck: '#FFFFFF' },
+    'Snöledaren Alicia': { skin: '#F6D2B8', hairStyle: 'langt', hair: '#F3D27C', head: 'krona', headColor: '#BFE3F5', shirt: '#5BA8D9', shirtPattern: 'stjarna', pants: '#FFFFFF', back: '#BFE3F5', backType: 'cape' },
     'Vulkanledaren Saga': { skin: '#E3B08B', hairStyle: 'langt', hair: '#C8553D', head: 'krona', headColor: '#E5B53A', shirt: '#E8483B', shirtPattern: 'flammor', pants: '#2B2B2B', back: '#C0392B', backType: 'cape' }
   };
   const stopsOf = (a) => {
@@ -472,6 +546,7 @@
     bulb: '<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z" fill="#FFE27A"/></svg>',
     moon: (c) => `<svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2.2" stroke-linejoin="round"><path d="M19.5 14.5A8 8 0 1 1 9.5 4.5a6.5 6.5 0 0 0 10 10z"/></svg>`,
     ladder: (c) => `<svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2.2" stroke-linecap="round"><path d="M8 3v18M16 3v18M8 7h8M8 12h8M8 17h8"/></svg>`,
+    snow: (c) => `<svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2.2" stroke-linecap="round"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7"/><path d="M9 4l3 2 3-2M9 20l3-2 3 2"/></svg>`,
     world: '<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg>'
   };
   const LABEL = { start: 'Start', chest: 'Kista', trainer: 'Tränare', center: 'Center', leader: 'Ledare', boss: 'Utgång' };
@@ -498,7 +573,7 @@
   const stats = () => `<div class="adv-stats">
       ${pill(`${ICON.ball(26)}<span>${state.balls}</span>`)}
       ${pill(`${ICON.potion(24)}<span>${state.potions}</span>`)}
-      ${pill(`${ICON.crown('#C9A227', 24)}<span>${state.badges.length}/4</span>`)}
+      ${pill(`${ICON.crown('#C9A227', 24)}<span>${state.badges.length}/${AREAS.length}</span>`)}
     </div>`;
 
   // Ruta som visas ovanpå skärmen. Returnerar vilken knapp som trycktes.
@@ -617,7 +692,7 @@
     else if (a.deep && pos === STOPS.length - 1) { btnLabel = 'Klättra upp!'; hint = 'Där är stegen upp till Grottan!'; }
     else if (pos === STOPS.length - 1) {
       if (nextArea) { btnLabel = `Till ${nextArea.name}`; hint = `Du har klarat ${a.name}!`; }
-      else { btnLabel = 'Alla områden klara!'; btnOff = true; hint = 'Du har alla fyra märken. Du är en riktig Pokémon-mästare!'; }
+      else { btnLabel = 'Alla områden klara!'; btnOff = true; hint = `Du har alla ${allBadges()} märken. Du är en riktig Pokémon-mästare!`; }
     } else {
       const nxt = STOPS[pos + 1].kind;
       hint = { grass: `Nästa: ${a.wildLabel.toLowerCase()}. Kanske en vild Pokémon?`, chest: 'Nästa: en skattkista!', trainer: 'Nästa: en tränare vill kämpa!', center: 'Nästa: Pokémon-center. Där blir alla pigga.', leader: a.leader ? `Nästa: ${a.leader[0]}!` : '', boss: 'Nästa: utgången! Men någon står och vaktar den …' }[nxt];
@@ -628,11 +703,17 @@
       + (a.deep ? [[36, 12], [70, 80], [86, 40], [18, 86], [55, 8]].map(([x, y], k) => `<span class="deep-eyes" style="left:${x}%;top:${y}%;animation-delay:${k * 1.3}s"><i></i><i></i></span>`).join('') : '');
     // Hålet syns i Grottan när man har varit nere en gång
     const holeBtn = a.id === 'grotta' && deepInfo().done ? `<button type="button" class="deep-spot" id="deepSpot" style="left:${mx(53)}%;top:${my(64)}%" aria-label="Svarta hålet"><span></span><span class="stop-label">Hålet</span></button>` : '';
-    const q = (state.extra && state.extra.quest && state.extra.quest.lotta) || {};
+    const colSd = (a.sides || []).find((sd) => !sd.type || sd.type === 'collect');
+    const qk = colSd ? (colSd.quest || 'lotta') : 'lotta', snowy = !!(colSd && colSd.type === 'collect');
+    const q = (state.extra && state.extra.quest && state.extra.quest[qk]) || {};
     const sides = (a.sides || []).filter((sd) => pos >= sd.from).map((sd) => {
       const f = STOPS[sd.from];
       return `<svg class="side-road" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M${f.x} ${f.y}L${sd.x} ${sd.y}" fill="none" stroke="${a.road}" stroke-width="12" stroke-dasharray="2 14" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>
-        ${sd.type === 'quiz'
+        ${sd.type === 'collect'
+          ? `<button type="button" class="stop side-hut" data-side="${sd.id}" style="left:${mx(sd.x)}%;top:${my(sd.y)}%" aria-label="Igloon"><span class="dotbig" style="background:#BFE3F5">${IGLOO}</span><span class="stop-label">Igloon${q.started && !q.done ? ` ${(q.got || []).length}/3` : ''}</span></button>`
+          : sd.type === 'race'
+          ? `<button type="button" class="stop side-hut" data-side="${sd.id}" style="left:${mx(sd.x)}%;top:${my(sd.y)}%" aria-label="Pulkabacken"><span class="dotbig" style="background:#E8483B">${SLED}</span><span class="stop-label">Pulkabacken</span></button>`
+          : sd.type === 'quiz'
           ? `<button type="button" class="stop side-hut" data-side="${sd.id}" style="left:${mx(sd.x)}%;top:${my(sd.y)}%" aria-label="Glödhyddan"><span class="dotbig" style="background:#C0392B">${FLAMEHUT}</span><span class="stop-label">Glödhyddan</span></button>`
           : sd.type === 'spring'
           ? `<button type="button" class="stop side-hut" data-side="${sd.id}" style="left:${mx(sd.x)}%;top:${my(sd.y)}%" aria-label="Varma källan"><span class="dotbig" style="background:#2EC4B6">${STEAM}</span><span class="stop-label">Varma källan</span></button>`
@@ -651,7 +732,7 @@
           : `<button type="button" class="stop side-hut" data-side="${sd.id}" style="left:${mx(sd.x)}%;top:${my(sd.y)}%" aria-label="Trädkojan"><span class="dotbig" style="background:#B5651D">${HUT}</span><span class="stop-label">Trädkojan${q.started && !q.done ? ` ${(q.got || []).length}/3` : ''}</span></button>`}`;
     }).join('');
     const berries = q.started && !q.done ? (a.berries || []).filter(([i]) => !(q.got || []).includes(i)).map(([i, x, y]) =>
-      `<button type="button" class="berry" data-b="${i}" style="left:${mx(x)}%;top:${my(y)}%" aria-label="Bär"><span></span><span></span><span></span></button>`).join('') : '';
+      `<button type="button" class="berry${snowy ? ' snowball' : ''}" data-b="${i}" style="left:${mx(x)}%;top:${my(y)}%" aria-label="${snowy ? 'Snöboll' : 'Bär'}"><span></span><span></span><span></span></button>`).join('') : '';
     view.innerHTML = `
       <div class="bar">
         <a class="btn" href="#spel">${I.back}Spel</a>
@@ -693,14 +774,19 @@
     if ($('#worldBtn', view)) $('#worldBtn', view).addEventListener('click', renderWorld);
     view.querySelectorAll('[data-side]').forEach((b) => b.addEventListener('click', () => {
       const sd = (a.sides || []).find((x) => x.id === b.dataset.side);
-      if (sd.type === 'trail') visitTrail(sd); else if (sd.type === 'sleeper') visitSleeper(sd); else if (sd.type === 'fish') visitFish(); else if (sd.type === 'dig') visitDig(sd); else if (sd.type === 'spring') visitSpring(); else if (sd.type === 'quiz') visitQuiz(sd); else visitLotta();
+      if (sd.type === 'trail') visitTrail(sd); else if (sd.type === 'sleeper') visitSleeper(sd); else if (sd.type === 'fish') visitFish(); else if (sd.type === 'dig') visitDig(sd); else if (sd.type === 'spring') visitSpring(); else if (sd.type === 'quiz') visitQuiz(sd); else if (sd.type === 'collect') visitCollect(); else if (sd.type === 'race') visitRace(); else visitLotta();
     }));
     view.querySelectorAll('[data-b]').forEach((b) => b.addEventListener('click', () => {
       const i = +b.dataset.b;
       if (P.pos < i) { toast('Gå närmare först!'); speak('Gå närmare först!'); return; }
-      const ql = EX().quest.lotta; ql.got.push(i); save();
-      speak(ql.got.length < 3 ? `Ett bär! Du har ${ql.got.length}.` : 'Tre bär! Gå till Farmor Lotta.');
-      toast(ql.got.length < 3 ? `Bär ${ql.got.length} av 3` : 'Alla tre bär! Gå till Trädkojan.');
+      const ql = EX().quest[qk]; ql.got.push(i); save();
+      if (snowy) {
+        speak(ql.got.length < 3 ? `En snöboll! Du har ${ql.got.length}.` : 'Tre snöbollar! Gå till Signe i Igloon.');
+        toast(ql.got.length < 3 ? `Snöboll ${ql.got.length} av 3` : 'Alla tre snöbollar! Gå till Igloon.');
+      } else {
+        speak(ql.got.length < 3 ? `Ett bär! Du har ${ql.got.length}.` : 'Tre bär! Gå till Farmor Lotta.');
+        toast(ql.got.length < 3 ? `Bär ${ql.got.length} av 3` : 'Alla tre bär! Gå till Trädkojan.');
+      }
       renderMap();
     }));
     if (holeBtn) $('#deepSpot', view).addEventListener('click', async () => {
@@ -1131,8 +1217,8 @@
             buttons: [['stay', 'Stanna här'], ['go', `Till ${nextArea.name}`, 'yellow']] });
           if (ans === 'go') { state.area = nextArea.id; prog(); save(); }
         } else {
-          await modal({ title: 'Du har alla fyra märken!', big: true, text: 'Du är en riktig Pokémon-mästare! Fortsätt fånga tills du har alla 151.', buttons: [['ok', 'Hurra!', 'yellow']] });
-          await modal({ title: 'Morfar Anders', fig: PR.avatar(ANDERS_LOOK, 120), text: `Wow, ${ME.name}! Alla fyra märkena! Jag är så stolt över dig. Kram från morfar!`, buttons: [['ok', 'Tack, morfar!', 'yellow']] });
+          await modal({ title: `Du har alla ${allBadges()} märken!`, big: true, text: 'Du är en riktig Pokémon-mästare! Fortsätt fånga tills du har alla 151.', buttons: [['ok', 'Hurra!', 'yellow']] });
+          await modal({ title: 'Morfar Anders', fig: PR.avatar(ANDERS_LOOK, 120), text: `Wow, ${ME.name}! Alla ${allBadges()} märkena! Jag är så stolt över dig. Kram från morfar!`, buttons: [['ok', 'Tack, morfar!', 'yellow']] });
         }
       } else {
         await modal({ title: 'Du vann!', text: `${cfg.who} gav dig 2 stjärnbollar och ${coins} mynt.` });
@@ -1218,7 +1304,7 @@
     if (state.caught.length <= 1) lines.push(`Gå till ${a.wildLabel.toLowerCase()} och fånga din första Pokémon! Läs frågan noga och svara rätt, så får du kasta en stjärnboll.`);
     if (tired >= Math.ceil(state.team.length / 2)) lines.push(centerPassed ? 'Ditt lag är trött. Tryck på Center på stigen så blir alla pigga igen.' : 'Ditt lag är trött. Det finns ett Center längre fram på stigen.');
     if (state.balls === 0) lines.push('Du har inga stjärnbollar. Kistor och tränare ger fler, och på ett Center får du alltid minst tre.');
-    const sideLeft = (a.sides || []).find((sd) => pos >= sd.from && (['trail', 'sleeper', 'dig', 'quiz'].includes(sd.type) ? !(EX().trail || {})[sd.id] : sd.type === 'fish' ? !(EX().quest.fabbe || {}).rod : !sd.type && !(EX().quest.lotta || {}).done));
+    const sideLeft = (a.sides || []).find((sd) => pos >= sd.from && (['trail', 'sleeper', 'dig', 'quiz'].includes(sd.type) ? !(EX().trail || {})[sd.id] : sd.type === 'fish' ? !(EX().quest.fabbe || {}).rod : sd.type === 'collect' ? !(EX().quest.signe || {}).done : !sd.type && !(EX().quest.lotta || {}).done));
     if (a.deep) lines.push('Du är i Mörka djupet! Utgången är längst bort på stigen. Vinn mot den som vaktar den, så kommer du upp.');
     const nextFight = STOPS.findIndex((st, i) => i >= pos && isFight(st.kind) && !P.beaten.includes(i));
     if (nextFight >= 0) {
@@ -1237,7 +1323,7 @@
     }
     if (!a.deep && pos === STOPS.length - 1 && P.beaten.includes(pos)) {
       const next = AREAS[AREAS.indexOf(a) + 1];
-      lines.push(next ? `Du har klarat ${a.name}! Tryck på Till ${next.name} för att fortsätta.` : `Du har alla fyra märken! Nu kan du försöka fånga alla 151. Du har ${state.caught.length}.`);
+      lines.push(next ? `Du har klarat ${a.name}! Tryck på Till ${next.name} för att fortsätta.` : `Du har alla ${allBadges()} märken! Nu kan du försöka fånga alla 151. Du har ${state.caught.length}.`);
     }
     const evo = state.team.map((m) => ({ m, l: (EVOLVE[m.id] || []).map(([, l]) => l)[0] })).filter((x) => x.l).sort((x, y) => (x.l - x.m.lvl) - (y.l - y.m.lvl))[0];
     if (evo && evo.l - evo.m.lvl <= 3) lines.push(`${name(evo.m)} utvecklas snart! Bara ${evo.l - evo.m.lvl} ${evo.l - evo.m.lvl === 1 ? 'nivå' : 'nivåer'} kvar.`);

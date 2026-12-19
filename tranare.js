@@ -237,6 +237,14 @@
     { id: 'r-mastarkeps', name: 'Mästarkeps', slot: 'head', price: 0, reward: 'Vinn alla fyra märken', set: { head: 'keps', headColor: '#7B4FD6', headEmblem: 'krona' } },
     { id: 'r-pikachu', name: 'Pikachu-gul tröja', slot: 'shirt', price: 0, reward: 'Fånga 50 olika Pokémon', set: { shirt: '#F7D02C', shirtPattern: 'blixt' } },
     { id: 'r-skuggcape', name: 'Skuggcape', slot: 'back', price: 0, reward: 'Hitta hemligheten i Grottan', set: { back: '#3B2A5C', backType: 'cape' } },
+    // Snöbyn
+    { id: 'h-vintermossa', name: 'Isblå mössa', slot: 'head', price: 30, village: 'sno', set: { head: 'mossa', headColor: '#5BA8D9' } },
+    { id: 'h-rosamossa', name: 'Rosa mössa', slot: 'head', price: 30, village: 'sno', set: { head: 'mossa', headColor: '#E8679E' } },
+    { id: 's-vinterjacka', name: 'Vinterjacka', slot: 'shirt', price: 50, village: 'sno', set: { shirt: '#3D8BEA', shirtPattern: 'zigzag' } },
+    { id: 's-snotroja', name: 'Snöflingetröja', slot: 'shirt', price: 45, village: 'sno', set: { shirt: '#FFFFFF', shirtPattern: 'stjarna' } },
+    { id: 'n-halsduklila', name: 'Lila halsduk', slot: 'neck', price: 35, village: 'sno', set: { neck: '#7B4FD6' } },
+    { id: 'hc-isbla', name: 'Isblått hår', slot: 'hairColor', price: 40, village: 'sno', set: { hair: '#BFE3F5' } },
+    { id: 'x-snokrona', name: 'Snöflingekrona', slot: 'head', price: 1200, village: 'sno', lyx: true, set: { head: 'krona', headColor: '#BFE3F5' } },
     { id: 'r-glodhatt', name: 'Glödhatt', slot: 'head', price: 0, reward: 'Lös Hannes pussel i Vulkanen', set: { head: 'solhatt', headColor: '#E8613B' } }
   ];
   const ITEM = Object.fromEntries(ITEMS.map((i) => [i.id, i]));

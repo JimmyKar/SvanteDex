@@ -12,7 +12,9 @@
     { id: 'grotta', name: 'Grottbyn', keeper: 'Gruvis', bg: '#ECE6F5', need: ['strand', 'Vågmärket'],
       look: { skin: '#B97C55', hairStyle: 'kort', hair: '#6B4423', head: 'hjalm', headColor: '#F2C318', shirt: '#8E6C4A', shirtPattern: 'zigzag', pants: '#6B5A30', neck: '#E8483B' } },
     { id: 'vulkan', name: 'Eldbyn', keeper: 'Glöd', bg: '#FDE6DA', need: ['grotta', 'Stenmärket'],
-      look: { skin: '#FBE0CC', hairStyle: 'flator', hair: '#C8553D', head: null, shirt: '#E8483B', shirtPattern: 'flammor', pants: '#2B2B2B', back: '#7B4FD6', backType: 'cape' } }
+      look: { skin: '#FBE0CC', hairStyle: 'flator', hair: '#C8553D', head: null, shirt: '#E8483B', shirtPattern: 'flammor', pants: '#2B2B2B', back: '#7B4FD6', backType: 'cape' } },
+    { id: 'sno', name: 'Snöbyn', keeper: 'Frost', bg: '#E6F3FB', need: ['vulkan', 'Eldmärket'],
+      look: { skin: '#F6D2B8', hairStyle: 'kort', hair: '#D5D8E0', head: 'mossa', headColor: '#5BA8D9', shirt: '#FFFFFF', shirtPattern: 'zigzag', pants: '#3D5A8A', neck: '#5BA8D9' } }
   ];
   const CATS = [['head', 'Huvud'], ['hair', 'Hår'], ['shirt', 'Tröjor'], ['pants', 'Byxor'], ['extra', 'Extra'], ['lyx', 'Lyxhyllan']];
   const inCat = (it, cat) => cat === 'extra' ? ['face', 'back', 'neck', 'feet'].includes(it.slot) : cat === 'hair' ? it.slot === 'hair' || it.slot === 'hairColor' : it.slot === cat;

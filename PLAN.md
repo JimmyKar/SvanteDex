@@ -179,7 +179,7 @@ Ordning: Vulkanen → **Snöberget** → **Himlaskogen** → **Spökskogen**. De
 - Morfar Anders gratulerar vid sista märket.
 - Kör balanssimuleringen för varje ledare.
 
-**Steg C1 – Snöberget** (nivå 18–24, öppnas med Eldmärket)
+**Steg C1 – Snöberget** (nivå 18–24, öppnas med Eldmärket) ✅ KLART (`sno` i `AREAS`, Snöbyn, sidostigar `collect` (Igloon, `quest.signe`) och `race` (Pulkabacken, `quest.hedda.best`), märkesräkning via `AREAS.length`)
 - **Vilda Pokémon:** Seel, Dewgong, Shellder, Cloyster, Jynx, Dratini och Dragonair. Supersällsynta: Lapras och Articuno.
 - **Tränare:** kusin Nanna och kompisen Ville.
 - **Ledare:** Snöledaren Alicia, som ger **Ismärket**. Lag: Dewgong, Cloyster, Jynx och Lapras, nivå 30–32.
