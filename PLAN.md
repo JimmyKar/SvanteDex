@@ -294,3 +294,8 @@ A1 → A2 → C1 → C2 → C3 → B1 → B2 → B3 → C4.
 - Brevlådan: brev (färdiga meningar eller egen text, max 80 tecken), mynt (5/10/20) och kläder som gåva. Sparas i mottagarens `svantedex-p<id>-syskon` (`inbox`).
 - Veckans uppdrag i `svantedex-uppdrag` (gemensam): fånga, fiska, läsa eller skicka brev. Startvärde (`base`) sparas per tränare när veckan börjar. 40 mynt var.
 - Byten utan att sitta samtidigt: `offer` i den egna `syskon`-nyckeln. Mottagaren väljer vad den ger. Bytet skriver i syskonets sparade äventyr och i det egna via `Aventyr.edit`. Kadabra, Machoke, Graveler och Haunter utvecklas vid byte. Pokémon som byts bort flyttar ut ur huset.
+
+## Plan 12 ✅ KLART: större hus
+- `ROOMS` i `hus.js`: Köket, Akvarierummet, Troférummet, Lekrummet och Hemliga källaren. Köpta rum i `house.built`, innehåll i `house.rooms[id]` (`items`, `pets`, `petPos`, `wall`, `floor`). Standard tomt, så gamla hus ser ut som förut.
+- Specialsaker: middag (`house.dinner`), kurragömma (5 mynt första gången per dag, `house.seekDay`), stor akvarievägg, troférum, skattkista (`house.chest`). Källaren låses upp med tre knack på luckan i Rummet.
+- Pokémon kan bara bo i ett rum åt gången. `happyUids` räknar med alla rum.

@@ -479,3 +479,34 @@ svg { flex: none; }
 .sy-done { text-align: center; }
 .sy-done img { width: 200px; height: 200px; object-fit: contain; }
 .sy-done .sy-row { justify-content: center; }
+
+/* Mitt hus: fler rum */
+.hus-tabs { flex-wrap: wrap; justify-content: flex-end; }
+.hus-room.rum-kallare .hus-wall { background: repeating-linear-gradient(0deg, #3A3550 0 28px, #332E47 28px 30px), var(--wall); }
+.hus-room.rum-kallare::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 50% 40%, transparent 30%, rgba(10,8,30,.55)); pointer-events: none; z-index: 2; }
+.hus-lucka { position: absolute; z-index: 2; left: 6%; top: 88%; width: 9%; height: 5%; border: 0; border-radius: 3px; background: rgba(0,0,0,.10); box-shadow: inset 0 0 0 2px rgba(0,0,0,.12); cursor: pointer; padding: 0; }
+.hus-bigaq { position: absolute; inset: 6% 6% 36% 6%; border-radius: 18px; border: 6px solid #DDEBF7; background: linear-gradient(#7FC4EC, #2F7FC1); overflow: hidden; }
+.hus-bigaq img { position: absolute; width: 11%; aspect-ratio: 1 / 1; object-fit: contain; animation: husSwim 7s ease-in-out infinite alternate; }
+.hus-bigaq p { color: #fff; font-weight: 800; text-align: center; margin-top: 12%; font-size: 20px; }
+@keyframes husSwim { from { transform: translateX(-18px); } to { transform: translateX(18px) translateY(-6px); } }
+.hus-trophy { position: absolute; inset: 5% 6% 36% 6%; display: grid; gap: 10px; align-content: start; }
+.hus-tr-badges { display: flex; gap: 3%; justify-content: center; padding: 8px; border-radius: 14px; background: rgba(0,0,0,.2); }
+.hus-tr-badges span { width: 7%; aspect-ratio: 1 / 1; border-radius: 50%; background: rgba(255,255,255,.18); }
+.hus-tr-badges span.on { background: radial-gradient(circle at 35% 35%, #FFF0A6, #E5B53A 60%, #B8901F); box-shadow: 0 2px 0 rgba(0,0,0,.3); }
+.hus-tr-row { display: flex; gap: 10px; justify-content: center; }
+.hus-tr-card { display: grid; justify-items: center; padding: 8px 12px; border-radius: 14px; background: #F3E3B5; font-size: 15px; text-align: center; }
+.hus-tr-card b { font-size: 20px; }
+.hus-tr-card img { width: 54px; height: 54px; object-fit: contain; }
+.hus-chest { position: absolute; left: 50%; top: 66%; width: 18%; transform: translate(-50%, -20%); border: 0; background: none; padding: 0; cursor: pointer; z-index: 3; filter: drop-shadow(0 0 14px rgba(247,208,44,.6)); }
+.hus-chest.open { filter: none; }
+.hus-chest svg { width: 100%; display: block; }
+.hus-special { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 12px 0 0; font-size: 19px; font-weight: 700; }
+.hus-room.seek .hus-item { cursor: pointer; }
+.hus-item.wiggle { animation: husWiggle .4s; }
+@keyframes husWiggle { 25% { transform: translate(-54%, -100%); } 75% { transform: translate(-46%, -100%); } }
+.hus-buildlist { display: grid; gap: 12px; margin-top: 12px; }
+.hus-buildrow { display: flex; align-items: center; gap: 16px; padding: 12px; border-radius: 18px; background: #fff; text-align: left; }
+.hus-buildrow > div { flex: 1; }
+.hus-buildrow p { margin: 4px 0 0; }
+.hus-buildpic { width: 90px; height: 60px; border-radius: 12px; background: linear-gradient(var(--wall) 65%, var(--floor) 65%); flex: none; }
+@media (prefers-reduced-motion: reduce) { .hus-bigaq img, .hus-item.wiggle { animation: none; } }

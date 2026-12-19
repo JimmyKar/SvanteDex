@@ -105,13 +105,34 @@
   // Två rum: inne (fälten direkt i house) och ute (house.garden). Möbler kan stå i båda.
   const GARDEN = { items: [{ id: 'u-trad', x: 18, y: 72 }], pets: [], petPos: {} };
   const roomOf = (h, which) => {
+    if (ROOM[which]) return extraRoom(h, which);
     if (which !== 'ute') return h;
     const g = h.garden && typeof h.garden === 'object' ? h.garden : JSON.parse(JSON.stringify(GARDEN));
     g.items = Array.isArray(g.items) ? g.items : []; g.pets = Array.isArray(g.pets) ? g.pets : []; g.petPos = g.petPos && typeof g.petPos === 'object' ? g.petPos : {};
     h.garden = g;
     return g;
   };
-  const allPets = (h) => [...h.pets, ...roomOf(h, 'ute').pets];
+  // Rum som man bygger till med mynt (house.built) och deras innehåll (house.rooms[id])
+  const ROOMS = [
+    { id: 'kok', name: 'Köket', price: 150, wall: '#FBE7C6', floor: '#D9C3A0', text: 'Här kan Pokémon äta middag tillsammans en gång om dagen.' },
+    { id: 'akva', name: 'Akvarierummet', price: 200, wall: '#2E6FB0', floor: '#E6D3A3', text: 'En stor vägg med alla fiskar du har fångat.' },
+    { id: 'trofe', name: 'Troférummet', price: 200, wall: '#7A4E2D', floor: '#B98A5A', text: 'Här syns dina märken, din rekordfisk och dina priser.' },
+    { id: 'lek', name: 'Lekrummet', price: 250, wall: '#CDEBC4', floor: '#F2C1D6', text: 'Här kan Pokémon leka kurragömma bakom möblerna.' },
+    { id: 'kallare', name: 'Hemliga källaren', price: 0, secret: true, wall: '#3A3550', floor: '#4E4338', text: 'En hemlig källare med en skattkista.' }
+  ];
+  const ROOM = Object.fromEntries(ROOMS.map((r) => [r.id, r]));
+  const builtOf = (h) => (Array.isArray(h.built) ? h.built : []).filter((id) => ROOM[id]);
+  const extraRoom = (h, id) => {
+    h.rooms = h.rooms && typeof h.rooms === 'object' ? h.rooms : {};
+    const r = h.rooms[id] && typeof h.rooms[id] === 'object' ? h.rooms[id] : {};
+    r.items = Array.isArray(r.items) ? r.items : []; r.pets = Array.isArray(r.pets) ? r.pets : []; r.petPos = r.petPos && typeof r.petPos === 'object' ? r.petPos : {};
+    r.wall = r.wall || ROOM[id].wall; r.floor = r.floor || ROOM[id].floor;
+    h.rooms[id] = r;
+    return r;
+  };
+  const roomIds = (h) => { const b = builtOf(h); return ['inne', 'ute', ...ROOMS.filter((r) => b.includes(r.id)).map((r) => r.id)]; };
+  const roomName = (id) => id === 'inne' ? 'Rummet' : id === 'ute' ? 'Trädgården' : ROOM[id].name;
+  const allPets = (h) => roomIds(h).flatMap((id) => roomOf(h, id).pets);
   const MAXP = 3;
   // Möbelset: den som har alla delar framme får en present en gång (house.sets)
   const SETS = [
@@ -147,13 +168,14 @@
     const inner = it.id === 'tavla' ? TAVLA(it.pk) : AQ[it.id] ? aquarium(it.id) : it.id === 'm-markeshylla' ? badgeShelf() : svgOf(it.id);
     return `<span class="hus-item${edit ? ' drag' : ''}${it.flip ? ' flip' : ''}" data-i="${i}" style="left:${it.x}%;top:${it.y}%;width:${w}%">${inner}</span>`;
   };
-  const roomHtml = (h, which, pets, edit) => {
-    const R = roomOf(h, which), night = isNight(), santa = isXmas() && h.xmas !== false;
+  const roomHtml = (h, which, pets, edit, extra = '') => {
+    const R = roomOf(h, which), night = isNight() && which !== 'kallare', santa = isXmas() && h.xmas !== false;
     const gifts = edit && h.gifts && h.gifts.day === today() ? h.gifts : { day: today(), got: [] };
     return `
-    <div class="hus-room${which === 'ute' ? ' ute' : ''}${night ? ' night' : ''}" id="room" style="--wall:${h.wall};--floor:${h.floor}">
+    <div class="hus-room${which === 'ute' ? ' ute' : ''} rum-${which}${night ? ' night' : ''}" id="room" style="--wall:${R.wall || h.wall};--floor:${R.floor || h.floor}">
       <span class="hus-wall"></span><span class="hus-floor"></span>
-      ${which === 'ute' ? `<span class="hus-sun">${night ? '' : ''}</span>` : '<span class="hus-window"><span></span></span>'}
+      ${which === 'ute' ? `<span class="hus-sun">${night ? '' : ''}</span>` : ['inne', 'kok', 'lek'].includes(which) ? '<span class="hus-window"><span></span></span>' : ''}
+      ${extra}
       ${R.items.filter((it) => it.id === 'tavla' ? BY_ID.has(it.pk) : F[it.id]).map((it, i) => itemHtml(it, R.items.indexOf(it), edit)).join('')}
       ${pets.map((m, k) => {
         const pp = R.petPos[m.uid] || [30 + k * 22, 86 - (k % 2) * 6], hv = happyOf(h, m.uid);
@@ -181,7 +203,8 @@
     fishIds = Object.keys(((adv.extra || {}).fish || {}).book || {}).map(Number).filter((id) => BY_ID.has(id));
     badgeCount = (adv.badges || []).length;
     const count = {};
-    [...house.items, ...roomOf(house, 'ute').items].forEach((it) => { count[it.id] = (count[it.id] || 0) + 1; });
+    roomIds(house).forEach((id) => roomOf(house, id).items.forEach((it) => { count[it.id] = (count[it.id] || 0) + 1; }));
+    if (!roomIds(house).includes(which)) which = 'inne';
     const free = owned().filter((it) => it.slot === 'hem' && (count[it.id] || 0) < MAXCOPY && (!it.season || isXmas() || count[it.id]));
     const walls = owned().filter((it) => it.slot === 'tapet'), floors = owned().filter((it) => it.slot === 'golv');
     const others = (() => { try { return (JSON.parse(localStorage.getItem('svantedex-profiles') || '{}').list || []).filter((p) => String(p.id) !== String(PR.activeId())); } catch (e) { return []; } })();
@@ -200,34 +223,37 @@
         <a class="btn" href="#byn">${SD.coinIcon(24)}${PR.wallet().coins} mynt</a></div></div>
       <div class="hus-head"><h1>${esc(PR.genitive(ME.name))} hus</h1>
         <button type="button" class="btn round" id="sayH" aria-label="Läs upp">${I.speaker}</button>
-        <span class="hus-tabs"><button type="button" class="btn${which === 'inne' ? ' on' : ''}" data-room="inne">Rummet</button><button type="button" class="btn${which === 'ute' ? ' on' : ''}" data-room="ute">Trädgården</button></span></div>
+        <span class="hus-tabs">${roomIds(house).map((id) => `<button type="button" class="btn${which === id ? ' on' : ''}" data-room="${id}">${roomName(id)}</button>`).join('')}<button type="button" class="btn yellow" id="build">Bygg ut</button></span></div>
       ${notes.length ? `<div class="hus-notes">${notes.map((n) => `<span class="hus-note">${sticker(n.s, 28)}<b>${esc(n.from)}</b></span>`).join('')}<span>har hälsat på hos dig!</span><button type="button" class="btn" id="thanks">Tack!</button></div>` : ''}
-      ${roomHtml(house, which, pets, true)}
+      ${seek ? seekRoom(pets) : roomHtml(house, which, pets, true, specialHtml(adv, house, which))}
+      ${specialBar(pets)}
       <p class="hus-tip">Dra möblerna och Pokémon dit du vill. Tryck på en Pokémon för att ta hand om den.${isNight() ? ' Det är kväll, så Pokémon sover.' : ''}</p>
       <div class="hus-tools">
         ${selIt ? `<div class="hus-row"><span>Vald sak</span><div class="hus-inv"><button type="button" class="btn" id="flip">Vänd</button><button type="button" class="btn" id="putAway">Lägg undan</button><button type="button" class="btn" id="unsel">Klar</button></div></div>` : ''}
         <div class="hus-row"><span>Möbler</span><div class="hus-inv">${free.length ? free.map((it) => `<button type="button" class="hus-inv-btn" data-add="${it.id}">${svgOf(it.id)}<b>${esc(it.name)}</b>${count[it.id] ? '<i>en till</i>' : ''}</button>`).join('') : '<p class="hint">Alla dina möbler står ute. Köp fler under Hem i byarna!</p>'}</div></div>
         <div class="hus-row"><span>Möbelset</span><div class="hus-inv">${SETS.map(([sid, nm, parts, coins]) => { const n = parts.filter((pid) => count[pid]).length; return `<span class="hus-set${house.sets.includes(sid) ? ' done' : ''}"><b>${nm}</b> ${house.sets.includes(sid) ? 'Klar!' : `${n} av ${parts.length} · ${coins} mynt`}</span>`; }).join('')}</div></div>
         <div class="hus-row"><span>Tavlor</span><div class="hus-inv">${caught.length ? `<button type="button" class="btn" id="addTavla">Sätt upp en tavla</button><p class="hint">En tavla med en Pokémon du har fångat.</p>` : '<p class="hint">Fånga Pokémon i äventyret, så kan du sätta upp tavlor.</p>'}</div></div>
-        ${which === 'inne' && (walls.length || floors.length) ? `<div class="hus-row"><span>Tapet och golv</span><div class="hus-inv">
-          <button type="button" class="hus-col" data-wall="${DEF.wall}" style="background:${DEF.wall}" aria-label="Vanlig tapet"></button>
+        ${which !== 'ute' && (walls.length || floors.length) ? `<div class="hus-row"><span>Tapet och golv</span><div class="hus-inv">
+          <button type="button" class="hus-col" data-wall="${ROOM[which] ? ROOM[which].wall : DEF.wall}" style="background:${ROOM[which] ? ROOM[which].wall : DEF.wall}" aria-label="Vanlig tapet"></button>
           ${walls.map((it) => `<button type="button" class="hus-col" data-wall="${it.set.wall}" style="background:${it.set.wall}" aria-label="${esc(it.name)}"></button>`).join('')}
           <span class="gap"></span>
-          <button type="button" class="hus-col" data-floor="${DEF.floor}" style="background:${DEF.floor}" aria-label="Vanligt golv"></button>
+          <button type="button" class="hus-col" data-floor="${ROOM[which] ? ROOM[which].floor : DEF.floor}" style="background:${ROOM[which] ? ROOM[which].floor : DEF.floor}" aria-label="Vanligt golv"></button>
           ${floors.map((it) => `<button type="button" class="hus-col" data-floor="${it.set.floor}" style="background:${it.set.floor}" aria-label="${esc(it.name)}"></button>`).join('')}
         </div></div>` : ''}
         <div class="hus-row"><span>Pokémon</span><div class="hus-inv">
-          <button type="button" class="btn" id="choosePets">${pets.length ? `Byt Pokémon i ${which === 'ute' ? 'trädgården' : 'rummet'}` : `Välj Pokémon till ${which === 'ute' ? 'trädgården' : 'rummet'}`}</button>
+          <button type="button" class="btn" id="choosePets">${pets.length ? `Byt Pokémon i ${roomName(which).toLowerCase()}` : `Välj Pokémon till ${roomName(which).toLowerCase()}`}</button>
           ${isXmas() ? `<button type="button" class="btn" id="xmas">${house.xmas === false ? 'Sätt på tomteluvor' : 'Ta av tomteluvor'}</button>` : ''}
-          <p class="hint">Tre Pokémon får bo i rummet och tre i trädgården. Glada Pokémon (tre hjärtan eller fler) får extra erfarenhet i äventyret och hittar ibland en present åt dig.</p>
+          <p class="hint">Tre Pokémon får bo i varje rum. Bygg ut huset så får fler plats. Glada Pokémon (tre hjärtan eller fler) får extra erfarenhet i äventyret och hittar ibland en present åt dig.</p>
         </div></div>
       </div>`;
     $('#sayH', view).addEventListener('click', () => speak(`${PR.genitive(ME.name)} hus. Dra möblerna dit du vill. Tryck på en Pokémon för att ta hand om den.`));
-    view.querySelectorAll('[data-room]').forEach((b) => b.addEventListener('click', () => { which = b.dataset.room; sel = null; render(); }));
+    view.querySelectorAll('[data-room]').forEach((b) => b.addEventListener('click', () => { which = b.dataset.room; sel = null; seek = null; render(); }));
+    $('#build', view).addEventListener('click', renderBuild);
+    bindSpecial(pets, adv);
     view.querySelectorAll('[data-visit]').forEach((b) => b.addEventListener('click', () => renderVisit(b.dataset.visit)));
     view.querySelectorAll('[data-add]').forEach((b) => b.addEventListener('click', () => { R.items.push({ id: b.dataset.add, x: 15 + (R.items.length * 17) % 70, y: 78 + (R.items.length % 3) * 7 }); save(); sel = R.items.length - 1; render(); }));
-    view.querySelectorAll('[data-wall]').forEach((b) => b.addEventListener('click', () => { house.wall = b.dataset.wall; save(); render(); }));
-    view.querySelectorAll('[data-floor]').forEach((b) => b.addEventListener('click', () => { house.floor = b.dataset.floor; save(); render(); }));
+    view.querySelectorAll('[data-wall]').forEach((b) => b.addEventListener('click', () => { R.wall = b.dataset.wall; save(); render(); }));
+    view.querySelectorAll('[data-floor]').forEach((b) => b.addEventListener('click', () => { R.floor = b.dataset.floor; save(); render(); }));
     $('#choosePets', view).addEventListener('click', () => renderPetPicker(adv));
     if ($('#addTavla', view)) $('#addTavla', view).addEventListener('click', () => renderTavlaPicker(caught));
     if ($('#xmas', view)) $('#xmas', view).addEventListener('click', () => { house.xmas = house.xmas === false; save(); render(); });
@@ -245,7 +271,133 @@
       toast(t); speak(t); render();
     }));
     if (sel !== null) { const el = view.querySelector(`.hus-item[data-i="${sel}"]`); if (el) el.classList.add('sel'); }
-    bindDrag(R);
+    if (!seek) bindDrag(R);
+  };
+
+  // ---------- Det som är speciellt i varje rum ----------
+  let seek = null, luckaTaps = 0, visitPid = null;
+  const specialHtml = (adv, h, which, visit = null) => {
+    if (which === 'inne' && !visit && !builtOf(h).includes('kallare')) return '<button type="button" class="hus-lucka" id="lucka" aria-label="En lös golvbräda"></button>';
+    if (which === 'akva') {
+      const list = fishIds.slice(0, 18);
+      return `<div class="hus-bigaq">${list.length ? list.map((id, k) => `<img src="${img(id)}" alt="" style="left:${6 + (k * 23) % 84}%;top:${8 + (k * 37) % 70}%;animation-delay:-${k * 1.3}s">`).join('')
+        : '<p>Fiska i äventyret, så simmar fiskarna här!</p>'}<span class="hus-bubbles"></span></div>`;
+    }
+    if (which === 'trofe') {
+      const f = (adv.extra || {}).fish || {}, rec = f.record && BY_ID.has(f.record.id) ? f.record : null;
+      const own = visit ? (() => { try { return JSON.parse(localStorage.getItem(`svantedex-p${visitPid}-wallet`) || '{}').owned || []; } catch (e) { return []; } })() : PR.wallet().owned;
+      const prizes = PR.ITEMS.filter((it) => it.reward && own.includes(it.id));
+      const badges = (adv.badges || []).length;
+      return `<div class="hus-trophy">
+        <div class="hus-tr-badges">${Array.from({ length: 7 }, (_, k) => `<span class="${k < badges ? 'on' : ''}"></span>`).join('')}</div>
+        <div class="hus-tr-row">
+          ${rec ? `<span class="hus-tr-card"><img src="${img(rec.id)}" alt=""><b>Rekordfisk</b>${esc(BY_ID.get(rec.id).name)} ${String(rec.kg).replace('.', ',')} kg</span>` : ''}
+          <span class="hus-tr-card"><b>${(adv.caught || []).length}</b>av 151 fångade</span>
+          <span class="hus-tr-card"><b>${prizes.length}</b>${prizes.length === 1 ? 'pris' : 'priser'}</span>
+        </div></div>`;
+    }
+    if (which === 'kallare') {
+      const open = h.chest === today();
+      if (visit) return `<span class="hus-chest open">${CHEST(true)}</span>`;
+      return `<button type="button" class="hus-chest${open ? ' open' : ''}" id="chest" aria-label="Skattkista">${CHEST(open)}</button>`;
+    }
+    return '';
+  };
+  const CHEST = (open) => `<svg viewBox="0 0 100 90" aria-hidden="true">${open ? '<path d="M14 30L20 6h60l6 24z" fill="#8E5A2B"/><circle cx="35" cy="34" r="8" fill="#F7D02C"/><circle cx="55" cy="30" r="8" fill="#F7D02C"/><circle cx="66" cy="38" r="7" fill="#F7D02C"/>' : '<path d="M10 40a40 24 0 0 1 80 0z" fill="#8E5A2B"/>'}<rect x="10" y="38" width="80" height="48" rx="6" fill="#A86B3C"/><path d="M10 50h80" stroke="#6B4423" stroke-width="5"/><rect x="44" y="44" width="12" height="16" rx="3" fill="#F7D02C"/></svg>`;
+  const specialBar = (pets) => {
+    if (which === 'kok') return `<div class="hus-special"><button type="button" class="btn yellow" id="dinner">Ät middag</button><span>${house.dinner === today() ? 'Ni har ätit middag i dag. Mätta och glada!' : 'Alla Pokémon i köket får ett hjärta.'}</span></div>`;
+    if (which === 'lek') return `<div class="hus-special">${seek ? `<span>Hitta ${pets.length - seek.found.length} Pokémon! Tryck på möblerna.</span><button type="button" class="btn" id="seekStop">Sluta leta</button>`
+      : `<button type="button" class="btn yellow" id="seekGo">Kurragömma</button><span>Pokémon gömmer sig bakom möblerna. Kan du hitta dem?</span>`}</div>`;
+    if (which === 'kallare') return `<div class="hus-special"><span>${house.chest === today() ? 'Kistan är tom. Kom tillbaka i morgon!' : 'Tryck på skattkistan!'}</span></div>`;
+    return '';
+  };
+  // Kurragömma: varje Pokémon gömmer sig bakom en möbel
+  const seekRoom = (pets) => {
+    const R = roomOf(house, which);
+    const found = pets.filter((m) => seek.found.includes(m.uid));
+    return roomHtml(house, which, found, false).replace('class="hus-room', 'class="hus-room seek');
+  };
+  const bindSpecial = (pets, adv) => {
+    const R = roomOf(house, which);
+    if ($('#lucka', view)) $('#lucka', view).addEventListener('click', () => {
+      luckaTaps += 1;
+      if (luckaTaps < 3) { const t = luckaTaps === 1 ? 'Knack! Den här golvbrädan låter konstigt.' : 'Knack, knack! Den sitter lös...'; toast(t); speak(t); return; }
+      house.built = [...builtOf(house), 'kallare']; save();
+      which = 'kallare'; SFX('catch');
+      const t = 'Du hittade en hemlig lucka! Under golvet finns en källare med en skattkista.';
+      render(); toast(t); speak(t);
+    });
+    if ($('#dinner', view)) $('#dinner', view).addEventListener('click', () => {
+      if (house.dinner === today()) { speak('Ni har redan ätit middag i dag.'); return; }
+      if (!pets.length) { const t = 'Välj Pokémon som bor i köket först.'; toast(t); speak(t); return; }
+      house.dinner = today();
+      pets.forEach((m) => { const e = house.happy[m.uid] && house.happy[m.uid].day === today() ? house.happy[m.uid] : { v: happyOf(house, m.uid), day: today(), did: [] }; e.v = Math.min(5, happyOf(house, m.uid) + 1); e.day = today(); house.happy[m.uid] = e; });
+      save(); SFX('coin');
+      const t = `Mums! ${pets.map((m) => BY_ID.get(m.id).name).join(' och ')} åt middag. Alla fick ett hjärta.`;
+      render(); toast(t); speak(t);
+    });
+    if ($('#seekGo', view)) $('#seekGo', view).addEventListener('click', () => {
+      const spots = R.items.map((it, i) => i).filter((i) => R.items[i].id !== 'tavla');
+      if (!pets.length) { const t = 'Välj Pokémon som bor i lekrummet först.'; toast(t); speak(t); return; }
+      if (spots.length < pets.length + 1) { const t = 'Ställ in fler möbler i lekrummet, så finns det fler gömställen.'; toast(t); speak(t); return; }
+      const sh = SD.shuffle(spots), hid = {};
+      pets.forEach((m, k) => { hid[sh[k]] = m.uid; });
+      seek = { hid, found: [], tries: 0 }; sel = null;
+      speak('Blunda! Pokémon gömmer sig. Nu kan du leta!'); render();
+    });
+    if ($('#seekStop', view)) $('#seekStop', view).addEventListener('click', () => { seek = null; render(); });
+    if (seek) view.querySelectorAll('.hus-room.seek .hus-item').forEach((el) => el.addEventListener('click', () => {
+      const uid = seek.hid[+el.dataset.i];
+      seek.tries += 1;
+      if (uid === undefined || seek.found.includes(uid)) { el.classList.remove('wiggle'); void el.offsetWidth; el.classList.add('wiggle'); speak('Ingen där!'); return; }
+      seek.found.push(uid);
+      const m = pets.find((x) => x.uid === uid);
+      R.petPos[uid] = [R.items[+el.dataset.i].x, Math.min(100, R.items[+el.dataset.i].y)];
+      save();
+      if (seek.found.length >= pets.length) {
+        const first = house.seekDay !== today();
+        house.seekDay = today(); save();
+        const c = first ? SD.earn(5, 'mini') : 0;
+        const t = `Du hittade alla! ${c ? `Du fick ${c} mynt.` : 'Bra letat!'}`;
+        seek = null; render(); toast(t); speak(t); SFX('catch'); return;
+      }
+      render(); speak(`Där var ${BY_ID.get(m.id).name}!`); SFX('catch');
+    }));
+    if ($('#chest', view)) $('#chest', view).addEventListener('click', () => {
+      if (house.chest === today()) { speak('Kistan är tom. Kom tillbaka i morgon!'); return; }
+      house.chest = today(); save();
+      const c = SD.earn(3 + Math.floor(Math.random() * 8), 'adv');
+      const t = `Skatt! Du hittade ${c} mynt i kistan.`;
+      render(); toast(t); speak(t);
+    });
+  };
+
+  // Bygga till nya rum
+  const renderBuild = () => {
+    stopSpeaking();
+    const built = builtOf(house), coins = PR.wallet().coins;
+    const list = ROOMS.filter((r) => !r.secret || built.includes(r.id));
+    view.innerHTML = `
+      <div class="bar"><button type="button" class="btn" id="back">${I.back}Huset</button><a class="btn" href="#byn">${SD.coinIcon(24)}${coins} mynt</a></div>
+      <div class="quiz"><h1>Bygg ut huset</h1><p class="lead">Varje nytt rum har plats för tre Pokémon till.</p>
+        <div class="hus-buildlist">${list.map((r) => `<div class="hus-buildrow">
+          <span class="hus-buildpic" style="--wall:${r.wall};--floor:${r.floor}"></span>
+          <div><b>${r.name}</b><p>${r.text}</p></div>
+          ${built.includes(r.id) ? '<span class="hus-set done">Byggt!</span>'
+            : `<button type="button" class="btn yellow" data-buy="${r.id}" ${coins < r.price ? 'disabled' : ''}>${SD.coinIcon(22)}${r.price}</button>`}</div>`).join('')}
+        ${built.includes('kallare') ? '' : '<p class="hint">Det finns ett hemligt rum också. Kan du hitta det?</p>'}</div>
+      </div>`;
+    $('#back', view).addEventListener('click', render);
+    speak('Bygg ut huset. Varje nytt rum har plats för tre Pokémon till.');
+    view.querySelectorAll('[data-buy]').forEach((b) => b.addEventListener('click', () => {
+      const r = ROOM[b.dataset.buy];
+      if (!r || builtOf(house).includes(r.id) || !confirm(`Vill du bygga ${r.name} för ${r.price} mynt?`)) return;
+      if (!PR.spend(r.price)) { speak('Du har inte tillräckligt med mynt än.'); return; }
+      house.built = [...builtOf(house), r.id]; extraRoom(house, r.id); save();
+      which = r.id; sel = null; SFX('coin');
+      const t = `Hurra! Nu har du ${r.name.toLowerCase()}. ${r.text}`;
+      render(); toast(t); speak(t);
+    }));
   };
 
   // Effekter för roliga möbler
@@ -347,13 +499,14 @@
   };
 
   const renderPetPicker = (adv) => {
-    const R = roomOf(house, which), other = roomOf(house, which === 'ute' ? 'inne' : 'ute');
+    const R = roomOf(house, which), others = roomIds(house).filter((id) => id !== which);
+    const livesIn = (uid) => others.find((id) => roomOf(house, id).pets.includes(uid));
     const all = [...(adv.team || []), ...(adv.box || [])].filter((m) => BY_ID.has(m.id));
     view.innerHTML = `
       <div class="bar"><button type="button" class="btn" id="back">${I.back}Huset</button></div>
-      <div class="quiz"><h1>Vem ska bo i ${which === 'ute' ? 'trädgården' : 'rummet'}?</h1><p class="lead">Välj upp till tre Pokémon.</p>
+      <div class="quiz"><h1>Vem ska bo i ${roomName(which).toLowerCase()}?</h1><p class="lead">Välj upp till tre Pokémon.</p>
         ${all.length ? `<div class="hus-pick">${all.map((m) => `<button type="button" class="hus-pick-btn${R.pets.includes(m.uid) ? ' on' : ''}" data-uid="${m.uid}" style="background:${tint(BY_ID.get(m.id).types[0], 30)}">
-          <img src="${img(m.id)}" alt=""><b>${esc(BY_ID.get(m.id).name)}</b><span>${other.pets.includes(m.uid) ? (which === 'ute' ? 'Bor i rummet' : 'Bor i trädgården') : `Nivå ${m.lvl}`}</span></button>`).join('')}</div>`
+          <img src="${img(m.id)}" alt=""><b>${esc(BY_ID.get(m.id).name)}</b><span>${livesIn(m.uid) ? `Bor i ${roomName(livesIn(m.uid)).toLowerCase()}` : `Nivå ${m.lvl}`}</span></button>`).join('')}</div>`
         : '<p class="hint">Fånga Pokémon i äventyret först, så kan de flytta in.</p>'}
       </div>`;
     $('#back', view).addEventListener('click', render);
@@ -361,7 +514,7 @@
       const uid = +b.dataset.uid;
       if (R.pets.includes(uid)) R.pets = R.pets.filter((u) => u !== uid);
       else if (R.pets.length >= MAXP) { toast('Det får bara bo tre Pokémon här.'); speak('Det får bara bo tre Pokémon här.'); return; }
-      else { other.pets = other.pets.filter((u) => u !== uid); R.pets.push(uid); }
+      else { others.forEach((id) => { const o = roomOf(house, id); o.pets = o.pets.filter((u) => u !== uid); }); R.pets.push(uid); }
       save(); renderPetPicker(adv);
     }));
   };
@@ -402,13 +555,14 @@
     if (!prof) { render(); return; }
     const hk = `svantedex-p${pid}-house`;
     const h = readHouse(hk), adv = advOf(`svantedex-p${pid}-adventure`);
+    if (!roomIds(h).includes(room)) room = 'inne';
     badgeCount = (adv.badges || []).length;
     fishIds = Object.keys(((adv.extra || {}).fish || {}).book || {}).map(Number).filter((id) => BY_ID.has(id));
     view.innerHTML = `
       <div class="bar"><button type="button" class="btn" id="back">${I.back}Mitt hus</button></div>
       <div class="hus-head"><h1>${esc(PR.genitive(prof.name))} hus</h1>${PR.face(prof.look, 44)}
-        <span class="hus-tabs"><button type="button" class="btn${room === 'inne' ? ' on' : ''}" data-vroom="inne">Rummet</button><button type="button" class="btn${room === 'ute' ? ' on' : ''}" data-vroom="ute">Trädgården</button></span></div>
-      ${roomHtml(h, room, petsOf(h, room, adv), false)}
+        <span class="hus-tabs">${roomIds(h).map((id) => `<button type="button" class="btn${room === id ? ' on' : ''}" data-vroom="${id}">${roomName(id)}</button>`).join('')}</span></div>
+      ${roomHtml(h, room, petsOf(h, room, adv), false, (visitPid = pid, specialHtml(adv, h, room, room)))}
       <p class="lead">Du hälsar på hos ${esc(prof.name)}. Lämna en hälsning, så ser ${esc(prof.name)} den nästa gång!</p>
       <div class="hus-stickers">${Object.keys(STICKERS).map((k) => `<button type="button" class="hus-sticker" data-st="${k}" aria-label="${STICKERS[k][0]}">${sticker(k, 44)}</button>`).join('')}</div>`;
     speak(`Du hälsar på hos ${prof.name}. Lämna gärna en hälsning!`);

@@ -58,6 +58,13 @@ En Pokédex med spel för Svante (6 år) och Selma (9 år) på iPad. Allt är p�
 - **Kök, Pokéboll-lampa, Pokéboll-matta och märkeshylla.** Hyllan visar de märken man har vunnit.
 - **Roliga möbler** gör något när man trycker på dem: discokulan tänder färgljus, studsmattan får Pokémon att hoppa, raketen åker upp och godisautomaten ger alla Pokémon i rummet ett hjärta en gång om dagen. Pool, fontän, trumma, piano och rutschkana låter.
 - **Möbelset:** Köket, Lekplatsen och Festen. Har man alla fyra delarna framme får man mynt en gång.
+- **Bygg ut huset** med mynt. Varje rum har plats för tre Pokémon till och en egen grej:
+  - **Köket** (150): Pokémon äter middag tillsammans en gång om dagen och får ett hjärta.
+  - **Akvarierummet** (200): en stor vägg där alla fiskar man har fångat simmar.
+  - **Troférummet** (200): märken, rekordfisken, antal fångade och hemliga priser.
+  - **Lekrummet** (250): kurragömma, där Pokémon gömmer sig bakom möblerna.
+  - **Hemliga källaren** (gratis): hittas genom att knacka tre gånger på en lös golvbräda i Rummet. Där finns en skattkista med mynt en gång om dagen.
+- Varje rum har egen tapet och eget golv. Syskonet kan titta i alla rum vid besök.
 - På kvällen sover de.
 - Man kan **hälsa på hos syskonet** och lämna ett hjärta, en stjärna, en blomma eller en Pokéboll.
 
