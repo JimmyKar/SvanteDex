@@ -109,6 +109,7 @@
       : L.shirtPattern === 'zigzag' ? '<path d="M36 96l6-6 6 6 6-6 6 6 6-6 6 6 6-6 6 6" fill="none" stroke="#F2E2C4" stroke-width="3.5"/><path d="M36 108l6-6 6 6 6-6 6 6 6-6 6 6 6-6 6 6" fill="none" stroke="#F2E2C4" stroke-width="3.5"/>'
       : L.shirtPattern === 'flammor' ? '<path d="M36 122c2-10 6-14 8-20 2 6 4 9 6 4 2 6 5 10 6 2 3 7 5 12 6 4 3 6 5 10 6 4 3 5 4 10 6 6v6H36z" fill="#FFC93C"/>'
       : L.shirtPattern === 'blixt' ? '<path d="M63 84l-10 16h8l-4 16 12-19h-8l4-13z" fill="#1D2342"/>'
+      : L.shirtPattern === 'regnbage' ? '<rect x="35" y="86" width="50" height="6" fill="#E8483B"/><rect x="35" y="92" width="50" height="6" fill="#FF8C42"/><rect x="35" y="98" width="50" height="6" fill="#F7D02C"/><rect x="35" y="104" width="50" height="6" fill="#5FAE48"/><rect x="35" y="110" width="50" height="6" fill="#3D8BEA"/><rect x="36" y="116" width="48" height="5" fill="#7B4FD6"/>'
       : L.shirtPattern === 'stjarna' ? '<path d="M60 86l4 8.2 9 1.3-6.5 6.3 1.5 9L60 106.6l-8 4.2 1.5-9-6.5-6.3 9-1.3z" fill="#FFC93C"/>'
       : '<circle cx="60" cy="98" r="7" fill="#fff" opacity=".9"/>';
     const legs = L.pantsStyle === 'shorts'
@@ -241,7 +242,7 @@
     { id: 'r-skuggcape', name: 'Skuggcape', slot: 'back', price: 0, reward: 'Hitta hemligheten i Grottan', set: { back: '#3B2A5C', backType: 'cape' } },
     // Snöbyn
     { id: 'h-vintermossa', name: 'Isblå mössa', slot: 'head', price: 30, village: 'sno', set: { head: 'mossa', headColor: '#5BA8D9' } },
-    { id: 'h-rosamossa', name: 'Rosa mössa', slot: 'head', price: 30, village: 'sno', set: { head: 'mossa', headColor: '#E8679E' } },
+    { id: 'h-snomossa', name: 'Vit mössa', slot: 'head', price: 30, village: 'sno', set: { head: 'mossa', headColor: '#FFFFFF' } },
     { id: 's-vinterjacka', name: 'Vinterjacka', slot: 'shirt', price: 50, village: 'sno', set: { shirt: '#3D8BEA', shirtPattern: 'zigzag' } },
     { id: 's-snotroja', name: 'Snöflingetröja', slot: 'shirt', price: 45, village: 'sno', set: { shirt: '#FFFFFF', shirtPattern: 'stjarna' } },
     { id: 'n-halsduklila', name: 'Lila halsduk', slot: 'neck', price: 35, village: 'sno', set: { neck: '#7B4FD6' } },
@@ -307,6 +308,26 @@
     { id: 'u-damm', name: 'Damm', slot: 'hem', price: 50, village: 'strand', set: {} },
     { id: 'm-tv', name: 'TV', slot: 'hem', price: 80, village: 'himmel', set: {} },
     { id: 'm-piano', name: 'Piano', slot: 'hem', price: 120, village: 'spok', set: {} },
+    // Fler kläder
+    { id: 'n-halsdukgul', name: 'Gul halsduk', slot: 'neck', price: 30, village: 'skog', set: { neck: '#F7D02C' } },
+    { id: 's-randrod', name: 'Randig röd tröja', slot: 'shirt', price: 35, village: 'skog', set: { shirt: '#E8483B', shirtPattern: 'rand' } },
+    { id: 'p-korall', name: 'Korallshorts', slot: 'pants', price: 30, village: 'strand', set: { pants: '#FF8C42', pantsStyle: 'shorts' } },
+    { id: 'h-solhattrosa', name: 'Rosa solhatt', slot: 'head', price: 40, village: 'strand', set: { head: 'solhatt', headColor: '#F4A6C8' } },
+    { id: 'h-hjalmbla', name: 'Blå hjälm med lampa', slot: 'head', price: 50, village: 'grotta', set: { head: 'hjalm', headColor: '#3D8BEA' } },
+    { id: 'p-eldbyxor', name: 'Eldröda byxor', slot: 'pants', price: 30, village: 'vulkan', set: { pants: '#C0392B' } },
+    { id: 'p-skidbyxor', name: 'Skidbyxor', slot: 'pants', price: 35, village: 'sno', set: { pants: '#5BA8D9' } },
+    { id: 's-regnbage', name: 'Regnbågströja', slot: 'shirt', price: 60, village: 'himmel', set: { shirt: '#FFFFFF', shirtPattern: 'regnbage' } },
+    { id: 'n-halsdukspok', name: 'Spökhalsduk', slot: 'neck', price: 35, village: 'spok', set: { neck: '#3B2A5C' } },
+    // Fler möbler
+    { id: 'm-soffa', name: 'Soffa', slot: 'hem', price: 60, village: 'skog', set: {} },
+    { id: 'u-gunga', name: 'Gunga', slot: 'hem', price: 45, village: 'skog', set: {} },
+    { id: 'm-badkar', name: 'Badkar', slot: 'hem', price: 70, village: 'strand', set: {} },
+    { id: 'u-sandlada', name: 'Sandlåda', slot: 'hem', price: 30, village: 'strand', set: {} },
+    { id: 'm-skrivbord', name: 'Skrivbord', slot: 'hem', price: 45, village: 'grotta', set: {} },
+    { id: 'm-trumma', name: 'Trumma', slot: 'hem', price: 40, village: 'vulkan', set: {} },
+    { id: 'm-skidor', name: 'Skidor', slot: 'hem', price: 35, village: 'sno', set: {} },
+    { id: 'm-regnbage', name: 'Regnbåge på väggen', slot: 'hem', price: 50, village: 'himmel', set: {} },
+    { id: 'm-spegel', name: 'Spegel', slot: 'hem', price: 50, village: 'spok', set: {} },
     { id: 'r-glodhatt', name: 'Glödhatt', slot: 'head', price: 0, reward: 'Lös Hannes pussel i Vulkanen', set: { head: 'solhatt', headColor: '#E8613B' } }
   ];
   const ITEM = Object.fromEntries(ITEMS.map((i) => [i.id, i]));

@@ -1,8 +1,8 @@
 // SvanteDex – sparar appen och bilderna så att den fungerar utan internet.
-const APP = 'svantedex-app-v35';
+const APP = 'svantedex-app-v36';
 const IMG = 'svantedex-img-v1';
 const FONT = 'svantedex-font-v1';
-const SHELL = ['./', 'index.html', 'style.css', 'tranare.js', 'app.js', 'data.js', 'aventyr.js', 'aventyr.css', 'byn.js', 'berattelser.js', 'hus.js', 'manifest.webmanifest', 'icon-180.png', 'icon-512.png'];
+const SHELL = ['./', 'index.html', 'style.css', 'tranare.js', 'app.js', 'data.js', 'aventyr.js', 'aventyr.css', 'byn.js', 'berattelser.js', 'hus.js', 'sfx.js', 'manifest.webmanifest', 'icon-180.png', 'icon-512.png'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(APP).then((c) => c.addAll(SHELL.map((u) => new Request(u, { cache: 'no-cache' })))).then(() => self.skipWaiting()));

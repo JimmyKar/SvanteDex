@@ -414,3 +414,7 @@ svg { flex: none; }
 .hus-sticker.sent { box-shadow: 0 0 0 4px #3FA34D; }
 .hus-inv-btn i { font-style: normal; font-size: 12px; color: var(--muted); }
 @media (prefers-reduced-motion: reduce) { .hus-gift { animation: none; } }
+
+/* Var finns den? */
+.where-panel h2 { margin: 0 0 8px; }
+.where-list { margin: 0; padding-left: 22px; font-size: 18px; font-weight: 700; line-height: 1.5; }

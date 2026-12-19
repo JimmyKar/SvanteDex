@@ -74,7 +74,51 @@
         [54, "Nu gör det inte ont.", "Efter en stund gör huvudet inte ont längre.", "Efter en lång stund märker Psyduck att huvudet har slutat bulta. Det känns lätt och skönt, som en fjäder."],
         [54, "Psyduck somnar. God natt!", "Psyduck lutar sig mot Slowpoke och somnar. God natt, Psyduck!", "Psyduck lutar sig mot Slowpoke och somnar med ett leende. Över sjön lyser månen, och allt är tyst. God natt, Psyduck!"]
       ],
-      questions: [["Vem hjälpte Psyduck?", "Slowpoke", "Snorlax", "Squirtle"], ["Vad skulle Psyduck göra?", "Andas lugnt", "Springa fort", "Äta paj"]] }
+      questions: [["Vem hjälpte Psyduck?", "Slowpoke", "Snorlax", "Squirtle"], ["Vad skulle Psyduck göra?", "Andas lugnt", "Springa fort", "Äta paj"]] },
+    { id: "jigglypuff", title: "Jigglypuff som ville bli hörd", cover: 39,
+      pages: [
+        [39, "Jigglypuff älskar att sjunga.", "Jigglypuff älskar att sjunga. Den har en mikrofon i handen.", "Jigglypuff älskar att sjunga mer än något annat. Den bär alltid med sig sin lilla mikrofon."],
+        [39, "Men alla somnar!", "Men när Jigglypuff sjunger somnar alla som lyssnar.", "Men varje gång Jigglypuff sjunger blir alla som lyssnar så sömniga att de somnar mitt i sången."],
+        [39, "Jigglypuff blir arg.", "Jigglypuff blir arg och blåser upp sig som en ballong.", "Jigglypuff blir arg och blåser upp sig som en rund, rosa ballong. Ingen har ju hört hela sången!"],
+        [143, "Snorlax är vaken.", "Då kommer Snorlax. Den har sovit i en vecka och är klarvaken.", "Då kommer Snorlax lunkande. Den har sovit i en hel vecka, så nu är den piggare än någonsin."],
+        [39, "Jigglypuff sjunger igen.", "Jigglypuff sjunger hela sången för Snorlax.", "Jigglypuff tar ett djupt andetag och sjunger hela sin sång, från första till sista tonen."],
+        [143, "Snorlax klappar händerna!", "Snorlax somnar inte. Den klappar händerna och vill höra mer!", "Snorlax somnar inte en enda gång. Den klappar i sina stora händer och ropar: En gång till!"],
+        [39, "Nu är Jigglypuff glad.", "Jigglypuff har äntligen hittat någon som lyssnar. Nu är den glad.", "Jigglypuff har äntligen hittat en vän som lyssnar på hela sången. Den ler så stort att den nästan svävar."]
+      ],
+      questions: [["Vad hände när Jigglypuff sjöng?", "Alla somnade", "Alla dansade", "Det började regna"], ["Vem lyssnade på hela sången?", "Snorlax", "Pikachu", "Psyduck"]] },
+    { id: "onix", title: "Onix som var för stor", cover: 95,
+      pages: [
+        [95, "Onix är jättestor.", "Onix är en jättestor Pokémon av sten. Den bor i en grotta.", "Onix är en jättelång Pokémon som är gjord av tunga stenar. Den bor djupt inne i en mörk grotta."],
+        [95, "Onix vill leka.", "Onix vill leka med de små Pokémon. Men de blir rädda.", "Onix vill gärna leka med de små Pokémon i grottan. Men när den kommer ringlande blir de rädda och springer iväg."],
+        [74, "Geodude gömmer sig.", "Geodude gömmer sig bakom en sten. Onix är för stor!", "Geodude gömmer sig bakom en sten och viskar: Onix är alldeles för stor för att leka med oss!"],
+        [95, "Onix blir ledsen.", "Onix blir ledsen. Den lägger sig ensam i ett hörn.", "Onix blir så ledsen att den lägger sig ensam i ett hörn av grottan. En liten tår rinner nerför stenarna."],
+        [41, "Zubat sitter fast.", "Då flyger Zubat vilse högt uppe i grottan. Den kommer inte ner!", "Plötsligt flyger lilla Zubat vilse högt upp under grottans tak. Den har fastnat i en spricka och kommer inte loss."],
+        [95, "Onix är lång. Den hjälper!", "Onix sträcker sig upp mot taket. Den är ju så lång! Zubat kommer loss.", "Onix reser sig och sträcker sig hela vägen upp mot taket. Tack vare att den är så lång kan den försiktigt knuffa loss Zubat."],
+        [74, "Nu leker alla med Onix.", "Nu vill alla leka med Onix. Det är bra att vara stor!", "Nu vill alla i grottan leka med Onix. Geodude ropar: Det är ju toppen att du är så stor!"]
+      ],
+      questions: [["Varför var de små rädda för Onix?", "Den var stor", "Den var arg", "Den var blöt"], ["Vem hjälpte Onix?", "Zubat", "Pikachu", "Snorlax"]] },
+    { id: "clefairy", title: "Clefairy och månen", cover: 35,
+      pages: [
+        [35, "Clefairy älskar månen.", "Clefairy älskar månen. Varje natt tittar den upp mot himlen.", "Clefairy älskar månen mer än allt annat. Varje kväll sitter den på ett berg och tittar upp mot himlen."],
+        [35, "En natt är månen borta!", "En natt är himlen mörk. Var är månen?", "En natt är himlen alldeles svart. Clefairy letar och letar, men månen syns ingenstans."],
+        [35, "Clefairy blir orolig.", "Clefairy blir orolig. Har någon tagit månen?", "Clefairy blir väldigt orolig. Har någon tagit månen? Eller har den ramlat ner?"],
+        [36, "Clefable kommer.", "Då kommer Clefable. Den är klok och har sett många nätter.", "Då kommer den kloka Clefable. Den har sett tusentals nätter och vet mycket om himlen."],
+        [36, "Månen vilar, säger Clefable.", "Clefable säger: Ibland vilar månen. Den kommer tillbaka.", "Clefable ler och säger: Ibland syns inte månen alls. Det kallas nymåne. Var lugn, den kommer tillbaka."],
+        [35, "Clefairy väntar.", "Clefairy väntar varje kväll. Först syns en liten strimma.", "Clefairy väntar tålmodigt varje kväll. Först syns bara en smal strimma, sedan blir den lite större för varje natt."],
+        [35, "Nu är månen rund igen!", "Till slut är månen rund igen. Clefairy dansar av glädje!", "Till slut lyser fullmånen stor och rund över berget. Clefairy dansar av glädje hela natten lång."]
+      ],
+      questions: [["Vad tittade Clefairy på?", "Månen", "Solen", "Havet"], ["Vem visste att månen skulle komma tillbaka?", "Clefable", "Zubat", "Onix"]] },
+    { id: "ditto", title: "Ditto och {namn}", cover: 132,
+      pages: [
+        [132, "Ditto kan bli allt.", "Ditto är en liten lila Pokémon. Den kan förvandla sig till vad som helst.", "Ditto är en liten, lila och mjuk Pokémon. Den har en hemlig förmåga: den kan förvandla sig till vad som helst."],
+        [25, "Ditto blir Pikachu.", "En dag blir Ditto en Pikachu. Men svansen blir lite krokig.", "En dag förvandlar sig Ditto till en Pikachu. Allt ser rätt ut, utom svansen, som blir lite krokig."],
+        [7, "Sedan blir den Squirtle.", "Sedan blir Ditto en Squirtle. Men ögonen är fortfarande små prickar.", "Sedan förvandlar sig Ditto till en Squirtle. Men ögonen är fortfarande två små prickar, precis som förut."],
+        [132, "Ditto vet inte vem den är.", "Ditto blir förvirrad. Vem är jag egentligen?", "Efter alla förvandlingar blir Ditto förvirrad. Vem är jag egentligen, undrar den, när jag kan vara alla?"],
+        [132, "Då kommer {namn}.", "Då kommer tränaren {namn} gående på stigen.", "Just då kommer tränaren {namn} gående på stigen, med en stjärnboll i fickan och ett stort leende."],
+        [132, "{namn} gillar Ditto.", "{namn} säger: Jag gillar dig precis som du är, lilla Ditto!", "{namn} sätter sig på huk och säger: Jag gillar dig precis som du är, lilla lila Ditto. Du behöver inte vara någon annan."],
+        [132, "Nu är Ditto glad!", "Ditto blir så glad att den hoppar upp i famnen. Nu är de vänner.", "Ditto blir så glad att den studsar rakt upp i famnen på {namn}. Från den dagen är de bästa vänner."]
+      ],
+      questions: [["Vad kan Ditto göra?", "Förvandla sig", "Flyga", "Simma fort"], ["Vem gillade Ditto som den var?", "{namn}", "Clefable", "Onix"]] }
   ];
 
   const book = '<svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h7"/></svg>';
@@ -90,16 +134,17 @@
         <div class="story-list">
           ${STORIES.map((s) => `<button type="button" class="story-card" data-s="${s.id}">
             <span class="story-pic" style="background:${tint(BY_ID.get(s.cover).types[0], 30)}"><img src="${img(s.cover)}" alt=""></span>
-            <span class="display">${esc(s.title)}</span>
+            <span class="display">${esc(NM(s.title))}</span>
             ${done.includes(s.id) ? '<span class="story-done">Läst</span>' : ''}
           </button>`).join('')}
         </div>
       </div>`;
-    $('#sayS', view).addEventListener('click', () => speak(`Sagor. ${STORIES.map((s) => s.title).join('. ')}`));
+    $('#sayS', view).addEventListener('click', () => speak(`Sagor. ${STORIES.map((s) => NM(s.title)).join('. ')}`));
     view.querySelectorAll('[data-s]').forEach((b) => b.addEventListener('click', () => renderStory(STORIES.find((s) => s.id === b.dataset.s), 0)));
   };
 
-  const textOf = (pg) => pg[LEVEL === 'latt' ? 1 : LEVEL === 'svar' ? 3 : 2];
+  const NM = (t) => String(t).replace(/\{namn\}/g, SD.ME.name);
+  const textOf = (pg) => NM(pg[LEVEL === 'latt' ? 1 : LEVEL === 'svar' ? 3 : 2]);
 
   const renderStory = (st, i) => {
     stopSpeaking();
@@ -108,7 +153,7 @@
     view.innerHTML = `
       <div class="bar"><button type="button" class="btn" id="toList">${I.back}Sagor</button><span class="adv-pill">Sida ${i + 1} av ${st.pages.length}</span></div>
       <div class="ask">
-        <h1>${esc(st.title)}</h1>
+        <h1>${esc(NM(st.title))}</h1>
         <div class="story-pic big" style="background:${tint(BY_ID.get(pg[0]).types[0], 30)}"><img src="${img(pg[0])}" alt=""></div>
         <div class="panel ask-card">
           <div class="ask-top"><span>Läs själv, eller tryck på Läs högt.</span><button type="button" class="btn" id="read">${I.speaker}<span>Läs högt</span></button></div>
@@ -130,7 +175,7 @@
 
   const renderQuestions = (st, k, rightFirst) => {
     stopSpeaking();
-    const [q, ...opts] = st.questions[k];
+    const [q, ...opts] = st.questions[k].map(NM);
     const shown = shuffle(LEVEL === 'latt' ? opts.slice(0, 2) : opts.slice());
     let missed = false, busy = false;
     view.innerHTML = `

@@ -267,3 +267,10 @@ A1 → A2 → C1 → C2 → C3 → B1 → B2 → B3 → C4.
 - Kvällsfiske: `NIGHT_FISH` läggs till efter klockan 18.
 - Fiskar-Fabbes utmaningar (`CHALLENGES`, hämtas i Fiskeboken, sparas i `fish.claimed`). `fish.places` minns var man har fiskat.
 - Fisketävling i Fiskeboken: rekordfisk och antal för varje tränare på iPaden, med krona för den tyngsta.
+
+## Plan 8 ✅ KLART
+- **Var finns den?** på varje Pokémon-sida (`Aventyr.whereIs`).
+- Fyra nya sagor: Jigglypuff, Onix, Clefairy och "Ditto och {namn}". `{namn}` byts mot tränarens namn.
+- Ljudeffekter (`sfx.js`, Web Audio) som reagerar på klasserna right/wrong/caught/throw/go och mynt. Knappen "Ljud: på/av" finns under Spel.
+- Fler kläder (bland annat regnbågströja med mönstret `regnbage`) och nio nya möbler.
+- Rättat: Snöbyn hade samma sak-id som Lövbyns rosa mössa. Snöbyns blev `h-snomossa` (vit mössa). Den som köpt den behåller rosa mössan.

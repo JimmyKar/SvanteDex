@@ -343,6 +343,7 @@
           <section class="panel stats" aria-label="Styrkor">
             ${stats.map(([l, v]) => { const s = starsFor(v); return `<div class="stat"><span class="label">${l}</span><span class="stars" role="img" aria-label="${s} av 5 stjärnor">${[1, 2, 3, 4, 5].map((i) => I.star(i <= s)).join('')}</span></div>`; }).join('')}
           </section>
+          ${window.Aventyr && window.Aventyr.whereIs ? (() => { const wh = window.Aventyr.whereIs(id); return `<section class="panel where-panel"><h2>Var finns den?</h2>${wh.length ? `<ul class="where-list">${wh.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : '<p class="hint">Den här Pokémon finns inte i äventyret än.</p>'}</section>`; })() : ''}
         </div>
       </div>`;
 
@@ -824,7 +825,7 @@
   ];
   const renderGames = () => {
     view.innerHTML = `
-      <div class="bar"><a class="btn" href="#">${I.back}Tillbaka</a><a class="adv-pill" href="#byn">${coinIcon(26)}<span>${PR.wallet().coins} mynt</span></a></div>
+      <div class="bar"><a class="btn" href="#">${I.back}Tillbaka</a><div class="adv-foot-btns">${window.Sfx ? `<button type="button" class="btn" id="sfxBtn">${window.Sfx.on() ? 'Ljud: på' : 'Ljud: av'}</button>` : ''}<a class="adv-pill" href="#byn">${coinIcon(26)}<span>${PR.wallet().coins} mynt</span></a></div></div>
       <div class="quiz">
         <h1>Spel <button type="button" class="btn round" id="sayG" aria-label="Läs upp spelen">${I.speaker}</button></h1>
         <div class="games">
@@ -833,6 +834,7 @@
         </div>
       </div>`;
     $('#sayG', view).addEventListener('click', () => speak(GAMES.map((g) => g[1]).join('. ')));
+    if ($('#sfxBtn', view)) $('#sfxBtn', view).addEventListener('click', () => { window.Sfx.set(!window.Sfx.on()); if (window.Sfx.on()) window.Sfx.play('right'); renderGames(); });
   };
 
   // ---------- Bokstavsjakt ----------

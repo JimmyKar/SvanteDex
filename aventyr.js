@@ -1792,8 +1792,34 @@
     }
   };
 
+  // Var finns den? Används av Pokémon-sidan i uppslagsverket.
+  const SIDE_NAME = { 'skog-pika': 'Gula spår', 'skog-snorlax': 'Snorlax på stigen', 'strand-lapras': 'Båten till ön', 'grotta-clefairy': 'Kristallerna', 'himmel-ballong': 'Luftballongen', 'spok-lykta': 'Lyktspåret' };
+  const whereIs = (id) => {
+    const out = [], add = (t) => { if (!out.includes(t)) out.push(t); };
+    const tag = (w) => w <= 2 ? ' (supersällsynt)' : w <= 8 ? ' (ovanlig)' : '';
+    for (const a of [...AREAS, DEEP, SAFARI]) {
+      const hit = a.wild.find(([x]) => x === id);
+      if (hit) add(`${a.name}${tag(hit[1])}`);
+      for (const sd of a.sides || []) {
+        if (sd.prize && sd.prize[0] === id) add(`${a.name}: ${sd.label || SIDE_NAME[sd.id] || 'en sidostig'}`);
+        if (sd.dig && sd.dig.choices.some(([c]) => c === id)) add(`${a.name}: ${sd.dig.label}`);
+      }
+    }
+    if (id === 138 || id === 140) add('Grottan: Gruvhyddan (fossil)');
+    if (id === 133) add('Vulkanen: Varma källan');
+    if (id === 93) add('Spökskogen: Hemsökta huset');
+    if (NIGHT.some(([x]) => x === id)) add('Alla områden på kvällen');
+    for (const [pl, list] of Object.entries(FISH_POOLS)) if (list.some(([x]) => x === id)) add(`Fiske: ${FISH_PLACE[pl]}`);
+    for (const [pl, list] of Object.entries(NIGHT_FISH)) if (list.some(([x]) => x === id)) add(`Kvällsfiske: ${FISH_PLACE[pl]}`);
+    if ([1, 4, 7].includes(id)) add('Välj den som första Pokémon i äventyret');
+    if (id === 150) add('Mörka djupet: Den hemliga dörren, när du har fem märken');
+    if (id === 151) add('Morfars Dagens spår, när du har fångat 145 olika');
+    for (const [f, l] of Object.entries(EVOLVE)) for (const [t, lv] of l) if (t === id) add(`Utvecklas från ${BY_ID.get(+f).name} på nivå ${lv}`);
+    return out;
+  };
   window.Aventyr = {
-    render: () => { if (!state.team.length) renderStart(); else renderMap(); }
+    render: () => { if (!state.team.length) renderStart(); else renderMap(); },
+    whereIs
   };
   // Om appen öppnades direkt på äventyret hann app.js visa sidan innan den här filen laddades.
   if (location.hash === '#aventyr') window.Aventyr.render();
