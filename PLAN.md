@@ -188,7 +188,7 @@ Ordning: Vulkanen → **Snöberget** → **Himlaskogen** → **Spökskogen**. De
   - **Pulkabacken** med kompisen Hedda: ett läsrace där man läser ett ord snabbt och väljer rätt tre gånger.
   - **Igloon** med kompisen Signe: tre snöbollar längs stigen ger varm choklad (drycker och mynt).
 
-**Steg C2 – Himlaskogen** (nivå 22–28, öppnas med Ismärket)
+**Steg C2 – Himlaskogen** (nivå 22–28, öppnas med Ismärket) ✅ KLART (`himmel`, Molnbyn, `backType: 'vingar'`, ballongspår med Morfar Anders till Dragonair, Fågelholken `type: 'nest'` med kusin Nanna)
 - En skog uppe bland molnen, med flygande och psykiska Pokémon.
 - **Vilda Pokémon:** Pidgeotto, Fearow, Doduo, Farfetch'd, Butterfree, Abra, Drowzee, Jigglypuff, Mr. Mime, Scyther och Porygon. Supersällsynta: Zapdos och Dragonite.
 - **Tränare:** kompisarna Signe och Hedda.

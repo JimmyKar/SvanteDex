@@ -116,6 +116,7 @@
       : `<rect x="42" y="116" width="15" height="32" rx="6" fill="${L.pants}"/><rect x="63" y="116" width="15" height="32" rx="6" fill="${L.pants}"/>`;
     let pack = '', straps = '';
     if (L.back && L.backType === 'cape') pack = `<path d="M38 80h44l14 62c-12 6-60 6-72 0z" fill="${L.back}"/>`;
+    else if (L.back && L.backType === 'vingar') pack = `<path d="M38 84C18 66 4 80 8 112c8-10 18-14 30-16z" fill="${L.back}" stroke="#C9D6F0" stroke-width="2"/><path d="M82 84c20-18 34-4 30 28-8-10-18-14-30-16z" fill="${L.back}" stroke="#C9D6F0" stroke-width="2"/><path d="M14 98c6-6 14-8 22-8M106 98c-6-6-14-8-22-8" fill="none" stroke="#C9D6F0" stroke-width="2"/>`;
     else if (L.back && L.backType === 'surf') pack = `<g transform="rotate(14 96 92)"><rect x="86" y="36" width="22" height="112" rx="11" fill="${L.back}"/><rect x="95" y="40" width="4" height="104" fill="#fff" opacity=".7"/></g>`;
     else if (L.back) { pack = `<rect x="78" y="80" width="22" height="38" rx="8" fill="${L.back}"/><rect x="82" y="96" width="14" height="10" rx="3" fill="#000" opacity=".12"/>`; straps = '<path d="M44 80v40M76 80v40" stroke="#6B4423" stroke-width="3.5" opacity=".7"/>'; }
     const glasses = L.face === 'glasogon' ? '<circle cx="50" cy="56" r="7" fill="none" stroke="#1D2342" stroke-width="2.5"/><circle cx="70" cy="56" r="7" fill="none" stroke="#1D2342" stroke-width="2.5"/><path d="M57 56h6" stroke="#1D2342" stroke-width="2.5"/>'
@@ -245,6 +246,13 @@
     { id: 'n-halsduklila', name: 'Lila halsduk', slot: 'neck', price: 35, village: 'sno', set: { neck: '#7B4FD6' } },
     { id: 'hc-isbla', name: 'Isblått hår', slot: 'hairColor', price: 40, village: 'sno', set: { hair: '#BFE3F5' } },
     { id: 'x-snokrona', name: 'Snöflingekrona', slot: 'head', price: 1200, village: 'sno', lyx: true, set: { head: 'krona', headColor: '#BFE3F5' } },
+    // Molnbyn
+    { id: 'h-molnkeps', name: 'Molnkeps', slot: 'head', price: 40, village: 'himmel', set: { head: 'keps', headColor: '#FFFFFF', headEmblem: 'stjarna' } },
+    { id: 'h-himmelband', name: 'Himmelsblått hårband', slot: 'head', price: 30, village: 'himmel', set: { head: 'harband', headColor: '#7F9BE0' } },
+    { id: 's-himmel', name: 'Himmelströja', slot: 'shirt', price: 45, village: 'himmel', set: { shirt: '#7F9BE0', shirtPattern: 'stjarna' } },
+    { id: 'p-vita', name: 'Vita byxor', slot: 'pants', price: 30, village: 'himmel', set: { pants: '#FFFFFF' } },
+    { id: 'hc-guld', name: 'Guldhår', slot: 'hairColor', price: 50, village: 'himmel', set: { hair: '#E5B53A' } },
+    { id: 'x-anglavingar', name: 'Änglavingar', slot: 'back', price: 1400, village: 'himmel', lyx: true, set: { back: '#FFFFFF', backType: 'vingar' } },
     { id: 'r-glodhatt', name: 'Glödhatt', slot: 'head', price: 0, reward: 'Lös Hannes pussel i Vulkanen', set: { head: 'solhatt', headColor: '#E8613B' } }
   ];
   const ITEM = Object.fromEntries(ITEMS.map((i) => [i.id, i]));

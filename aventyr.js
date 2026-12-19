@@ -93,7 +93,14 @@
       sides: [{ id: 'sno-igloo', type: 'collect', quest: 'signe', from: 3, x: 19, y: 36 }, { id: 'sno-pulka', type: 'race', from: 7, x: 57, y: 88 }],
       berries: [[2, 31, 92], [6, 57, 52], [9, 96, 80]],
       trainers: [['Kusin Nanna', [[87, 23], [91, 24], [124, 24]]], ['Tränare Ville', [[55, 25], [148, 25], [61, 26]]]],
-      leader: ['Snöledaren Alicia', [[87, 26], [124, 27], [91, 27], [131, 29]]], badge: 'Ismärket' }
+      leader: ['Snöledaren Alicia', [[87, 26], [124, 27], [91, 27], [131, 29]]], badge: 'Ismärket' },
+    { id: 'himmel', name: 'Himlaskogen', base: 22, layout: LAYOUT_A, mirror: true, bg: '#E6EEFF', deco: '#FFFFFF', road: '#FFF6DC', sky: '#BFD8FF',
+      wildLabel: 'Moln', wildColor: '#7F9BE0', wildIcon: 'cloud',
+      wild: [[17, 25], [22, 22], [84, 20], [12, 18], [39, 15], [96, 15], [63, 12], [83, 8], [122, 6], [123, 5], [137, 4], [145, 1], [149, 1]],
+      sides: [{ id: 'himmel-ballong', type: 'trail', balloon: true, from: 3, x: 82, y: 36, prize: [148, 24], h1: 'Ballongtur med Morfar Anders', ask: 'Vart flyger ballongen?', found: 'Bakom molnet slingrar sig något …' },
+        { id: 'himmel-holk', type: 'nest', from: 7, x: 42, y: 88 }],
+      trainers: [['Tränare Signe', [[17, 32], [39, 33], [12, 33]]], ['Tränare Hedda', [[84, 33], [96, 33], [22, 34]]]],
+      leader: ['Himlaledaren Sam', [[18, 33], [122, 33], [123, 34], [65, 35]]], badge: 'Molnmärket' }
   ];
   const COUNT_WORD = { 4: 'fyra', 5: 'fem', 6: 'sex', 7: 'sju', 8: 'åtta' };
   const allBadges = () => COUNT_WORD[AREAS.length] || String(AREAS.length);
@@ -132,6 +139,39 @@
   ];
   const SIXTEN_LOOK = { skin: '#FBE0CC', hairStyle: 'kort', hair: '#F3D27C', head: 'hjalm', headColor: '#F2C318', shirt: '#E8483B', pants: '#1D2342' };
   const CRYSTAL = '<svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="#C9B6FF" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"><path d="M12 2l5 6-5 14-5-14z"/><path d="M7 8h10" fill="none"/></svg>';
+  TRAILS['himmel-ballong'] = [
+    { latt: 'Ballongen flyger till ett moln.', mellan: 'Morfar tänder elden, och ballongen stiger. Den flyger mot ett stort, vitt moln.', svar: 'Morfar Anders tänder brännaren, och den randiga ballongen stiger mot himlen. Först flyger ni rakt mot ett stort, mjukt moln.', opts: ['Molnet', 'Berget', 'Sjön'] },
+    { latt: 'Nu flyger ni till en regnbåge.', mellan: 'Efter molnet syns en regnbåge. Morfar styr ballongen dit.', svar: 'När ni kommer ut ur molnet glittrar en stor regnbåge framför er. Morfar ler och styr ballongen rakt mot den.', opts: ['Regnbågen', 'Molnet', 'Tornet'] },
+    { latt: 'Sist kommer ni till ett torn.', mellan: 'Bakom regnbågen står ett högt torn av moln. Där landar ni.', svar: 'Bakom regnbågen reser sig ett högt torn av moln. Morfar sänker ballongen försiktigt och landar på toppen.', opts: ['Tornet', 'Regnbågen', 'Bron'] }
+  ];
+  const BALLOON = '<svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"><path d="M12 2a7 7 0 0 0-7 7c0 4 4 7 5 8h4c1-1 5-4 5-8a7 7 0 0 0-7-7z"/><path d="M10 17l.5 3h3l.5-3M9 3.5c-1 3-1 8 1 13.5M15 3.5c1 3 1 8-1 13.5"/></svg>';
+  // Fågelholken: hjälp Pidgey-ungarna hem (PLAN.md steg C2)
+  const NANNA_LOOK = { skin: '#FBE0CC', hairStyle: 'tvatofsar', hair: '#E0A43A', head: 'solhatt', headColor: '#F6E7B8', shirt: '#5FAE48', pants: '#6B4423' };
+  const NEST = '<svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13c2 6 16 6 18 0z"/><path d="M5 13c1-2 3-1 4-2M19 13c-1-2-3-1-4-2"/><circle cx="12" cy="9" r="3"/></svg>';
+  const NEST_COLORS = [['röda', 'rött', '#E8483B'], ['blå', 'blått', '#3D8BEA'], ['gula', 'gult', '#F2C318'], ['gröna', 'grönt', '#5FAE48']];
+  const visitNest = async (sd) => {
+    const fig = PR.avatar(NANNA_LOOK, 120);
+    const done = (EX().trail || {})[sd.id];
+    const ans = await modal({ title: 'Kusin Nanna', fig, pic: 16, text: done ? `Hej ${ME.name}! Ungarna mår bra. Vill du hjälpa nya ungar hem?` : `Hej ${ME.name}! Tre små Pidgey-ungar har tappat bort sig. Kan du läsa var de bor och hjälpa dem hem?`, buttons: [['nej', 'Inte nu'], ['ja', 'Ja, jag hjälper!', 'yellow']] });
+    if (ans !== 'ja') return;
+    for (let k = 0; k < 3; k++) {
+      const cols = shuffle(NEST_COLORS.slice()).slice(0, LEVEL === 'latt' ? 2 : 3), [def, ind] = cols[0], other = cols[1][0];
+      const clue = { latt: `Ungen bor i det ${def} boet.`, mellan: `Ungen bor i boet som är ${ind}. Det sitter högt upp i trädet.`, svar: `Ungen bor inte i det ${other} boet. Den bor i boet som är ${ind}, högst upp i trädet.` }[LEVEL] || '';
+      for (;;) {
+        const pick = await modal({ title: `Unge ${k + 1} av 3`, pic: 16, text: clue, buttons: shuffle(cols.slice()).map(([d, , c]) => [d, `<span class="nest-dot" style="background:${c}"></span>Det ${d} boet`, 'yellow']) });
+        if (pick === def) break;
+        await modal({ title: 'Pip?', text: 'Där bor inte ungen. Läs en gång till!', buttons: [['ok', 'Okej', 'yellow']] });
+      }
+      toast('Pip pip! Ungen är hemma.'); speak('Pip pip!');
+    }
+    if (!done) {
+      EX().trail = EX().trail || {}; EX().trail[sd.id] = true;
+      state.balls += 3;
+      const c = SD.earn(30, 'adv'); save();
+      await modal({ title: 'Alla ungar är hemma!', fig, big: true, text: `Tack, ${ME.name}! Pidgey-mamma ger dig 3 stjärnbollar och ${c} mynt.`, buttons: [['ok', 'Pip pip!', 'yellow']] });
+    } else await modal({ title: 'Alla ungar är hemma!', fig, text: 'Du är en riktig fågelvän!', buttons: [['ok', 'Pip pip!', 'yellow']] });
+    renderMap();
+  };
   const SARA_LOOK = { skin: '#B97C55', hairStyle: 'langt', hair: '#2B2B2B', head: 'keps', headColor: '#FFFFFF', headEmblem: 'stjarna', shirt: '#FFFFFF', shirtPattern: 'randbla', pants: '#1D2342' };
   const BOAT = '<svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15h18l-3 5H6z"/><path d="M12 3v12M12 4l6 9h-6"/></svg>';
   const renderTrail = (sd) => {
@@ -145,7 +185,7 @@
         <div class="bar"><button type="button" class="btn" id="back">${I.back}Till stigen</button>${pill(`Steg ${k + 1} av ${steps.length}`)}</div>
         <div class="ask trail-ask">
           <h1>${sd.h1 || 'Följ de gula spåren!'}</h1>
-          <div class="trail-paws">${(sd.boat ? BOAT.replace('#fff', '#3D8BEA') : sd.crystal ? CRYSTAL.replace('#fff', '#7B4FD6') : PAWS).repeat(k + 1)}</div>
+          <div class="trail-paws">${(sd.balloon ? BALLOON.replace('#fff', '#E8483B') : sd.boat ? BOAT.replace('#fff', '#3D8BEA') : sd.crystal ? CRYSTAL.replace('#fff', '#7B4FD6') : PAWS).repeat(k + 1)}</div>
           <div class="panel ask-card">
             <div class="ask-top"><span>Läs ledtråden.</span><button type="button" class="btn" id="read">${I.speaker}<span>Läs högt</span></button></div>
             <p class="read-text${LEVEL === 'latt' ? ' big-read' : ''}">${wordsHtml(text)}</p>
@@ -165,11 +205,11 @@
         const fb = $('#fb', view);
         if (b.dataset.o !== st.opts[0]) {
           b.classList.add('wrong'); b.disabled = true;
-          fb.className = 'feedback'; const oops = sd.boat ? 'Hoppsan, dit ska vi inte. Läs igen!' : 'Hoppsan, spåren tar slut här. Försök igen!';
+          fb.className = 'feedback'; const oops = sd.boat || sd.balloon ? 'Hoppsan, dit ska vi inte. Läs igen!' : 'Hoppsan, spåren tar slut här. Försök igen!';
           fb.textContent = oops; speak(oops); return;
         }
         busy = true; b.classList.add('right');
-        fb.className = 'feedback good'; fb.textContent = sd.boat ? 'Rätt! Båten åker vidare.' : sd.crystal ? 'Rätt! Kristallerna lyser vidare.' : 'Rätt! Spåren fortsätter.'; speak('Rätt!');
+        fb.className = 'feedback good'; fb.textContent = sd.balloon ? 'Rätt! Ballongen flyger vidare.' : sd.boat ? 'Rätt! Båten åker vidare.' : sd.crystal ? 'Rätt! Kristallerna lyser vidare.' : 'Rätt! Spåren fortsätter.'; speak('Rätt!');
         await wait(reduced() ? 200 : 1100); busy = false;
         if (++k < steps.length) { draw(); return; }
         const [id, lvl] = sd.prize;
@@ -349,7 +389,7 @@
 
   // Morfar Anders och Dagens spår (PLAN.md steg 10)
   const ANDERS_LOOK = { skin: '#F6D2B8', hairStyle: 'kort', hair: '#D5D8E0', head: 'keps', headColor: '#3D5A8A', face: 'glasogon', shirt: '#5FAE48', shirtPattern: 'rand', pants: '#6B4423' };
-  const DAILY_PLACES = { skog: ['Trädet', 'Stubben', 'Bäcken', 'Busken'], strand: ['Fyren', 'Båten', 'Klippan', 'Snäckan'], grotta: ['Sjön', 'Tunneln', 'Stegen', 'Kristallen'], vulkan: ['Lavan', 'Stenen', 'Röken', 'Bron'], sno: ['Igloon', 'Granen', 'Isen', 'Pulkan'] };
+  const DAILY_PLACES = { skog: ['Trädet', 'Stubben', 'Bäcken', 'Busken'], strand: ['Fyren', 'Båten', 'Klippan', 'Snäckan'], grotta: ['Sjön', 'Tunneln', 'Stegen', 'Kristallen'], vulkan: ['Lavan', 'Stenen', 'Röken', 'Bron'], sno: ['Igloon', 'Granen', 'Isen', 'Pulkan'], himmel: ['Molnet', 'Regnbågen', 'Tornet', 'Bron'] };
   const todayStr = () => { const d = new Date(); return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; };
   const dailyOpen = (a) => !a.deep && !!DAILY_PLACES[a.id] && !(EX().daily && EX().daily.day === todayStr() && EX().daily.done);
   const startDaily = async () => {
@@ -431,6 +471,13 @@
   };
 
   const visitTrail = async (sd) => {
+    if (sd.balloon) {
+      const fig = PR.avatar(ANDERS_LOOK, 120);
+      if ((EX().trail || {})[sd.id]) { await modal({ title: 'Morfar Anders', fig, text: `Vilken härlig ballongtur vi hade, ${ME.name}! Ta väl hand om Dragonair.` }); return; }
+      const ans = await modal({ title: 'Morfar Anders', fig, text: `Hej ${ME.name}! Morfar har en luftballong. Ska vi flyga upp bland molnen? Du läser vägen!`, buttons: [['nej', 'Sen, morfar'], ['ja', 'Ja, morfar!', 'yellow']] });
+      if (ans === 'ja') renderTrail(sd);
+      return;
+    }
     if (sd.boat) {
       const fig = PR.avatar(SARA_LOOK, 120);
       if ((EX().trail || {})[sd.id]) { await modal({ title: 'Kapten Sara', fig, text: `Ahoj, ${ME.name}! Vilken fin båttur vi hade. Ta väl hand om Lapras!` }); return; }
@@ -486,6 +533,9 @@
     'Kusin Nanna': { skin: '#FBE0CC', hairStyle: 'tvatofsar', hair: '#E0A43A', head: 'mossa', headColor: '#E8679E', shirt: '#7B4FD6', pants: '#1D2342', neck: '#E8679E' },
     'Tränare Ville': { skin: '#E3B08B', hairStyle: 'spretigt', hair: '#6B4423', head: 'mossa', headColor: '#3D8BEA', shirt: '#E8483B', shirtPattern: 'zigzag', pants: '#1D2342', neck: '#FFFFFF' },
     'Snöledaren Alicia': { skin: '#F6D2B8', hairStyle: 'langt', hair: '#F3D27C', head: 'krona', headColor: '#BFE3F5', shirt: '#5BA8D9', shirtPattern: 'stjarna', pants: '#FFFFFF', back: '#BFE3F5', backType: 'cape' },
+    'Tränare Signe': { skin: '#F6D2B8', hairStyle: 'langt', hair: '#6B4423', head: 'harband', headColor: '#E8679E', shirt: '#FFFFFF', shirtPattern: 'stjarna', pants: '#7B4FD6' },
+    'Tränare Hedda': { skin: '#FBE0CC', hairStyle: 'tofs', hair: '#C8553D', head: 'keps', headColor: '#5FAE48', shirt: '#FFC93C', pants: '#1D2342' },
+    'Himlaledaren Sam': { skin: '#7A4A2C', hairStyle: 'kort', hair: '#2B2B2B', head: 'keps', headColor: '#FFFFFF', headEmblem: 'stjarna', face: 'solglas', shirt: '#7F9BE0', shirtPattern: 'stjarna', pants: '#FFFFFF', back: '#FFFFFF', backType: 'vingar' },
     'Vulkanledaren Saga': { skin: '#E3B08B', hairStyle: 'langt', hair: '#C8553D', head: 'krona', headColor: '#E5B53A', shirt: '#E8483B', shirtPattern: 'flammor', pants: '#2B2B2B', back: '#C0392B', backType: 'cape' }
   };
   const stopsOf = (a) => {
@@ -547,6 +597,7 @@
     moon: (c) => `<svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2.2" stroke-linejoin="round"><path d="M19.5 14.5A8 8 0 1 1 9.5 4.5a6.5 6.5 0 0 0 10 10z"/></svg>`,
     ladder: (c) => `<svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2.2" stroke-linecap="round"><path d="M8 3v18M16 3v18M8 7h8M8 12h8M8 17h8"/></svg>`,
     snow: (c) => `<svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2.2" stroke-linecap="round"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7"/><path d="M9 4l3 2 3-2M9 20l3-2 3 2"/></svg>`,
+    cloud: (c) => `<svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2.2" stroke-linejoin="round"><path d="M7 18h10a4 4 0 0 0 .5-8 6 6 0 0 0-11.5 1.5A3.3 3.3 0 0 0 7 18z"/></svg>`,
     world: '<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg>'
   };
   const LABEL = { start: 'Start', chest: 'Kista', trainer: 'Tränare', center: 'Center', leader: 'Ledare', boss: 'Utgång' };
@@ -709,7 +760,9 @@
     const sides = (a.sides || []).filter((sd) => pos >= sd.from).map((sd) => {
       const f = STOPS[sd.from];
       return `<svg class="side-road" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M${f.x} ${f.y}L${sd.x} ${sd.y}" fill="none" stroke="${a.road}" stroke-width="12" stroke-dasharray="2 14" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>
-        ${sd.type === 'collect'
+        ${sd.type === 'nest'
+          ? `<button type="button" class="stop side-hut" data-side="${sd.id}" style="left:${mx(sd.x)}%;top:${my(sd.y)}%" aria-label="Fågelholken"><span class="dotbig" style="background:#8E6C4A">${NEST}</span><span class="stop-label">Fågelholken</span></button>`
+          : sd.type === 'collect'
           ? `<button type="button" class="stop side-hut" data-side="${sd.id}" style="left:${mx(sd.x)}%;top:${my(sd.y)}%" aria-label="Igloon"><span class="dotbig" style="background:#BFE3F5">${IGLOO}</span><span class="stop-label">Igloon${q.started && !q.done ? ` ${(q.got || []).length}/3` : ''}</span></button>`
           : sd.type === 'race'
           ? `<button type="button" class="stop side-hut" data-side="${sd.id}" style="left:${mx(sd.x)}%;top:${my(sd.y)}%" aria-label="Pulkabacken"><span class="dotbig" style="background:#E8483B">${SLED}</span><span class="stop-label">Pulkabacken</span></button>`
@@ -723,6 +776,8 @@
           ? `<button type="button" class="stop side-hut" data-side="${sd.id}" style="left:${mx(sd.x)}%;top:${my(sd.y)}%" aria-label="Fiskarstugan"><span class="dotbig" style="background:#3D8BEA">${ROD}</span><span class="stop-label">${(EX().quest.fabbe || {}).rod ? 'Fiska här' : 'Fiskarstugan'}</span></button>`
           : sd.type === 'sleeper'
           ? `<button type="button" class="stop side-hut" data-side="${sd.id}" style="left:${mx(sd.x)}%;top:${my(sd.y)}%" aria-label="Sovande Snorlax"><span class="dotbig" style="background:#3D5A8A">${ZZZ}</span><span class="stop-label">${(EX().trail || {})[sd.id] ? 'Fri stig' : 'Zzz …'}</span></button>`
+          : sd.balloon
+          ? `<button type="button" class="stop side-hut" data-side="${sd.id}" style="left:${mx(sd.x)}%;top:${my(sd.y)}%" aria-label="Luftballongen"><span class="dotbig" style="background:#E8483B">${BALLOON}</span><span class="stop-label">${(EX().trail || {})[sd.id] ? 'Ballongturen klar' : 'Luftballongen'}</span></button>`
           : sd.crystal
           ? `<button type="button" class="stop side-hut" data-side="${sd.id}" style="left:${mx(sd.x)}%;top:${my(sd.y)}%" aria-label="Kristaller"><span class="dotbig" style="background:#7B4FD6">${CRYSTAL}</span><span class="stop-label">${(EX().trail || {})[sd.id] ? 'Spåret klart' : 'Kristaller'}</span></button>`
           : sd.boat
@@ -774,7 +829,7 @@
     if ($('#worldBtn', view)) $('#worldBtn', view).addEventListener('click', renderWorld);
     view.querySelectorAll('[data-side]').forEach((b) => b.addEventListener('click', () => {
       const sd = (a.sides || []).find((x) => x.id === b.dataset.side);
-      if (sd.type === 'trail') visitTrail(sd); else if (sd.type === 'sleeper') visitSleeper(sd); else if (sd.type === 'fish') visitFish(); else if (sd.type === 'dig') visitDig(sd); else if (sd.type === 'spring') visitSpring(); else if (sd.type === 'quiz') visitQuiz(sd); else if (sd.type === 'collect') visitCollect(); else if (sd.type === 'race') visitRace(); else visitLotta();
+      if (sd.type === 'trail') visitTrail(sd); else if (sd.type === 'sleeper') visitSleeper(sd); else if (sd.type === 'fish') visitFish(); else if (sd.type === 'dig') visitDig(sd); else if (sd.type === 'spring') visitSpring(); else if (sd.type === 'quiz') visitQuiz(sd); else if (sd.type === 'collect') visitCollect(); else if (sd.type === 'race') visitRace(); else if (sd.type === 'nest') visitNest(sd); else visitLotta();
     }));
     view.querySelectorAll('[data-b]').forEach((b) => b.addEventListener('click', () => {
       const i = +b.dataset.b;
@@ -1304,7 +1359,7 @@
     if (state.caught.length <= 1) lines.push(`Gå till ${a.wildLabel.toLowerCase()} och fånga din första Pokémon! Läs frågan noga och svara rätt, så får du kasta en stjärnboll.`);
     if (tired >= Math.ceil(state.team.length / 2)) lines.push(centerPassed ? 'Ditt lag är trött. Tryck på Center på stigen så blir alla pigga igen.' : 'Ditt lag är trött. Det finns ett Center längre fram på stigen.');
     if (state.balls === 0) lines.push('Du har inga stjärnbollar. Kistor och tränare ger fler, och på ett Center får du alltid minst tre.');
-    const sideLeft = (a.sides || []).find((sd) => pos >= sd.from && (['trail', 'sleeper', 'dig', 'quiz'].includes(sd.type) ? !(EX().trail || {})[sd.id] : sd.type === 'fish' ? !(EX().quest.fabbe || {}).rod : sd.type === 'collect' ? !(EX().quest.signe || {}).done : !sd.type && !(EX().quest.lotta || {}).done));
+    const sideLeft = (a.sides || []).find((sd) => pos >= sd.from && (['trail', 'sleeper', 'dig', 'quiz', 'nest'].includes(sd.type) ? !(EX().trail || {})[sd.id] : sd.type === 'fish' ? !(EX().quest.fabbe || {}).rod : sd.type === 'collect' ? !(EX().quest.signe || {}).done : !sd.type && !(EX().quest.lotta || {}).done));
     if (a.deep) lines.push('Du är i Mörka djupet! Utgången är längst bort på stigen. Vinn mot den som vaktar den, så kommer du upp.');
     const nextFight = STOPS.findIndex((st, i) => i >= pos && isFight(st.kind) && !P.beaten.includes(i));
     if (nextFight >= 0) {
