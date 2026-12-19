@@ -84,6 +84,7 @@
     { id: 'vulkan', name: 'Vulkanen', base: 14, layout: LAYOUT_B, mirror: true, bg: '#F7D2C0', deco: '#EDAE92', road: '#FDEBDF',
       wildLabel: 'Lava', wildColor: '#E8613B', wildIcon: 'flame',
       wild: [[37, 25], [58, 25], [77, 22], [109, 18], [88, 15], [81, 15], [100, 12], [126, 9], [125, 6], [4, 2], [146, 1]],
+      sides: [{ id: 'vulkan-kalla', type: 'spring', from: 3, x: 96, y: 91 }],
       trainers: [['Tränare Kim', [[58, 22], [77, 22], [37, 23]]], ['Tränare Alva', [[126, 23], [110, 23], [88, 24]]]],
       leader: ['Vulkanledaren Saga', [[78, 26], [126, 26], [59, 27], [6, 28]]], badge: 'Eldmärket' }
   ];
@@ -289,6 +290,23 @@
     if ((EX().trail || {})[sd.id]) { await modal({ title: 'Farfar Stefan', fig, text: `Hej ${ME.name}! Tack för hjälpen med fossilet. Du är en riktig forskare!` }); return; }
     const ans = await modal({ title: 'Farfar Stefan', fig, text: `Hej ${ME.name}! Jag letar efter fossiler från förr i tiden. Vill du hjälpa mig gräva?`, buttons: [['nej', 'Inte nu'], ['ja', 'Ja, vi gräver!', 'yellow']] });
     if (ans === 'ja') renderDig(sd);
+  };
+
+  // Moster Signe och Varma källan (PLAN.md steg 8)
+  const SIGNE_LOOK = { skin: '#F6D2B8', hairStyle: 'langlockigt', hair: '#6B4423', head: 'solhatt', headColor: '#F6E7B8', shirt: '#2EC4B6', pants: '#FFFFFF', pantsStyle: 'shorts', face: 'solglas' };
+  const STEAM = '<svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M8 3c-2 2 2 3 0 6M12 3c-2 2 2 3 0 6M16 3c-2 2 2 3 0 6"/><path d="M3 15c3 0 3 2 6 2s3-2 6-2 3 2 6 2M5 20h14"/></svg>';
+  const visitSpring = async () => {
+    const q = EX().quest.signe = EX().quest.signe || { visits: 0 };
+    const fig = PR.avatar(SIGNE_LOOK, 120);
+    q.visits++; healAll(); save();
+    await modal({ title: 'Moster Signe', fig, text: q.visits === 1
+      ? `Hej ${ME.name}! Välkommen till Varma källan. Här kan ditt lag bada och bli pigga, helt gratis!`
+      : `Hej igen, ${ME.name}! Ditt lag har badat och är pigga nu.`, buttons: [['ok', 'Tack, Moster Signe!', 'yellow']] });
+    if (q.visits > 1 && Math.random() < 0.25) {
+      const ans = await modal({ title: 'Titta!', text: 'En Eevee badar i den varma källan!', pic: 133, big: true, buttons: [['nej', 'Låt den bada'], ['ja', 'Fånga!', 'yellow']] });
+      if (ans === 'ja') { renderWild({ id: 133, lvl: 15, w: 2, sure: true }); return; }
+    }
+    renderMap();
   };
 
   const visitTrail = async (sd) => {
@@ -564,7 +582,9 @@
     const sides = (a.sides || []).filter((sd) => pos >= sd.from).map((sd) => {
       const f = STOPS[sd.from];
       return `<svg class="side-road" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M${f.x} ${f.y}L${sd.x} ${sd.y}" fill="none" stroke="${a.road}" stroke-width="12" stroke-dasharray="2 14" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>
-        ${sd.type === 'dig'
+        ${sd.type === 'spring'
+          ? `<button type="button" class="stop side-hut" data-side="${sd.id}" style="left:${mx(sd.x)}%;top:${my(sd.y)}%" aria-label="Varma källan"><span class="dotbig" style="background:#2EC4B6">${STEAM}</span><span class="stop-label">Varma källan</span></button>`
+          : sd.type === 'dig'
           ? `<button type="button" class="stop side-hut" data-side="${sd.id}" style="left:${mx(sd.x)}%;top:${my(sd.y)}%" aria-label="Gruvhyddan"><span class="dotbig" style="background:#8E6C4A">${PICK}</span><span class="stop-label">${(EX().trail || {})[sd.id] ? 'Fossil hittat' : 'Gruvhyddan'}</span></button>`
           : sd.type === 'fish'
           ? `<button type="button" class="stop side-hut" data-side="${sd.id}" style="left:${mx(sd.x)}%;top:${my(sd.y)}%" aria-label="Fiskarstugan"><span class="dotbig" style="background:#3D8BEA">${ROD}</span><span class="stop-label">${(EX().quest.fabbe || {}).rod ? 'Fiska här' : 'Fiskarstugan'}</span></button>`
@@ -620,7 +640,7 @@
     if ($('#worldBtn', view)) $('#worldBtn', view).addEventListener('click', renderWorld);
     view.querySelectorAll('[data-side]').forEach((b) => b.addEventListener('click', () => {
       const sd = (a.sides || []).find((x) => x.id === b.dataset.side);
-      if (sd.type === 'trail') visitTrail(sd); else if (sd.type === 'sleeper') visitSleeper(sd); else if (sd.type === 'fish') visitFish(); else if (sd.type === 'dig') visitDig(sd); else visitLotta();
+      if (sd.type === 'trail') visitTrail(sd); else if (sd.type === 'sleeper') visitSleeper(sd); else if (sd.type === 'fish') visitFish(); else if (sd.type === 'dig') visitDig(sd); else if (sd.type === 'spring') visitSpring(); else visitLotta();
     }));
     view.querySelectorAll('[data-b]').forEach((b) => b.addEventListener('click', () => {
       const i = +b.dataset.b;

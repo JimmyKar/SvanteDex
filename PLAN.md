@@ -3,7 +3,7 @@
 Allt nedan ska byggas. Bygg ett steg i taget. Varje steg är litet nog för en kort arbetsstund.
 Läs CLAUDE.md först. Följ reglerna där, särskilt om sparade framsteg.
 
-## Nästa session: steg 8 (Moster Signe och Varma källan i Vulkanen). Steg 1–7 är klara; använd `sides` i Skogen som mall. Instruktionerna nedan gällde steg 2.
+## Nästa session: steg 9 (Hannes och Glödhyddan i Vulkanen). Steg 1–8 är klara; använd `sides` i Skogen som mall. Instruktionerna nedan gällde steg 2.
 
 Börja här. Läs CLAUDE.md och steg 1-koden i `aventyr.js` (sök på `PLAN.md steg 1`).
 
@@ -74,7 +74,7 @@ Nya kläder som belöning läggs till sist i `ITEMS` och ges via `checkRewards()
 **Steg 7 – Grottan: kristallspåret.** ✅ KLART (spår med `crystal: true`, kusin Sixten)
 - Använder spårmotorn från steg 2, men med glittrande kristaller i mörkret. Spåret leder till Clefairy (35).
 
-**Steg 8 – Vulkanen: Varma källan.**
+**Steg 8 – Vulkanen: Varma källan.** ✅ KLART (sidostig `type: 'spring'`, `visitSpring`, besök i `state.extra.quest.signe`; Eevee från andra besöket, 25 %)
 - Moster Signe sköter källan. Laget blir piggt gratis. Ibland, ungefär var femte gång, badar en Eevee (133) där och går att fånga.
 
 **Steg 9 – Vulkanen: Glödhyddan och typpusslet.**
