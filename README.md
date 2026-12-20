@@ -4,7 +4,7 @@ En Pokédex med spel för Svante (6 år) och Selma (9 år) på iPad. Allt är p�
 
 **Appen:** https://jimmykar.github.io/SvanteDex/. Öppna den i Safari och välj Dela → Lägg till på hemskärmen.
 
-> **Senast uppdaterad:** 20 december 2026 (akt 2: Stålberget med den långa natten, ficklampan, tågväxlarna, gruvan, Stålledaren Rune och den hela kartan). Den här filen hålls aktuell vid varje ändring, så att arbetet kan fortsätta i en ny session.
+> **Senast uppdaterad:** 20 december 2026 (akt 2 är klar: Nattborgen, slutstriden mot Nattskuggan, Morgonklockan, festen, Ho-Oh, Lugia och Celebi). Den här filen hålls aktuell vid varje ändring, så att arbetet kan fortsätta i en ny session.
 
 ---
 
@@ -90,7 +90,7 @@ En Pokédex med spel för Svante (6 år) och Selma (9 år) på iPad. Allt är p�
   - Turneringen går att göra om. Mästarhallen kan visa slutet igen.
 - **Professor Carl** ger tips via lampknappen.
 
-### Akt 2: Morgonlandet (byggs nu, se PLAN.md Plan 23)
+### Akt 2: Morgonlandet (se PLAN.md Plan 23)
 - **Öppnas** för den som är Mästare: kortet **Morgonlandet** finns under Områden. Kapten Sara kör båten dit och hem igen.
 - **Eget äventyr:** man börjar om med Chikorita, Cyndaquil eller Totodile. Lag, låda, bollar, drycker, märken och områden sparas för sig (`svantedex-p<id>-morgon`), så att allt i Kanto ligger kvar orört. Mynt, kläder och SvanteDex är gemensamma.
 - **Välkomsten:** Farmor Lotta och Farfar Stefan tar emot i Färjestad, visar sin sönderrivna karta (åtta bitar) och berättar att Morgonklockan har tystnat.
@@ -109,7 +109,7 @@ En Pokédex med spel för Svante (6 år) och Selma (9 år) på iPad. Allt är p�
   - **Fritids:** Abbe och Per-Arne ger ett Pokémon-ägg. Man värmer det en gång om dagen, och efter tre dagar kläcks en bebis (Pichu, Cleffa, Igglybuff, Togepi, Tyrogue, Smoochum, Elekid eller Magby, alla olika). Man kan också leka kurragömma en gång om dagen (10 mynt).
   - **Loppis:** tre begagnade saker varje dag (två kläder eller frisyrer och en möbel) till halva priset.
   - **Insektstävlingen** (tisdag, torsdag och lördag): fånga en insekt. Ovanliga och starka ger fler poäng. Man tävlar mot Tim och Lisa om mynt och stjärnbollar.
-  - **Den gamla stenen:** Celebis helgedom, som sover tills slutet av akt 2.
+  - **Den gamla stenen:** Celebis helgedom. Efter slutet på akt 2 lyser den, och Celebi kan fångas.
   - **Skogsledaren Ivar** ger Skogsmärket och kartbit nummer två, och berättar att Kapten Dimma har setts med någon i svart kappa.
 - **Hjälpare:** efter första märket hämtar Kapten Sara upp till tre gamla Pokémon från Kanto. De kämpar inte, men syns bredvid tränaren, hjälper till i sidospår (en elektrisk hjälpare kan tända fyren, en stark kan lyfta stenen i Ruinerna) och hittar en liten present varje dag. Man byter hjälpare hos Lotta och Stefan. Kanto ändras inte.
 - **Ruinerna** (område 3, nivå 15–21): Unown, Natu, Geodude, Phanpy, Smeargle med flera, och Misdreavus på kvällen.
@@ -135,7 +135,7 @@ En Pokédex med spel för Svante (6 år) och Selma (9 år) på iPad. Allt är p�
   - **Strömmarna:** ett rutnät med pilar (3, 4 eller 5 kolumner efter nivå). Man vänder pilarna så att båten kommer fram till ön. Första gången syns Lugia som en stor vit skugga under vattnet och sjunger.
   - **Dykplatsen** (kräver dykmasken): en gång om dagen väljer man var man dyker och hittar en Pokémon, en skattkista eller en pärla.
   - **Bryggan:** fiske med egen lista (bland annat Kingdra som supersällsynt).
-  - **Virvelgrottan:** Lugia sover där inne. Stängd till slutet av akt 2.
+  - **Virvelgrottan:** Lugia sover där inne. Efter slutet på akt 2 kan man gå in och fånga Lugia.
   - **Vattenledaren Nora** ger Vågmärket och kartbit sex, och berättar att det mörka ovädret kom från Isgrottan.
 - **Isgrottan** (område 7, nivå 36–42): Swinub, Seel, Delibird, Sneasel, Jynx med flera, och Lapras som supersällsynt.
   - **Topis bastu:** bastun har frusit av det mörka ovädret. En eld-Pokémon (i laget, i lådan eller som hjälpare, till exempel Charizard) tinar den. Sedan finns **Topis galna utmaning** en gång om dagen: tryck snabbt så att man springer 12 eller 16 varv runt bastun på 10 sekunder, och sedan ett dopp i isvaken.
@@ -150,7 +150,14 @@ En Pokédex med spel för Svante (6 år) och Selma (9 år) på iPad. Allt är p�
   - **Verkstaden:** **Ficklampa** (60 mynt, utrustning som inte syns på figuren) och **Ryggsäck**. De finns också på Lotte Marts tredje våning.
   - **Stationen:** tåget står still i mörkret. Man hjälper Tobias att lägga om **tågväxlarna** så att spåret leder till rätt station (fyra eller åtta stationer efter nivå). Första gången rullar tåget igen och Judith och Siw jublar. Sedan en gång om dagen.
   - **Gruvan:** gräv en gång om dagen och hitta en låda, metall eller en Onix (ibland Steelix).
-  - **Stålledaren Rune** ger Stålmärket och den sista kartbiten. Kartan blir hel och visar **Nattborgen**. Stigen slutar med "Nattborgen väntar" (byggs i nästa steg).
+  - **Stålledaren Rune** ger Stålmärket och den sista kartbiten. Kartan blir hel och visar **Nattborgen**. Stigen slutar med knappen "Till Nattborgen".
+- **Nattborgen** (nivå 50–57, inget märke, som Mästarön): öppnas när kartan är hel. Kapten Sara kör dit, och Sam och Kapten Dimma följer med till porten. Kortet Nattborgen finns under Områden.
+  - Stigen har mörka Pokémon och två Skuggvakter. Mitt på stigen står **en stor svart dörr** med tre ord skrivna med Unown. Man läser ledtråden och väljer ordet som öppnar (MORGON).
+  - **Slutstriden** mot **Nattskuggan** (Murkrow, Houndoom, Sneasel, Gengar och Tyranitar, nivå 52–57). Förlorar man kan man försöka igen.
+  - **Vändningen:** under huvan finns **nattväktaren** från målningen i Ruinerna, en ensam gammal man som glömt hur fin morgonen är. Han ger tillbaka klockkläppen.
+  - **Morgonen:** båten skyndar till Klocktornet, man trycker tre gånger på Morgonklockan, och solen går upp. Den långa natten är slut (`beats.morgon`). **Ho-Oh** flyger runt tornet. Nattväktaren blir lykttändare i Lyktstaden.
+  - **Festen:** alla från Morgonlandet kommer. Belöning: 300 mynt, 10 stjärnbollar och **Morgonsolens mantel** (`r-morgonmantel`). Nu får **hjälparna** från Kanto följa med i laget eller lådan (kopior, Kanto ändras inte). Sist står det "Slut på akt 2. Fortsättning följer!".
+  - **Efteråt:** **Ho-Oh** högst upp i Klocktornet (nivå 60), **Lugia** i Virvelgrottan (nivå 60) och **Celebi** vid den gamla stenen i Bärskogen (nivå 55) kan fångas. Uppdragsboken visar dem.
 - Julklappar, byten och trädgården lägger alltid saker i Kanto, även om man är i Morgonlandet.
 
 ### Lillemors trädgård
@@ -264,6 +271,7 @@ Knappen **Tillsammans** på startsidan syns när det finns minst två tränare. 
 | `aventyr-isgrottan.js` | Akt 2: Isgrottan (Topis bastu och utmaning, bastuboden, isglidet, Sams vändning, Tove) |
 | `aventyr-stalberget.js` | Akt 2: Stålberget (den långa natten, mörkret och ljuset, Verkstaden, tågväxlarna, Gruvan, Rune och den hela kartan) |
 | `aventyr-lyktstaden.js` | Akt 2: Lyktstaden (marknaden, Lotte Mart, lyktfesten, stationen med tåget, tidtabellen och paketen, Linh) |
+| `aventyr-nattborgen.js` | Akt 2: Nattborgen, dörren, slutstriden, Morgonklockan, festen, slutet och Ho-Oh, Lugia och Celebi efteråt |
 | `aventyr-karta.js` | Välj första Pokémon, områden, kartan och stigen, Safariparken, Mörka djupet och `window.Aventyr` |
 | `byn.js` | Byarnas affärer och garderoben |
 | `hus.js` | Mitt hus |
@@ -278,7 +286,7 @@ Knappen **Tillsammans** på startsidan syns när det finns minst två tränare. 
 | `CLAUDE.md` | Regler för den som bygger vidare |
 | `PLAN.md` | Allt som har byggts och idéer för nästa steg |
 
-**Så hänger äventyrets filer ihop:** de sexton `aventyr`-filerna läses in i ordningen i `index.html` (`aventyr.js`, `-sidostigar`, `-fiske`, `-carl`, `-strid`, `-pussel`, `-drak`, `-mastar`, `-morgon`, `-ruinerna`, `-lyktstaden`, `-klocktornet`, `-virvel`, `-isgrottan`, `-stalberget`, `-karta`). Nya områden i Morgonlandet kan läggas i egna filer efter `-morgon` och fylla i krokarna där (se `index.html`). Var och en är en egen funktion som hämtar det den behöver från `window.AventyrInre` och lägger dit det som andra filer använder (`Object.assign(AV, {...})` sist i filen). Funktioner som finns i en fil längre fram hämtas med `fwd('namn')`. Det sparade läget (`state`) är ett och samma objekt i alla filer. Därför byts det aldrig ut: `resetState()` tömmer det i stället.
+**Så hänger äventyrets filer ihop:** de sjutton `aventyr`-filerna läses in i ordningen i `index.html` (`aventyr.js`, `-sidostigar`, `-fiske`, `-carl`, `-strid`, `-pussel`, `-drak`, `-mastar`, `-morgon`, `-ruinerna`, `-lyktstaden`, `-klocktornet`, `-virvel`, `-isgrottan`, `-stalberget`, `-nattborgen`, `-karta`). Nya områden i Morgonlandet kan läggas i egna filer efter `-morgon` och fylla i krokarna där (se `index.html`). Var och en är en egen funktion som hämtar det den behöver från `window.AventyrInre` och lägger dit det som andra filer använder (`Object.assign(AV, {...})` sist i filen). Funktioner som finns i en fil längre fram hämtas med `fwd('namn')`. Det sparade läget (`state`) är ett och samma objekt i alla filer. Därför byts det aldrig ut: `resetState()` tömmer det i stället.
 
 **Två länder:** `state` är antingen Kanto (`svantedex-p<id>-adventure`) eller Morgonlandet (`svantedex-p<id>-morgon`). `goLand()` i `aventyr.js` sparar det land man lämnar och lägger in det andra i samma `state`-objekt. `inMorgon()` och `landAreas()` säger vilket land som gäller. Morgonlandets områden ligger i `MORGON` (med `land: 'morgon'`, och `soon: true` för de som inte är byggda). `Aventyr.edit` ändrar alltid Kanto.
 
@@ -292,10 +300,9 @@ Knappen **Tillsammans** på startsidan syns när det finns minst två tränare. 
 - "Syskonet har den!" i Pokédexen.
 - Läsrapport på föräldrarsidan.
 - Fler ägg som kläcks (drakägget på Drakfjället finns redan).
-- **Akt 2 – Morgonlandet:** nästa omgång Pokémon (152–251) i ett nytt land. Planen finns i PLAN.md (Plan 23).
+- **Efter akt 2:** starkare ledare (nivå 65–75), cykeln, Celebi-kransen för den som fångat alla 251, Stugan och fler kopplingar till akt 1 (albumsidor, sagor, trädgård). Se PLAN.md (Plan 23).
 - Fler klistermärken (till exempel för minispelen, som inte sparar något än).
 - Högtider som påsk, sommar och halloween.
-- Generation 2 (Pokémon 152–251) med nya områden.
 
 ---
 

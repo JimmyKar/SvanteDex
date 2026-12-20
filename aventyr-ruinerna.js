@@ -23,6 +23,7 @@
   // Unown-bilder: A är 201.png, B–Z är 201-b.png … 201-z.png i PokéAPI:s sprites.
   const unownImg = (ch) => `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/201${ch.toLowerCase() === 'a' ? '' : '-' + ch.toLowerCase()}.png`;
   const tile = (ch, showLetter) => `<span class="ru-tile"><img src="${unownImg(ch)}" alt="${ch}">${showLetter ? `<b>${ch}</b>` : ''}</span>`;
+  AV.unownTiles = (word, show = true) => `<div class="ru-slots">${[...word].map((c) => tile(c, show)).join('')}</div>`;
   const U = () => { const u = MO().unown = MO().unown || {}; u.got = Array.isArray(u.got) ? u.got : []; u.words = +u.words || 0; return u; };
   const OPEN_AT = 12;
 

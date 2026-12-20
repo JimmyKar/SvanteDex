@@ -157,6 +157,7 @@
 
   // ---------- Virvelgrottan: Lugia sover här (öppnas i slutet av akt 2) ----------
   const visitLugia = async () => {
+    if (AV.postGame && await AV.postGame('lugia')) return;
     await modal({ title: 'Virvelgrottan', cls: 'mo-dark-card',
       text: 'Framför grottan snurrar vattnet i en stor virvel. Ingen båt kan ta sig in. Långt där inne hörs sången igen. Lotta och Stefans karta kanske kan visa en väg in en dag …' });
   };

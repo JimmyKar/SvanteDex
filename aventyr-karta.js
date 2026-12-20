@@ -149,7 +149,7 @@
     else if (a.deep && pos === STOPS.length - 1) { btnLabel = 'Klättra upp!'; hint = doorOpen() ? 'Där är stegen upp. Men vad är det för dörr som lyser?' : 'Där är stegen upp till Grottan!'; }
     else if (pos === STOPS.length - 1) {
       if (nextArea && unlocked(nextArea)) { btnLabel = `Till ${nextArea.name}`; hint = `Du har klarat ${a.name}!`; }
-      else if (a.land && !nextArea && P.beaten.includes(pos)) { btnLabel = AV.morgonEndLabel ? AV.morgonEndLabel() : 'Alla märken klara!'; btnOff = true; hint = AV.morgonEndHint ? AV.morgonEndHint() : `Du har alla åtta märken i Morgonlandet!`; }
+      else if (a.land && !nextArea && P.beaten.includes(pos)) { btnLabel = AV.morgonEndLabel ? AV.morgonEndLabel() : 'Alla märken klara!'; btnOff = !(AV.morgonEndReady && AV.morgonEndReady()); hint = AV.morgonEndHint ? AV.morgonEndHint() : `Du har alla åtta märken i Morgonlandet!`; }
       else if (a.land && nextArea && nextArea.soon && P.beaten.includes(pos)) { btnLabel = 'Vägen byggs'; btnOff = true; hint = `Du har klarat ${a.name}! Bron till ${nextArea.name} lagas just nu. Den blir klar snart.`; }
       else if (a.master) { btnLabel = AV.isChamp() ? 'Du är Mästaren!' : 'Mästaren väntar'; btnOff = true; hint = AV.isChamp() ? 'Du kan göra turneringen igen. Gå tillbaka till Center och börja om.' : ''; }
       else if (a.secret) { btnLabel = 'Alla områden klara!'; btnOff = true; hint = 'Du har alla åtta märken. Du är en riktig drakmästare!'; }
@@ -317,6 +317,7 @@
       if (a.safari && P.pos >= STOPS.length - 1) { leaveSafari(); return; }
       if (P.pos >= STOPS.length - 1) {
         if (nextArea && unlocked(nextArea)) { state.area = nextArea.id; prog(); save(); renderMap(); }
+        else if (a.land && !nextArea && AV.morgonEndGo) AV.morgonEndGo();
         return;
       }
       if (a.land && AV.moBlocked(a, P.pos)) { AV.moBlock(a); return; }
@@ -415,7 +416,8 @@
       await modal({ title: 'Någon står vid utgången!', fig: PR.avatar(TRAINER_LOOK[s.who], 130), text: `Det är ${s.who}. Vinn för att komma ut!`, buttons: [['ok', 'Kör!', 'yellow']] });
       startBattle(stopBattle(i));
     } else if (s.kind === 'trainer' || s.kind === 'leader') {
-      await modal({ title: `${s.who} vill kämpa!`, fig: TRAINER_LOOK[s.who] ? PR.avatar(TRAINER_LOOK[s.who], 130) : '', text: s.kind === 'leader' ? `Vinn för att få ${s.badge}!` : '', buttons: [['ok', 'Kör!', 'yellow']] });
+      const lk = TRAINER_LOOK[s.who];
+      await modal({ title: `${s.who} vill kämpa!`, fig: lk ? (lk.svg ? lk.svg(130) : PR.avatar(lk, 130)) : '', cls: lk && lk.svg ? 'mo-dark-card' : '', text: s.kind === 'leader' ? (s.badge ? `Vinn för att få ${s.badge}!` : 'Det här är den sista striden!') : '', buttons: [['ok', 'Kör!', 'yellow']] });
       startBattle(stopBattle(i));
     }
   };

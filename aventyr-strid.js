@@ -244,7 +244,7 @@
         <div class="f-info"><div class="f-top"><b class="display">${esc(name(m))}</b><span>Nivå ${m.lvl}</span></div>${hpBar(m)}
           <span class="f-sub">${who === 'foe' ? esc(cfg.who) : `${m.hp} / ${maxHp(m)}`}</span></div>
         <div class="f-pic" id="${who}Pic"><img src="${img(m.id)}" alt="${esc(name(m))}"></div>
-        ${who === 'mine' ? `<span class="trainer-fig">${PR.avatar(ME.look, 86)}</span>` : cfg.look ? `<span class="trainer-fig">${PR.avatar(cfg.look, 86)}</span>` : ''}
+        ${who === 'mine' ? `<span class="trainer-fig">${PR.avatar(ME.look, 86)}</span>` : cfg.look ? `<span class="trainer-fig">${cfg.look.svg ? cfg.look.svg(86) : PR.avatar(cfg.look, 86)}</span>` : ''}
       </div>`;
     const draw = (msg) => {
       const foe = foes[fi];
@@ -400,7 +400,7 @@
       }
       state.balls += cfg.kind === 'leader' ? 4 : 2;
       const coins = SD.earn(cfg.kind === 'leader' ? 50 : 10, 'adv');
-      if (cfg.kind === 'leader' && !area().master && !state.badges.includes(area().id)) state.badges.push(area().id);
+      if (cfg.kind === 'leader' && !area().master && !area().castle && !state.badges.includes(area().id)) state.badges.push(area().id);
       if (area().master) AV.masterWin();
       save();
       await evolveCheck();

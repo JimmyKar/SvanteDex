@@ -431,7 +431,9 @@
     { id: 'n-bastuhandduk', name: 'Bastuhandduk', slot: 'neck', price: 30, village: 'is', set: { neck: '#FFFFFF' } },
     // Akt 2: Verkstaden på Stålberget och Lotte Marts tredje våning. Ficklampan är utrustning (slot 'gear', syns inte på figuren).
     { id: 'u-ficklampa', name: 'Ficklampa', slot: 'gear', price: 60, village: 'stal', set: {} },
-    { id: 'b-ryggsack', name: 'Ryggsäck', slot: 'back', price: 50, village: 'stal', set: { back: '#E8483B', backType: 'pack' } }
+    { id: 'b-ryggsack', name: 'Ryggsäck', slot: 'back', price: 50, village: 'stal', set: { back: '#E8483B', backType: 'pack' } },
+    // Akt 2: belöning när morgonen är räddad (ges av aventyr-nattborgen.js)
+    { id: 'r-morgonmantel', name: 'Morgonsolens mantel', slot: 'back', price: 0, reward: 'Rädda morgonen i Morgonlandet', set: { back: '#F5B67A', backType: 'cape' } }
   ];
   const ITEM = Object.fromEntries(ITEMS.map((i) => [i.id, i]));
   const FREE = ITEMS.filter((i) => i.price === 0 && !i.reward).map((i) => i.id);

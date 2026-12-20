@@ -216,6 +216,7 @@
   };
 
   // ---------- Kartan: ikoner, färger och uppdrag ----------
+  AV.SHADOW = SHADOW;
   Object.assign(MO_ICONS, {
     brand: '<svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"><path d="M7 21V9l5-5 5 5v12z"/><path d="M12 13c-2 2-2 4 0 5 2-1 2-3 0-5z" fill="#fff"/></svg>',
     urverk: '<svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2" stroke-linecap="round"/></svg>',

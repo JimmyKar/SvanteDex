@@ -239,7 +239,8 @@
       // Platserna, tornets topp (vändningen) och klockan sköts av aventyr-klocktornet.js
       sides: [{ id: 'klock-brand', type: 'mo', kind: 'brand', from: 3, x: 82, y: 36, label: 'Brända tornet' },
         { id: 'klock-urverk', type: 'mo', kind: 'urverk', from: 6, x: 50, y: 64, label: 'Urverket' },
-        { id: 'klock-spel', type: 'mo', kind: 'klockspel', from: 8, x: 6, y: 92, label: 'Klockspelet' }] },
+        { id: 'klock-spel', type: 'mo', kind: 'klockspel', from: 8, x: 6, y: 92, label: 'Klockspelet' },
+        { id: 'klock-hooh', type: 'mo', kind: 'hooh', from: 11, x: 20, y: 6, label: 'Regnbågsfjädern' }] },
     { id: 'virvel', land: 'morgon', island: true, name: 'Virvelöarna', base: 30, layout: LAYOUT_A, mirror: false, bg: '#D6EEF7', deco: '#F6E7B8', road: '#FFF6DC', sky: '#BFE3F5',
       wildLabel: 'Vatten', wildColor: '#3D8BEA', wildIcon: 'drop',
       wild: [[72, 22], [120, 18], [98, 18], [79, 15], [116, 14], [90, 12], [183, 12], [222, 10], [223, 10], [211, 9], [117, 6], [184, 6], [226, 4], [131, 2]],
@@ -273,7 +274,13 @@
         { id: 'stal-station', type: 'mo', kind: 'vaxlar', from: 3, x: 22, y: 30, label: 'Stationen' },
         { id: 'stal-gruva', type: 'mo', kind: 'gruva', from: 6, x: 66, y: 10, label: 'Gruvan' }] }
   ];
-  const AREA = Object.fromEntries([...AREAS, DEEP, SAFARI, MASTER, ...MORGON].map((a) => [a.id, a]));
+  // Nattborgen: finalen i akt 2. Ligger inte i MORGON och ger inget märke (castle: true). Öppnas när kartan är hel.
+  const NATTBORG = { id: 'natt', land: 'morgon', castle: true, name: 'Nattborgen', base: 50, layout: LAYOUT_A, mirror: false, bg: '#2A2350', deco: '#3B3470', road: '#5A5290', sky: '#120E1F',
+    wildLabel: 'Skuggor', wildColor: '#735797', wildIcon: 'moon', eyes: true,
+    wild: [[198, 20], [228, 18], [200, 15], [93, 15], [215, 12], [229, 8], [94, 6], [197, 3]],
+    trainers: [['Skuggvakten Mörk', [[198, 50], [228, 51], [93, 52]]], ['Skuggvakten Natt', [[215, 51], [200, 52], [229, 53]]]],
+    leader: ['Nattskuggan', [[198, 52], [229, 53], [197, 54], [94, 55], [248, 57]]], badge: null };
+  const AREA = Object.fromEntries([...AREAS, DEEP, SAFARI, MASTER, ...MORGON, NATTBORG].map((a) => [a.id, a]));
   const landAreas = () => inMorgon() ? MORGON : AREAS;
 
   // ---------- Sparat läge ----------
@@ -320,6 +327,7 @@
   const secretOpen = () => puzzleDone() && MAIN.every((a) => state.badges.includes(a.id));
   const badgeTotal = () => inMorgon() ? MORGON.length : MAIN.length + (secretOpen() || state.badges.includes('drak') ? 1 : 0);
   const unlocked = (a) => {
+    if (a.castle) return !!(state.extra && state.extra.beats && state.extra.beats.kartahel);
     if (a.land) { const i = MORGON.indexOf(a); return !a.soon && (i === 0 || state.badges.includes(MORGON[i - 1].id)); }
     if (a.secret) return secretOpen(); const i = AREAS.indexOf(a); return i === 0 || state.badges.includes(AREAS[i - 1].id);
   };
@@ -422,7 +430,7 @@
   const TYPE_ROWS = [['water', 'fire'], ['fire', 'grass'], ['grass', 'water'], ['electric', 'water'], ['flying', 'grass'], ['rock', 'fire'], ['ground', 'electric'], ['psychic', 'fighting'], ['ice', 'dragon']];
 
   Object.assign(AV, {
-    MASTER, MORGON, KEY, inMorgon, longNight, landAreas, goLand, readMorgon,
+    MASTER, MORGON, NATTBORG, KEY, inMorgon, longNight, landAreas, goLand, readMorgon,
     MAIN, puzzleDone, secretOpen, badgeTotal,
     SD, ME, PR, fmt, LV, BY_ID, TYPES, img, tint, esc, speak, stopSpeaking, I, wordsHtml, shuffle, markSeen,
     view, toast, heightText, heightCmp, $, wait, reduced, pick, SUPER, effect, movesFor, EVOLVE, maxHp, make,

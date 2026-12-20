@@ -161,6 +161,7 @@
           </button>`;
         }).join('')}
       </div>
+      ${AV.castleCard ? AV.castleCard() : ''}
       <button type="button" class="area safari-card" id="homeBtn" style="background:#D6EEF7">
         <span class="area-icon" style="background:#3D8BEA">${AV.SHIP || ''}</span>
         <span class="display">Båten hem</span>
@@ -169,6 +170,7 @@
       </button>`;
     $('#toMap', view).addEventListener('click', renderMap);
     $('#homeBtn', view).addEventListener('click', goHome);
+    if ($('#castleBtn', view)) $('#castleBtn', view).addEventListener('click', () => AV.morgonEndGo());
     view.querySelectorAll('.area[data-a]').forEach((b) => b.addEventListener('click', () => {
       const a = AREA[b.dataset.a];
       if (a.soon && (MORGON.indexOf(a) === 0 || state.badges.includes(MORGON[MORGON.indexOf(a) - 1].id))) { AV.toast('Vägen dit byggs. Den blir klar snart!'); speak(`Vägen till ${a.name} byggs. Den blir klar snart!`); return; }
@@ -188,6 +190,7 @@
   // ---------- Ledarna i Morgonlandet ----------
   const leaderWin = async (cfg, coins) => {
     const a = AV.area(), e = MO();
+    if (a.castle) { if (WIN[a.id]) await WIN[a.id](a); return 'keep'; } // Nattborgen: ingen kartbit, finalen ritar egna skärmar
     const firstTime = !e.karta.got.includes(a.id);
     if (firstTime) { e.karta.got.push(a.id); save(); }
     await modal({ title: `Du fick ${cfg.badge}!`, big: true, fig: PR.avatar(TRAINER_LOOK[cfg.who] || {}, 120),
@@ -575,6 +578,7 @@
 
   // Den gamla stenen (Celebis helgedom): stängd till slutet av akt 2
   const visitHelgedom = async () => {
+    if (AV.postGame && await AV.postGame('celebi')) return;
     await modal({ title: 'Den gamla stenen', text: 'Mitt i skogen står en gammal sten med en blomma inristad. Det är alldeles tyst här. Det känns som om något sover … Kanske vaknar det en dag.' });
   };
 
@@ -625,6 +629,7 @@
     };
     const done = () => {
       MO().helpers = mons.filter((m) => pickd.has(m.uid)).map((m) => ({ uid: m.uid, id: m.id, lvl: m.lvl }));
+      if (AV.joinHelpers) AV.joinHelpers();
       save(); renderMap();
       const h = helpers();
       if (h.length) AV.toast(`${h.map((x) => BY_ID.get(x.id).name).join(', ')} följer med dig!`);

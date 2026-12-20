@@ -182,9 +182,7 @@
         text: `Där gömmer sig Nattskuggan, ${ME.name}. Där finns klockkläppen. Sam, Kapten Dimma och alla vi andra hjälper dig. Men först måste vägen dit byggas …` });
     }
   };
-  // När alla märken är vunna (se aventyr-karta.js)
-  AV.morgonEndLabel = () => 'Nattborgen väntar';
-  AV.morgonEndHint = () => 'Du har alla åtta märken i Morgonlandet! Kartan visar vägen till Nattborgen. Den byggs snart.';
+  // Vad som händer i slutet av stigen efter alla märken: se aventyr-nattborgen.js (morgonEndLabel, morgonEndHint, morgonEndReady, morgonEndGo)
 
   // ---------- Kartan: ikoner, färger och uppdrag ----------
   Object.assign(MO_ICONS, {
