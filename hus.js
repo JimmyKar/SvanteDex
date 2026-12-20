@@ -168,6 +168,11 @@
     const inner = it.id === 'tavla' ? TAVLA(it.pk) : AQ[it.id] ? aquarium(it.id) : it.id === 'm-markeshylla' ? badgeShelf() : svgOf(it.id);
     return `<span class="hus-item${edit ? ' drag' : ''}${it.flip ? ' flip' : ''}" data-i="${i}" style="left:${it.x}%;top:${it.y}%;width:${w}%">${inner}</span>`;
   };
+  // Jul (jul.js): en klapp vid julgranen när det finns en julklapp att öppna.
+  const julGift = (R) => {
+    const t = window.Jul && window.Jul.waiting() ? R.items.find((it) => it.id === 'm-julgran') : null;
+    return t ? `<a class="jul-hus" href="#jul" style="left:${t.x + 7}%;top:${t.y}%" aria-label="En julklapp">${window.Jul.giftSvg(44)}</a>` : '';
+  };
   const roomHtml = (h, which, pets, edit, extra = '') => {
     const R = roomOf(h, which), night = isNight() && which !== 'kallare', santa = isXmas() && h.xmas !== false;
     const gifts = edit && h.gifts && h.gifts.day === today() ? h.gifts : { day: today(), got: [] };
@@ -177,6 +182,7 @@
       ${which === 'ute' ? `<span class="hus-sun">${night ? '' : ''}</span>` : ['inne', 'kok', 'lek'].includes(which) ? '<span class="hus-window"><span></span></span>' : ''}
       ${extra}
       ${R.items.filter((it) => it.id === 'tavla' ? BY_ID.has(it.pk) : F[it.id]).map((it, i) => itemHtml(it, R.items.indexOf(it), edit)).join('')}
+      ${edit ? julGift(R) : ''}
       ${pets.map((m, k) => {
         const pp = R.petPos[m.uid] || [30 + k * 22, 86 - (k % 2) * 6], hv = happyOf(h, m.uid);
         const gift = edit && hv >= 3 && !gifts.got.includes(m.uid) && ([...(today() + m.uid)].reduce((a, c) => a + c.charCodeAt(0), 0) % 2 === 0);

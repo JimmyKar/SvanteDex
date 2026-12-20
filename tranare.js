@@ -47,12 +47,12 @@
   };
 
   // Tränarfiguren, ritad i SVG (egen design).
-  // look: skin, hairStyle, hair, head (keps|mossa|harband|null), headColor, headEmblem (blad|stjarna|null),
+  // look: skin, hairStyle, hair, head (keps|mossa|solhatt|hjalm|krona|tomte|harband|null), headColor, headEmblem (blad|stjarna|null),
   //       shirt, shirtPattern (rand|stjarna|null), pants, pantsStyle (shorts|null), face (glasogon|null), back (färg|null)
   const avatar = (look, w = 120) => {
     const L = Object.assign({ skin: SKIN[1], hairStyle: 'kort', hair: HAIR[1], head: 'keps', headColor: '#E8483B', shirt: SHIRT[0], pants: PANTS[0] }, look || {});
     // Hår: hairBack ritas bakom ansiktet, hairFront framför. Mössor och kepsar ritas sist, ovanpå.
-    const hat = ['keps', 'mossa', 'hjalm', 'solhatt'].includes(L.head);
+    const hat = ['keps', 'mossa', 'hjalm', 'solhatt', 'tomte'].includes(L.head);
     const tie = '#E8483B';
     const fringe = `<path d="M32 50c0-18 12-28 28-28s28 10 28 28c-6-8-16-12-28-12s-22 4-28 12z" fill="${L.hair}"/>`;
     let hairBack = '', hairFront = fringe;
@@ -102,6 +102,7 @@
     else if (L.head === 'mossa') head = `<path d="M32 46c0-18 12-28 28-28s28 10 28 28z" fill="${L.headColor}"/><rect x="30" y="40" width="60" height="9" rx="4" fill="#fff" opacity=".85"/><circle cx="60" cy="16" r="7" fill="#fff"/>`;
     else if (L.head === 'solhatt') head = `<ellipse cx="60" cy="40" rx="44" ry="9" fill="${L.headColor}"/><path d="M38 40c0-14 9-22 22-22s22 8 22 22z" fill="${L.headColor}"/><rect x="38" y="34" width="44" height="5" fill="#E8483B"/>`;
     else if (L.head === 'hjalm') head = `<path d="M30 46c0-18 13-28 30-28s30 10 30 28z" fill="${L.headColor}"/><rect x="28" y="42" width="64" height="7" rx="3" fill="${L.headColor}"/><circle cx="60" cy="30" r="7" fill="#FFF3A0" stroke="#1D2342" stroke-width="2"/>`;
+    else if (L.head === 'tomte') head = `<path d="M31 45C31 27 43 17 59 17C72 17 86 24 95 38L89 42C86 37 83 34 80 33C84 37 87 41 88 45Z" fill="${L.headColor}"/><rect x="29" y="40" width="62" height="9" rx="4.5" fill="#fff"/><circle cx="93" cy="41" r="6" fill="#fff"/>`;
     else if (L.head === 'krona') head = `<path d="M36 42L40 18l10 12 10-16 10 16 10-12 4 24z" fill="${L.headColor}" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><circle cx="60" cy="34" r="4" fill="#E8679E"/><circle cx="46" cy="36" r="3" fill="#3D8BEA"/><circle cx="74" cy="36" r="3" fill="#5FAE48"/>`;
     else if (L.head === 'harband') head = `<path d="M35 42Q60 18 85 42" fill="none" stroke="${L.headColor}" stroke-width="7" stroke-linecap="round"/><circle cx="81" cy="33" r="5" fill="${L.headColor}"/><circle cx="88" cy="30" r="4" fill="${L.headColor}"/>`;
     const pattern = L.shirtPattern === 'rand' ? '<rect x="35" y="88" width="50" height="5" fill="#fff" opacity=".75"/><rect x="35" y="100" width="50" height="5" fill="#fff" opacity=".75"/><rect x="36" y="112" width="48" height="5" fill="#fff" opacity=".75"/>'
@@ -378,7 +379,8 @@
     { id: 'u-fontan', name: 'Fontän', slot: 'hem', price: 90, village: 'sno', set: {} },
     { id: 'u-pool', name: 'Pool', slot: 'hem', price: 120, village: 'strand', set: {} },
     { id: 'u-slott', name: 'Lekslott', slot: 'hem', price: 200, village: 'grotta', set: {} },
-    { id: 'r-glodhatt', name: 'Glödhatt', slot: 'head', price: 0, reward: 'Lös Hannes pussel i Vulkanen', set: { head: 'solhatt', headColor: '#E8613B' } }
+    { id: 'r-glodhatt', name: 'Glödhatt', slot: 'head', price: 0, reward: 'Lös Hannes pussel i Vulkanen', set: { head: 'solhatt', headColor: '#E8613B' } },
+    { id: 'r-tomteluva', name: 'Tomteluva', slot: 'head', price: 0, reward: 'Julklapp från Morfar Tomte på julafton', set: { head: 'tomte', headColor: '#D62B2B' } }
   ];
   const ITEM = Object.fromEntries(ITEMS.map((i) => [i.id, i]));
   const FREE = ITEMS.filter((i) => i.price === 0 && !i.reward).map((i) => i.id);

@@ -3,7 +3,7 @@
 Allt nedan ska byggas. Bygg ett steg i taget. Varje steg är litet nog för en kort arbetsstund.
 Läs CLAUDE.md först. Följ reglerna där, särskilt om sparade framsteg.
 
-## Status: Plan 1–12 är klara, och äventyret är uppdelat i sex filer (Plan 13). Nästa steg är inte bestämt än. Se "Idéer för nästa steg" i README.md.
+## Status: Plan 1–14 är klara (senast julafton). Nästa: klistermärkesalbum. Nästa steg är inte bestämt än. Se "Idéer för nästa steg" i README.md.
 
 Börja här: läs CLAUDE.md och README.md. Planerna nedan beskriver vad som har byggts och var koden finns.
 
@@ -298,3 +298,12 @@ A1 → A2 → C1 → C2 → C3 → B1 → B2 → B3 → C4.
 - Filerna delar på saker via `window.AventyrInre` (se README). `state = fresh()` byttes mot `resetState()`, som tömmer samma objekt.
 - Nya filer i `index.html` och `SHELL` i `sw.js`, `APP` v44.
 - Test i Chrome: gammal sparning i v1-format (flyttas till v2 som förut), en stor v2-sparning i alla områden och en tom start. Varje klickbar sak på kartan gav exakt samma sida och samma sparade data som den gamla koden. Välj första Pokémon, Börja om och byten via `Aventyr.edit` gav samma resultat. Inga nya fel.
+
+## Plan 14 ✅ KLART: julafton
+- Ny fil `jul.js`, sidan `#jul` och knappen `#julBtn` på startsidan (syns 1 december–6 januari, röd prick när en klapp väntar).
+- Morfar Anders som tomte (`TOMTE`-utseende med nya huvudbonaden `head: 'tomte'` i `tranare.js`). Allt han säger kan läsas upp, och man kan trycka på orden.
+- 1–23 december: nedräkning och ett paket att skaka. Julafton (och fram till 6 januari): tre tryck öppnar klappen med en jul-Pokémon (`GIFT_PK`, den första man inte har fångat), Tomteluva (`r-tomteluva`, ny sist i `ITEMS`) och 100 mynt. Utan äventyr: 50 extra mynt i stället för Pokémon.
+- 25–31 december: en liten klapp per dag (`SMALL`: mynt, Pokébollar eller drycker).
+- I Mitt hus ligger ett paket vid julgranen när en klapp väntar (`julGift` i `hus.js`).
+- Ny nyckel `svantedex-p<id>-jul` (standard `{}`), sparad per julår så att det fungerar nästa jul också. `APP` v45.
+- Test i Chrome med låtsat datum (20 dec, 24 dec, 26 dec, 3 jan, 10 feb), med och utan äventyr. Klappen kan inte öppnas två gånger, gamla sparningar ändras inte förrän man öppnar en klapp, och inga fel på någon sida.

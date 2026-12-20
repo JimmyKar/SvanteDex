@@ -510,3 +510,38 @@ svg { flex: none; }
 .hus-buildrow p { margin: 4px 0 0; }
 .hus-buildpic { width: 90px; height: 60px; border-radius: 12px; background: linear-gradient(var(--wall) 65%, var(--floor) 65%); flex: none; }
 @media (prefers-reduced-motion: reduce) { .hus-bigaq img, .hus-item.wiggle { animation: none; } }
+
+/* ---------- Julafton (jul.js) ---------- */
+#julBtn { position: relative; }
+.jul-btn { background: #FDE3E0; }
+.jul-box { position: relative; z-index: 1; text-align: center; margin-top: 12px; }
+.jul-box h1 { margin: 4px 0 12px; }
+.jul-talk { display: flex; align-items: flex-end; gap: 14px; text-align: left; margin: 8px auto 14px; max-width: 760px; }
+.jul-talk > svg { flex: none; }
+.jul-bubble { position: relative; flex: 1; display: flex; gap: 12px; align-items: flex-start; background: #FFF6DB; border-radius: 22px; padding: 14px 16px; }
+.jul-bubble .read-text { flex: 1; }
+.jul-gift { padding: 0; border: 0; background: none; cursor: pointer; display: block; margin: 6px auto; filter: drop-shadow(0 6px 0 rgba(0,0,0,.12)); }
+.jul-gift.shake { animation: julWobble .45s; }
+.jul-gift:disabled { cursor: default; }
+@keyframes julWobble { 20% { transform: rotate(-9deg); } 45% { transform: rotate(8deg) translateY(-6px); } 70% { transform: rotate(-5deg); } 100% { transform: none; } }
+.jul-hint { font-size: 24px; font-weight: 800; min-height: 34px; margin: 4px 0 8px; }
+.jul-open svg { animation: pop .5s; }
+.jul-prizes { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin: 8px 0 6px; }
+.jul-prize { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 150px; padding: 12px; border-radius: 22px; background: #EEF7EA; animation: pop .5s; }
+.jul-prize img { width: 96px; height: 96px; image-rendering: pixelated; }
+.jul-prize b { font-family: Fredoka, sans-serif; font-size: 22px; }
+.jul-prize span { font-size: 16px; color: #555B78; }
+.jul-btns { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+.jul-under { position: relative; width: min(320px, 80%); margin: 0 auto; }
+.jul-tree { width: 100%; display: block; }
+.jul-under .jul-gift { position: absolute; left: 64%; bottom: -4px; margin: 0; animation: julBob 1.2s ease-in-out infinite; }
+@keyframes julBob { 50% { transform: translateY(-8px); } }
+.jul-note { margin: 4px 0 0; }
+.jul-hus { position: absolute; transform: translate(-50%, -100%); z-index: 6; animation: husGift 1.2s ease-in-out infinite; }
+.jul-snow, .jul-confetti { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
+.jul-snow span { position: absolute; top: -12px; width: 10px; height: 10px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 2px #DCE6F5; animation: julSnow 8s linear infinite; }
+@keyframes julSnow { to { transform: translate(30px, 105vh); } }
+.jul-confetti { z-index: 2; }
+.jul-confetti span { position: absolute; top: -16px; width: 12px; height: 18px; border-radius: 3px; animation: julFall 2.4s ease-in forwards; }
+@keyframes julFall { to { transform: translateY(105vh) rotate(540deg); } }
+@media (prefers-reduced-motion: reduce) { .jul-gift.shake, .jul-under .jul-gift, .jul-hus, .jul-open svg, .jul-prize { animation: none; } }

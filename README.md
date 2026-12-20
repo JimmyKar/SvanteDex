@@ -4,7 +4,7 @@ En Pokédex med spel för Svante (6 år) och Selma (9 år) på iPad. Allt är p�
 
 **Appen:** https://jimmykar.github.io/SvanteDex/. Öppna den i Safari och välj Dela → Lägg till på hemskärmen.
 
-> **Senast uppdaterad:** 20 december 2026 (äventyret uppdelat i sex filer). Den här filen hålls aktuell vid varje ändring, så att arbetet kan fortsätta i en ny session.
+> **Senast uppdaterad:** 20 december 2026 (julafton med Morfar Tomte). Den här filen hålls aktuell vid varje ändring, så att arbetet kan fortsätta i en ny session.
 
 ---
 
@@ -31,7 +31,7 @@ En Pokédex med spel för Svante (6 år) och Selma (9 år) på iPad. Allt är p�
 - **Mynt** fås i äventyret (utan tak) och i minispelen (högst 50 per dag).
 - **Sju byar** med kläder, frisyrer, hårfärger, möbler och en lyxsak var: Lövbyn, Strandbyn, Grottbyn, Eldbyn, Snöbyn, Molnbyn och Spökbyn.
 - I **garderoben** byter man kläder, frisyr och hårfärg, och väljer en följeslagare.
-- **Hemliga belöningar:** Mästarkeps, Pikachu-gul tröja, Skuggcape, Glödhatt, Fiskehatt, Stjärnmästarkeps och Mew-kronan.
+- **Hemliga belöningar:** Mästarkeps, Pikachu-gul tröja, Skuggcape, Glödhatt, Fiskehatt, Stjärnmästarkeps, Mew-kronan och Tomteluvan (julklapp).
 
 ### Äventyret
 - Man väljer **Bulbasaur, Charmander eller Squirtle** och går stigen genom **sju områden**: Skogen, Stranden, Grottan, Vulkanen, Snöberget, Himlaskogen och Spökskogen.
@@ -67,6 +67,14 @@ En Pokédex med spel för Svante (6 år) och Selma (9 år) på iPad. Allt är p�
 - Varje rum har egen tapet och eget golv. Syskonet kan titta i alla rum vid besök.
 - På kvällen sover de.
 - Man kan **hälsa på hos syskonet** och lämna ett hjärta, en stjärna, en blomma eller en Pokéboll.
+
+### Jul (1 december–6 januari)
+- En **julknapp** på startsidan visar hur många dagar det är kvar till julafton. En röd prick betyder att en klapp väntar.
+- **1–23 december:** Morfar Anders, klädd som tomte, räknar ner. Man får skaka på paketet och höra vad som kanske finns i det.
+- **Julafton:** man trycker tre gånger på paketet för att öppna det. I det finns en jul-Pokémon (den första man inte har av Jynx, Lapras, Eevee, Chansey, Snorlax med flera), en **Tomteluva** och 100 mynt. Den som inte har börjat äventyret får 50 mynt extra i stället för Pokémon.
+- Har man inte hunnit öppna klappen på julafton går det fram till 6 januari.
+- **25–31 december:** en liten klapp under granen varje dag med mynt, Pokébollar eller drycker.
+- Står julgranen framme i Mitt hus ligger ett paket bredvid den när en klapp väntar.
 
 ### Tillsammans (för syskonen)
 Knappen **Tillsammans** på startsidan syns när det finns minst två tränare. En röd prick visar att något väntar. Allt fungerar fast barnen spelar vid olika tillfällen.
@@ -123,6 +131,7 @@ Knappen **Tillsammans** på startsidan syns när det finns minst två tränare. 
 | `berattelser.js` | Sagor och kapitelboken |
 | `matte.js` | Sifferjakten |
 | `syskon.js` | Tillsammans: brevlåda, veckans uppdrag och byten |
+| `jul.js` | Julafton: nedräkning, julklappen från Morfar Tomte och små klappar under granen |
 | `sfx.js` | Ljudeffekter |
 | `sw.js` | Offline och uppdateringar (höj `APP` vid varje ändring) |
 | `CLAUDE.md` | Regler för den som bygger vidare |
