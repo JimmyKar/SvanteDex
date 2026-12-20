@@ -330,6 +330,7 @@
     view.querySelectorAll('.stop[data-i]').forEach((b) => b.addEventListener('click', () => {
       const i = +b.dataset.i, s = STOPS[i];
       if (s.kind === 'grass' && i <= P.pos) { renderWild(); return; }
+      if (s.kind === 'leader' && P.beaten.includes(i) && AV.canRematch && AV.canRematch(a)) { AV.rematch(a); return; }
       if (s.kind === 'center' && i <= P.pos) { healAll(); state.balls = Math.max(state.balls, 3); save(); renderMap(); modal({ title: 'Pokémon-center', text: 'Alla i laget är pigga igen!' }); return; }
       if (i === P.pos + 1 && !blocking(P.pos)) { $('#go', view).click(); return; }
       speak(labelOf(s.kind));

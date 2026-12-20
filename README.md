@@ -4,7 +4,7 @@ En Pokédex med spel för Svante (6 år) och Selma (9 år) på iPad. Allt är p�
 
 **Appen:** https://jimmykar.github.io/SvanteDex/. Öppna den i Safari och välj Dela → Lägg till på hemskärmen.
 
-> **Senast uppdaterad:** 21 december 2026 (kapitelboken "Resan till Morgonlandet"). Den här filen hålls aktuell vid varje ändring, så att arbetet kan fortsätta i en ny session.
+> **Senast uppdaterad:** 21 december 2026 (ledarna i Morgonlandet kämpar igen på nivå 65–75 efter slutet, och Ledarpokalen). Den här filen hålls aktuell vid varje ändring, så att arbetet kan fortsätta i en ny session.
 
 ---
 
@@ -161,6 +161,7 @@ En Pokédex med spel för Svante (6 år) och Selma (9 år) på iPad. Allt är p�
 - **Brev från Professor Carl** (Morgonlandet): knappen **Brev** syns när ett brev väntar. Ett brev kommer när man har kommit fram, ett för varje märke och ett efter slutet (nio i allt). Varje brev har en Pokémon-fakta eller ett tips och en liten present (stjärnbollar, drycker eller mynt).
 - **Efter slutet:**
   - **Kusinerna** Hugo, Sixten och Nanna finns i Färjestad. En kusin om dagen vill kämpa med starka Pokémon från Morgonlandet (nivå 55–63, starkare för varje vinst). Vinst ger 3 stjärnbollar och 40 mynt. Förlorar man kan man försöka igen.
+  - **Ledarna kämpar igen:** tryck på ledaren i ett område man har klarat. Ledarens Pokémon har utvecklats och är på nivå 65–75 (svårare för varje vinst). En gång om dagen per ledare. Vinst ger 60 mynt och 4 stjärnbollar. Den som har vunnit mot alla åtta igen får **Ledarpokalen** till Mitt hus.
   - **Morfar Anders och Lillemor** kommer till lyktfesten i Lyktstaden en gång. Morfar ger 50 mynt och Lillemor ett drakfruktsfrö.
 - Julklappar, byten och trädgården lägger alltid saker i Kanto, även om man är i Morgonlandet.
 
@@ -277,7 +278,7 @@ Knappen **Tillsammans** på startsidan syns när det finns minst två tränare. 
 | `aventyr-isgrottan.js` | Akt 2: Isgrottan (Topis bastu och utmaning, bastuboden, isglidet, Sams vändning, Tove) |
 | `aventyr-stalberget.js` | Akt 2: Stålberget (den långa natten, mörkret och ljuset, Verkstaden, tågväxlarna, Gruvan, Rune och den hela kartan) |
 | `aventyr-lyktstaden.js` | Akt 2: Lyktstaden (marknaden, Lotte Mart, lyktfesten, stationen med tåget, tidtabellen och paketen, Linh) |
-| `aventyr-efter.js` | Akt 2: Professor Carls brev, kusinerna i Färjestad och Morfar Anders och Lillemor på lyktfesten |
+| `aventyr-efter.js` | Akt 2: Professor Carls brev, kusinerna i Färjestad, Morfar Anders och Lillemor på lyktfesten och ledarna som kämpar igen |
 | `aventyr-nattborgen.js` | Akt 2: Nattborgen, dörren, slutstriden, Morgonklockan, festen, slutet och Ho-Oh, Lugia och Celebi efteråt |
 | `aventyr-karta.js` | Välj första Pokémon, områden, kartan och stigen, Safariparken, Mörka djupet och `window.Aventyr` |
 | `byn.js` | Byarnas affärer och garderoben |
@@ -307,7 +308,7 @@ Knappen **Tillsammans** på startsidan syns när det finns minst två tränare. 
 - "Syskonet har den!" i Pokédexen.
 - Läsrapport på föräldrarsidan.
 - Fler ägg som kläcks (drakägget på Drakfjället finns redan).
-- **Efter akt 2:** starkare ledare (nivå 65–75), cykeln, Celebi-kransen för den som fångat alla 251, Stugan, och utseende för personerna som väntar. Se PLAN.md (Plan 23).
+- **Efter akt 2:** cykeln, Celebi-kransen för den som fångat alla 251, Stugan, och utseende för personerna som väntar. Se PLAN.md (Plan 23).
 - Fler klistermärken (till exempel för minispelen, som inte sparar något än).
 - Högtider som påsk, sommar och halloween.
 

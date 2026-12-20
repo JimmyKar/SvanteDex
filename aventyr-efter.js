@@ -3,13 +3,14 @@
 //   Knappen Brev syns i Morgonlandet när ett brev väntar. Varje brev har en liten present.
 // - Kusinerna Hugo, Sixten och Nanna i Färjestad efter slutet på akt 2: en strid om dagen, svårare för varje vinst.
 // - Morfar Anders och Lillemor kommer till lyktfesten i Lyktstaden efter slutet (en gång).
+// - Ledarna vill kämpa igen efter slutet: tryck på ledaren på stigen. Starkare lag (nivå 65–75), en gång om dagen per ledare.
 // Sparas i Morgonlandets state.extra: brev = antal lästa brev (standard 0), kusin = { day, wins } (standard tomt),
-// beats.familj = Morfar Anders och Lillemor har varit på lyktfesten.
+// beats.familj = Morfar Anders och Lillemor har varit på lyktfesten, revansch = { <område-id>: { day, wins } } (standard tomt).
 // Del av äventyret. Delar på saker med de andra aventyr-filerna via window.AventyrInre (se aventyr.js).
 (() => {
   const AV = window.AventyrInre;
   if (!AV) return; // ingen spelare vald än
-  const { ME, PR, state, save, modal, TRAINER_LOOK, ANDERS_LOOK, CARL_LOOK, inMorgon, MO, MO_SIDES, MO_SHOW, MO_ICONS, MO_COLOR, MO_QUESTS } = AV;
+  const { ME, PR, state, save, modal, TRAINER_LOOK, ANDERS_LOOK, CARL_LOOK, inMorgon, MO, MO_SIDES, MO_SHOW, MO_ICONS, MO_COLOR, MO_QUESTS, MORGON, EVOLVE } = AV;
   const fwd = (n) => (...x) => AV[n](...x);
   const renderMap = fwd('renderMap');
   const B = () => MO().beats;
@@ -27,7 +28,7 @@
     [() => nb() >= 5, 'Lugia bor djupt nere i havet. När den flaxar med vingarna blir det storm. Var försiktig på Virvelöarna! Här är två drycker.', { potions: 2 }],
     [() => nb() >= 6, 'Swinub letar svamp under snön med nosen. Och Delibird bär mat i svansen, precis som en tomte med säck! Här är tre stjärnbollar.', { balls: 3 }],
     [() => nb() >= 7, 'Jag hörde att det är natt i hela Morgonlandet. Var inte rädd. Ta med ljus och håll dig nära dina Pokémon. Jag tror på dig! Här är tre drycker.', { potions: 3 }],
-    [() => !!B().slut, 'Du räddade morgonen! Alla i Kanto pratar om det. Morfar Anders och Lillemor vill komma på lyktfesten i Lyktstaden. Och dina kusiner väntar på dig i Färjestad! Här är 50 mynt.', { coins: 50 }]
+    [() => !!B().slut, 'Du räddade morgonen! Alla i Kanto pratar om det. Morfar Anders och Lillemor vill komma på lyktfesten i Lyktstaden. Dina kusiner väntar på dig i Färjestad, och alla ledare vill kämpa igen. Här är 50 mynt.', { coins: 50 }]
   ];
   const read = () => Math.max(0, +MO().brev || 0);
   const waiting = () => { let n = 0; for (let i = read(); i < LETTERS.length && LETTERS[i][0](); i++) n += 1; return n; };
@@ -91,6 +92,35 @@
       text: `Morfar Anders säger: Vi har hört att du räddade morgonen. Så stolt jag är! Här är ${coins} mynt. Lillemor ler: Och här är ett drakfruktsfrö. Vi odlar det tillsammans när du kommer hem.`, buttons: [['ok', 'Tack!', 'yellow']] });
   };
 
+  // ---------- Ledarna kämpar igen (efter slutet) ----------
+  // Samma ledare, men Pokémon har utvecklats och är på nivå 65–75. Vinst ger 60 mynt och 4 stjärnbollar.
+  // Den som har vunnit mot alla åtta igen får Ledarpokalen till Mitt hus.
+  const RV = () => { const r = MO().revansch = MO().revansch && typeof MO().revansch === 'object' ? MO().revansch : {}; return r; };
+  const rvOf = (id) => { const r = RV(); const o = r[id] = r[id] && typeof r[id] === 'object' ? r[id] : {}; o.wins = +o.wins || 0; return o; };
+  const grown = (id, lvl) => { for (let k = 0; k < 4 && EVOLVE[id] && EVOLVE[id][0][1] <= lvl; k++) id = EVOLVE[id][0][0]; return id; };
+  const canRematch = (a) => !!(inMorgon() && B().slut && MORGON.includes(a) && state.badges.includes(a.id));
+  const rematch = async (a) => {
+    const [who, team] = a.leader, look = TRAINER_LOOK[who], o = rvOf(a.id), fig = look ? PR.avatar(look, 120) : '';
+    if (o.day === AV.todayStr()) { await modal({ title: who, fig, text: `Vilken match i dag, ${ME.name}! Kom tillbaka i morgon, så kämpar vi igen.` }); return; }
+    const base = 65 + MORGON.indexOf(a) + Math.min(o.wins, 3);
+    const ans = await modal({ title: `${who} vill kämpa igen!`, fig,
+      text: `Mina Pokémon har tränat hårt sedan sist. Nu är de på nivå ${base} och starkare än någonsin. Vågar du?`, buttons: [['nej', 'Inte nu'], ['ja', 'Ja!', 'yellow']] });
+    if (ans !== 'ja' || !state.team.length) return;
+    AV.startBattle({ kind: 'leader', who, look, team: team.map(([id], n) => [grown(id, base), base + (n === team.length - 1 ? 2 : n % 2)]),
+      onWin: async () => {
+        const oo = rvOf(a.id); oo.day = AV.todayStr(); oo.wins += 1; state.balls += 4; save();
+        const coins = AV.SD.earn(60, 'adv');
+        const allWon = MORGON.every((x) => rvOf(x.id).wins > 0);
+        await modal({ title: 'Du vann igen!', fig, text: `${who} säger: Otroligt, ${ME.name}! Du är ännu starkare nu. Du får 4 stjärnbollar och ${coins} mynt.` });
+        if (allWon && PR.buy('m-ledarpokal')) await modal({ title: 'Ledarpokalen!', big: true, text: 'Du har vunnit mot alla åtta ledare igen! Du får Ledarpokalen. Den finns nu i Mitt hus.', buttons: [['ok', 'Hurra!', 'yellow']] });
+        renderMap();
+      },
+      onLose: async () => {
+        await modal({ title: 'Bra kämpat!', fig, text: `${who} säger: Nästan! Vila lite och försök igen.`, buttons: [['ok', 'Okej', 'yellow']] });
+        renderMap();
+      } });
+  };
+
   MO_SHOW.kusin = () => !!B().slut;
   MO_SIDES.kusin = visitKusin;
   Object.assign(MO_ICONS, { kusin: '<svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><circle cx="7" cy="8" r="2.5"/><circle cx="17" cy="8" r="2.5"/><circle cx="12" cy="6" r="2.5"/><path d="M3 19c0-4 2-6 4-6s4 2 4 6M13 19c0-4 2-6 4-6s4 2 4 6M9 17c0-4 1-6 3-6s3 2 3 6"/></svg>' });
@@ -100,9 +130,11 @@
     const b = B(), out = [];
     if (!b.slut) return out;
     out.push([!!b.familj, 'Lyktfesten', b.familj ? 'Morfar Anders och Lillemor var på lyktfesten.' : 'Morfar Anders och Lillemor väntar på lyktfesten i Lyktstaden.']);
+    const rv = MORGON.filter((x) => rvOf(x.id).wins > 0).length;
+    out.push([rv >= MORGON.length, 'Ledarna igen', rv >= MORGON.length ? 'Du har vunnit mot alla åtta ledare igen!' : `Tryck på ledaren i varje område och kämpa igen. Du har vunnit ${rv} av ${MORGON.length}.`]);
     out.push([KU().wins > 0, 'Kusinerna', KU().wins > 0 ? `Du har vunnit mot kusinerna ${KU().wins} ${KU().wins === 1 ? 'gång' : 'gånger'}.` : 'Dina kusiner vill kämpa i Färjestad.']);
     return out;
   });
 
-  Object.assign(AV, { brevBtn, openBrev, familyVisit });
+  Object.assign(AV, { brevBtn, openBrev, familyVisit, canRematch, rematch });
 })();
