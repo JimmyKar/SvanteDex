@@ -4,7 +4,7 @@ En Pokédex med spel för Svante (6 år) och Selma (9 år) på iPad. Allt är p�
 
 **Appen:** https://jimmykar.github.io/SvanteDex/. Öppna den i Safari och välj Dela → Lägg till på hemskärmen.
 
-> **Senast uppdaterad:** 20 december 2026 (julafton med Morfar Tomte). Den här filen hålls aktuell vid varje ändring, så att arbetet kan fortsätta i en ny session.
+> **Senast uppdaterad:** 20 december 2026 (julafton och klistermärkesalbum). Den här filen hålls aktuell vid varje ändring, så att arbetet kan fortsätta i en ny session.
 
 ---
 
@@ -91,6 +91,12 @@ Knappen **Tillsammans** på startsidan syns när det finns minst två tränare. 
   - Räknerace med tid och rekord.
 - **Gissa vem?**, **Memory**, **Vem är störst?**, **Sant eller falskt?** och **Bokstavsjakt**.
 
+### Klistermärkesalbumet
+- Finns under **Spel → Klistermärken**. Sex temasidor med åtta tomma rutor var, alltså 48 märken: Samla, Typer, Äventyr, Fiske, Läsa och räkna och Hemma och tillsammans.
+- Märkena ges **automatiskt** för saker man gör, även sådant man gjorde innan albumet fanns. Exempel: 10 fångade Pokémon, 5 vatten-Pokémon, första märket, tio fiskar, fem lästa sagor, Räkneracet på en minut, ett nytt rum i huset, första brevet till syskonet och julklappen.
+- På startsidan visas en röd prick på Spel och ett meddelande när nya märken finns. Man trycker **Klistra in i albumet** och får 5 mynt per märke och 30 mynt för varje full sida.
+- Tomma rutor visar en skugga av Pokémon och ett frågetecken. Trycker man på en ruta läses det upp hur man får märket.
+
 ### Svårighet som anpassar sig
 - Läsning (fem steg) och räkning (sex steg) blir **tyst lättare eller svårare** efter de senaste tio svaren: minst 8 rätt på första försöket ger ett steg upp, och högst 4 rätt ger ett steg ner.
 - Läs högt får användas fritt och påverkar inte.
@@ -131,6 +137,7 @@ Knappen **Tillsammans** på startsidan syns när det finns minst två tränare. 
 | `berattelser.js` | Sagor och kapitelboken |
 | `matte.js` | Sifferjakten |
 | `syskon.js` | Tillsammans: brevlåda, veckans uppdrag och byten |
+| `album.js` | Klistermärkesalbumet: alla märken (`PAGES`), villkoren och sidorna |
 | `jul.js` | Julafton: nedräkning, julklappen från Morfar Tomte och små klappar under granen |
 | `sfx.js` | Ljudeffekter |
 | `sw.js` | Offline och uppdateringar (höj `APP` vid varje ändring) |
@@ -147,7 +154,8 @@ Knappen **Tillsammans** på startsidan syns när det finns minst två tränare. 
 - Skattjakt där den ena gömmer en skatt och skriver en ledtråd.
 - "Syskonet har den!" i Pokédexen.
 - Läsrapport på föräldrarsidan.
-- Pokémon-ägg som kläcks, medaljer och klistermärkesalbum.
+- Pokémon-ägg som kläcks.
+- Fler klistermärken (till exempel för minispelen, som inte sparar något än).
 - Högtider som påsk, sommar och halloween.
 - Generation 2 (Pokémon 152–251) med nya områden.
 

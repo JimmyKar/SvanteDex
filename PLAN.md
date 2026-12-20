@@ -3,7 +3,7 @@
 Allt nedan ska byggas. Bygg ett steg i taget. Varje steg är litet nog för en kort arbetsstund.
 Läs CLAUDE.md först. Följ reglerna där, särskilt om sparade framsteg.
 
-## Status: Plan 1–14 är klara (senast julafton). Nästa: klistermärkesalbum. Nästa steg är inte bestämt än. Se "Idéer för nästa steg" i README.md.
+## Status: Plan 1–15 är klara (senast klistermärkesalbumet). Nästa steg är inte bestämt. Se idéerna i README.md. Nästa steg är inte bestämt än. Se "Idéer för nästa steg" i README.md.
 
 Börja här: läs CLAUDE.md och README.md. Planerna nedan beskriver vad som har byggts och var koden finns.
 
@@ -307,3 +307,11 @@ A1 → A2 → C1 → C2 → C3 → B1 → B2 → B3 → C4.
 - I Mitt hus ligger ett paket vid julgranen när en klapp väntar (`julGift` i `hus.js`).
 - Ny nyckel `svantedex-p<id>-jul` (standard `{}`), sparad per julår så att det fungerar nästa jul också. `APP` v45.
 - Test i Chrome med låtsat datum (20 dec, 24 dec, 26 dec, 3 jan, 10 feb), med och utan äventyr. Klappen kan inte öppnas två gånger, gamla sparningar ändras inte förrän man öppnar en klapp, och inga fel på någon sida.
+
+## Plan 15 ✅ KLART: klistermärkesalbum
+- Ny fil `album.js`, sidan `#album`, kortet Klistermärken i spelmenyn och en röd prick på Spel-knappen (`#spelBtn`).
+- `PAGES`: sex sidor med 8 märken var (48 totalt). Varje märke har id, namn, hur man får det, Pokémon på märket och ett villkor som läser de vanliga sparnycklarna (äventyr, fiske, sagor, kapitelbok, Sifferjakten, hus, Tillsammans, uppdrag, jul och sett).
+- `check()` delar ut märken automatiskt, även för sådant som gjordes innan albumet fanns, och körs när man kommer till startsidan. Märken försvinner aldrig, även om villkoret slutar stämma (till exempel efter ett byte).
+- Klistra in: 5 mynt per nytt märke och 30 mynt per full sida, en gång (`seen` och `pages`).
+- Ny nyckel `svantedex-p<id>-album` (standard `{}`). `APP` v46.
+- Test i Chrome: en gammal sparning gav 27 märken och 135 mynt en gång (inte igen vid omladdning), en tom sparning gav ett tomt album utan att något sparades, och alla sidor i appen öppnas utan fel.

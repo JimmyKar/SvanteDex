@@ -1,0 +1,235 @@
+// Klistermärkesalbumet: sex temasidor med tomma rutor. Klistermärken ges automatiskt för saker man gör,
+// också för sådant man gjorde innan albumet fanns. Ett nytt märke ger 5 mynt, en hel sida 30 mynt.
+// Sparas i svantedex-p<id>-album: { got: { märkes-id: dag }, seen: [märkes-id], pages: [sid-id med utdelade mynt] }. Standard {}.
+// Läser bara de andra sparnycklarna och ändrar aldrig dem.
+(() => {
+  const SD = window.SD;
+  if (!SD || !SD.ME) return;
+  const { ME, PR, esc, speak, stopSpeaking, I, view, img, BY_ID, $, toast, wordsHtml } = SD;
+  const KEY = PR.key('album');
+  const MYID = String(PR.activeId());
+  const rd = (k, fb) => { try { const v = JSON.parse(localStorage.getItem(k) || 'null'); return v ?? fb; } catch (e) { return fb; } };
+  const wr = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+  const obj = (v) => v && typeof v === 'object' && !Array.isArray(v) ? v : {};
+  const arr = (v) => Array.isArray(v) ? v : [];
+  const today = () => { const d = new Date(); return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; };
+  const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // ---------- Det som redan finns sparat ----------
+  const facts = () => {
+    const a = obj(rd(PR.key('adventure'), {}));
+    const ex = obj(a.extra), fish = obj(ex.fish), deep = obj(a.deep);
+    const caught = new Set(arr(a.caught).filter((id) => BY_ID.has(id)));
+    const house = obj(rd(PR.key('house'), {}));
+    const roomItems = Object.values(obj(house.rooms)).reduce((s, r) => s + arr(obj(r).items).length, 0);
+    const sy = obj(rd(PR.key('syskon'), {}));
+    const mis = obj(rd('svantedex-uppdrag', {}));
+    const jul = obj(rd(PR.key('jul'), {}));
+    const B = window.Berattelser;
+    return {
+      caught, n: caught.size,
+      type: (t) => [...caught].filter((id) => BY_ID.get(id).types.includes(t)).length,
+      badges: arr(a.badges).length, deep, safari: !!a.safari,
+      fish: { n: +fish.n || 0, places: arr(fish.places).length, kinds: Object.keys(obj(fish.book)).length, claimed: arr(fish.claimed).length },
+      seen: arr(rd(PR.key('seen'), [])).length,
+      stories: arr(rd(PR.key('stories'), [])).length,
+      storyTotal: B && Array.isArray(B.STORIES) ? B.STORIES.filter((s) => !s.season).length : 99,
+      chapters: +obj(obj(rd(PR.key('chapters'), {})).resa).n || 0,
+      matte: +obj(rd(PR.key('matte'), {})).best || 0,
+      furniture: arr(house.items).length + arr(obj(house.garden).items).length + roomItems,
+      built: arr(house.built),
+      sent: +sy.sent || 0, recv: +sy.recv || 0,
+      mission: arr(mis.claimed).map(String).includes(MYID),
+      jul: Object.values(jul).some((y) => obj(y).eve)
+    };
+  };
+
+  // ---------- Sidor och märken: [id, namn, hur man får det, Pokémon på märket, villkor] ----------
+  const PAGES = [
+    { id: 'samla', name: 'Samla', shape: 'circle', color: '#FFC93C', stickers: [
+      ['f-1', 'Första fångsten', 'Fånga din första Pokémon i äventyret.', 1, (c) => c.n >= 1],
+      ['f-10', 'Tio Pokémon', 'Fånga tio olika Pokémon.', 16, (c) => c.n >= 10],
+      ['f-25', 'Tjugofem Pokémon', 'Fånga tjugofem olika Pokémon.', 19, (c) => c.n >= 25],
+      ['f-50', 'Femtio Pokémon', 'Fånga femtio olika Pokémon.', 52, (c) => c.n >= 50],
+      ['f-100', 'Hundra Pokémon', 'Fånga hundra olika Pokémon.', 113, (c) => c.n >= 100],
+      ['f-pika', 'Pikachu', 'Fånga Pikachu.', 25, (c) => c.caught.has(25)],
+      ['f-sett', 'Sett alla', 'Titta på alla 151 Pokémon i SvanteDex.', 137, (c) => c.seen >= 151],
+      ['f-151', 'Alla 151', 'Fånga alla 151 Pokémon.', 151, (c) => c.n >= 151]
+    ] },
+    { id: 'typer', name: 'Typer', shape: 'star', color: '#5BA8D9', stickers: [
+      ['t-vatten', 'Vattenvänner', 'Fånga fem Pokémon av typen vatten.', 7, (c) => c.type('water') >= 5],
+      ['t-eld', 'Eldvänner', 'Fånga fem Pokémon av typen eld.', 4, (c) => c.type('fire') >= 5],
+      ['t-gras', 'Gräsvänner', 'Fånga fem Pokémon av typen gräs.', 1, (c) => c.type('grass') >= 5],
+      ['t-el', 'Blixtvänner', 'Fånga fem Pokémon av typen elektrisk.', 100, (c) => c.type('electric') >= 5],
+      ['t-insekt', 'Insektsvänner', 'Fånga fem Pokémon av typen insekt.', 10, (c) => c.type('bug') >= 5],
+      ['t-psykisk', 'Tankekraft', 'Fånga fem Pokémon av typen psykisk.', 63, (c) => c.type('psychic') >= 5],
+      ['t-spok', 'Spökjakt', 'Fånga tre Pokémon av typen spöke.', 92, (c) => c.type('ghost') >= 3],
+      ['t-drake', 'Drakvän', 'Fånga en Pokémon av typen drake.', 147, (c) => c.type('dragon') >= 1]
+    ] },
+    { id: 'aventyr', name: 'Äventyr', shape: 'hex', color: '#E8483B', stickers: [
+      ['a-mark1', 'Första märket', 'Vinn mot en ledare och få ett märke.', 95, (c) => c.badges >= 1],
+      ['a-mark4', 'Fyra märken', 'Vinn fyra märken.', 59, (c) => c.badges >= 4],
+      ['a-mark7', 'Alla märken', 'Vinn alla sju märken.', 149, (c) => c.badges >= 7],
+      ['a-snorlax', 'Väck Snorlax', 'Väck Snorlax på stigen i Skogen och fånga den.', 143, (c) => c.caught.has(143)],
+      ['a-fossil', 'Fossilet', 'Få ett fossil av Farfar Stefan i Grottan.', 138, (c) => c.caught.has(138) || c.caught.has(140)],
+      ['a-safari', 'Safari', 'Besök Safariparken.', 128, (c) => c.safari],
+      ['a-djupet', 'Ut ur djupet', 'Hitta Mörka djupet och ta dig ut.', 41, (c) => !!c.deep.done],
+      ['a-mewtwo', 'Mewtwo', 'Fånga Mewtwo bakom den hemliga dörren.', 150, (c) => c.caught.has(150)]
+    ] },
+    { id: 'fiske', name: 'Fiske', shape: 'drop', color: '#3DB6C8', stickers: [
+      ['fi-1', 'Första fisken', 'Fiska upp din första Pokémon.', 129, (c) => c.fish.n >= 1],
+      ['fi-10', 'Tio fiskar', 'Fiska upp tio Pokémon.', 118, (c) => c.fish.n >= 10],
+      ['fi-25', 'Fiskemästare', 'Fiska upp tjugofem Pokémon.', 119, (c) => c.fish.n >= 25],
+      ['fi-platser', 'Fyra platser', 'Fiska på alla fyra fiskeplatserna.', 60, (c) => c.fish.places >= 4],
+      ['fi-sorter', 'Tio sorter', 'Fiska upp tio olika sorters Pokémon.', 98, (c) => c.fish.kinds >= 10],
+      ['fi-fabbe', 'Fabbes utmaning', 'Klara en av Fiskar-Fabbes utmaningar.', 54, (c) => c.fish.claimed >= 1],
+      ['fi-gyarados', 'Gyarados', 'Fånga Gyarados.', 130, (c) => c.caught.has(130)],
+      ['fi-lapras', 'Lapras', 'Fånga Lapras.', 131, (c) => c.caught.has(131)]
+    ] },
+    { id: 'lasa', name: 'Läsa och räkna', shape: 'square', color: '#7B4FD6', stickers: [
+      ['l-1', 'Första sagan', 'Läs en saga.', 39, (c) => c.stories >= 1],
+      ['l-5', 'Fem sagor', 'Läs fem sagor.', 35, (c) => c.stories >= 5],
+      ['l-10', 'Tio sagor', 'Läs tio sagor.', 36, (c) => c.stories >= 10],
+      ['l-alla', 'Alla sagor', 'Läs alla sagor.', 133, (c) => c.stories >= c.storyTotal],
+      ['l-kap1', 'Första kapitlet', 'Läs första kapitlet i kapitelboken.', 26, (c) => c.chapters >= 1],
+      ['l-bok', 'Hela boken', 'Läs alla fem kapitel i kapitelboken.', 65, (c) => c.chapters >= 5],
+      ['r-race', 'Räknerace', 'Kör Räkneracet i Sifferjakten.', 101, (c) => c.matte > 0],
+      ['r-snabb', 'Snabb räknare', 'Kör Räkneracet på en minut eller mindre.', 135, (c) => c.matte > 0 && c.matte <= 60]
+    ] },
+    { id: 'hemma', name: 'Hemma och tillsammans', shape: 'heart', color: '#E8679E', stickers: [
+      ['h-mobler', 'Inredare', 'Ställ fram tio möbler i ditt hus.', 108, (c) => c.furniture >= 10],
+      ['h-rum', 'Nytt rum', 'Bygg ut ditt hus med ett nytt rum.', 115, (c) => c.built.some((r) => r !== 'kallare')],
+      ['h-alla', 'Stort hus', 'Bygg köket, akvarierummet, troférummet och lekrummet.', 143, (c) => ['kok', 'akva', 'trofe', 'lek'].every((r) => c.built.includes(r))],
+      ['h-hemlig', 'Hemligheten', 'Hitta något hemligt i ditt hus.', 50, (c) => c.built.includes('kallare')],
+      ['s-brev', 'Första brevet', 'Skicka ett brev under Tillsammans.', 18, (c) => c.sent >= 1],
+      ['s-byte', 'Bytet', 'Byt en Pokémon med ditt syskon.', 64, (c) => c.recv >= 1],
+      ['s-uppdrag', 'Veckans uppdrag', 'Klara veckans uppdrag tillsammans.', 122, (c) => c.mission],
+      ['j-jul', 'God jul', 'Öppna julklappen från Morfar Tomte.', 124, (c) => c.jul]
+    ] }
+  ];
+  const ALL = PAGES.flatMap((p) => p.stickers.map((s) => ({ id: s[0], name: s[1], how: s[2], pk: s[3], test: s[4], page: p })));
+  const BYID = Object.fromEntries(ALL.map((s) => [s.id, s]));
+
+  // ---------- Sparat ----------
+  const readAlbum = () => {
+    const o = obj(rd(KEY, {}));
+    return { got: obj(o.got), seen: arr(o.seen), pages: arr(o.pages) };
+  };
+  const saveAlbum = (al) => wr(KEY, al);
+  // Leta efter nya märken. Returnerar hur många som är nya just nu.
+  const check = () => {
+    const al = readAlbum();
+    let c; try { c = facts(); } catch (e) { return 0; }
+    let n = 0;
+    for (const s of ALL) {
+      if (al.got[s.id]) continue;
+      let ok = false; try { ok = !!s.test(c); } catch (e) {}
+      if (ok) { al.got[s.id] = today(); n += 1; }
+    }
+    if (n) saveAlbum(al);
+    return n;
+  };
+  const unseen = () => { const al = readAlbum(); return ALL.filter((s) => al.got[s.id] && !al.seen.includes(s.id)).length; };
+  const total = () => { const al = readAlbum(); return ALL.filter((s) => al.got[s.id]).length; };
+
+  // ---------- Bilder ----------
+  const SHAPE = {
+    circle: '<circle cx="50" cy="50" r="45"/>',
+    star: '<path d="M50 4l12.5 27 29.5 3.5-22 20 6 29L50 69 23.9 83.5l6-29-22-20L37.5 31z" stroke-linejoin="round"/>',
+    hex: '<path d="M50 4l40 23v46L50 96 10 73V27z" stroke-linejoin="round"/>',
+    drop: '<path d="M50 4C68 30 88 46 88 62a38 38 0 0 1-76 0C12 46 32 30 50 4z"/>',
+    square: '<rect x="6" y="6" width="88" height="88" rx="20"/>',
+    heart: '<path d="M50 92C20 72 5 54 5 34a23 23 0 0 1 45-8 23 23 0 0 1 45 8c0 20-15 38-45 58z" stroke-linejoin="round"/>'
+  };
+  const tilt = (id) => ([...id].reduce((a, ch) => a + ch.charCodeAt(0), 0) % 9) - 4;
+  const sticker = (s, got) => `<span class="alb-st${got ? '' : ' empty'}" style="--c:${s.page.color};--r:${got ? tilt(s.id) : 0}deg">
+      <svg viewBox="0 0 100 100" aria-hidden="true">${SHAPE[s.page.shape]}</svg>
+      <img src="${img(s.pk)}" alt="" loading="lazy">${got ? '' : '<b>?</b>'}</span>`;
+
+  // ---------- Läs upp ----------
+  const readBtn = '<button type="button" class="btn round" id="albRead" aria-label="Läs upp">' + I.speaker + '</button>';
+  const bindRead = (text) => {
+    const words = [...view.querySelectorAll('.alb-say .w')];
+    const clear = () => words.forEach((w) => w.classList.remove('hl'));
+    const b = $('#albRead', view);
+    if (b) b.addEventListener('click', () => speak(text, { onWord: (ci) => { clear(); let c = null; for (const w of words) if (+w.dataset.i <= ci) c = w; c && c.classList.add('hl'); }, onEnd: clear }));
+    words.forEach((w) => w.addEventListener('click', () => { clear(); w.classList.add('hl'); speak(w.dataset.word, { rate: 0.75, onEnd: () => w.classList.remove('hl') }); }));
+  };
+
+  // ---------- Skärmar ----------
+  let pageNo = 0;
+  const render = () => {
+    stopSpeaking();
+    check();
+    if (unseen()) return renderNew();
+    renderPage();
+  };
+
+  // Nya märken: visa dem och klistra in. Mynten delas ut här.
+  const renderNew = () => {
+    const al = readAlbum();
+    const fresh = ALL.filter((s) => al.got[s.id] && !al.seen.includes(s.id));
+    const text = fresh.length === 1 ? `Du har fått ett nytt klistermärke: ${fresh[0].name}!` : `Du har fått ${fresh.length} nya klistermärken!`;
+    view.innerHTML = `<div class="bar"><a class="btn" href="#spel">${I.back}Spel</a><span></span></div>
+      <section class="panel alb-box">
+        <div class="alb-say"><p class="read-text">${wordsHtml(text)}</p>${readBtn}</div>
+        <div class="alb-new">${fresh.map((s, i) => `<div class="alb-newone" style="animation-delay:${reduced() ? 0 : i * 0.12}s">${sticker(s, true)}<b>${esc(s.name)}</b></div>`).join('')}</div>
+        <button type="button" class="btn yellow big" id="albPaste">Klistra in i albumet</button>
+      </section>`;
+    bindRead(text);
+    speak(text);
+    $('#albPaste', view).addEventListener('click', () => {
+      const a = readAlbum();
+      const coins = fresh.filter((s) => !a.seen.includes(s.id)).length * 5;
+      a.seen = a.seen.concat(fresh.map((s) => s.id).filter((id) => !a.seen.includes(id)));
+      let bonus = 0;
+      for (const p of PAGES) if (!a.pages.includes(p.id) && p.stickers.every((s) => a.got[s[0]])) { a.pages.push(p.id); bonus += 30; }
+      saveAlbum(a);
+      const got = PR.earn(coins + bonus, 'adv');
+      if (window.Sfx) window.Sfx.play('catch');
+      pageNo = Math.max(0, PAGES.indexOf(fresh[0].page));
+      renderPage();
+      toast(bonus ? `Du fick ${got} mynt! En sida är full!` : `Du fick ${got} mynt!`);
+    });
+  };
+
+  const renderPage = (selId) => {
+    const al = readAlbum(), P = PAGES[pageNo];
+    const cnt = (p) => p.stickers.filter((s) => al.got[s[0]]).length;
+    const full = cnt(P) === P.stickers.length;
+    const sel = selId ? BYID[selId] : null;
+    const text = sel ? (al.got[sel.id] ? `${sel.name}. ${sel.how} Det har du klarat!` : `${sel.name}. ${sel.how}`)
+      : full ? `${P.name}. Sidan är full. Bra jobbat, ${ME.name}!` : `${P.name}. Du har ${cnt(P)} av ${P.stickers.length} klistermärken på den här sidan. Tryck på en ruta för att se hur du får märket.`;
+    view.innerHTML = `<div class="bar"><a class="btn" href="#spel">${I.back}Spel</a><span class="alb-count">${total()} av ${ALL.length}</span></div>
+      <h1 class="alb-title">${esc(PR.genitive(ME.name))} klistermärken</h1>
+      <div class="alb-tabs" role="tablist">${PAGES.map((p, i) => `<button type="button" class="chip${i === pageNo ? ' on' : ''}" role="tab" aria-selected="${i === pageNo}" data-pg="${i}"><span class="dot" style="background:${p.color}"></span>${esc(p.name)} <small>${cnt(p)}/${p.stickers.length}</small></button>`).join('')}</div>
+      <section class="alb-page${full ? ' full' : ''}" style="--pc:${P.color}">
+        <div class="alb-grid">${P.stickers.map(([id]) => { const s = BYID[id], got = !!al.got[id]; return `<button type="button" class="alb-slot${sel && sel.id === id ? ' sel' : ''}" data-st="${id}" aria-label="${esc(s.name)}${got ? '' : ', saknas'}">${sticker(s, got)}<span class="alb-name">${got ? esc(s.name) : '?'}</span></button>`; }).join('')}</div>
+        ${full ? '<p class="alb-full">Sidan är full!</p>' : ''}
+      </section>
+      <div class="panel alb-say">
+        <p class="read-text">${wordsHtml(text)}</p>${readBtn}
+      </div>
+      <div class="alb-nav"><button type="button" class="btn big" id="albPrev" ${pageNo ? '' : 'disabled'}>Förra sidan</button><button type="button" class="btn big" id="albNext" ${pageNo < PAGES.length - 1 ? '' : 'disabled'}>Nästa sida</button></div>`;
+    bindRead(text);
+    view.querySelectorAll('[data-pg]').forEach((b) => b.addEventListener('click', () => { pageNo = +b.dataset.pg; stopSpeaking(); renderPage(); }));
+    view.querySelectorAll('[data-st]').forEach((b) => b.addEventListener('click', () => {
+      const s = BYID[b.dataset.st]; renderPage(s.id);
+      speak(readAlbum().got[s.id] ? `${s.name}. ${s.how} Det har du klarat!` : `${s.name}. ${s.how}`);
+    }));
+    $('#albPrev', view).addEventListener('click', () => { pageNo -= 1; stopSpeaking(); renderPage(); });
+    $('#albNext', view).addEventListener('click', () => { pageNo += 1; stopSpeaking(); renderPage(); });
+  };
+
+  // Startsidan: leta efter nya märken, säg till och visa en röd prick på Spel.
+  const home = (btn) => {
+    const n = check();
+    if (n) setTimeout(() => toast(n === 1 ? 'Ett nytt klistermärke! Titta i albumet under Spel.' : `${n} nya klistermärken! Titta i albumet under Spel.`), 500);
+    const dot = btn && $('.sy-dot', btn), u = unseen();
+    if (dot) { dot.textContent = u; dot.hidden = u === 0; }
+  };
+
+  window.Album = { render, check, unseen, total, home, count: ALL.length };
+  if (location.hash === '#album') render();
+  else if (!location.hash.replace('#', '')) home(document.getElementById('spelBtn'));
+})();

@@ -545,3 +545,36 @@ svg { flex: none; }
 .jul-confetti span { position: absolute; top: -16px; width: 12px; height: 18px; border-radius: 3px; animation: julFall 2.4s ease-in forwards; }
 @keyframes julFall { to { transform: translateY(105vh) rotate(540deg); } }
 @media (prefers-reduced-motion: reduce) { .jul-gift.shake, .jul-under .jul-gift, .jul-hus, .jul-open svg, .jul-prize { animation: none; } }
+
+/* ---------- Klistermärkesalbumet (album.js) ---------- */
+#spelBtn, .game { position: relative; }
+.game .sy-dot { top: 10px; right: 10px; }
+.alb-count { font-family: Fredoka, sans-serif; font-weight: 600; font-size: 22px; }
+.alb-title { margin: 10px 0 8px; }
+.alb-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.alb-tabs small { font-weight: 800; opacity: .7; margin-left: 2px; }
+.alb-page { background: #FFFDF6; border-radius: 28px; padding: 18px; box-shadow: 0 3px 0 var(--line), inset 0 0 0 6px color-mix(in srgb, var(--pc) 22%, #fff); }
+.alb-page.full { box-shadow: 0 3px 0 var(--line), inset 0 0 0 6px var(--pc); }
+.alb-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.alb-slot { all: unset; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 4px; border-radius: 20px; }
+.alb-slot.sel { background: #FFF1C2; }
+.alb-slot:focus-visible { outline: 4px solid #3D8BEA; }
+.alb-name { font-weight: 800; font-size: 17px; text-align: center; line-height: 1.15; min-height: 2.3em; }
+.alb-st { position: relative; display: block; width: min(130px, 100%); aspect-ratio: 1; transform: rotate(var(--r)); }
+.alb-st svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.alb-st svg > * { fill: var(--c); stroke: #fff; stroke-width: 6; filter: drop-shadow(0 3px 2px rgba(0,0,0,.18)); }
+.alb-st img { position: absolute; left: 12%; top: 10%; width: 76%; height: 76%; image-rendering: pixelated; }
+.alb-st.empty svg > * { fill: #EEF1F8; stroke: #B9C1D9; stroke-width: 3; stroke-dasharray: 7 6; filter: none; }
+.alb-st.empty img { filter: brightness(0); opacity: .12; }
+.alb-st.empty b { position: absolute; inset: 0; display: grid; place-items: center; font-family: Fredoka, sans-serif; font-size: 40px; color: #9AA3BF; }
+.alb-full { text-align: center; font-family: Fredoka, sans-serif; font-size: 26px; font-weight: 600; margin: 12px 0 0; color: var(--ink); }
+.alb-say { display: flex; gap: 12px; align-items: flex-start; margin: 14px 0; }
+.alb-say .read-text { flex: 1; }
+.alb-nav { display: flex; justify-content: space-between; gap: 12px; }
+.alb-box { text-align: center; margin-top: 12px; }
+.alb-box .alb-say { text-align: left; }
+.alb-new { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; margin: 10px 0 20px; }
+.alb-newone { display: flex; flex-direction: column; align-items: center; gap: 4px; width: 130px; font-weight: 800; animation: albPop .5s both; }
+@keyframes albPop { from { transform: scale(.3) rotate(-20deg); opacity: 0; } }
+@media (max-width: 700px) { .alb-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (prefers-reduced-motion: reduce) { .alb-newone { animation: none; } }

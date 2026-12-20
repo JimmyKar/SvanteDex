@@ -41,6 +41,7 @@
   const I = {
     plus: '<svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 4v6M4 7h6M14 7h6M4 17h6M14 15l6 6M20 15l-6 6"/></svg>',
     gift: '<svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="9" width="18" height="12" rx="2"/><path d="M2 9h20M12 9v12"/><path d="M12 9c-2-5-7-5-6-2 1 2 4 2 6 2zM12 9c2-5 7-5 6-2-1 2-4 2-6 2z"/></svg>',
+    sticker: '<svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h6z"/><path d="M20 12h-6a2 2 0 0 0-2 2v6"/><circle cx="9" cy="9" r="1.5"/></svg>',
     mail: '<svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>',
     house: '<svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg>',
     book: '<svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h7"/></svg>',
@@ -173,7 +174,7 @@
           <a class="btn" href="#tillsammans" id="tillBtn" hidden>${I.mail}<span>Tillsammans</span><span class="sy-dot" hidden>0</span></a>
           <a class="btn jul-btn" href="#jul" id="julBtn" hidden>${I.gift}<span class="jul-label">Jul</span><span class="sy-dot" hidden>0</span></a>
           <button type="button" class="btn" id="favBtn" aria-pressed="false">${I.heart(false)}<span>Favoriter</span></button>
-          <a class="btn yellow big" href="#spel">${I.play}Spel</a>
+          <a class="btn yellow big" href="#spel" id="spelBtn">${I.play}Spel<span class="sy-dot" hidden>0</span></a>
         </div>
       </div>
       <label class="search">${I.search}<span class="sr">Sök Pokémon</span>
@@ -836,6 +837,7 @@
     ['byn', 'Byn', 'Köp kläder för dina mynt.', 'shop'],
     ['hus', 'Mitt hus', 'Inred och ta hand om Pokémon.', 'house'],
     ['berattelser', 'Sagor', 'Läs sagor om Pokémon.', 'book'],
+    ['album', 'Klistermärken', 'Samla märken i ditt album.', 'sticker'],
     ['matte', 'Sifferjakten', 'Butik, räkna och race med Pokémon.', 'plus'],
     ['gissa', 'Gissa vem?', 'Vem är skuggan?', 'q'],
     ['memory', 'Memory', 'Hitta två likadana.', 'cards'],
@@ -850,7 +852,7 @@
         <h1>Spel <button type="button" class="btn round" id="sayG" aria-label="Läs upp spelen">${I.speaker}</button></h1>
         <div class="games">
           ${GAMES.map(([k, name, desc, icon]) => `
-            <a class="game${k === 'aventyr' ? ' featured' : ''}" href="#${k}"><span class="gicon">${I[icon]}</span><span class="display">${esc(name)}</span><span>${desc}</span></a>`).join('')}
+            <a class="game${k === 'aventyr' ? ' featured' : ''}" href="#${k}"><span class="gicon">${I[icon]}</span><span class="display">${esc(name)}</span><span>${k === 'album' && window.Album ? `${window.Album.total()} av ${window.Album.count} märken` : desc}</span>${k === 'album' && window.Album && window.Album.unseen() ? `<span class="sy-dot">${window.Album.unseen()}</span>` : ''}</a>`).join('')}
         </div>
       </div>`;
     $('#sayG', view).addEventListener('click', () => speak(GAMES.map((g) => g[1]).join('. ')));
@@ -1001,6 +1003,7 @@
     else if (h === 'matte') show(() => window.Matte && window.Matte.render(), 'Sifferjakten');
     else if (h === 'hus') show(() => window.Hus && window.Hus.render(), 'Mitt hus');
     else if (h === 'tillsammans') show(() => window.Syskon && window.Syskon.render(), 'Tillsammans');
+    else if (h === 'album') show(() => window.Album && window.Album.render(), 'Klistermärken');
     else if (h === 'jul') show(() => window.Jul && window.Jul.render(), 'Julafton');
     else if (h === 'berattelser') show(() => window.Berattelser && window.Berattelser.render(), 'Sagor');
     else {
@@ -1008,6 +1011,7 @@
       const hc = $('#homeCoins', home); if (hc) hc.textContent = PR.wallet().coins;
       const wb = $('#whoBtn .face', home); if (wb) wb.outerHTML = PR.face(ME.look, 40);
       if (window.Jul) window.Jul.home($('#julBtn', home));
+      if (window.Album) window.Album.home($('#spelBtn', home));
       if (window.Syskon) { const b = $('#tillBtn', home), n = window.Syskon.waiting(), d = b && $('.sy-dot', b); if (d) { d.textContent = n; d.hidden = n === 0; } }
       if (!onHome) requestAnimationFrame(() => scrollTo(0, homeScroll));
       onHome = true;
