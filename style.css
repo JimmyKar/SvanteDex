@@ -629,3 +629,28 @@ svg { flex: none; }
 @media (max-width: 700px) { .tg-scene { padding-top: 140px; } .tg-shed { width: 100px; } .tg-shed svg { width: 80px; height: 80px; } }
 @media (prefers-reduced-motion: reduce) { .tg-visitor { animation: none; } }
 .tg-soon { font-weight: 800; color: #4E9A3B; }
+
+/* ---------- Räkna Pokémon: nya uppgifter (matte.js, TYPES) ---------- */
+.ask-opts.four { grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr)); }
+.mt-scatter { position: relative; width: min(560px, 100%); height: 220px; margin: 6px auto; border-radius: 20px; background: #F1F7EC; }
+.mt-scatter img { position: absolute; width: 11%; aspect-ratio: 1; object-fit: contain; }
+.mt-pk { position: relative; display: inline-block; }
+.mt-pk.mt-away img { opacity: .3; filter: grayscale(1); }
+.mt-pk.mt-away::after { content: ''; position: absolute; inset: 18%; background: linear-gradient(45deg, transparent 44%, #E8483B 44% 56%, transparent 56%), linear-gradient(-45deg, transparent 44%, #E8483B 44% 56%, transparent 56%); }
+.mt-bush { width: 150px; height: 105px; flex: none; }
+.mt-ten { width: max-content; align-self: flex-start; display: inline-grid; grid-template-columns: repeat(5, 52px); gap: 4px; padding: 6px; border-radius: 12px; background: #8E6C4A; }
+.mt-ten span { width: 52px; height: 52px; border-radius: 8px; background: #FFF6DB; display: grid; place-items: center; }
+.mt-ten svg { width: 40px; height: 40px; }
+.mt-seq { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: 8px 0; }
+.mt-card { display: flex; flex-direction: column; align-items: center; width: 96px; padding: 6px 4px 8px; border-radius: 18px; background: #fff; box-shadow: 0 3px 0 var(--line); }
+.mt-card img { width: 56px; height: 56px; object-fit: contain; }
+.mt-card b { font-family: Fredoka, sans-serif; font-size: 30px; line-height: 1; }
+.mt-card.q { background: #FFF1C2; }
+.mt-scale { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 10px 0; }
+.mt-pan { min-width: 120px; padding: 14px 18px; border-radius: 18px; background: #E8F1FE; box-shadow: 0 4px 0 #BCD3F2; font-family: Fredoka, sans-serif; font-size: 34px; text-align: center; }
+.mt-eq { font-family: Fredoka, sans-serif; font-size: 40px; }
+.mt-pairs .mt-group { display: inline-grid; grid-template-rows: repeat(2, auto); grid-auto-flow: column; gap: 4px 14px; }
+.mt-peek img { transition: opacity .3s; }
+.mt-peek.hidden img { opacity: 0; }
+.mt-peek.hidden .mt-group { background: repeating-linear-gradient(45deg, #EEF1F8 0 10px, #E2E7F3 10px 20px); border-radius: 12px; }
+@media (max-width: 600px) { .mt-ten { grid-template-columns: repeat(5, 40px); } .mt-ten span { width: 40px; height: 40px; } .mt-ten svg { width: 30px; height: 30px; } }

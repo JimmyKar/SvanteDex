@@ -4,7 +4,7 @@ En Pokédex med spel för Svante (6 år) och Selma (9 år) på iPad. Allt är p�
 
 **Appen:** https://jimmykar.github.io/SvanteDex/. Öppna den i Safari och välj Dela → Lägg till på hemskärmen.
 
-> **Senast uppdaterad:** 20 december 2026 (Lillemors trädgård). Den här filen hålls aktuell vid varje ändring, så att arbetet kan fortsätta i en ny session.
+> **Senast uppdaterad:** 20 december 2026 (fler sorters uppgifter i Räkna Pokémon). Den här filen hålls aktuell vid varje ändring, så att arbetet kan fortsätta i en ny session.
 
 ---
 
@@ -108,7 +108,7 @@ Knappen **Tillsammans** på startsidan syns när det finns minst två tränare. 
 - **Kapitelboken** "Svantes/Selmas stora resa": fem kapitel där barnets tränare är huvudperson. Ett nytt kapitel öppnas varje dag.
 - **Sifferjakten** (räknespel):
   - Pokémon-butiken: räkna ihop och ge tillbaka växel.
-  - Räkna Pokémon.
+  - Räkna Pokémon: 8 uppgifter per omgång, blandade bland 15 sorter så att samma sort inte kommer två gånger i rad. Sorterna är räkna, plus, några springer iväg, gömda bakom busken, snabbtitt, talmönster, vilka är flest, tiokompisar, hur många fler, dubbelt och hälften, udda eller jämnt, vågen, rader, dela lika och vilket tal är störst. Vilka sorter som kommer beror på räknesteget. Steg 0 har tre svarsalternativ, och därefter är det fyra (två när svaret är ett ord).
   - Räknerace med tid och rekord.
 - **Gissa vem?**, **Memory**, **Vem är störst?**, **Sant eller falskt?** och **Bokstavsjakt**.
 

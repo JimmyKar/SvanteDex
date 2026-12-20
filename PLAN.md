@@ -333,3 +333,10 @@ Lillemor är Morfar Anders fru, speciell för barnen. Hon älskar att odla och k
 5. **Huset** ✅ KLART: möblerna Tulpaner i vas, Solrosor och Stor pumpa (`g-*` sist i `ITEMS`, ritade i `F` i `hus.js`) ges första gången man skördar sorten. Middag i Köket med en grönsak ur korgen ger två hjärtan (`Tradgard.useVeggie`). Lillemor hälsar på en gång (`lmHouse`). Knapp till trädgården i huset. Belöningar med `slot: 'hem'` visas inte bland klädbelöningarna i byn eller i Troférummet.
 6. **Extra** ✅ KLART: syskonen kan vattna varandras lådor (`helped`, `helps`). Trädgårdshatt (`r-tradgardshatt`) vid första skörden. Albumet har sidan Trädgården (8 märken, form `leaf`). Sagan "Lillemor och det lilla fröet" (`lillemor-fro`).
 7. **Avslut** ✅ KLART: ny nyckel `svantedex-p<id>-tradgard` (standard `{}`). `APP` v48. Test i Chrome över fyra låtsade dagar (uppdrag, så, vattna, skörda, besök, möbel i huset, middag, vattna åt syskon, syskonets hälsning, albumet) och med gamla sparningar utan nyckeln. Inga fel.
+
+## Plan 18 ✅ KLART: mer varierad Räkna Pokémon
+Svante tyckte att Räkna Pokémon var enformigt och lite för lätt. Det ska fortfarande vara svarsalternativ.
+- `TYPES` i `matte.js`: 15 sorters uppgifter med lägsta och högsta räknesteg: `rakna`, `plus`, `borta`, `gomda`, `snabb` (bilderna göms efter 2–3 sekunder), `monster`, `flest`, `tio`, `fler`, `dubbelt`, `udda`, `vagen`, `rader`, `dela` och `storst`. Steg 0 har 8 sorter och steg 1 har 12.
+- `roundTypes()` blandar sorterna, 8 per omgång, utan samma sort två gånger i rad.
+- `ask()` klarar färdiga svar (`choices`, till exempel Jämnt/Udda eller Pokémon-namn), valfritt antal alternativ (`n`, 3 på steg 0 och annars 4) och `after` för snabbtitten.
+- `APP` v49. Test i Chrome: 32 uppgifter på varje räknesteg 0–5, rätt svar fanns alltid bland alternativen och det kom inga fel.

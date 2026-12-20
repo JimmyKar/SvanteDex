@@ -1,4 +1,4 @@
-// Sifferjakten: Butiken, Räkna Pokémon och Räknerace. Svårigheten följer PR.step('math').
+// Sifferjakten: Butiken, Räkna Pokémon (många sorters uppgifter, TYPES) och Räknerace. Svårigheten följer PR.step('math').
 // Rekord i räkneracet sparas i svantedex-p<id>-matte: { best: sekunder }
 (() => {
   const SD = window.SD;
@@ -10,9 +10,10 @@
   const rnd = (lo, hi) => lo + Math.floor(Math.random() * (hi - lo + 1));
   const pick = (a) => a[Math.floor(Math.random() * a.length)];
   const st = () => PR.step('math');
-  const opts = (ans, spread = 2) => {
+  const opts = (ans, spread = 2, n = 3) => {
     const set = new Set([ans]);
-    for (const d of shuffle([1, -1, 2, -2, spread, -spread, 3, -3, spread * 2])) { if (set.size >= 3) break; if (ans + d >= 0) set.add(ans + d); }
+    for (const d of shuffle([1, -1, 2, -2, spread, -spread, 3, -3, spread * 2, -spread * 2, 4, -4, 5])) { if (set.size >= n) break; if (ans + d >= 0) set.add(ans + d); }
+    for (let d = 1; set.size < n; d++) set.add(ans + d);
     return shuffle([...set]);
   };
   const FRIENDS = [25, 1, 4, 7, 39, 52, 54, 133, 143, 35, 16, 19, 129, 74, 92, 132];
@@ -20,8 +21,9 @@
   const readBtn = (text) => `<button type="button" class="btn" id="read">${I.speaker}<span>Läs högt</span></button>`;
 
   // Ett gemensamt frågeflöde: visar frågan, tar emot svar, rapporterar till motorn.
-  const ask = ({ title, html, text, q, ans, spread, bar, onDone }) => {
-    const choices = opts(ans, spread);
+  // choices: färdiga svar (till exempel ord). n: antal svarsalternativ. after: körs när uppgiften visas.
+  const ask = ({ title, html, text, q, ans, spread, bar, onDone, choices: given, n, after }) => {
+    const choices = given ? shuffle([...given]) : opts(ans, spread, n);
     let tries = 0;
     view.innerHTML = `
       <div class="bar"><button type="button" class="btn" id="back">${I.back}Sifferjakten</button>${bar || ''}</div>
@@ -33,13 +35,14 @@
           ${text ? `<p class="read-text">${wordsHtml(text)}</p>` : ''}
           <p class="ask-q">${esc(q)}</p>
         </div>
-        <div class="ask-opts">${choices.map((c) => `<button type="button" class="pick" data-o="${c}">${c}</button>`).join('')}</div>
+        <div class="ask-opts${choices.length === 4 ? ' four' : ''}">${choices.map((c) => `<button type="button" class="pick" data-o="${esc(String(c))}">${esc(String(c))}</button>`).join('')}</div>
         <div class="feedback" id="fb" aria-live="polite"></div>
       </div>`;
     $('#back', view).addEventListener('click', render);
     $('#read', view).addEventListener('click', () => say(`${text || ''} ${q}`));
+    if (after) after();
     view.querySelectorAll('.pick').forEach((b) => b.addEventListener('click', () => {
-      const ok = +b.dataset.o === ans;
+      const ok = b.dataset.o === String(ans);
       if (!tries) PR.skillResult('math', ok);
       tries++;
       const fb = $('#fb', view);
@@ -80,29 +83,144 @@
   };
 
   // ---------- Räkna Pokémon ----------
+  // Många sorters uppgifter som blandas, så att samma sort aldrig kommer två gånger i rad.
+  // TYPES: namn -> [lägsta räknesteg, högsta räknesteg, (steg) => uppgift].
   const grid = (id, rows, cols) => `<div class="mt-grid" style="grid-template-columns:repeat(${cols}, 1fr)">${Array.from({ length: rows * cols }, () => `<img src="${img(id)}" alt="">`).join('')}</div>`;
   const group = (id, n) => `<span class="mt-group">${Array.from({ length: n }, () => `<img src="${img(id)}" alt="">`).join('')}</span>`;
-  const countTask = () => {
-    const s = st(), a = pick(FRIENDS), b = pick(FRIENDS.filter((x) => x !== a)), A = BY_ID.get(a).name, B = BY_ID.get(b).name;
-    if (s === 0) { const n = rnd(2, 6); return { html: group(a, n), q: `Hur många ${A} ser du?`, ans: n, spread: 1 }; }
-    if (s === 1) { const x = rnd(2, 5), y = rnd(1, 5); return { html: `<div class="mt-row">${group(a, x)}<b>+</b>${group(b, y)}</div>`, q: 'Hur många Pokémon är det tillsammans?', ans: x + y, spread: 1 }; }
-    if (s === 2) {
-      if (Math.random() < 0.5) { const x = rnd(5, 10), y = rnd(1, x - 1); return { html: `<div class="mt-row">${group(a, x)}</div><div class="mt-row">${group(b, y)}</div>`, q: `Hur många fler ${A} än ${B} är det?`, ans: x - y, spread: 1 }; }
-      const r = rnd(2, 4), c = 5; return { html: grid(a, r, c), q: `Det är ${c} i varje rad. Hur många ${A} är det?`, ans: r * c, spread: 5 };
-    }
-    if (s === 3) { const r = rnd(2, 5), c = rnd(3, 5); return { html: grid(a, r, c), q: `Hur många ${A} är det? Räkna raderna.`, ans: r * c, spread: c }; }
-    if (s === 4) {
-      if (Math.random() < 0.5) { const r = rnd(4, 6), c = rnd(4, 6); return { html: grid(a, r, c), q: `${r} rader med ${c} ${A} i varje. Hur många är det?`, ans: r * c, spread: c }; }
-      const k = rnd(2, 4), per = rnd(2, 5); return { html: group(a, k * per), q: `${k * per} ${A} ska dela lika på ${k} lag. Hur många blir det i varje lag?`, ans: per, spread: 1 };
-    }
-    const r = rnd(4, 6), c = rnd(4, 7), gone = rnd(3, 9);
-    return { html: grid(a, r, c), q: `${r} rader med ${c} ${A}. Sedan springer ${gone} iväg. Hur många är kvar?`, ans: r * c - gone, spread: 5 };
+  // Utspridda Pokémon är svårare att räkna än en rad.
+  const scatter = (id, n) => {
+    const cells = shuffle(Array.from({ length: 32 }, (_, i) => i)).slice(0, n);
+    return `<div class="mt-scatter">${cells.map((c) => `<img src="${img(id)}" alt="" style="left:${(c % 8) * 12 + rnd(0, 3)}%;top:${Math.floor(c / 8) * 24 + rnd(0, 5)}%">`).join('')}</div>`;
   };
-  const playCount = (k = 0, score = 0) => {
-    if (k >= 6) return finish('Räkna Pokémon', score, 6);
-    const t = countTask();
-    ask({ title: 'Räkna Pokémon', bar: `<span class="adv-pill">${k + 1} av 6</span>`, html: t.html, q: t.q, ans: t.ans, spread: t.spread,
-      onDone: (first) => playCount(k + 1, score + (first ? 1 : 0)) });
+  const gone = (id, n, k) => `<span class="mt-group">${Array.from({ length: n }, (_, i) => `<span class="mt-pk${i >= n - k ? ' mt-away' : ''}"><img src="${img(id)}" alt=""></span>`).join('')}</span>`;
+  const BUSH = '<svg class="mt-bush" viewBox="0 0 100 70" aria-hidden="true"><circle cx="28" cy="44" r="24" fill="#5FAE48"/><circle cx="56" cy="34" r="30" fill="#4E9A3B"/><circle cx="80" cy="46" r="20" fill="#5FAE48"/><circle cx="44" cy="30" r="4" fill="#E8483B"/><circle cx="66" cy="44" r="4" fill="#E8483B"/></svg>';
+  const BALL = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#fff" stroke="#1D2342" stroke-width="1.6"/><path d="M2.2 11a10 10 0 0 1 19.6 0z" fill="#E8483B" stroke="#1D2342" stroke-width="1.6"/><circle cx="12" cy="12" r="3" fill="#fff" stroke="#1D2342" stroke-width="1.6"/></svg>';
+  const tenFrame = (k) => `<div class="mt-ten">${Array.from({ length: 10 }, (_, i) => `<span>${i < k ? BALL : ''}</span>`).join('')}</div>`;
+  const cards = (id, list) => `<div class="mt-seq">${list.map((x) => `<span class="mt-card${x === '?' ? ' q' : ''}"><img src="${img(id)}" alt=""><b>${x}</b></span>`).join('')}</div>`;
+  const balance = (left, right) => `<div class="mt-scale"><span class="mt-pan">${left}</span><span class="mt-eq">=</span><span class="mt-pan">${right}</span></div>`;
+  const nm = (id) => BY_ID.get(id).name;
+  const two = () => { const a = pick(FRIENDS); return [a, pick(FRIENDS.filter((x) => x !== a))]; };
+  // Snabbtitt: göm bilderna efter en stund.
+  const peek = (ms) => () => setTimeout(() => { const el = view.querySelector('.mt-peek'); if (el) el.classList.add('hidden'); }, ms);
+
+  const TYPES = {
+    // Räkna hur många
+    rakna: [0, 5, (s) => {
+      const [a] = two(), n = [rnd(3, 7), rnd(6, 12), rnd(10, 18), rnd(15, 24), rnd(18, 28), rnd(20, 30)][s];
+      return { html: s === 0 ? group(a, n) : scatter(a, n), q: `Hur många ${nm(a)} ser du?`, ans: n, spread: 1 };
+    }],
+    // Två grupper, plus
+    plus: [0, 3, (s) => {
+      const [a, b] = two();
+      if (s === 3) { const t = rnd(2, 5), u = rnd(1, 9); return { html: `${grid(a, t, 10)}<div class="mt-row">${group(a, u)}</div>`, q: `Det är 10 ${nm(a)} i varje rad. Hur många är det tillsammans?`, ans: t * 10 + u, spread: 10 }; }
+      const [x, y] = [[rnd(1, 4), rnd(1, 3)], [rnd(2, 6), rnd(2, 5)], [rnd(5, 10), rnd(3, 9)]][s];
+      return { html: `<div class="mt-row">${group(a, x)}<b>+</b>${group(b, y)}</div>`, q: 'Hur många Pokémon är det tillsammans?', ans: x + y, spread: 1 };
+    }],
+    // Några springer iväg, minus
+    borta: [0, 2, (s) => {
+      const [a] = two(), n = [rnd(3, 6), rnd(6, 10), rnd(10, 16)][s], k = rnd(1, [2, 4, 7][s]);
+      return { html: gone(a, n, k), text: `Det var ${n} ${nm(a)}. Några sprang iväg.`, q: 'Hur många är kvar?', ans: n - k, spread: 1 };
+    }],
+    // Några gömmer sig bakom busken
+    gomda: [0, 3, (s) => {
+      const [a] = two(), N = [rnd(4, 6), rnd(7, 10), rnd(11, 20), pick([20, 25, 30])][s], hid = rnd(1, Math.min(N - 1, [3, 5, 9, 14][s]));
+      return { html: `<div class="mt-row">${N - hid > 10 ? scatter(a, N - hid) : group(a, N - hid)}${BUSH}</div>`, text: `Det ska vara ${N} ${nm(a)}. Resten gömmer sig bakom busken.`, q: 'Hur många gömmer sig?', ans: hid, spread: 1 };
+    }],
+    // Snabbtitt: titta noga innan de gömmer sig
+    snabb: [0, 3, (s) => {
+      const [a, b] = two();
+      if (s >= 2) { const x = rnd(3, s === 2 ? 6 : 9), y = rnd(2, s === 2 ? 5 : 8); return { html: `<div class="mt-row mt-peek">${group(a, x)}<b>+</b>${group(b, y)}</div>`, text: 'Titta noga! Snart gömmer de sig.', q: 'Hur många Pokémon var det?', ans: x + y, spread: 1, after: peek(3000) }; }
+      const n = s === 0 ? rnd(2, 5) : rnd(4, 8);
+      return { html: `<div class="mt-row mt-peek">${group(a, n)}</div>`, text: 'Titta noga! Snart gömmer de sig.', q: `Hur många ${nm(a)} var det?`, ans: n, spread: 1, after: peek(s === 0 ? 2500 : 2000) };
+    }],
+    // Talmönster: vilket tal kommer sedan?
+    monster: [0, 5, (s) => {
+      const [a] = two();
+      if (s === 5 && Math.random() < 0.4) { const b = rnd(1, 3), l = [b, b * 2, b * 4, b * 8]; return { html: cards(a, [...l.slice(0, 3), '?']), q: 'Talen blir dubbelt så stora varje gång. Vilket tal kommer sedan?', ans: l[3], spread: b * 2 }; }
+      const d = pick([[1], [1, -1, 2], [2, 5, 10, -1], [3, 4, 5, 10, -2], [3, 6, 7, 9, -2, -5, -10], [11, 12, 15, 25, -3]][s]);
+      const start = d < 0 ? rnd(-d * 3, -d * 3 + 10) : s === 0 ? rnd(1, 4) : s <= 2 ? rnd(0, 10) : rnd(1, 30);
+      const l = [0, 1, 2, 3].map((i) => start + i * d);
+      return { html: cards(a, [...l.slice(0, 3), '?']), q: d < 0 ? 'Talen blir mindre. Vilket tal ska stå på den sista?' : 'Vilket tal ska stå på den sista?', ans: l[3], spread: Math.abs(d) };
+    }],
+    // Vilka är flest? (svar med namn)
+    flest: [0, 1, (s) => {
+      const [a, b] = two(); let x = rnd(2, s ? 9 : 6), y = rnd(2, s ? 9 : 6); if (x === y) y = x + 1;
+      return { html: `<div class="mt-row">${s ? scatter(a, x) : group(a, x)}</div><div class="mt-row">${group(b, y)}</div>`, q: 'Vilka är flest?', ans: x > y ? nm(a) : nm(b), choices: [nm(a), nm(b)] };
+    }],
+    // Tiokompisar: hur många fattas till 10 (eller 20)?
+    tio: [0, 2, (s) => {
+      if (s === 2) { const k = rnd(11, 19); return { html: `<div class="mt-row">${tenFrame(10)}${tenFrame(k - 10)}</div>`, text: 'Två lådor med plats för tio bollar i varje.', q: 'Hur många bollar fattas till 20?', ans: 20 - k, spread: 1 }; }
+      const k = s === 0 ? rnd(4, 9) : rnd(1, 9);
+      return { html: tenFrame(k), text: 'Lådan har plats för tio bollar.', q: 'Hur många bollar fattas till 10?', ans: 10 - k, spread: 1 };
+    }],
+    // Hur många fler?
+    fler: [1, 3, (s) => {
+      const [a, b] = two(), x = rnd([0, 5, 8, 12][s], [0, 9, 15, 20][s]), y = rnd(2, x - 1);
+      return { html: `<div class="mt-row">${s === 3 ? scatter(a, x) : group(a, x)}</div><div class="mt-row">${group(b, y)}</div>`, q: `Hur många fler ${nm(a)} än ${nm(b)} är det?`, ans: x - y, spread: 1 };
+    }],
+    // Dubbelt och hälften
+    dubbelt: [1, 4, (s) => {
+      const [a] = two();
+      if (s === 1) { const n = rnd(2, 6); return { html: `<div class="mt-row">${group(a, n)}<b>+</b>${group(a, n)}</div>`, text: `Dubbelt så många som ${n} är ${n} och ${n} till.`, q: `Vad är dubbelt så mycket som ${n}?`, ans: n * 2, spread: 1 }; }
+      if (s === 2) { const n = rnd(2, 8) * 2; return { html: group(a, n), text: `Här är ${n} ${nm(a)}. Hälften av dem ska sova.`, q: `Vad är hälften av ${n}?`, ans: n / 2, spread: 1 }; }
+      if (Math.random() < 0.5) { const n = s === 3 ? rnd(6, 25) : rnd(26, 60); return { html: cards(a, [n, '?']), q: `Vad är dubbelt så mycket som ${n}?`, ans: n * 2, spread: 2 }; }
+      const n = (s === 3 ? rnd(5, 25) : rnd(26, 60)) * 2;
+      return { html: cards(a, [n, '?']), q: `Vad är hälften av ${n}?`, ans: n / 2, spread: 1 };
+    }],
+    // Udda eller jämnt? (svar med ord)
+    udda: [1, 3, (s) => {
+      const [a] = two(), n = s === 3 ? rnd(21, 99) : rnd(s === 1 ? 3 : 8, s === 1 ? 10 : 18);
+      return { html: s === 3 ? cards(a, [n]) : `<div class="mt-pairs">${group(a, n)}</div>`, text: s === 3 ? '' : 'Pokémon vill gå två och två.', q: s === 3 ? `Är ${n} jämnt eller udda?` : 'Får alla en kompis att gå med? Är det jämnt eller udda?', ans: n % 2 ? 'Udda' : 'Jämnt', choices: ['Jämnt', 'Udda'] };
+    }],
+    // Vågen: vilket tal fattas?
+    vagen: [1, 5, (s) => {
+      if (s >= 4 && Math.random() < 0.5) { const b = rnd(2, 9), x = rnd(2, s === 4 ? 9 : 12); return { html: balance(`? · ${b}`, `${x * b}`), text: 'Det ska bli lika mycket på båda sidor.', q: 'Vilket tal ska stå där frågetecknet är?', ans: x, spread: 1 }; }
+      const c = [0, rnd(5, 10), rnd(11, 20), rnd(30, 100), rnd(50, 200), rnd(100, 999)][s], a = rnd(1, c - 1);
+      return { html: balance(`${a} + ?`, `${c}`), text: 'Det ska bli lika mycket på båda sidor.', q: 'Vilket tal ska stå där frågetecknet är?', ans: c - a, spread: s >= 3 ? 10 : 1 };
+    }],
+    // Rader: gånger
+    rader: [2, 5, (s) => {
+      const [a] = two(), r = rnd(2, [0, 0, 4, 5, 6, 6][s]), c = [0, 0, 5, rnd(3, 5), rnd(4, 6), rnd(4, 7)][s];
+      if (s === 5) { const g = rnd(3, 9); return { html: grid(a, r, c), q: `${r} rader med ${c} ${nm(a)}. Sedan springer ${g} iväg. Hur många är kvar?`, ans: r * c - g, spread: 5 }; }
+      return { html: grid(a, r, c), q: s === 2 ? `Det är ${c} i varje rad. Hur många ${nm(a)} är det?` : `Hur många ${nm(a)} är det? Räkna raderna.`, ans: r * c, spread: c };
+    }],
+    // Dela lika
+    dela: [3, 5, (s) => {
+      const [a] = two(), k = rnd(2, s === 3 ? 3 : 5), per = rnd(2, s === 3 ? 4 : 6);
+      return { html: group(a, k * per), q: `${k * per} ${nm(a)} ska dela lika på ${k} lag. Hur många blir det i varje lag?`, ans: per, spread: 1 };
+    }],
+    // Vilket är störst? (fyra tal att välja mellan)
+    storst: [2, 5, (s) => {
+      const [a] = two();
+      if (s === 5) {
+        const val = (t) => t.split(' · ').reduce((p, x) => p * +x, 1), l = new Map();
+        while (l.size < 4) { const t = `${rnd(2, 9)} · ${rnd(2, 9)}`, v = val(t); if (![...l.values()].includes(v)) l.set(t, v); }
+        const arr = [...l.keys()], best = arr.reduce((m, t) => l.get(t) > l.get(m) ? t : m);
+        return { html: cards(a, ['?']), q: 'Vilket blir störst?', ans: best, choices: arr };
+      }
+      const max = [0, 0, 20, 100, 1000][s], l = new Set(); while (l.size < 4) l.add(rnd(Math.floor(max / 3), max));
+      const arr = [...l];
+      return { html: cards(a, ['?']), q: 'Vilket tal är störst?', ans: Math.max(...arr), choices: arr };
+    }]
+  };
+  const ROUND = 8;
+  // Blanda sorterna som passar räknesteget, utan samma sort två gånger i rad.
+  const roundTypes = () => {
+    const s = st(), pool = Object.keys(TYPES).filter((k) => s >= TYPES[k][0] && s <= TYPES[k][1]);
+    const list = [];
+    while (list.length < ROUND) {
+      const bag = shuffle([...pool]);
+      if (list.length && bag[0] === list[list.length - 1]) bag.push(bag.shift());
+      list.push(...bag);
+    }
+    return list.slice(0, ROUND);
+  };
+  const playCount = (k = 0, score = 0, list = roundTypes()) => {
+    if (k >= ROUND) return finish('Räkna Pokémon', score, ROUND);
+    const s = st(), t = TYPES[list[k]][2](s);
+    ask({ title: 'Räkna Pokémon', bar: `<span class="adv-pill">${k + 1} av ${ROUND}</span>`, html: t.html, text: t.text, q: t.q, ans: t.ans, spread: t.spread,
+      choices: t.choices, n: s === 0 ? 3 : 4, after: t.after,
+      onDone: (first) => playCount(k + 1, score + (first ? 1 : 0), list) });
   };
 
   // ---------- Räknerace ----------
@@ -180,7 +298,7 @@
 
   const MODES = [
     ['shop', 'Pokémon-butiken', 'Var kassör. Räkna ihop och ge tillbaka pengar.', 25],
-    ['count', 'Räkna Pokémon', 'Räkna, lägg ihop och jämför.', 7],
+    ['count', 'Räkna Pokémon', 'Räkna, jämför, hitta mönster och mycket mer.', 7],
     ['race', 'Räknerace', 'Svara snabbt och slå ditt rekord!', 133]
   ];
   const render = () => {
