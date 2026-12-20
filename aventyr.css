@@ -434,3 +434,20 @@
 .vv-start { width: 30px; height: 30px; background: #fff; clip-path: polygon(0 0, 100% 50%, 0 100%); }
 .vv-island { width: 54px; height: 40px; border-radius: 50% 50% 40% 40%; background: radial-gradient(circle at 50% 30%, #5FAE48 0 12px, transparent 13px), #F6E7B8; box-shadow: 0 0 0 4px #fff; }
 .vv-wing { width: 200px; height: 90px; margin: 4px auto; background: radial-gradient(ellipse at 50% 60%, rgba(255,255,255,.85), rgba(190,220,255,.2) 60%, transparent 70%); clip-path: polygon(0 60%, 30% 20%, 50% 45%, 70% 20%, 100% 60%, 70% 50%, 50% 80%, 30% 50%); }
+/* Isgrottan (aventyr-isgrottan.js) */
+.is-box { text-align: center; margin-top: 12px; }
+.is-box h1 { margin: 4px 0 8px; }
+.is-run { position: relative; width: 260px; height: 230px; margin: 10px auto; }
+.is-sauna { position: absolute; left: 50%; top: 50%; width: 90px; height: 76px; transform: translate(-50%, -50%); background: linear-gradient(#8E4A2E 0 30%, #B5651D 30%); clip-path: polygon(50% 0, 100% 35%, 100% 100%, 0 100%, 0 35%); }
+.is-runner { position: absolute; left: 198px; top: 72px; transition: left .12s, top .12s; }
+.is-count { font-size: 22px; }
+.is-tap { min-width: 220px; }
+.is-ice { display: grid; grid-template-columns: repeat(var(--n), 58px); gap: 4px; justify-content: center; margin: 14px auto; padding: 10px; border-radius: 18px; background: #BFE3F5; width: max-content; }
+.is-cell { width: 58px; height: 58px; border-radius: 10px; background: linear-gradient(135deg, #F4FBFF, #D9F0FA); position: relative; display: grid; place-items: center; }
+.is-cell.rock { background: radial-gradient(circle at 35% 30%, #A39A8A, #6E6557); border-radius: 46% 54% 42% 48%; }
+.is-cell.goal { background: linear-gradient(135deg, #F4FBFF, #D9F0FA); }
+.is-cell.goal::after { content: ''; position: absolute; left: 22px; top: 10px; width: 22px; height: 18px; background: #E8483B; clip-path: polygon(0 0, 100% 50%, 0 100%); box-shadow: -3px 0 0 #1D2342; }
+.is-me { position: absolute; bottom: 2px; z-index: 1; }
+.is-pad { display: grid; grid-template-columns: repeat(3, 68px); grid-template-areas: ". u ." "l . r" ". d ."; gap: 6px; justify-content: center; margin: 8px 0; }
+.is-dir { width: 68px; height: 58px; padding: 0; display: grid; place-items: center; }
+.is-u { grid-area: u; } .is-d { grid-area: d; } .is-l { grid-area: l; } .is-r { grid-area: r; }

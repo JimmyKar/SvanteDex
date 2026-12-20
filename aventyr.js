@@ -252,7 +252,16 @@
         { id: 'virvel-strom', type: 'mo', kind: 'strom', from: 3, x: 22, y: 28, label: 'Strömmarna' },
         { id: 'virvel-dyk', type: 'mo', kind: 'dyk', from: 6, x: 66, y: 10, label: 'Dykplatsen' },
         { id: 'virvel-lugia', type: 'mo', kind: 'lugia', from: 9, x: 97, y: 90, label: 'Virvelgrottan' }] },
-    { id: 'is', land: 'morgon', soon: true, name: 'Isgrottan', base: 36, badge: 'Ismärket', bg: '#E6F3F8', wildColor: '#7ACFCB', wildIcon: 'snow' },
+    { id: 'is', land: 'morgon', name: 'Isgrottan', base: 36, layout: LAYOUT_A, mirror: true, bg: '#E6F3F8', deco: '#C9E6F2', road: '#FFFFFF', sky: '#BFE3F5',
+      wildLabel: 'Is', wildColor: '#7ACFCB', wildIcon: 'snow',
+      wild: [[220, 22], [86, 18], [90, 16], [225, 15], [41, 14], [215, 12], [221, 10], [124, 8], [87, 6], [91, 4], [131, 2]],
+      night: [[215, 15], [42, 12], [93, 8]],
+      trainers: [['Skidåkaren Frida', [[220, 37], [87, 38], [225, 39]]], ['Sam', [[198, 39], [215, 40], [229, 41]]]],
+      leader: ['Isledaren Tove', [[221, 40], [87, 41], [124, 41], [215, 42], [131, 44]]], badge: 'Ismärket',
+      // Platserna sköts av aventyr-isgrottan.js
+      sides: [{ id: 'is-bastu', type: 'mo', kind: 'bastu', from: 1, x: 96, y: 42, label: 'Topis bastu' },
+        { id: 'is-vak', type: 'spot', from: 2, x: 72, y: 96, label: 'Isvaken', text: 'Ett runt hål i isen. Här nappar det året om!' },
+        { id: 'is-glid', type: 'mo', kind: 'isglid', from: 6, x: 34, y: 12, label: 'Isglidet' }] },
     { id: 'stal', land: 'morgon', soon: true, name: 'Stålberget', base: 42, badge: 'Stålmärket', bg: '#E2E4EA', wildColor: '#9A9AB8', wildIcon: 'rock' }
   ];
   const AREA = Object.fromEntries([...AREAS, DEEP, SAFARI, MASTER, ...MORGON].map((a) => [a.id, a]));

@@ -81,6 +81,10 @@
         hairBack = `<path d="M30 54c0-20 12-32 30-32s30 12 30 32v24c0 4-3 6-7 6H37c-4 0-7-2-7-6z" fill="${L.hair}"/>`;
         hairFront = `<path d="M33 48c0-16 11-26 27-26s27 10 27 26z" fill="${L.hair}"/>`;
         break;
+      case 'pott': // pottfrisyr (Sam): rund hjälm av hår med rak lugg
+        hairBack = `<path d="M28 60c0-24 13-38 32-38s32 14 32 38v3H28z" fill="${L.hair}"/>`;
+        hairFront = `<path d="M31 52c0-18 12-30 29-30s29 12 29 30z" fill="${L.hair}"/>`;
+        break;
       case 'knut':
         if (!hat) hairBack = `<circle cx="60" cy="21" r="11" fill="${L.hair}"/><rect x="51" y="28" width="18" height="5" rx="2.5" fill="${tie}"/>`;
         break;
@@ -144,7 +148,8 @@
       : L.face === 'dykmask' ? '<rect x="37" y="47" width="46" height="18" rx="8" fill="#9FE0F5" stroke="#1D2342" stroke-width="3"/><path d="M60 48v16" stroke="#1D2342" stroke-width="2"/><path d="M37 53h-7M83 53h7" stroke="#1D2342" stroke-width="3"/><path d="M84 46v-14" stroke="#F2C318" stroke-width="5" stroke-linecap="round"/>'
       : L.face === 'solglas' ? '<rect x="41" y="50" width="16" height="11" rx="5" fill="#1D2342"/><rect x="63" y="50" width="16" height="11" rx="5" fill="#1D2342"/><path d="M57 54h6" stroke="#1D2342" stroke-width="2.5"/><path d="M44 53h5" stroke="#fff" stroke-width="1.5" opacity=".6"/>' : '';
     const scarf = L.neck ? `<rect x="42" y="73" width="36" height="10" rx="5" fill="${L.neck}"/><rect x="66" y="78" width="9" height="20" rx="3" fill="${L.neck}"/>` : '';
-    const shoes = L.feet === 'simfotter' ? '<ellipse cx="47" cy="150" rx="15" ry="5" fill="#2EC4B6"/><ellipse cx="73" cy="150" rx="15" ry="5" fill="#2EC4B6"/>' : '<ellipse cx="49" cy="149" rx="11" ry="5" fill="#2B2B2B"/><ellipse cx="71" cy="149" rx="11" ry="5" fill="#2B2B2B"/>';
+    const shoes = L.feet === 'skridskor' ? '<ellipse cx="49" cy="146" rx="11" ry="5" fill="#FFFFFF" stroke="#1D2342" stroke-width="2"/><ellipse cx="71" cy="146" rx="11" ry="5" fill="#FFFFFF" stroke="#1D2342" stroke-width="2"/><path d="M37 153h24M59 153h24" stroke="#9A9AB8" stroke-width="3" stroke-linecap="round"/>'
+      : L.feet === 'simfotter' ? '<ellipse cx="47" cy="150" rx="15" ry="5" fill="#2EC4B6"/><ellipse cx="73" cy="150" rx="15" ry="5" fill="#2EC4B6"/>' : '<ellipse cx="49" cy="149" rx="11" ry="5" fill="#2B2B2B"/><ellipse cx="71" cy="149" rx="11" ry="5" fill="#2B2B2B"/>';
     return `<svg aria-hidden="true" width="${w}" height="${Math.round(w * 160 / 120)}" viewBox="0 0 120 160" class="avatar">${L.tall ? '<g transform="translate(60 158) scale(.86 1.1) translate(-60 -158)">' : ''}
       <ellipse cx="60" cy="154" rx="34" ry="5" fill="#000" opacity=".1"/>
       ${pack}
@@ -419,7 +424,11 @@
     { id: 'm-lyktslinga', name: 'Lyktslinga', slot: 'hem', price: 60, village: 'lykt', set: {} },
     // Akt 2: souvenirbutiken på Virvelöarna. Dykmasken behövs för att dyka.
     { id: 'f-dykmask', name: 'Dykmask', slot: 'face', price: 80, village: 'virvel', set: { face: 'dykmask' } },
-    { id: 'n-snacka', name: 'Snäckhalsband', slot: 'neck', price: 45, village: 'virvel', set: { neck: '#F4C2C2' } }
+    { id: 'n-snacka', name: 'Snäckhalsband', slot: 'neck', price: 45, village: 'virvel', set: { neck: '#F4C2C2' } },
+    // Akt 2: Topis bastubod i Isgrottan. Skridskorna behövs för isglidet.
+    { id: 'ft-skridskor', name: 'Skridskor', slot: 'feet', price: 70, village: 'is', set: { feet: 'skridskor' } },
+    { id: 'h-vitmossa', name: 'Vit mössa', slot: 'head', price: 35, village: 'is', set: { head: 'mossa', headColor: '#F4F2FA' } },
+    { id: 'n-bastuhandduk', name: 'Bastuhandduk', slot: 'neck', price: 30, village: 'is', set: { neck: '#FFFFFF' } }
   ];
   const ITEM = Object.fromEntries(ITEMS.map((i) => [i.id, i]));
   const FREE = ITEMS.filter((i) => i.price === 0 && !i.reward).map((i) => i.id);

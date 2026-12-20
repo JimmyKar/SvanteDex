@@ -286,6 +286,8 @@
   const moBlock = (a) => BLOCK[a.id].run();
   // Händelser per område: ARRIVE[id](a) första gången, WIN[id](a) efter ledaren
   const ARRIVE = {}, WIN = {};
+  // Händelser efter att man har vunnit mot en viss tränare: TRAINER[namn](cfg)
+  const TRAINER = {};
 
   // Willys: mat och dryck
   const WARES = [
@@ -424,6 +426,8 @@
 
   // ---------- Bärskogen (Plan 23 steg 6) ----------
   // Sparas i state.extra: agg: { warm: [dagar], hatched: [id], has }, lek: dag, tav: { day, score, id, best, wins }.
+  const SAM = { skin: '#F6D2B8', hairStyle: 'pott', hair: '#6B4423', head: null, shirt: '#8A90A8', pants: '#1D2342' };
+  TRAINER_LOOK.Sam = SAM;
   const DIMMA = { skin: '#F1C7A8', hairStyle: 'kort', hair: '#A86B3C', head: 'tomte', headColor: '#3D5A8A', shirt: '#BFD6F2', shirtPattern: 'rand', pants: '#BFD6F2' };
   const ABBE = { skin: '#E3B08B', hairStyle: 'kort', hair: '#2B2B2B', head: 'keps', headColor: '#F28C28', shirt: '#F28C28', pants: '#3D5A8A', tall: true };
   const PERARNE = { skin: '#F6D2B8', hairStyle: 'kort', hair: '#A86B3C', head: null, face: 'glasogon', shirt: '#5FAE48', pants: '#5A4632', tall: true };
@@ -676,7 +680,7 @@
   };
 
   Object.assign(SIDES, { willys: visitWillys, skola: visitSkola, fyren: visitFyren, gast: visitGast, fritids: visitFritids, loppis: visitLoppis, tavling: visitTavling, helgedom: visitHelgedom });
-  Object.assign(AV, { DIMMA_LOOK: DIMMA, moTravel: sail, MO_DELIVER: DELIVER, MO, MO_SIDES: SIDES, MO_SHOW: SHOW, MO_EXTRA: EXTRA, MO_BLOCK: BLOCK, MO_ARRIVE: ARRIVE, MO_WIN: WIN, MO_ICONS: ICONS, MO_COLOR: COLOR, MO_QUESTS: QUESTS,
+  Object.assign(AV, { SAM_LOOK: SAM, MO_TRAINER: TRAINER, DIMMA_LOOK: DIMMA, moTravel: sail, MO_DELIVER: DELIVER, MO, MO_SIDES: SIDES, MO_SHOW: SHOW, MO_EXTRA: EXTRA, MO_BLOCK: BLOCK, MO_ARRIVE: ARRIVE, MO_WIN: WIN, MO_ICONS: ICONS, MO_COLOR: COLOR, MO_QUESTS: QUESTS,
     moShow, moExtra, moBlocked, moBlock, helpers, helperWith, helperIs, helperImgs, renderHelpers, rnd,
     morgonArrive: arrive, goMorgon, goHome, renderMorgonStart: renderStart, renderMorgonWorld: renderWorld, renderKarta, kartaBtn, kantoCard, morgonLeaderWin: leaderWin, morgonHint,
     moStop, visitMo, questBtn, renderQuests });

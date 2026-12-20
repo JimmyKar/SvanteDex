@@ -154,7 +154,7 @@
       o.classList.add('dark');
       await modal({ title: 'Lyktorna slocknar!', cls: 'mo-dark-card',
         text: 'Plötsligt slocknar lyktorna, en efter en. Musiken tystnar. Det blir alldeles mörkt. Bakom en vägg lyser två gula ögon …', buttons: [['ok', 'Hjälp!', 'yellow']] });
-      await modal({ title: 'En röst i mörkret', cls: 'mo-dark-card', text: SAM_TEXT, buttons: [['ok', 'Vänta, Sam!', 'yellow']] });
+      await modal({ title: 'En röst i mörkret', cls: 'mo-dark-card', fig: PR.avatar(AV.SAM_LOOK, 110), text: SAM_TEXT, buttons: [['ok', 'Vänta, Sam!', 'yellow']] });
       o.remove();
       await modal({ title: 'Farmor Lotta', fig: PR.avatar(LOTTA_LOOK, 120), text: `Var inte rädd, ${ME.name}. Vi tänder lyktorna igen tillsammans! Titta i vilken ordning de lyser, och gör likadant.`, buttons: [['ok', 'Jag kan!', 'yellow']] });
       const ok = await playPattern();

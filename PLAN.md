@@ -444,7 +444,7 @@ Ordning (ett steg i taget):
 8. **Lyktstaden** ✅: lyktor på kartan, flytande marknaden (stekt ris, drakfruktsjuice), Lotte Mart (tre våningar; nya saker `h-nonla`, `s-siden-rod`, `s-siden-gul`, `m-lykta`, `m-lyktslinga` och huvudbonaden `nonla`), lyktfesten (lyktorna släcks, Sam i text, lyktmönstret; sedan en gång om dagen, dubbelt på lördagar), stationen med Tobias (tåget till områden man har varit i, tidtabellen med klockfrågor, Tobias paket), Minh, Lan och Lyktledaren Linh (kartbit 4). Ny fil `aventyr-lyktstaden.js`, ny krok `MO_DELIVER` och `moTravel`.
 9. **Klocktornet och vändningen** ✅: tornets topp spärrar stigen före ledaren tills vändningen har spelats (Kapten Dimma, Nattskuggan tar klockkläppen och den senaste kartbiten, Dimma byter sida, tröst av Lotta och Stefan). Brända tornet (Raikou, Entei, Suicune springer iväg), Urverket (läsa klockan), Klockspelet (melodi att minnas, egna toner), Alma, Nils och Klockledaren Holger (kartbit 5). Ny fil `aventyr-klocktornet.js`.
 10. **Virvelöarna** ✅: flyget (piloten Kim, `island: true`), Flygplatsen (flyga och souvenirbutiken med `f-dykmask` och `n-snacka`), Strömmarna (pilpussel, Lugias sång första gången), Dykplatsen (med dykmask), Bryggan (fiske), Virvelgrottan (stängd), Leo, Ines och Vattenledaren Nora (kartbit 6). Ny fil `aventyr-virvel.js`.
-11. **Isgrottan** ⏳ med Topi, isglidet och Sams vändning.
+11. **Isgrottan** ✅: Topis frusna bastu (eld-Pokémon eller eld-hjälpare tinar den), Topis galna utmaning (tryckspel och dopp i isvaken), bastuboden (`ft-skridskor`, `h-vitmossa`, `n-bastuhandduk`), Isglidet (glidpussel med lösning, kräver skridskor), Isvaken (fiske), Frida, Sam som tränare och hans vändning (kartbiten tillbaka via ny krok `MO_TRAINER`), Isledaren Tove (kartbit 7). Sam fick utseende: liten kille med brun pottfrisyr (ny frisyr `pott`). Ny fil `aventyr-isgrottan.js`.
 12. **Stålberget** ⏳ i den långa natten, med tågväxlarna.
 13. **Nattborgen och slutstriden** ⏳.
 14. **Morgonen, legendarerna och slutet på akt 2** ⏳: Ho-Oh, Lugia, Celebi.
@@ -612,7 +612,7 @@ Utrustning sparas som vanliga saker i `owned` (nya sak-id:n i `ITEMS`).
 - Nya sidor i albumet och nya sagor (till exempel om nattväktaren). Kapitelboken fortsätter.
 - Professor Carl ger tips per brev, och båten går hem till de gamla områdena.
 
-**Väntar på utseende** (föräldern beskriver dem senare, tills dess tillfälligt utseende): fröken Anna, fröken Sara, Abbe, Per-Arne, Store starke Macke, Tobias. Judith och Siw nämns bara i text, och Sam har bara visat sig i text utan figur. Ruth, Nathanael och Sam är inte med än, de läggs in när utseendet är bestämt.
+**Väntar på utseende** (föräldern beskriver dem senare, tills dess tillfälligt utseende): fröken Anna, fröken Sara, Abbe, Per-Arne, Store starke Macke, Tobias, Topi. Judith och Siw nämns bara i text. Sam är klar (liten kille med brun pottfrisyr). Ruth och Nathanael är inte med än. Ruth, Nathanael och Sam är inte med än, de läggs in när utseendet är bestämt.
 
 Inte bestämt än:
 - Hur gänget ser ut. Ledaren heter **Kapten Dimma**, en sömnig typ i nattmössa som gäspar hela tiden.

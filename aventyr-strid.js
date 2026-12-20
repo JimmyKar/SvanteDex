@@ -428,6 +428,7 @@
         }
       } else {
         await modal({ title: 'Du vann!', text: `${cfg.who} gav dig 2 stjärnbollar och ${coins} mynt.` });
+        if (area().land && AV.MO_TRAINER && AV.MO_TRAINER[cfg.who]) await AV.MO_TRAINER[cfg.who](cfg); // händelser efter vissa tränare i Morgonlandet
       }
       renderMap();
     };
