@@ -436,7 +436,8 @@ Ordning (ett steg i taget):
    - Omgång 4 ✅: 230–251 (Kingdra till Celebi). Nu finns alla 251 i `data.js`.
 3. **Sparning för Morgonlandet** ✅: egen nyckel `svantedex-p<id>-morgon` med eget lag, egen låda och egna områden. `goLand()` byter land i samma `state`. `Aventyr.edit` skriver alltid i Kanto. Testat: Kanto-sparningen rörs inte, omladdning behåller landet, och gamla sparningar fungerar. (Uppdragsboken flyttas till ett eget steg.)
 4. **Resan, start-Pokémon och Färjestad** ✅ (grunden): kortet Morgonlandet under Områden för Mästare, båten dit och hem, välkomsten med Lotta och Stefan, Chikorita/Cyndaquil/Totodile, kartan med åtta bitar, Färjestad (vilda, kvälls-Pokémon, Mia, Kalle, Vindledaren Vera), Vindmärket och första kartbiten, den läskiga fyrscenen och varm choklad. Utvecklingar för nya Pokémon (bara nya id:n i `EVOLVE`). De andra sju områdena syns som "Vägen byggs".
-   - 4b ⏳: sidospåren i Färjestad (skolan med fröken Anna och fröken Sara, fyren, hamnen), Willys och fiskeboden, Dagens resmål och uppdragsboken.
+   - 4b ✅: sidospår i Färjestad: Willys (bollar, dryck, drakfruktsjuice), Skolan (dagens läxa, läsning eller räkning varannan dag, tre frågor som följer läs- och räknestegen), Lotta och Stefan (dagens uppdrag: fånga en viss Pokémon), Hamnen (fiske med egen fiskebok) och Fyren (tänds med en elektrisk Pokémon, Fyrvaktaren Gösta). Uppdragsboken med knappen Uppdrag. Testat med gamla sparningar.
+   - Kvar till senare steg: fiskeboden (spön och beten, hör till fisket), Dagens resmål när det finns fler områden, och utseendet för fröken Anna och fröken Sara.
 5. **Gamla Pokémon som hjälpare** ⏳ (se "De gamla Pokémon").
 6. **Bärskogen** ⏳ med fritids, äggen och insektstävlingen.
 7. **Ruinerna** ⏳ med Unown-orden och Macke.

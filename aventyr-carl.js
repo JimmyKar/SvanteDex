@@ -208,8 +208,19 @@
     if (window.Tradgard && window.Tradgard.VISITORS.includes(id)) add('Skogen: på besök i Lillemors trädgård');
     if (NIGHT.some(([x]) => x === id)) add('Alla områden på kvällen');
     const placeName = (pl) => pl === 'drak' && !puzzleDone() ? 'En hemlig plats' : FISH_PLACE[pl];
-    for (const [pl, list] of Object.entries(FISH_POOLS)) if (list.some(([x]) => x === id)) add(`Fiske: ${placeName(pl)}`);
-    for (const [pl, list] of Object.entries(NIGHT_FISH)) if (list.some(([x]) => x === id)) add(`Kvällsfiske: ${placeName(pl)}`);
+    // Morgonlandet (akt 2) visas bara för den som är Mästare
+    const champ = PR.dexMax() > 151, mo = (pl) => !!(AV.AREA[pl] && AV.AREA[pl].land);
+    for (const [pl, list] of Object.entries(FISH_POOLS)) if ((champ || !mo(pl)) && list.some(([x]) => x === id)) add(`Fiske: ${placeName(pl)}${mo(pl) ? ' (Morgonlandet)' : ''}`);
+    for (const [pl, list] of Object.entries(NIGHT_FISH)) if ((champ || !mo(pl)) && list.some(([x]) => x === id)) add(`Kvällsfiske: ${placeName(pl)}${mo(pl) ? ' (Morgonlandet)' : ''}`);
+    if (champ) {
+      for (const a of AV.MORGON.filter((x) => !x.soon)) {
+        const hit = a.wild.find(([x]) => x === id), nh = (a.night || []).find(([x]) => x === id);
+        if (hit) add(`Morgonlandet: ${a.name}${tag(hit[1])}`);
+        if (nh) add(`Morgonlandet: ${a.name} på kvällen${tag(nh[1])}`);
+      }
+      if ([152, 155, 158].includes(id)) add('Välj den som första Pokémon i Morgonlandet');
+      for (const [f, l] of Object.entries(EVOLVE)) if (+f > 151) for (const [t, lv] of l) if (t === id) add(`Utvecklas från ${BY_ID.get(+f).name} på nivå ${lv}`);
+    }
     if ([1, 4, 7].includes(id)) add('Välj den som första Pokémon i äventyret');
     if (id === 150) add('Mörka djupet: Den hemliga dörren, när du har fem märken');
     if (id === 151) add('Morfars Dagens spår, när du har fångat 145 olika');

@@ -4,7 +4,7 @@ En Pokédex med spel för Svante (6 år) och Selma (9 år) på iPad. Allt är p�
 
 **Appen:** https://jimmykar.github.io/SvanteDex/. Öppna den i Safari och välj Dela → Lägg till på hemskärmen.
 
-> **Senast uppdaterad:** 20 december 2026 (akt 2 har börjat: båten till Morgonlandet, ny start-Pokémon och Färjestad). Den här filen hålls aktuell vid varje ändring, så att arbetet kan fortsätta i en ny session.
+> **Senast uppdaterad:** 20 december 2026 (akt 2: Färjestad med Willys, Skolan, Lotta och Stefan, Hamnen, Fyren och Uppdragsboken). Den här filen hålls aktuell vid varje ändring, så att arbetet kan fortsätta i en ny session.
 
 ---
 
@@ -96,6 +96,13 @@ En Pokédex med spel för Svante (6 år) och Selma (9 år) på iPad. Allt är p�
 - **Välkomsten:** Farmor Lotta och Farfar Stefan tar emot i Färjestad, visar sin sönderrivna karta (åtta bitar) och berättar att Morgonklockan har tystnat.
 - **Färjestad** (område 1, nivå 3–9): nya vilda Pokémon (och andra på kvällen), Seglaren Mia, Fiskarpojken Kalle och **Vindledaren Vera** som ger Vindmärket och den första kartbiten.
 - **Kartan** (knappen på stigen) visar vilka kartbitar man har.
+- **Sidospår i Färjestad:**
+  - **Willys:** fem stjärnbollar (20 mynt), en dryck (8 mynt) eller drakfruktsjuice (15 mynt, hela laget blir piggt).
+  - **Skolan:** en läxa om dagen med tre frågor. Fröken Anna har läsläxor (läs texten och gissa vilken Pokémon det är) och fröken Sara räkneläxor, varannan dag. Svårigheten följer läs- och räknestegen. Ger mynt och stjärnbollar.
+  - **Lotta och Stefan:** Dagens uppdrag, att fånga en viss Pokémon som är lätt att hitta. Ger 20 mynt och 3 stjärnbollar.
+  - **Hamnen:** fiske med havets Pokémon (Remoraid, Chinchou, Qwilfish, Corsola, Mantine …). Fiskeboken i Morgonlandet är egen.
+  - **Fyren:** efter den läskiga kvällen är fyren släckt. Fyrvaktaren Gösta behöver en Pokémon av typen Elektrisk (till exempel Mareep) för att tända den igen.
+- **Uppdragsboken** (knappen Uppdrag) visar dagens läxa, dagens uppdrag, fyren och kartan. Siffran på knappen visar hur många som är kvar.
 - **Efter Vera:** en kort läskig scen när fyren slocknar och någon med gula ögon står på klipporna. Sedan varm choklad med Lotta och Stefan.
 - De sju andra områdena syns i listan men byggs senare ("Vägen byggs, kommer snart").
 - Julklappar, byten och trädgården lägger alltid saker i Kanto, även om man är i Morgonlandet.

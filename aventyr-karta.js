@@ -178,7 +178,9 @@
     const sides = (a.sides || []).filter((sd) => pos >= sd.from).map((sd) => {
       const f = STOPS[sd.from];
       return `<svg class="side-road" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M${f.x} ${f.y}L${sd.x} ${sd.y}" fill="none" stroke="${a.road}" stroke-width="12" stroke-dasharray="2 14" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>
-        ${sd.type === 'house'
+        ${sd.type === 'mo'
+          ? AV.moStop(sd, mx, my)
+          : sd.type === 'house'
           ? `<button type="button" class="stop side-hut" data-side="${sd.id}" style="left:${mx(sd.x)}%;top:${my(sd.y)}%" aria-label="Det hemsökta huset"><span class="dotbig" style="background:#2E2A48">${HOUSE}</span><span class="stop-label">Hemsökta huset</span></button>`
           : sd.type === 'nest'
           ? `<button type="button" class="stop side-hut" data-side="${sd.id}" style="left:${mx(sd.x)}%;top:${my(sd.y)}%" aria-label="Fågelholken"><span class="dotbig" style="background:#8E6C4A">${NEST}</span><span class="stop-label">Fågelholken</span></button>`
@@ -232,7 +234,7 @@
         <a class="btn" href="#spel">${I.back}Spel</a>
         <div class="adv-foot-btns">${dailyOpen(a) ? `<button type="button" class="btn daily-btn" id="dailyBtn">${PR.face(ANDERS_LOOK, 30)}Dagens spår</button>` : ''}<button type="button" class="btn tipbtn" id="tipBtn">${ICON.bulb}Tips</button>${stats()}</div>
       </div>
-      <div class="adv-head"><h1>${a.name}${isNight() && !a.deep ? ' <span class="night-chip">Kväll</span>' : ''}</h1>${a.safari ? `<div class="adv-foot-btns">${pill(`${ICON.ball(24)}<span>${(state.safari || {}).balls || 0} safaribollar</span>`)}<button type="button" class="btn" id="safariOut">Gå ut</button></div>` : a.deep ? '<span>Kämpa dig ut!</span>' : `<div class="adv-foot-btns">${inMorgon() ? AV.kartaBtn() : puzzleBtn()}<a class="btn" href="#byn">${SD.coinIcon(24)}Byn</a><button type="button" class="btn" id="worldBtn">${ICON.world}Områden</button></div>`}</div>
+      <div class="adv-head"><h1>${a.name}${isNight() && !a.deep ? ' <span class="night-chip">Kväll</span>' : ''}</h1>${a.safari ? `<div class="adv-foot-btns">${pill(`${ICON.ball(24)}<span>${(state.safari || {}).balls || 0} safaribollar</span>`)}<button type="button" class="btn" id="safariOut">Gå ut</button></div>` : a.deep ? '<span>Kämpa dig ut!</span>' : `<div class="adv-foot-btns">${inMorgon() ? AV.kartaBtn() + AV.questBtn() : puzzleBtn()}<a class="btn" href="#byn">${SD.coinIcon(24)}Byn</a><button type="button" class="btn" id="worldBtn">${ICON.world}Områden</button></div>`}</div>
       <div class="adv-map${a.deep ? ' deep-map' : ''}${isNight() && !a.deep ? ' night-map' : ''}" style="background:${a.bg}">
         ${deco}${holeBtn}
         <svg class="road" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
@@ -269,6 +271,7 @@
     if ($('#palmStop', view)) $('#palmStop', view).addEventListener('click', visitPalm);
     if ($('#puzzleBtn', view)) $('#puzzleBtn', view).addEventListener('click', renderPuzzle);
     if ($('#kartaBtn', view)) $('#kartaBtn', view).addEventListener('click', () => AV.renderKarta());
+    if ($('#questBtn', view)) $('#questBtn', view).addEventListener('click', () => AV.renderQuests());
     view.querySelectorAll('[data-piece]').forEach((b) => b.addEventListener('click', () => visitPiece(b.dataset.piece)));
     if (a.id === 'drak' && !(EX().drak && EX().drak.met)) {
       EX().drak = Object.assign(EX().drak || {}, { met: true }); save();
@@ -286,7 +289,7 @@
     if ($('#safariOut', view)) $('#safariOut', view).addEventListener('click', () => leaveSafari());
     view.querySelectorAll('[data-side]').forEach((b) => b.addEventListener('click', () => {
       const sd = (a.sides || []).find((x) => x.id === b.dataset.side);
-      if (sd.type === 'trail') visitTrail(sd); else if (sd.type === 'sleeper') visitSleeper(sd); else if (sd.type === 'fish') visitFish(); else if (sd.type === 'spot') visitSpot(sd); else if (sd.type === 'dig') visitDig(sd); else if (sd.type === 'egg') visitEgg(sd); else if (sd.type === 'sky') visitSky(sd); else if (sd.type === 'hall') AV.visitHall(); else if (sd.type === 'spring') visitSpring(); else if (sd.type === 'quiz') visitQuiz(sd); else if (sd.type === 'collect') visitCollect(); else if (sd.type === 'race') visitRace(sd); else if (sd.type === 'nest') visitNest(sd); else if (sd.type === 'house') visitHouse(sd); else visitLotta();
+      if (sd.type === 'mo') AV.visitMo(sd); else if (sd.type === 'trail') visitTrail(sd); else if (sd.type === 'sleeper') visitSleeper(sd); else if (sd.type === 'fish') visitFish(); else if (sd.type === 'spot') visitSpot(sd); else if (sd.type === 'dig') visitDig(sd); else if (sd.type === 'egg') visitEgg(sd); else if (sd.type === 'sky') visitSky(sd); else if (sd.type === 'hall') AV.visitHall(); else if (sd.type === 'spring') visitSpring(); else if (sd.type === 'quiz') visitQuiz(sd); else if (sd.type === 'collect') visitCollect(); else if (sd.type === 'race') visitRace(sd); else if (sd.type === 'nest') visitNest(sd); else if (sd.type === 'house') visitHouse(sd); else visitLotta();
     }));
     view.querySelectorAll('[data-b]').forEach((b) => b.addEventListener('click', () => {
       const i = +b.dataset.b;

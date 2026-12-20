@@ -338,3 +338,12 @@
 .mo-dark-card { background: #1D2342; color: #fff; }
 .mo-dark-card h2 { color: #FFE27A; }
 @media (prefers-reduced-motion: reduce) { .mo-boat, .mo-sea { animation: none; } .mo-boat { left: 40%; } }
+.mo-shop { width: 100%; text-align: left; }
+.mo-shop p { margin: 6px 0; font-size: 20px; }
+.mo-shop span { font-size: 17px; font-weight: 600; color: #5A6180; }
+.mo-count { display: inline-grid; place-items: center; min-width: 24px; height: 24px; border-radius: 12px; background: #E8483B; color: #fff; font-size: 15px; margin-left: 4px; }
+.mo-quests { list-style: none; padding: 0; margin: 8px auto; max-width: 640px; text-align: left; display: flex; flex-direction: column; gap: 10px; }
+.mo-quests li { display: flex; gap: 12px; align-items: flex-start; background: #FFF8E8; border-radius: 16px; padding: 12px 14px; font-size: 19px; }
+.mo-quests li.ok { background: #E3F3DD; }
+.mo-q-mark { flex: none; width: 30px; height: 30px; border-radius: 50%; border: 3px solid #C5CBDD; display: grid; place-items: center; }
+.mo-quests li.ok .mo-q-mark { background: #3FA34D; border-color: #3FA34D; }

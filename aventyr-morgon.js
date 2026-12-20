@@ -222,10 +222,188 @@
   // Carls tips i Morgonlandet
   const morgonHint = () => {
     if (!inMorgon()) return '';
-    const n = MO().karta.got.length;
+    const n = MO().karta.got.length, k = MO().skola || {};
+    if (k.day !== AV.todayStr()) return ' Fröken Anna och fröken Sara har en läxa åt dig i Skolan.';
     if (n === 0) return ' Lotta och Stefans karta är sönderriven i åtta bitar. Varje ledare har en bit.';
+    if (MO().beats.fyren && !(MO().fyren && MO().fyren.lit)) return ' Fyren är släckt. Fyrvaktaren Gösta behöver hjälp av en Pokémon av typen Elektrisk.';
     return '';
   };
 
-  Object.assign(AV, { goMorgon, goHome, renderMorgonStart: renderStart, renderMorgonWorld: renderWorld, renderKarta, kartaBtn, kantoCard, morgonLeaderWin: leaderWin, morgonHint });
+  // ---------- Sidospår i Färjestad (Plan 23 steg 4b) ----------
+  // Sparas i state.extra: skola: { day, n }, dag: { day, id, uid0, done }, fyren: { lit }.
+  const today = () => AV.todayStr();
+  const ANNA = { skin: '#F6D2B8', hairStyle: 'langt', hair: '#A86B3C', head: null, face: 'glasogon', shirt: '#E8679E', pants: '#3D5A8A', tall: true };
+  const SARA_F = { skin: '#F1C7A8', hairStyle: 'knut', hair: '#2B2B2B', head: null, shirt: '#5FAE48', pants: '#1D2342', tall: true };
+  const GOSTA = { skin: '#F1C7A8', hairStyle: 'kort', hair: '#D5D8E0', mustache: '#D5D8E0', head: 'mossa', headColor: '#1D2342', shirt: '#3D5A8A', shirtPattern: 'rand', pants: '#2B2B2B' };
+  const ICONS = {
+    willys: '<svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2.5l2 11h10l2-8H7"/><circle cx="9" cy="19" r="1.6" fill="#fff"/><circle cx="17" cy="19" r="1.6" fill="#fff"/></svg>',
+    skola: '<svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"><path d="M3 5c3-1 6-1 9 1 3-2 6-2 9-1v14c-3-1-6-1-9 1-3-2-6-2-9-1z"/><path d="M12 6v14"/></svg>',
+    fyren: '<svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"><path d="M9 21l1.5-13h3L15 21z"/><path d="M9.5 8h5l-.5-3h-4z"/><path d="M4 6l4 1M20 6l-4 1"/></svg>',
+    gast: '<svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg>',
+    bok: '<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/><path d="M9 8h6"/></svg>'
+  };
+  const COLOR = { willys: '#E8483B', skola: '#3D8BEA', fyren: '#2E2A48', gast: '#E8679E' };
+  const skola = () => { const k = MO().skola = MO().skola || {}; k.n = +k.n || 0; return k; };
+  const lexDone = () => skola().day === today();
+  const dag = () => MO().dag || {};
+  const fyrenLit = () => !!(MO().fyren && MO().fyren.lit);
+  const doneMark = (sd) => (sd.kind === 'skola' && lexDone()) || (sd.kind === 'fyren' && fyrenLit()) || (sd.kind === 'gast' && dag().day === today() && dag().done);
+  const moStop = (sd, mx, my) => `<button type="button" class="stop side-hut" data-side="${sd.id}" style="left:${mx(sd.x)}%;top:${my(sd.y)}%" aria-label="${esc(sd.label)}">
+      <span class="dotbig" style="background:${sd.kind === 'fyren' && !fyrenLit() && MO().beats.fyren ? '#120E1F' : COLOR[sd.kind]}">${ICONS[sd.kind]}${doneMark(sd) ? `<span class="tick">${ICON.check}</span>` : ''}</span>
+      <span class="stop-label">${esc(sd.label)}</span></button>`;
+  const visitMo = (sd) => ({ willys: visitWillys, skola: visitSkola, fyren: visitFyren, gast: visitGast })[sd.kind]();
+
+  // Willys: mat och dryck
+  const WARES = [
+    ['bollar', 'Fem stjärnbollar', 20, 'Att fånga Pokémon med.'],
+    ['dryck', 'En dryck', 8, 'Gör en Pokémon pigg.'],
+    ['juice', 'Drakfruktsjuice', 15, 'Hela laget dricker och blir pigga direkt.']
+  ];
+  const visitWillys = async () => {
+    for (;;) {
+      const w = PR.wallet();
+      const ans = await modal({ title: 'Willys', html: `<div class="mo-shop">${WARES.map(([k, n, price, t]) => `<p><b>${n}</b> · ${price} mynt<br><span>${t}</span></p>`).join('')}</div>`,
+        text: `Välkommen till Willys! Du har ${w.coins} mynt. Vad vill du köpa?`,
+        buttons: [['nej', 'Hejdå!'], ...WARES.map(([k, n, price]) => [k, `${n} (${price})`, 'yellow'])] });
+      const it = WARES.find(([k]) => k === ans);
+      if (!it) return;
+      if (!PR.spend(it[2])) { await modal({ title: 'Willys', text: `Det kostar ${it[2]} mynt, och du har ${PR.wallet().coins}. Samla lite mer och kom tillbaka!` }); continue; }
+      if (it[0] === 'bollar') state.balls += 5;
+      else if (it[0] === 'dryck') state.potions += 1;
+      else AV.healAll();
+      save(); renderMap();
+      if (window.Sfx) window.Sfx.play('coin');
+      await modal({ title: 'Tack för köpet!', text: it[0] === 'juice' ? 'Mmm, drakfruktsjuice! Hela laget är piggt igen.' : `Du köpte ${it[1].toLowerCase()}.` });
+    }
+  };
+
+  // Skolan: dagens läxa (fröken Anna = läsning, fröken Sara = räkning, varannan dag)
+  const PK = [161, 163, 165, 179, 183, 187, 152, 155, 158];
+  const rnd = (n) => Math.floor(Math.random() * n);
+  const opts = (right, near) => { const set = new Set([right]); while (set.size < 3) { const v = right + (rnd(2) ? 1 : -1) * (1 + rnd(near)); if (v >= 0) set.add(v); } return AV.shuffle([...set]); };
+  const mathQ = () => {
+    const s = PR.step('math'), a = BY_ID.get(PK[rnd(PK.length)]).name, b = BY_ID.get(PK[rnd(PK.length)]).name;
+    let q, r, near = 3;
+    if (s <= 0) { const x = 1 + rnd(5), y = 1 + rnd(4); q = `Det finns ${x} ${a} och ${y} ${b}. Hur många är det tillsammans?`; r = x + y; }
+    else if (s === 1) { const x = 6 + rnd(10), y = 1 + rnd(5); if (rnd(2)) { q = `${x} ${a} leker i hamnen. ${y} går hem. Hur många är kvar?`; r = x - y; } else { q = `${x} ${a} och ${y} ${b} väntar på båten. Hur många är de?`; r = x + y; } }
+    else if (s === 2) { const x = 10 + rnd(30), y = 2 + rnd(9); q = rnd(2) ? `Willys har ${x} drakfrukter. De säljer ${y}. Hur många finns kvar?` : `Det kommer ${x} båtar och sedan ${y} till. Hur många båtar?`; r = q.includes('säljer') ? x - y : x + y; }
+    else if (s === 3) { const x = 20 + rnd(60), y = 10 + rnd(30); q = `Vera har flugit ${x} meter. Hon flyger ${y} meter till. Hur långt har hon flugit?`; r = x + y; near = 10; }
+    else if (s === 4) { const x = [2, 5, 10][rnd(3)], y = 2 + rnd(8); q = `${y} ${a} har ${x} bär var. Hur många bär är det?`; r = x * y; near = 4; }
+    else { const x = 3 + rnd(7), y = 3 + rnd(7); if (rnd(2)) { q = `${x} båtar har ${y} Pokémon i varje. Hur många Pokémon?`; r = x * y; } else { q = `${x * y} drakfrukter delas lika mellan ${x} ${a}. Hur många får var och en?`; r = y; } near = 4; }
+    return { q, right: String(r), choices: opts(r, near).map(String), kind: 'math' };
+  };
+  const readQ = () => {
+    const lvl = PR.textLevel(), ids = AV.SD.DEX.filter((p) => p.id > 151 && p.id !== 201).map((p) => p.id);
+    const id = ids[rnd(ids.length)], p = BY_ID.get(id);
+    const sent = (p.text.match(/[^.!?]+[.!?]+/g) || [p.text]).map((x) => x.trim());
+    const text = sent.slice(0, lvl === 'latt' ? 1 : lvl === 'mellan' ? 2 : 3).join(' ').split(p.name).join('???');
+    const others = new Set([id]);
+    while (others.size < (lvl === 'svar' ? 4 : 3)) others.add(ids[rnd(ids.length)]);
+    return { q: `${text} Vem är ???`, right: p.name, choices: AV.shuffle([...others].map((x) => BY_ID.get(x).name)), kind: 'read', pic: id };
+  };
+  const visitSkola = async () => {
+    const k = skola(), lexDay = new Date().getDate() % 2 === 0 ? 'read' : 'math';
+    const fig = PR.avatar(lexDay === 'read' ? ANNA : SARA_F, 120), who = lexDay === 'read' ? 'Fröken Anna' : 'Fröken Sara';
+    if (lexDone()) { await modal({ title: who, fig, text: `Bra jobbat i dag, ${ME.name}! Du har gjort ${k.n} ${k.n === 1 ? 'läxa' : 'läxor'}. Kom tillbaka i morgon, då har vi en ny läxa.` }); return; }
+    const ans = await modal({ title: 'Skolan', html: `<div class="mo-pair">${PR.avatar(ANNA, 110)}${PR.avatar(SARA_F, 110)}</div>`,
+      text: `Hej ${ME.name}! Vi är fröken Anna och fröken Sara. Varje dag har vi en liten läxa. I dag har ${who.toLowerCase()} ${lexDay === 'read' ? 'en läsläxa' : 'en räkneläxa'}. Vill du göra den?`,
+      buttons: [['nej', 'Inte nu'], ['ja', 'Ja!', 'yellow']] });
+    if (ans !== 'ja') return;
+    let right = 0;
+    for (let n = 0; n < 3; n++) {
+      const Q = lexDay === 'read' ? readQ() : mathQ();
+      let first = true;
+      for (;;) {
+        const a = await modal({ title: `Fråga ${n + 1} av 3`, fig, text: Q.q, say: Q.kind === 'math' || PR.textLevel() === 'latt',
+          buttons: Q.choices.map((c) => [c, esc(c), 'yellow']) });
+        const ok = a === Q.right;
+        if (first) { PR.skillResult(Q.kind, ok); if (ok) right++; }
+        if (ok) { await modal({ title: 'Rätt!', fig, pic: Q.pic, text: Q.kind === 'read' ? `Det var ${Q.right}!` : `Ja, svaret är ${Q.right}.` }); break; }
+        first = false;
+        await modal({ title: 'Inte riktigt', fig, text: 'Läs en gång till och försök igen!', buttons: [['ok', 'Okej', 'yellow']] });
+      }
+    }
+    k.day = today(); k.n += 1; state.balls += 2; save();
+    const coins = AV.SD.earn(right === 3 ? 20 : 15, 'adv');
+    await modal({ title: `Läxan är klar!`, fig, big: true,
+      text: `${right === 3 ? 'Alla rätt på första försöket! ' : ''}Du fick ${coins} mynt och 2 stjärnbollar. Det är din läxa nummer ${k.n}.${k.n % 5 === 0 ? ' Fem läxor till! Du får en guldstjärna i boken.' : ''}`,
+      buttons: [['ok', 'Tack!', 'yellow']] });
+    renderMap();
+  };
+
+  // Lotta och Stefan: dagens uppdrag (fånga en viss Pokémon)
+  const dayTarget = () => {
+    // Bara Pokémon som är lätta att hitta (inte de ovanligaste), helst en man inte har fångat.
+    const pool = [...new Set(MORGON.filter((a) => unlocked(a)).flatMap((a) => [...a.wild, ...(a.night || [])].filter(([, w]) => w >= 8).map(([id]) => id)))];
+    const fresh = pool.filter((id) => !state.caught.includes(id) && !(a0night(id) && !AV.isNight()));
+    const list = fresh.length ? fresh : pool.filter((id) => !a0night(id) || AV.isNight());
+    const h = [...today()].reduce((x, c) => x * 31 + c.charCodeAt(0), 7);
+    return list[Math.abs(h) % list.length];
+  };
+  const a0night = (id) => MORGON.some((a) => (a.night || []).some(([x]) => x === id)) && !MORGON.some((a) => (a.wild || []).some(([x]) => x === id));
+  const caughtSince = (id, uid0) => [...state.team, ...state.box].some((m) => m.id === id && m.uid >= uid0);
+  const visitGast = async () => {
+    const fig = both(100);
+    let d = dag();
+    if (d.day !== today()) {
+      d = MO().dag = { day: today(), id: dayTarget(), uid0: state.uid, done: false }; save();
+    }
+    const nm = BY_ID.get(d.id).name;
+    if (d.done) { await modal({ title: 'Farmor Lotta och Farfar Stefan', html: fig, text: `Tack för i dag, ${ME.name}! I morgon har vi ett nytt uppdrag åt dig.` }); return; }
+    if (caughtSince(d.id, d.uid0)) {
+      d.done = true; state.balls += 3; save();
+      const coins = AV.SD.earn(20, 'adv');
+      await modal({ title: 'Farmor Lotta och Farfar Stefan', html: fig, pic: d.id, big: true, text: `Du fångade en ${nm}! Vad fin den är. Här får du ${coins} mynt och 3 stjärnbollar.`, buttons: [['ok', 'Tack!', 'yellow']] });
+      renderMap(); return;
+    }
+    await modal({ title: 'Dagens uppdrag', html: fig, pic: d.id,
+      text: `Hej ${ME.name}! I dag vill vi gärna se en ${nm}. Fånga en ny och kom hit och visa oss, så får du en present.${a0night(d.id) ? ' Den syns bara på kvällen.' : ''}` });
+  };
+
+  // Fyren: tänds igen med en elektrisk Pokémon
+  const visitFyren = async () => {
+    const fig = PR.avatar(GOSTA, 120);
+    if (!MO().beats.fyren) { await modal({ title: 'Fyrvaktaren Gösta', fig, text: `Hej ${ME.name}! Jag heter Gösta och tar hand om fyren. Den lyser varje natt så att båtarna hittar hem.` }); return; }
+    if (fyrenLit()) { await modal({ title: 'Fyrvaktaren Gösta', fig, text: `Fyren lyser igen, tack vare dig! Men den där med de gula ögonen … jag har inte sett den sedan dess. Akta dig i mörkret, ${ME.name}.` }); return; }
+    const el = [...state.team, ...state.box].find((m) => BY_ID.get(m.id).types.includes('electric'));
+    if (!el) {
+      await modal({ title: 'Fyrvaktaren Gösta', fig,
+        text: `Fyren har inte lyst sedan den där kvällen. Lampan behöver el! Har du en Pokémon av typen Elektrisk? Mareep brukar finnas i gräset här i Färjestad.` });
+      return;
+    }
+    const nm = BY_ID.get(el.id).name;
+    const ans = await modal({ title: 'Fyrvaktaren Gösta', fig, text: `Du har ${nm}! Kan ${nm} ge lampan lite el?`, buttons: [['nej', 'Inte nu'], ['ja', `Ja, kör ${nm}!`, 'yellow']] });
+    if (ans !== 'ja') return;
+    MO().fyren = { lit: today() }; state.balls += 5; save();
+    const coins = AV.SD.earn(40, 'adv');
+    if (window.Sfx) window.Sfx.play('catch');
+    await modal({ title: 'Fyren lyser!', pic: el.id, big: true, text: `Bzzz! ${nm} ger lampan el, och fyren lyser över hela hamnen igen. Gösta ger dig ${coins} mynt och 5 stjärnbollar.`, buttons: [['ok', 'Hurra!', 'yellow']] });
+    renderMap();
+  };
+
+  // ---------- Uppdragsboken ----------
+  const quests = () => {
+    const d = dag(), out = [];
+    out.push([lexDone(), 'Dagens läxa', lexDone() ? 'Klar för i dag. Ny läxa i morgon!' : 'Gå till Skolan i Färjestad.']);
+    out.push([d.day === today() && d.done, 'Dagens uppdrag', d.day === today() ? (d.done ? 'Klart för i dag!' : `Fånga en ${BY_ID.get(d.id).name} och visa Lotta och Stefan.`) : 'Gå till Lotta och Stefan i Färjestad.']);
+    if (MO().beats.fyren) out.push([fyrenLit(), 'Tänd fyren', fyrenLit() ? 'Fyren lyser igen!' : 'Fyrvaktaren Gösta behöver en Pokémon av typen Elektrisk.']);
+    out.push([MO().karta.got.length >= MORGON.length, 'Kartan', `${MO().karta.got.length} av ${MORGON.length} kartbitar. Varje ledare har en bit.`]);
+    return out;
+  };
+  const questBtn = () => { const left = quests().filter(([ok]) => !ok).length; return `<button type="button" class="btn" id="questBtn">${ICONS.bok}Uppdrag${left ? ` <span class="mo-count">${left}</span>` : ''}</button>`; };
+  const renderQuests = () => {
+    stopSpeaking();
+    const list = quests();
+    const text = list.filter(([ok]) => !ok).map(([, t, d]) => `${t}: ${d}`).join(' ') || 'Allt är klart för i dag!';
+    view.innerHTML = `<div class="bar"><button type="button" class="btn" id="moBack">${I.back}Stigen</button>${stats()}</div>
+      <section class="panel mo-box"><h1>Uppdragsboken</h1>
+        <ul class="mo-quests">${list.map(([ok, t, d]) => `<li class="${ok ? 'ok' : ''}"><span class="mo-q-mark">${ok ? ICON.check : ''}</span><span><b>${esc(t)}</b><br>${esc(d)}</span></li>`).join('')}</ul>
+        <div class="mo-say"><p class="read-text">Fler uppdrag kommer när du reser vidare i Morgonlandet.</p><button type="button" class="btn round" id="moRead" aria-label="Läs upp">${I.speaker}</button></div>
+      </section>`;
+    $('#moBack', view).addEventListener('click', renderMap);
+    $('#moRead', view).addEventListener('click', () => speak(text));
+  };
+
+  Object.assign(AV, { goMorgon, goHome, renderMorgonStart: renderStart, renderMorgonWorld: renderWorld, renderKarta, kartaBtn, kantoCard, morgonLeaderWin: leaderWin, morgonHint,
+    moStop, visitMo, questBtn, renderQuests });
 })();
