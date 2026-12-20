@@ -12,7 +12,7 @@
     state, save, resetState, area, prog, unlocked, isNight, ICON, isFight, caughtCount, doorOpen, DOOR,
     startMewtwo, deepInfo, stopStyle, labelOf, pill, stats, modal, renderWild, startBattle, renderTeam,
     CARL_LOOK, Carl, whereIs, PALM, visitPalm, spotHtml, visitPiece, renderPuzzle, puzzleBtn, MAIN, puzzleDone,
-    secretOpen, OLOF_LOOK
+    secretOpen, OLOF_LOOK, DRAKBO, visitEgg, eggLabel, DRAK_DECO
   } = AV;
 
   const stopsOf = (a) => {
@@ -148,6 +148,7 @@
     }
     const canSearch = STOPS.some((s, i) => s.kind === 'grass' && i <= pos);
     const deco = [[3, 6, 9], [22, 20, 6], [56, 62, 7], [70, 8, 8], [44, 72, 5], [94, 70, 9]].map(([x, y, w]) => `<span class="tree" style="left:${a.mirror ? 100 - x - w : x}%;top:${y}%;width:${w}%;background:${a.deco}"></span>`).join('')
+      + (a.id === 'drak' ? DRAK_DECO : '')
       + (a.deep ? [[36, 12], [70, 80], [86, 40], [18, 86], [55, 8]].map(([x, y], k) => `<span class="deep-eyes" style="left:${x}%;top:${y}%;animation-delay:${k * 1.3}s"><i></i><i></i></span>`).join('') : '');
     // Hålet syns i Grottan när man har varit nere en gång
     const last = STOPS[STOPS.length - 1];
@@ -173,6 +174,8 @@
           ? `<button type="button" class="stop side-hut" data-side="${sd.id}" style="left:${mx(sd.x)}%;top:${my(sd.y)}%" aria-label="Igloon"><span class="dotbig" style="background:#BFE3F5">${IGLOO}</span><span class="stop-label">Igloon${q.started && !q.done ? ` ${(q.got || []).length}/3` : ''}</span></button>`
           : sd.type === 'race'
           ? `<button type="button" class="stop side-hut" data-side="${sd.id}" style="left:${mx(sd.x)}%;top:${my(sd.y)}%" aria-label="${sd.race ? sd.race.label : 'Pulkabacken'}"><span class="dotbig" style="background:${sd.race ? '#8E6C4A' : '#E8483B'}">${SLED}</span><span class="stop-label">${sd.race ? sd.race.label : 'Pulkabacken'}</span></button>`
+          : sd.type === 'egg'
+          ? `<button type="button" class="stop side-hut" data-side="${sd.id}" style="left:${mx(sd.x)}%;top:${my(sd.y)}%" aria-label="Drakboet"><span class="dotbig" style="background:#5A6FB0">${DRAKBO}</span><span class="stop-label">${eggLabel()}</span></button>`
           : sd.type === 'quiz'
           ? `<button type="button" class="stop side-hut" data-side="${sd.id}" style="left:${mx(sd.x)}%;top:${my(sd.y)}%" aria-label="Glödhyddan"><span class="dotbig" style="background:#C0392B">${FLAMEHUT}</span><span class="stop-label">Glödhyddan</span></button>`
           : sd.type === 'spring'
@@ -266,7 +269,7 @@
     if ($('#safariOut', view)) $('#safariOut', view).addEventListener('click', () => leaveSafari());
     view.querySelectorAll('[data-side]').forEach((b) => b.addEventListener('click', () => {
       const sd = (a.sides || []).find((x) => x.id === b.dataset.side);
-      if (sd.type === 'trail') visitTrail(sd); else if (sd.type === 'sleeper') visitSleeper(sd); else if (sd.type === 'fish') visitFish(); else if (sd.type === 'spot') visitSpot(sd); else if (sd.type === 'dig') visitDig(sd); else if (sd.type === 'spring') visitSpring(); else if (sd.type === 'quiz') visitQuiz(sd); else if (sd.type === 'collect') visitCollect(); else if (sd.type === 'race') visitRace(sd); else if (sd.type === 'nest') visitNest(sd); else if (sd.type === 'house') visitHouse(sd); else visitLotta();
+      if (sd.type === 'trail') visitTrail(sd); else if (sd.type === 'sleeper') visitSleeper(sd); else if (sd.type === 'fish') visitFish(); else if (sd.type === 'spot') visitSpot(sd); else if (sd.type === 'dig') visitDig(sd); else if (sd.type === 'egg') visitEgg(sd); else if (sd.type === 'spring') visitSpring(); else if (sd.type === 'quiz') visitQuiz(sd); else if (sd.type === 'collect') visitCollect(); else if (sd.type === 'race') visitRace(sd); else if (sd.type === 'nest') visitNest(sd); else if (sd.type === 'house') visitHouse(sd); else visitLotta();
     }));
     view.querySelectorAll('[data-b]').forEach((b) => b.addEventListener('click', () => {
       const i = +b.dataset.b;

@@ -4,7 +4,7 @@ En Pokédex med spel för Svante (6 år) och Selma (9 år) på iPad. Allt är p�
 
 **Appen:** https://jimmykar.github.io/SvanteDex/. Öppna den i Safari och välj Dela → Lägg till på hemskärmen.
 
-> **Senast uppdaterad:** 20 december 2026 (Drakfjället: dalen, Morbror Olof och Drakledaren Embla). Den här filen hålls aktuell vid varje ändring, så att arbetet kan fortsätta i en ny session.
+> **Senast uppdaterad:** 20 december 2026 (Drakfjället: Drakboet, Fossilklippan och Vattenfallet). Den här filen hålls aktuell vid varje ändring, så att arbetet kan fortsätta i en ny session.
 
 ---
 
@@ -67,7 +67,11 @@ En Pokédex med spel för Svante (6 år) och Selma (9 år) på iPad. Allt är p�
   - Det finns två tränare, Klättraren Måns och Drakvännen Kim, och ledaren **Drakledaren Embla**, som ger **Drakmärket**, det åttonde märket.
   - **Dratini, Dragonair, Dragonite och Aerodactyl** finns bara här. Den som redan har fångat dem behåller dem. Luftballongen i Himlaskogen ger nu en Pidgeot.
   - "Alla märken" betyder fortfarande de sju vanliga. Räknaren på kartan visar 7 tills Drakfjället är öppet och därefter 8.
-  - **Kommer snart:** Drakboet, Fossilklippan och Vattenfallet, och topparna ovanför molnen med Articuno, Zapdos och Moltres.
+  - **Vattenfallet:** man fiskar Magikarp, Goldeen, Seadra, Gyarados och Dratini, och på kvällen kan Dragonair nappa.
+  - **Fossilklippan:** man gräver med Morbror Olof, hittar en bärnsten och väcker Aerodactyl (nivå 34).
+  - **Drakboet:** man tar hand om ett drakägg och värmer det en gång om dagen. Efter tre dagar kläcks en Dratini (nivå 20).
+  - Kartan har berg, moln och ett vattenfall.
+  - **Kommer snart:** topparna ovanför molnen med Articuno, Zapdos och Moltres.
 - **Professor Carl** ger tips via lampknappen.
 
 ### Lillemors trädgård
@@ -172,6 +176,7 @@ Knappen **Tillsammans** på startsidan syns när det finns minst två tränare. 
 | `aventyr-carl.js` | Professor Carl och Var finns den? |
 | `aventyr-strid.js` | Läs- och mattefrågor, vilda Pokémon, strider och laget |
 | `aventyr-pussel.js` | Det hemliga pusslet: bitarna, gåtorna, pusselramen och bilden av Drakfjället |
+| `aventyr-drak.js` | Platser på Drakfjället: Drakboet med drakägget och kartans berg |
 | `aventyr-karta.js` | Välj första Pokémon, områden, kartan och stigen, Safariparken, Mörka djupet och `window.Aventyr` |
 | `byn.js` | Byarnas affärer och garderoben |
 | `hus.js` | Mitt hus |
@@ -186,7 +191,7 @@ Knappen **Tillsammans** på startsidan syns när det finns minst två tränare. 
 | `CLAUDE.md` | Regler för den som bygger vidare |
 | `PLAN.md` | Allt som har byggts och idéer för nästa steg |
 
-**Så hänger äventyrets filer ihop:** de sju `aventyr`-filerna läses in i ordningen i `index.html` (`aventyr.js`, `-sidostigar`, `-fiske`, `-carl`, `-strid`, `-pussel`, `-karta`) (se `index.html`). Var och en är en egen funktion som hämtar det den behöver från `window.AventyrInre` och lägger dit det som andra filer använder (`Object.assign(AV, {...})` sist i filen). Funktioner som finns i en fil längre fram hämtas med `fwd('namn')`. Det sparade läget (`state`) är ett och samma objekt i alla filer. Därför byts det aldrig ut: `resetState()` tömmer det i stället.
+**Så hänger äventyrets filer ihop:** de åtta `aventyr`-filerna läses in i ordningen i `index.html` (`aventyr.js`, `-sidostigar`, `-fiske`, `-carl`, `-strid`, `-pussel`, `-drak`, `-karta`) (se `index.html`). Var och en är en egen funktion som hämtar det den behöver från `window.AventyrInre` och lägger dit det som andra filer använder (`Object.assign(AV, {...})` sist i filen). Funktioner som finns i en fil längre fram hämtas med `fwd('namn')`. Det sparade läget (`state`) är ett och samma objekt i alla filer. Därför byts det aldrig ut: `resetState()` tömmer det i stället.
 
 ---
 

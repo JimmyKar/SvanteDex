@@ -207,7 +207,7 @@
   const STEFAN_LOOK = { skin: '#F6D2B8', hairStyle: 'kort', hair: '#D5D8E0', head: 'hjalm', headColor: '#F2C318', face: 'glasogon', shirt: '#3D5A8A', shirtPattern: 'rand', pants: '#6B5A30' };
   const PICK = '<svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20L14 10"/><path d="M8 5c5-2 9 0 12 4-4-1-7-1-10 1z"/></svg>';
   const DIG_WORDS = { latt: ['skal', 'sol', 'bil', 'hus'], mellan: ['skal', 'sten', 'sand', 'snö', 'sjö', 'spik'], svar: ['skal', 'skall', 'stal', 'sal', 'skala', 'smal'] };
-  const guide = (k) => ({ stefan: ['Farfar Stefan', STEFAN_LOOK], hedda: ['Hedda', HEDDA_LOOK], fabbe: ['Fiskar-Fabbe', FABBE_LOOK], lotta: ['Farmor Lotta', LOTTA_LOOK], hannes: ['Hannes', HANNES_LOOK], sara: ['Kapten Sara', SARA_LOOK], bu: ['Spöket Bu', BU_LOOK] })[k];
+  const guide = (k) => ({ stefan: ['Farfar Stefan', STEFAN_LOOK], hedda: ['Hedda', HEDDA_LOOK], fabbe: ['Fiskar-Fabbe', FABBE_LOOK], lotta: ['Farmor Lotta', LOTTA_LOOK], hannes: ['Hannes', HANNES_LOOK], sara: ['Kapten Sara', SARA_LOOK], bu: ['Spöket Bu', BU_LOOK], olof: ['Morbror Olof', OLOF_LOOK] })[k];
   const renderDig = (sd) => {
     const D = Object.assign({ who: 'Farfar Stefan', thing: 'fossilet', title: 'Gräv efter fossiler', choices: [[138, 'Omanyte'], [140, 'Kabuto']], foundTitle: 'Du hittade ett fossil!', foundText: 'Farfar Stefan kan väcka det till liv. Vilken Pokémon vill du ha?', after: 'Farfar Stefan väckte fossilet.', lvl: 12 }, sd.dig || {});
     const Thing = D.thing[0].toUpperCase() + D.thing.slice(1);

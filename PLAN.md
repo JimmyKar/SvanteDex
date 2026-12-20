@@ -3,7 +3,7 @@
 Allt nedan ska byggas. Bygg ett steg i taget. Varje steg är litet nog för en kort arbetsstund.
 Läs CLAUDE.md först. Följ reglerna där, särskilt om sparade framsteg.
 
-## Status: Plan 1–16, Plan 17 steg 1–3 och 5–7 och Plan 18–20 är klara. Nu: Plan 21, Drakfjället (steg 1–3, 6 och 7 är klara, kvar är steg 4, 5, 8 och 9). Nästa: Slöjdboden (Plan 17 steg 4) när det är dags. Nästa steg är inte bestämt än. Se "Idéer för nästa steg" i README.md.
+## Status: Plan 1–16, Plan 17 steg 1–3 och 5–7 och Plan 18–20 är klara. Nu: Plan 21, Drakfjället (steg 1–4, 6 och 7 är klara, kvar är steg 5, 8 och 9). Nästa: Slöjdboden (Plan 17 steg 4) när det är dags. Nästa steg är inte bestämt än. Se "Idéer för nästa steg" i README.md.
 
 Börja här: läs CLAUDE.md och README.md. Planerna nedan beskriver vad som har byggts och var koden finns.
 
@@ -364,7 +364,7 @@ Ett nytt område med två delar: en dal med drakar längst ner och tre toppar ov
    - Man tar en bit genom att lösa en liten gåta som passar läsnivån. Carl ger ledtrådar.
 2. **Pusselramen** ✅ KLART: en knapp på kartan när man har första biten. Man drar bitarna till rätt plats. Bilden är dold tills alla 9 ligger där. Då visas en dal med en drake och toppar över molnen, och namnet **Drakfjället**. Vägen öppnas när alla 7 märken också är klara.
 3. **Dalen** ✅ KLART (platserna i steg 4 saknas än): en ny karta (dimmiga berg, vattenfall, klippor). Starkare tränare än i Spökskogen. Vilda Pokémon är bland andra Gyarados, Lapras, Onix, Seadra, Arbok och Charizard. Morbror Olof möter barnen vid starten.
-4. **Speciella platser i dalen** ⏳: Drakboet (ett drakägg som kläcks till Dratini efter några dagar), Fossilklippan (bärnsten väcker Aerodactyl) och Vattenfallet (fiske med Dratini och Gyarados).
+4. **Speciella platser i dalen** ✅ KLART: Drakboet (ett drakägg som kläcks till Dratini efter några dagar), Fossilklippan (bärnsten väcker Aerodactyl) och Vattenfallet (fiske med Dratini och Gyarados).
 5. **Ovanför molnen** ⏳: en vild Dragonite flyger barnet upp. Tre toppar, en isig, en med åska och en brinnande, med Articuno, Zapdos och Moltres. Varje fågel har en utmaning innan man får försöka fånga den.
 6. **Ledaren och åttonde märket** ✅ KLART: en ny ledare längst upp i dalen. Se upp med allt som räknar "alla märken" (`allBadges`, Carls tips, albumet och Mewtwo-dörren). Sju märken krävs fortfarande för pusslet.
 7. **Flytta** ✅ KLART för drakarna och Aerodactyl (fåglarna flyttas i steg 5, när topparna finns): Dratini, Dragonair, Dragonite, Aerodactyl, Articuno, Zapdos och Moltres finns sedan bara på Drakfjället. Ta bort dem från de vilda listorna i Snöberget, Himlaskogen, Stranden, Vulkanen, Grottan och Safariparken. Luftballongen i Himlaskogen ger i dag Dragonair och behöver ett nytt pris. Fossil i Gruvhyddan ger fortfarande Omanyte och Kabuto. Den som redan har fångat dem behåller dem (sparade data ändras inte).
@@ -381,3 +381,11 @@ Steg 3, 6 och 7 gjordes 20 december:
 - Morbror Olof (`OLOF_LOOK`) visas första gången man kommer dit (`extra.drak.met`). Figuren har fått `mustache` och hårstilen `snagg`.
 - Flyttat: 142, 147, 148 och 149 är borttagna från Grottan, Snöberget, Himlaskogen och Safariparken. Luftballongen ger Pidgeot (18) i stället för Dragonair. Kusin Nannas Dragonair är kvar som motståndare.
 - `APP` v53. Testat i Chrome: sju märken utan pussel (dolt), pussel med sex märken (låst), vinst mot Spökledaren som öppnar vägen och Olof, vinst mot Embla, Var finns den? för alla 151 (alla har en plats) och gamla sparningar. Inga fel.
+
+Steg 4 gjordes 20 december: ny fil `aventyr-drak.js` (mellan `-pussel` och `-karta`).
+- **Drakboet**, sidtypen `egg`: `visitEgg` och `extra.egg`. Man värmer ägget en gång om dagen, och efter tre dagar kläcks en Dratini på nivå 20.
+- **Fossilklippan:** sidtypen `dig` med `look: 'olof'` (Morbror Olof finns nu i `guide`) och bärnsten som blir Aerodactyl på nivå 34.
+- **Vattenfallet:** sidtypen `spot` med `FISH_POOLS.drak`, `NIGHT_FISH.drak` och `FISH_PLACE.drak`.
+- `DRAK_DECO` ritar berg, moln och vattenfall på kartan.
+- Var finns den? döljer namnet även för fiske och sidoplatser tills pusslet är klart.
+- `APP` v55. Testat i Chrome: ägget över tre låtsade dagar, grävspelet startar, fiskeplatsen, kartan och gamla sparningar. Inga fel.

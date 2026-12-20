@@ -194,8 +194,10 @@
       const hit = a.wild.find(([x]) => x === id);
       if (hit) add(`${a.secret && !puzzleDone() ? 'En hemlig plats' : a.name}${tag(hit[1])}`);
       for (const sd of a.sides || []) {
-        if (sd.prize && sd.prize[0] === id) add(`${a.name}: ${sd.label || SIDE_NAME[sd.id] || 'en sidostig'}`);
-        if (sd.dig && sd.dig.choices.some(([c]) => c === id)) add(`${a.name}: ${sd.dig.label}`);
+        const an = a.secret && !puzzleDone() ? 'En hemlig plats' : a.name;
+        if (sd.prize && sd.prize[0] === id) add(`${an}: ${sd.label || SIDE_NAME[sd.id] || 'en sidostig'}`);
+        if (sd.dig && sd.dig.choices.some(([c]) => c === id)) add(`${an}: ${sd.dig.label}`);
+        if (sd.type === 'egg' && id === 147) add(`${an}: Drakboet`);
       }
     }
     if (id === 138 || id === 140) add('Grottan: Gruvhyddan (fossil)');
@@ -203,8 +205,9 @@
     if (id === 93) add('Spökskogen: Hemsökta huset');
     if (window.Tradgard && window.Tradgard.VISITORS.includes(id)) add('Skogen: på besök i Lillemors trädgård');
     if (NIGHT.some(([x]) => x === id)) add('Alla områden på kvällen');
-    for (const [pl, list] of Object.entries(FISH_POOLS)) if (list.some(([x]) => x === id)) add(`Fiske: ${FISH_PLACE[pl]}`);
-    for (const [pl, list] of Object.entries(NIGHT_FISH)) if (list.some(([x]) => x === id)) add(`Kvällsfiske: ${FISH_PLACE[pl]}`);
+    const placeName = (pl) => pl === 'drak' && !puzzleDone() ? 'En hemlig plats' : FISH_PLACE[pl];
+    for (const [pl, list] of Object.entries(FISH_POOLS)) if (list.some(([x]) => x === id)) add(`Fiske: ${placeName(pl)}`);
+    for (const [pl, list] of Object.entries(NIGHT_FISH)) if (list.some(([x]) => x === id)) add(`Kvällsfiske: ${placeName(pl)}`);
     if ([1, 4, 7].includes(id)) add('Välj den som första Pokémon i äventyret');
     if (id === 150) add('Mörka djupet: Den hemliga dörren, när du har fem märken');
     if (id === 151) add('Morfars Dagens spår, när du har fångat 145 olika');

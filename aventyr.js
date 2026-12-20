@@ -128,7 +128,10 @@
     { id: 'drak', name: 'Drakfjället', secret: true, base: 32, layout: LAYOUT_A, mirror: true, bg: '#D5DEE8', deco: '#B9C6D6', road: '#EEF2F7', sky: '#AFC3DA',
       wildLabel: 'Fjäll', wildColor: '#5A6FB0', wildIcon: 'cloud',
       wild: [[130, 20], [95, 18], [117, 16], [24, 15], [75, 14], [111, 12], [22, 12], [131, 8], [112, 8], [6, 6], [147, 6], [148, 3], [142, 2], [149, 1]],
-      sides: [],
+      // Steg 4: Vattenfallet (fiske), Fossilklippan (bärnsten blir Aerodactyl) och Drakboet (ägg som kläcks till Dratini, aventyr-drak.js)
+      sides: [{ id: 'drak-fall', type: 'spot', from: 3, x: 80, y: 34, label: 'Vattenfallet', text: 'Ett högt vattenfall dånar ner från fjället. I bassängen glittrar något blått.' },
+        { id: 'drak-klippa', type: 'dig', from: 5, x: 32, y: 8, dig: { look: 'olof', who: 'Morbror Olof', thing: 'bärnstenen', title: 'Gräv i Fossilklippan', choices: [[142, 'Aerodactyl']], foundTitle: 'Du hittade en bärnsten!', foundText: 'Inuti den gula bärnstenen finns något urgammalt. Morbror Olof kan väcka det till liv!', after: 'Aerodactyl vaknar och flyger ett varv runt klippan.', lvl: 34, label: 'Fossilklippan', doneLabel: 'Klippan', hello: 'Hej {namn}! I den här klippan finns gamla fossiler. Jag tror att det gömmer sig en bärnsten här. Ska vi gräva?', done: 'Vilken fin Aerodactyl, {namn}! Den har sovit i miljoner år.' } },
+        { id: 'drak-bo', type: 'egg', from: 8, x: 42, y: 92 }],
       trainers: [['Klättraren Måns', [[95, 40], [117, 41], [24, 41]]], ['Drakvännen Kim', [[112, 42], [22, 42], [130, 43]]]],
       leader: ['Drakledaren Embla', [[142, 46], [130, 47], [148, 48], [149, 50]]], badge: 'Drakmärket' }
   ];
