@@ -3,24 +3,9 @@
 Allt nedan ska byggas. Bygg ett steg i taget. Varje steg är litet nog för en kort arbetsstund.
 Läs CLAUDE.md först. Följ reglerna där, särskilt om sparade framsteg.
 
-## Status: Plan 1 och Plan 2 är klara. Nya idéer: byta Pokémon mellan syskon, syskonkamp, läsrapport på föräldrarsidan, fler sagor.
+## Status: Plan 1–12 är klara (senast Plan 12, större hus). Nästa steg är inte bestämt än. Se "Idéer för nästa steg" i README.md.
 
-Börja här. Läs CLAUDE.md och steg 1-koden i `aventyr.js` (sök på `PLAN.md steg 1`).
-
-1. **Data:** lägg till `trails: [{ id: 'skog-pika', from: 5, x: .., y: .., prize: [25, 6], who: 'Hugo' }]` i Skogen. Kusinen Hugo står vid spårets början och berättar om de gula fotspåren.
-2. **Kartan:** rita spåret som en prickad sidostig från stopp `from`, på samma sätt som Trädkojan (`side-road`). Stoppet ritas med gula fotspår. Lägg klickhanteraren på egen data-attribut, inte på `.stop`, och testa att `.stop[data-i]` inte krockar.
-3. **Spåret:** en egen skärm `renderTrail(trail)` med 3 steg. Varje steg har en kort ledtråd och 2–3 vägval som bilder eller ord.
-   - Lätt: 2 val och ett ord att läsa, till exempel "träd".
-   - Mellan: 2–3 val och en mening.
-   - Svår: 3 val och två meningar.
-   - Fel val: "Hoppsan, spåren tar slut här. Försök igen!"
-   - Allt ska kunna läsas upp.
-4. **Slutet:** Pikachu sitter och väntar. Använd den vanliga fångstfrågan (`renderWild`-flödet, eller `makeQuestion` och samma kast). Pikachu ska alltid gå att fånga, och man får försöka igen om man missar.
-5. **Sparning:** `state.extra.trail['skog-pika'] = true` när spåret är klart. Efteråt står det "Spåret är klart" vid stoppet.
-6. **Test:** gammal sparning utan `extra`, gammal sparning med `extra.quest.lotta`, och en hel runda genom spåret. Kontrollera också att inga fel syns i appen.
-7. **Avslut:** höj `APP` i `sw.js`, bocka av steg 2 här och spara till GitHub.
-
-Om det finns tid kvar efteråt, gör steg 3 (Snorlax) med samma sidostigsmotor.
+Börja här: läs CLAUDE.md och README.md. Planerna nedan beskriver vad som har byggts och var koden finns.
 
 ## Grundidé
 
@@ -117,10 +102,15 @@ Roller som redan är bestämda:
 - **Hannes** – bor i Glödhyddan (steg 9)
 - **Skogvaktare Olle** – varnar för Snorlax (steg 3)
 
-Ännu utan roll, kan bli tränare på sidostigar och i Dagens spår:
-- Kusin **Hugo** (Pikachu-spåret) och kusin **Sixten** (kristallspåret) har roller. Kusin **Nanna** har ingen roll än
-- Kompisarna **Signe**, **Hedda**, **Ville** och **Alicia** (kompisen Signe är inte Moster Signe)
-- Kompisen **Sam** – finns redan som Tränare Sam på Stranden
+Roller som kom senare:
+- Kusin **Hugo** – Pikachu-spåret, och tränare i Spökskogen
+- Kusin **Sixten** – kristallspåret, och tränare i Spökskogen
+- Kusin **Nanna** – tränare på Snöberget och Fågelholken i Himlaskogen
+- Kompisen **Signe** – Igloon på Snöberget och tränare i Himlaskogen (inte samma som Moster Signe)
+- Kompisen **Hedda** – Pulkabacken på Snöberget och tränare i Himlaskogen
+- Kompisen **Ville** – tränare på Snöberget
+- Kompisen **Alicia** – Snöledaren (Ismärket)
+- Kompisen **Sam** – Tränare Sam på Stranden och Himlaledaren (Molnmärket)
 
 ---
 
@@ -218,7 +208,7 @@ A1 → A2 → C1 → C2 → C3 → B1 → B2 → B3 → C4.
 
 ---
 
-# Plan 3: fler sätt att fånga och fler sidostigar
+# Plan 3: fler sätt att fånga och fler sidostigar ✅ KLART
 
 1. **Fiske på fler ställen** ✅ KLART
    - Fiskeplatser (`type: 'spot'`, `FISH_POOLS`): Bäcken i Skogen, Underjordiska sjön i Grottan och Isfisket i Snöberget, plus Fiskar-Fabbe på Stranden.
@@ -275,7 +265,7 @@ A1 → A2 → C1 → C2 → C3 → B1 → B2 → B3 → C4.
 - Fler kläder (bland annat regnbågströja med mönstret `regnbage`) och nio nya möbler.
 - Rättat: Snöbyn hade samma sak-id som Lövbyns rosa mössa. Snöbyns blev `h-snomossa` (vit mössa). Den som köpt den behåller rosa mössan.
 
-## Plan 9: anpassad svårighet och matte
+## Plan 9: anpassad svårighet och matte ✅ KLART
 - ✅ Motor i `tranare.js`: `PR.step('read'|'math')`, `PR.textLevel()`, `PR.skillResult(kind, rättFörstaFörsöket)`. Sparas i `svantedex-p<id>-skill`. Tio svar: minst 8 rätt ger steg upp, högst 4 ger steg ner. Tyst för barnen.
 - ✅ Föräldrarsidan: Läsning och Matte kan vara Automatisk eller låsta på ett steg.
 - ✅ Äventyret: var tredje fångstfråga är matte (`makeMath`, steg 0–5, bilder att räkna på steg 0). Läsfrågor, spår, sagor och grävspelet rapporterar resultat.
@@ -299,3 +289,6 @@ A1 → A2 → C1 → C2 → C3 → B1 → B2 → B3 → C4.
 - `ROOMS` i `hus.js`: Köket, Akvarierummet, Troférummet, Lekrummet och Hemliga källaren. Köpta rum i `house.built`, innehåll i `house.rooms[id]` (`items`, `pets`, `petPos`, `wall`, `floor`). Standard tomt, så gamla hus ser ut som förut.
 - Specialsaker: middag (`house.dinner`), kurragömma (5 mynt första gången per dag, `house.seekDay`), stor akvarievägg, troférum, skattkista (`house.chest`). Källaren låses upp med tre knack på luckan i Rummet.
 - Pokémon kan bara bo i ett rum åt gången. `happyUids` räknar med alla rum.
+
+## Underhåll 20 december 2026 ✅ KLART
+- PLAN.md rättad: början visade gamla steg för Pikachu-spåret, och namnlistan sa att Nanna, Signe, Hedda, Ville och Alicia saknade roller. Ingen kod ändrad, `APP` höjd till v43.
