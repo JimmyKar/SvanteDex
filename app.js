@@ -1003,6 +1003,7 @@
     else if (h === 'matte') show(() => window.Matte && window.Matte.render(), 'Sifferjakten');
     else if (h === 'hus') show(() => window.Hus && window.Hus.render(), 'Mitt hus');
     else if (h === 'tillsammans') show(() => window.Syskon && window.Syskon.render(), 'Tillsammans');
+    else if (h === 'tradgard') show(() => window.Tradgard && window.Tradgard.render(lastRoute), 'Lillemors trädgård');
     else if (h === 'album') show(() => window.Album && window.Album.render(), 'Klistermärken');
     else if (h === 'jul') show(() => window.Jul && window.Jul.render(), 'Julafton');
     else if (h === 'berattelser') show(() => window.Berattelser && window.Berattelser.render(), 'Sagor');

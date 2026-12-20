@@ -41,7 +41,7 @@
     const items = PR.ITEMS.filter((it) => ui.tab === 'shop'
       ? it.village === ui.village && it.price > 0 && (ui.cat === 'lyx' ? it.lyx : !it.lyx && inCat(it, ui.cat))
       : PR.owns(it.id) && it.set && inCat(it, ui.cat));
-    const rewards = PR.ITEMS.filter((it) => it.reward);
+    const rewards = PR.ITEMS.filter((it) => it.reward && !['hem', 'tapet', 'golv'].includes(it.slot));
     const picked = ui.pick ? PR.ITEM[ui.pick] : null;
     const preview = picked && picked.set ? PR.wear(look, picked) : look;
     const hasPet = PR.owns('x-foljeslagare');

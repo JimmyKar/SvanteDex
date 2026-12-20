@@ -163,6 +163,7 @@
     if (id === 138 || id === 140) add('Grottan: Gruvhyddan (fossil)');
     if (id === 133) add('Vulkanen: Varma källan');
     if (id === 93) add('Spökskogen: Hemsökta huset');
+    if (window.Tradgard && window.Tradgard.VISITORS.includes(id)) add('Skogen: på besök i Lillemors trädgård');
     if (NIGHT.some(([x]) => x === id)) add('Alla områden på kvällen');
     for (const [pl, list] of Object.entries(FISH_POOLS)) if (list.some(([x]) => x === id)) add(`Fiske: ${FISH_PLACE[pl]}`);
     for (const [pl, list] of Object.entries(NIGHT_FISH)) if (list.some(([x]) => x === id)) add(`Kvällsfiske: ${FISH_PLACE[pl]}`);

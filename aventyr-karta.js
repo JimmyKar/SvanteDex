@@ -196,6 +196,10 @@
           ? `<button type="button" class="stop side-hut" data-side="${sd.id}" style="left:${mx(sd.x)}%;top:${my(sd.y)}%" aria-label="Gula spår"><span class="dotbig" style="background:#FFE27A">${PAWS}</span><span class="stop-label">${(EX().trail || {})[sd.id] ? 'Spåret klart' : 'Gula spår'}</span></button>`
           : `<button type="button" class="stop side-hut" data-side="${sd.id}" style="left:${mx(sd.x)}%;top:${my(sd.y)}%" aria-label="Trädkojan"><span class="dotbig" style="background:#B5651D">${HUT}</span><span class="stop-label">Trädkojan${q.started && !q.done ? ` ${(q.got || []).length}/3` : ''}</span></button>`}`;
     }).join('');
+    const FLOWER = '<svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24"><g fill="#fff"><circle cx="12" cy="6" r="3.6"/><circle cx="17.7" cy="10.2" r="3.6"/><circle cx="15.5" cy="17" r="3.6"/><circle cx="8.5" cy="17" r="3.6"/><circle cx="6.3" cy="10.2" r="3.6"/></g><circle cx="12" cy="12" r="3.4" fill="#F7C72C"/></svg>';
+    const gd = a.garden && pos >= a.garden.from ? a.garden : null;
+    const gardenBtn = gd ? `<svg class="side-road" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M${STOPS[gd.from].x} ${STOPS[gd.from].y}L${gd.x} ${gd.y}" fill="none" stroke="${a.road}" stroke-width="12" stroke-dasharray="2 14" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>
+      <a class="stop side-hut" href="#tradgard" id="gardenStop" style="left:${mx(gd.x)}%;top:${my(gd.y)}%" aria-label="Lillemors trädgård"><span class="dotbig" style="background:#E8679E">${FLOWER}</span><span class="stop-label">Lillemors trädgård</span></a>` : '';
     const berries = q.started && !q.done ? (a.berries || []).filter(([i]) => !(q.got || []).includes(i)).map(([i, x, y]) =>
       `<button type="button" class="berry${snowy ? ' snowball' : ''}" data-b="${i}" style="left:${mx(x)}%;top:${my(y)}%" aria-label="${snowy ? 'Snöboll' : 'Bär'}"><span></span><span></span><span></span></button>`).join('') : '';
     view.innerHTML = `
@@ -222,7 +226,7 @@
               <span class="stop-label">${label}</span>
             </button>`;
         }).join('')}
-        ${sides}${berries}${doorBtn}${glitterBtn}
+        ${sides}${gardenBtn}${berries}${doorBtn}${glitterBtn}
         <span class="me" style="left:${mx(cur.x)}%;top:${my(cur.y)}%"><span class="me-name">${esc(ME.name)}</span><span class="me-row">${PR.avatar(ME.look, 44)}${ME.look.companion ? `<img class="me-pet" src="${img(ME.look.companion)}" alt="">` : ''}</span></span>
       </div>
       <div class="adv-foot">

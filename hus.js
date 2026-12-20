@@ -58,6 +58,10 @@
   const svgOf = (id) => `<svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMax meet" aria-hidden="true">${furn(id)[1]}</svg>`;
   // Nya möbler (julpynt, leksaker och trädgård)
   Object.assign(F, {
+    // Från Lillemors trädgård (tradgard.js)
+    'g-tulpaner': [10, '<path d="M38 62h24l-4 32H42z" fill="#BFE3F5" stroke="#7FB6D6" stroke-width="2"/><path d="M50 62V30M42 62L36 36M58 62l6-26" stroke="#4E9A3B" stroke-width="3"/><path d="M42 30c0-8 4-12 8-12s8 4 8 12c-3 3-13 3-16 0z" fill="#E8679E"/><path d="M30 36c0-7 3-10 6-10s7 3 7 10c-3 2-11 2-13 0z" fill="#E8483B"/><path d="M57 36c0-7 4-10 7-10s6 3 6 10c-2 2-10 2-13 0z" fill="#F7C72C"/>'],
+    'g-solros': [12, '<rect x="30" y="80" width="40" height="16" rx="4" fill="#B5651D"/><path d="M42 80V30M60 80V44" stroke="#4E9A3B" stroke-width="4"/><path d="M42 60c-10 0-14-6-14-10 8 0 12 4 14 10zM60 66c10 0 14-6 14-10-8 0-12 4-14 10z" fill="#5FAE48"/>' + Array.from({ length: 10 }, (_, k) => `<ellipse cx="42" cy="18" rx="4" ry="8" fill="#F7C72C" transform="rotate(${k * 36} 42 28)"/>`).join('') + '<circle cx="42" cy="28" r="7" fill="#6B4423"/>' + Array.from({ length: 10 }, (_, k) => `<ellipse cx="60" cy="35" rx="3.5" ry="7" fill="#F7C72C" transform="rotate(${k * 36} 60 44)"/>`).join('') + '<circle cx="60" cy="44" r="6" fill="#6B4423"/>'],
+    'g-pumpa': [12, '<ellipse cx="50" cy="78" rx="40" ry="20" fill="#F28C28"/><path d="M30 62v32M70 62v32M50 58v40" stroke="#D86E12" stroke-width="3"/><rect x="46" y="50" width="8" height="12" rx="3" fill="#6B4423"/><path d="M54 54c8-6 14-2 16 2" stroke="#4E9A3B" stroke-width="3" fill="none"/>'],
     'm-julgran': [16, '<path d="M50 4l10 8-4 2 14 18h-8l16 22H66l18 24H16l18-24H22l16-22h-8l14-18-4-2z" fill="#2F6E22"/><rect x="44" y="78" width="12" height="16" fill="#6B4423"/><path d="M50 2l3 6 6 1-4 4 1 6-6-3-6 3 1-6-4-4 6-1z" fill="#FFE27A"/><circle cx="40" cy="40" r="4" fill="#E8483B"/><circle cx="60" cy="52" r="4" fill="#3D8BEA"/><circle cx="36" cy="64" r="4" fill="#F7D02C"/><circle cx="64" cy="70" r="4" fill="#E8483B"/><circle cx="52" cy="28" r="3.5" fill="#F7D02C"/>'],
     'm-julstjarna': [9, '<path d="M50 4l11 25 27 3-20 18 6 27-24-14-24 14 6-27-20-18 27-3z" fill="#FFE27A" stroke="#E5B53A" stroke-width="3"/>'],
     'm-tv': [16, '<rect x="6" y="14" width="88" height="62" rx="8" fill="#2B2B2B"/><rect x="12" y="20" width="76" height="50" rx="4" fill="#5BA8D9"/><path d="M44 34l16 11-16 11z" fill="#fff"/><rect x="40" y="76" width="20" height="10" fill="#2B2B2B"/><rect x="26" y="86" width="48" height="8" rx="3" fill="#2B2B2B"/>'],
@@ -226,10 +230,12 @@
     view.innerHTML = `
       <div class="bar"><a class="btn" href="#">${I.back}Hem</a>
         <div class="adv-foot-btns">${others.map((p) => `<button type="button" class="btn" data-visit="${esc(String(p.id))}">${PR.face(p.look, 30)}Hälsa på ${esc(p.name)}</button>`).join('')}
+        ${window.Tradgard && window.Tradgard.met() ? '<a class="btn" href="#tradgard">Lillemors trädgård</a>' : ''}
         <a class="btn" href="#byn">${SD.coinIcon(24)}${PR.wallet().coins} mynt</a></div></div>
       <div class="hus-head"><h1>${esc(PR.genitive(ME.name))} hus</h1>
         <button type="button" class="btn round" id="sayH" aria-label="Läs upp">${I.speaker}</button>
         <span class="hus-tabs">${roomIds(house).map((id) => `<button type="button" class="btn${which === id ? ' on' : ''}" data-room="${id}">${roomName(id)}</button>`).join('')}<button type="button" class="btn yellow" id="build">Bygg ut</button></span></div>
+      ${window.Tradgard && window.Tradgard.houseGreeting() ? `<div class="hus-lm">${window.Tradgard.lillemor(80)}<p>${esc(window.Tradgard.houseGreeting())}</p><button type="button" class="btn round" id="lmSay" aria-label="Läs upp">${I.speaker}</button><button type="button" class="btn yellow" id="lmThanks">Tack, Lillemor!</button></div>` : ''}
       ${notes.length ? `<div class="hus-notes">${notes.map((n) => `<span class="hus-note">${sticker(n.s, 28)}<b>${esc(n.from)}</b></span>`).join('')}<span>har hälsat på hos dig!</span><button type="button" class="btn" id="thanks">Tack!</button></div>` : ''}
       ${seek ? seekRoom(pets) : roomHtml(house, which, pets, true, specialHtml(adv, house, which))}
       ${specialBar(pets)}
@@ -292,7 +298,7 @@
     if (which === 'trofe') {
       const f = (adv.extra || {}).fish || {}, rec = f.record && BY_ID.has(f.record.id) ? f.record : null;
       const own = visit ? (() => { try { return JSON.parse(localStorage.getItem(`svantedex-p${visitPid}-wallet`) || '{}').owned || []; } catch (e) { return []; } })() : PR.wallet().owned;
-      const prizes = PR.ITEMS.filter((it) => it.reward && own.includes(it.id));
+      const prizes = PR.ITEMS.filter((it) => it.reward && !['hem', 'tapet', 'golv'].includes(it.slot) && own.includes(it.id));
       const badges = (adv.badges || []).length;
       return `<div class="hus-trophy">
         <div class="hus-tr-badges">${Array.from({ length: 7 }, (_, k) => `<span class="${k < badges ? 'on' : ''}"></span>`).join('')}</div>
@@ -311,7 +317,7 @@
   };
   const CHEST = (open) => `<svg viewBox="0 0 100 90" aria-hidden="true">${open ? '<path d="M14 30L20 6h60l6 24z" fill="#8E5A2B"/><circle cx="35" cy="34" r="8" fill="#F7D02C"/><circle cx="55" cy="30" r="8" fill="#F7D02C"/><circle cx="66" cy="38" r="7" fill="#F7D02C"/>' : '<path d="M10 40a40 24 0 0 1 80 0z" fill="#8E5A2B"/>'}<rect x="10" y="38" width="80" height="48" rx="6" fill="#A86B3C"/><path d="M10 50h80" stroke="#6B4423" stroke-width="5"/><rect x="44" y="44" width="12" height="16" rx="3" fill="#F7D02C"/></svg>`;
   const specialBar = (pets) => {
-    if (which === 'kok') return `<div class="hus-special"><button type="button" class="btn yellow" id="dinner">Ät middag</button><span>${house.dinner === today() ? 'Ni har ätit middag i dag. Mätta och glada!' : 'Alla Pokémon i köket får ett hjärta.'}</span></div>`;
+    if (which === 'kok') return `<div class="hus-special"><button type="button" class="btn yellow" id="dinner">Ät middag</button><span>${house.dinner === today() ? 'Ni har ätit middag i dag. Mätta och glada!' : (window.Tradgard && window.Tradgard.veggies() ? `Alla Pokémon i köket får två hjärtan, för du har ${window.Tradgard.veggies()} grönsaker från Lillemor.` : 'Alla Pokémon i köket får ett hjärta.')}</span></div>`;
     if (which === 'lek') return `<div class="hus-special">${seek ? `<span>Hitta ${pets.length - seek.found.length} Pokémon! Tryck på möblerna.</span><button type="button" class="btn" id="seekStop">Sluta leta</button>`
       : `<button type="button" class="btn yellow" id="seekGo">Kurragömma</button><span>Pokémon gömmer sig bakom möblerna. Kan du hitta dem?</span>`}</div>`;
     if (which === 'kallare') return `<div class="hus-special"><span>${house.chest === today() ? 'Kistan är tom. Kom tillbaka i morgon!' : 'Tryck på skattkistan!'}</span></div>`;
@@ -333,13 +339,16 @@
       const t = 'Du hittade en hemlig lucka! Under golvet finns en källare med en skattkista.';
       render(); toast(t); speak(t);
     });
+    if ($('#lmThanks', view)) $('#lmThanks', view).addEventListener('click', () => { window.Tradgard.houseGreeted(); render(); });
+    if ($('#lmSay', view)) $('#lmSay', view).addEventListener('click', () => speak(window.Tradgard.houseGreeting() || ''));
     if ($('#dinner', view)) $('#dinner', view).addEventListener('click', () => {
       if (house.dinner === today()) { speak('Ni har redan ätit middag i dag.'); return; }
       if (!pets.length) { const t = 'Välj Pokémon som bor i köket först.'; toast(t); speak(t); return; }
       house.dinner = today();
-      pets.forEach((m) => { const e = house.happy[m.uid] && house.happy[m.uid].day === today() ? house.happy[m.uid] : { v: happyOf(house, m.uid), day: today(), did: [] }; e.v = Math.min(5, happyOf(house, m.uid) + 1); e.day = today(); house.happy[m.uid] = e; });
+      const veg = window.Tradgard ? window.Tradgard.useVeggie() : null, plus = veg ? 2 : 1;
+      pets.forEach((m) => { const e = house.happy[m.uid] && house.happy[m.uid].day === today() ? house.happy[m.uid] : { v: happyOf(house, m.uid), day: today(), did: [] }; e.v = Math.min(5, happyOf(house, m.uid) + plus); e.day = today(); house.happy[m.uid] = e; });
       save(); SFX('coin');
-      const t = `Mums! ${pets.map((m) => BY_ID.get(m.id).name).join(' och ')} åt middag. Alla fick ett hjärta.`;
+      const t = veg ? `Mums! ${pets.map((m) => BY_ID.get(m.id).name).join(' och ')} åt middag med ${veg} från Lillemors trädgård. Alla fick två hjärtan!` : `Mums! ${pets.map((m) => BY_ID.get(m.id).name).join(' och ')} åt middag. Alla fick ett hjärta.`;
       render(); toast(t); speak(t);
     });
     if ($('#seekGo', view)) $('#seekGo', view).addEventListener('click', () => {

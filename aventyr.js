@@ -73,6 +73,8 @@
       sides: [{ id: 'skog-backen', type: 'spot', from: 1, x: 4, y: 42, label: 'Bäcken', text: 'En liten bäck porlar genom skogen. Där simmar fiskar!' }, { id: 'lotta', from: 3, x: 19, y: 36, who: 'Farmor Lotta' }, { id: 'skog-pika', type: 'trail', from: 5, x: 37, y: 8, prize: [25, 6] }, { id: 'skog-snorlax', type: 'sleeper', from: 7, x: 57, y: 88, prize: [143, 8] },
         { id: 'skog-bikupa', type: 'trail', guide: 'lotta', color: '#E9A23B', from: 9, x: 96, y: 92, prize: [127, 9], label: 'Bikupan', doneLabel: 'Bikupan klar', h1: 'Smyg förbi bikupan', found: 'Klick klick! Något har stora klor …', hello: 'Hej {namn}! Mina bin har fått besök av arga Beedrill. Kan du läsa vägen förbi dem? Det gömmer sig något spännande bakom bikupan.', done: 'Tack {namn}! Nu är bina lugna igen.' }],
       berries: [[2, 31, 92], [6, 57, 52], [9, 96, 80]],
+      // Lillemors trädgård (tradgard.js): sidostigen leder till sidan #tradgard.
+      garden: { id: 'skog-lillemor', from: 2, x: 43, y: 90 },
       trainers: [['Tränare Ella', [[19, 6], [21, 6]]], ['Tränare Max', [[16, 7], [13, 7], [10, 8]]]],
       leader: ['Skogsledaren Ida', [[69, 8], [12, 9], [70, 9]]], badge: 'Lövmärket' },
     { id: 'strand', name: 'Stranden', base: 6, layout: LAYOUT_A, mirror: true, bg: '#F6E7B8', deco: '#BFE3F5', road: '#FFF6DC',

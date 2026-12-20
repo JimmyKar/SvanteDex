@@ -380,7 +380,11 @@
     { id: 'u-pool', name: 'Pool', slot: 'hem', price: 120, village: 'strand', set: {} },
     { id: 'u-slott', name: 'Lekslott', slot: 'hem', price: 200, village: 'grotta', set: {} },
     { id: 'r-glodhatt', name: 'Glödhatt', slot: 'head', price: 0, reward: 'Lös Hannes pussel i Vulkanen', set: { head: 'solhatt', headColor: '#E8613B' } },
-    { id: 'r-tomteluva', name: 'Tomteluva', slot: 'head', price: 0, reward: 'Julklapp från Morfar Tomte på julafton', set: { head: 'tomte', headColor: '#D62B2B' } }
+    { id: 'r-tomteluva', name: 'Tomteluva', slot: 'head', price: 0, reward: 'Julklapp från Morfar Tomte på julafton', set: { head: 'tomte', headColor: '#D62B2B' } },
+    { id: 'r-tradgardshatt', name: 'Trädgårdshatt', slot: 'head', price: 0, reward: 'Skörda något i Lillemors trädgård', set: { head: 'solhatt', headColor: '#9BC53D' } },
+    { id: 'g-tulpaner', name: 'Tulpaner i vas', slot: 'hem', price: 0, reward: 'Odla tulpaner hos Lillemor', set: {} },
+    { id: 'g-solros', name: 'Solrosor', slot: 'hem', price: 0, reward: 'Odla solrosor hos Lillemor', set: {} },
+    { id: 'g-pumpa', name: 'Stor pumpa', slot: 'hem', price: 0, reward: 'Odla en pumpa hos Lillemor', set: {} }
   ];
   const ITEM = Object.fromEntries(ITEMS.map((i) => [i.id, i]));
   const FREE = ITEMS.filter((i) => i.price === 0 && !i.reward).map((i) => i.id);

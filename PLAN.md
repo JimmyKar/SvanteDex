@@ -3,7 +3,7 @@
 Allt nedan ska byggas. Bygg ett steg i taget. Varje steg är litet nog för en kort arbetsstund.
 Läs CLAUDE.md först. Följ reglerna där, särskilt om sparade framsteg.
 
-## Status: Plan 1–16 är klara (senast lättare att göra Pokémon pigga). Nästa steg är inte bestämt. Se idéerna i README.md. Nästa steg är inte bestämt än. Se "Idéer för nästa steg" i README.md.
+## Status: Plan 1–16 och Plan 17 steg 1–3 och 5–7 är klara. Nästa: Slöjdboden (Plan 17 steg 4) när det är dags. Nästa steg är inte bestämt än. Se "Idéer för nästa steg" i README.md.
 
 Börja här: läs CLAUDE.md och README.md. Planerna nedan beskriver vad som har byggts och var koden finns.
 
@@ -321,3 +321,15 @@ Barnen tyckte att det var konstigt att hela Pokémon. Orsaker: knappen Vila flyt
 - `aventyr-strid.js`: knappen **Dryck** på trötta Pokémon under Laget (samma mängd som i strid). Dryck finns nu också i strider mot vilda Pokémon. **Ta med** från lådan gör Pokémon helt pigg (den har vilat), och lådan visar texten "Vilar, blir pigg när du tar med den". Märken visar `av ${AREAS.length}` i stället för `av 4`.
 - `aventyr-karta.js` och `aventyr-carl.js`: tipset om trötta Pokémon säger "ge dem en dryck" när inget Center är passerat.
 - Inget sparformat ändrat. `APP` v47. Testat i Chrome: dryck på kartan, vila och ta med, Center, dryck i vild strid, inga fel.
+
+# Plan 17: Lillemors trädgård
+
+Lillemor är Morfar Anders fru, speciell för barnen. Hon älskar att odla och kan nästan all slöjd (stickning, vävning, täljning, broderi). Hon är lång och smal, har runda glasögon och grått hår ner mot axlarna, och kallas bara Lillemor.
+
+1. **Sidostigen och första uppdraget** ✅ KLART: `garden` i Skogen i `AREAS` (från stopp 2), knappen `#gardenStop` i `aventyr-karta.js`, sidan `#tradgard` i den nya filen `tradgard.js`. Hitta vattenkannan, fröpåsen och spaden med läsledtrådar (`QUEST`, tre nivåer). Ger en låda och tre frön.
+2. **Odla** ✅ KLART: `PLANTS` (rädisa 1, morot 2, jordgubbe 2, tulpan 2, solros 3, pumpa 4 vattendagar). Vattna en gång om dagen. Färdig dagen efter sista vattningen. Plantor dör aldrig. Dagens frö från Lillemor (`gave`), ett frö tillbaka vid skörd, fler lådor efter 1, 5 och 10 skördar. Växthus på vintern (november–mars).
+3. **Pokémon på besök** ✅ KLART: `VISITORS` (Oddish, Bellsprout, Bulbasaur, Butterfree, Paras, Exeggcute, Tangela, Venonat), en per dag när något har vuxit. Rätt svar på en odlingsfråga ger Pokémon via `Aventyr.edit`. Syns i Var finns den?
+4. **Slöjdboden** ⏳ VÄNTAR: boden står i trädgården med skylten "Öppnar snart". Idéer: väva en matta efter mönster, fläta en korg genom att läsa stegen i ordning, sticka en halsduk genom att räkna maskor och tälja en fågel. Det man gör blir möbler, och halsdukar kan sättas på Pokémon i huset (som tomteluvorna). Materialet kan komma från korgen (`basket`).
+5. **Huset** ✅ KLART: möblerna Tulpaner i vas, Solrosor och Stor pumpa (`g-*` sist i `ITEMS`, ritade i `F` i `hus.js`) ges första gången man skördar sorten. Middag i Köket med en grönsak ur korgen ger två hjärtan (`Tradgard.useVeggie`). Lillemor hälsar på en gång (`lmHouse`). Knapp till trädgården i huset. Belöningar med `slot: 'hem'` visas inte bland klädbelöningarna i byn eller i Troférummet.
+6. **Extra** ✅ KLART: syskonen kan vattna varandras lådor (`helped`, `helps`). Trädgårdshatt (`r-tradgardshatt`) vid första skörden. Albumet har sidan Trädgården (8 märken, form `leaf`). Sagan "Lillemor och det lilla fröet" (`lillemor-fro`).
+7. **Avslut** ✅ KLART: ny nyckel `svantedex-p<id>-tradgard` (standard `{}`). `APP` v48. Test i Chrome över fyra låtsade dagar (uppdrag, så, vattna, skörda, besök, möbel i huset, middag, vattna åt syskon, syskonets hälsning, albumet) och med gamla sparningar utan nyckeln. Inga fel.

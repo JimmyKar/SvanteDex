@@ -130,6 +130,16 @@
         [143, "Alla bakar nya kakor.", "Alla hjälps åt att baka nya kakor. Snorlax smakar bara en!", "Alla Pokémon hjälps åt att baka nya kakor hela natten. Snorlax får smaka en enda, och den är den godaste."]
       ],
       questions: [["Vem hade ätit kakorna?", "Snorlax", "Pikachu", "Tomten"], ["Vad gjorde alla till slut?", "Bakade nya kakor", "Åkte pulka", "Sov"]] },
+    { id: "lillemor-fro", title: "Lillemor och det lilla fröet", cover: 1,
+      pages: [
+        [1, "Lillemor har en trädgård.", "Lillemor har en stor trädgård. Hon älskar att odla.", "Lillemor har en stor trädgård bakom huset. Där odlar hon blommor, bär och grönsaker, och hon älskar varje liten planta."],
+        [1, "Bulbasaur kommer på besök.", "En dag kommer Bulbasaur på besök. Den har ett frö på ryggen.", "En morgon står en Bulbasaur vid grinden. Den har ett stort frö på ryggen, men fröet vill inte växa."],
+        [1, "Fröet är ledset.", "Bulbasaur är ledsen. Fröet växer inte.", "Bulbasaur ser ledsen ut. Alla andra Bulbasaur har knoppar, men mitt frö är fortfarande litet, säger den."],
+        [1, "Lillemor vet vad man gör.", "Lillemor vet vad man gör. Fröet behöver vatten och sol.", "Lillemor ler. Ett frö behöver vatten, sol och lite tålamod, säger hon. Och så behöver det en vän."],
+        [43, "De vattnar varje dag.", "Varje dag vattnar de. Oddish kommer och hjälper till.", "Varje dag vattnar Lillemor och Bulbasaur tillsammans. Oddish från grannträdgården kommer och hjälper till med att sjunga för fröet."],
+        [2, "Fröet blir en knopp!", "En morgon har fröet blivit en knopp! Bulbasaur blev Ivysaur.", "En morgon har fröet blivit en stor knopp. Bulbasaur har blivit en Ivysaur, och Lillemor stickar en grön halsduk som present."]
+      ],
+      questions: [["Vad behöver ett frö?", "Vatten och sol", "Snö och is", "Godis"], ["Vad blev Bulbasaur till slut?", "Ivysaur", "Oddish", "Pikachu"]] },
     { id: "morfar-boll", title: "Morfar Anders och den försvunna Pokébollen", cover: 52,
       pages: [
         [25, "Morfar har tappat en boll.", "Morfar Anders har tappat sin gamla Pokéboll.", "Morfar Anders har tappat sin allra första Pokéboll, den som han fick när han var liten."],

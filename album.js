@@ -1,4 +1,4 @@
-// Klistermärkesalbumet: sex temasidor med tomma rutor. Klistermärken ges automatiskt för saker man gör,
+// Klistermärkesalbumet: temasidor med tomma rutor. Klistermärken ges automatiskt för saker man gör,
 // också för sådant man gjorde innan albumet fanns. Ett nytt märke ger 5 mynt, en hel sida 30 mynt.
 // Sparas i svantedex-p<id>-album: { got: { märkes-id: dag }, seen: [märkes-id], pages: [sid-id med utdelade mynt] }. Standard {}.
 // Läser bara de andra sparnycklarna och ändrar aldrig dem.
@@ -40,7 +40,8 @@
       built: arr(house.built),
       sent: +sy.sent || 0, recv: +sy.recv || 0,
       mission: arr(mis.claimed).map(String).includes(MYID),
-      jul: Object.values(jul).some((y) => obj(y).eve)
+      jul: Object.values(jul).some((y) => obj(y).eve),
+      tg: (() => { const t = obj(rd(PR.key('tradgard'), {})); return { met: !!t.met, harvests: +t.harvests || 0, kinds: arr(t.kinds), joined: +t.joined || 0, dinners: +t.dinners || 0, helps: +t.helps || 0 }; })()
     };
   };
 
@@ -105,6 +106,16 @@
       ['s-byte', 'Bytet', 'Byt en Pokémon med ditt syskon.', 64, (c) => c.recv >= 1],
       ['s-uppdrag', 'Veckans uppdrag', 'Klara veckans uppdrag tillsammans.', 122, (c) => c.mission],
       ['j-jul', 'God jul', 'Öppna julklappen från Morfar Tomte.', 124, (c) => c.jul]
+    ] },
+    { id: 'tradgard', name: 'Trädgården', shape: 'leaf', color: '#5FAE48', stickers: [
+      ['g-lillemor', 'Lillemor', 'Hitta Lillemors trädgård i Skogen och hjälp henne.', 43, (c) => c.tg.met],
+      ['g-skord', 'Första skörden', 'Skörda något i Lillemors trädgård.', 1, (c) => c.tg.harvests >= 1],
+      ['g-tumme', 'Grön tumme', 'Skörda tio gånger.', 2, (c) => c.tg.harvests >= 10],
+      ['g-solros', 'Solrosen', 'Odla en solros.', 45, (c) => c.tg.kinds.includes('solros')],
+      ['g-alla', 'Allt växer', 'Skörda alla sex sorterna.', 114, (c) => c.tg.kinds.length >= 6],
+      ['g-besok', 'Trädgårdsvän', 'Låt en Pokémon som är på besök följa med dig.', 12, (c) => c.tg.joined >= 1],
+      ['g-middag', 'Hemodlat', 'Ät middag med grönsaker i Köket.', 69, (c) => c.tg.dinners >= 1],
+      ['g-hjalp', 'Hjälpsam', 'Vattna plantorna åt ditt syskon.', 7, (c) => c.tg.helps >= 1]
     ] }
   ];
   const ALL = PAGES.flatMap((p) => p.stickers.map((s) => ({ id: s[0], name: s[1], how: s[2], pk: s[3], test: s[4], page: p })));
@@ -139,6 +150,7 @@
     hex: '<path d="M50 4l40 23v46L50 96 10 73V27z" stroke-linejoin="round"/>',
     drop: '<path d="M50 4C68 30 88 46 88 62a38 38 0 0 1-76 0C12 46 32 30 50 4z"/>',
     square: '<rect x="6" y="6" width="88" height="88" rx="20"/>',
+    leaf: '<path d="M50 6C78 14 94 38 90 66 86 88 64 96 50 94 36 96 14 88 10 66 6 38 22 14 50 6z" stroke-linejoin="round"/>',
     heart: '<path d="M50 92C20 72 5 54 5 34a23 23 0 0 1 45-8 23 23 0 0 1 45 8c0 20-15 38-45 58z" stroke-linejoin="round"/>'
   };
   const tilt = (id) => ([...id].reduce((a, ch) => a + ch.charCodeAt(0), 0) % 9) - 4;

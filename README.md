@@ -4,7 +4,7 @@ En Pokédex med spel för Svante (6 år) och Selma (9 år) på iPad. Allt är p�
 
 **Appen:** https://jimmykar.github.io/SvanteDex/. Öppna den i Safari och välj Dela → Lägg till på hemskärmen.
 
-> **Senast uppdaterad:** 20 december 2026 (lättare att göra Pokémon pigga). Den här filen hålls aktuell vid varje ändring, så att arbetet kan fortsätta i en ny session.
+> **Senast uppdaterad:** 20 december 2026 (Lillemors trädgård). Den här filen hålls aktuell vid varje ändring, så att arbetet kan fortsätta i en ny session.
 
 ---
 
@@ -57,6 +57,21 @@ En Pokédex med spel för Svante (6 år) och Selma (9 år) på iPad. Allt är p�
   - Om alla i laget blir trötta går man två steg tillbaka och alla blir pigga.
 - **Professor Carl** ger tips via lampknappen.
 
+### Lillemors trädgård
+Lillemor är Morfar Anders fru. Hon älskar att odla och är duktig på slöjd. Hon är lång och smal, har runda glasögon och grått hår ner mot axlarna.
+- **Vägen dit:** en blomstig i Skogen (från den första kistan) leder till hennes grind. När man har varit där en gång finns också en knapp i Mitt hus.
+- **Första besöket:** Lillemor har tappat vattenkannan, fröpåsen och spaden. Man läser ledtrådar och väljer var man letar. Belöningen är en egen odlingslåda och tre frön.
+- **Odla:** man trycker på plustecknet för att så och vattnar en gång om dagen. Varje sort behöver vatten ett visst antal dagar: rädisa 1, morot, jordgubbe och tulpan 2, solros 3 och pumpa 4. Dagen efter sista vattningen kan man skörda.
+  - Plantor dör aldrig. De växer bara inte en dag man glömmer.
+  - Lillemor ger ett nytt frö varje dag, och skörden ger ett frö tillbaka.
+  - Man får fler lådor efter 1, 5 och 10 skördar.
+  - På vintern odlar hon i ett varmt växthus.
+- **Pokémon på besök:** när något har vuxit kommer en gräs- eller insekts-Pokémon på besök, en gång om dagen. Det kan vara Oddish, Bellsprout, Bulbasaur, Butterfree, Paras, Exeggcute, Tangela eller Venonat. Svarar man rätt på en fråga om odling följer den med i äventyret.
+- **Huset:** tulpaner, solrosor och pumpa blir möbler i Mitt hus. Grönsakerna i korgen gör middagen i Köket extra god, så att alla får två hjärtan. Lillemor hälsar på i huset en gång.
+- **Syskonen** kan vattna varandras plantor. Den andra får veta det nästa gång.
+- **Belöningar:** första skörden ger en Trädgårdshatt. Albumet har en sjunde sida, Trädgården, med 8 märken. Det finns en ny saga, "Lillemor och det lilla fröet".
+- **Slöjdboden** står i trädgården men har en skylt med "Öppnar snart".
+
 ### Mitt hus
 - **Rum och trädgård** som man inreder fritt genom att dra möbler med fingret.
 - Möbler, tapeter och golv köps under **Hem** i byarna. Det finns tavlor med egna Pokémon, och i december julgran och tomteluvor.
@@ -89,7 +104,7 @@ Knappen **Tillsammans** på startsidan syns när det finns minst två tränare. 
 - **Byt Pokémon:** den ena lägger upp en Pokémon och har kvar den tills bytet är klart. Nästa gång syskonet spelar väljer hen vad hen ger tillbaka, eller säger nej tack. Kadabra, Machoke, Graveler och Haunter utvecklas när de byts.
 
 ### Spel och läsning
-- **Sagor:** fjorton sagor med text på flera nivåer och två frågor efteråt. Några handlar om familjen (Morfar Anders, Farmor Lotta) och en julsaga visas bara i december.
+- **Sagor:** femton sagor med text på flera nivåer och två frågor efteråt. Några handlar om familjen (Morfar Anders, Farmor Lotta) och en julsaga visas bara i december.
 - **Kapitelboken** "Svantes/Selmas stora resa": fem kapitel där barnets tränare är huvudperson. Ett nytt kapitel öppnas varje dag.
 - **Sifferjakten** (räknespel):
   - Pokémon-butiken: räkna ihop och ge tillbaka växel.
@@ -98,7 +113,7 @@ Knappen **Tillsammans** på startsidan syns när det finns minst två tränare. 
 - **Gissa vem?**, **Memory**, **Vem är störst?**, **Sant eller falskt?** och **Bokstavsjakt**.
 
 ### Klistermärkesalbumet
-- Finns under **Spel → Klistermärken**. Sex temasidor med åtta tomma rutor var, alltså 48 märken: Samla, Typer, Äventyr, Fiske, Läsa och räkna och Hemma och tillsammans.
+- Finns under **Spel → Klistermärken**. Sju temasidor med åtta tomma rutor var, alltså 56 märken: Samla, Typer, Äventyr, Fiske, Läsa och räkna, Hemma och tillsammans och Trädgården.
 - Märkena ges **automatiskt** för saker man gör, även sådant man gjorde innan albumet fanns. Exempel: 10 fångade Pokémon, 5 vatten-Pokémon, första märket, tio fiskar, fem lästa sagor, Räkneracet på en minut, ett nytt rum i huset, första brevet till syskonet och julklappen.
 - På startsidan visas en röd prick på Spel och ett meddelande när nya märken finns. Man trycker **Klistra in i albumet** och får 5 mynt per märke och 30 mynt för varje full sida.
 - Tomma rutor visar en skugga av Pokémon och ett frågetecken. Trycker man på en ruta läses det upp hur man får märket.
@@ -143,6 +158,7 @@ Knappen **Tillsammans** på startsidan syns när det finns minst två tränare. 
 | `berattelser.js` | Sagor och kapitelboken |
 | `matte.js` | Sifferjakten |
 | `syskon.js` | Tillsammans: brevlåda, veckans uppdrag och byten |
+| `tradgard.js` | Lillemors trädgård: första uppdraget, odling, besökande Pokémon och kopplingar till huset |
 | `album.js` | Klistermärkesalbumet: alla märken (`PAGES`), villkoren och sidorna |
 | `jul.js` | Julafton: nedräkning, julklappen från Morfar Tomte och små klappar under granen |
 | `sfx.js` | Ljudeffekter |
@@ -155,6 +171,7 @@ Knappen **Tillsammans** på startsidan syns när det finns minst två tränare. 
 ---
 
 ## Idéer för nästa steg
+- **Slöjdboden hos Lillemor:** väva, fläta, sticka och tälja. Det man gör blir möbler, och stickade halsdukar kan sättas på Pokémon.
 - Fler kapitelböcker (till exempel en resa i Mörka djupet).
 - Syskonkamp (vänskaplig strid mot syskonets lag).
 - Skattjakt där den ena gömmer en skatt och skriver en ledtråd.
