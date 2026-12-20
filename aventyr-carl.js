@@ -198,6 +198,7 @@
         if (sd.prize && sd.prize[0] === id) add(`${an}: ${sd.label || SIDE_NAME[sd.id] || 'en sidostig'}`);
         if (sd.dig && sd.dig.choices.some(([c]) => c === id)) add(`${an}: ${sd.dig.label}`);
         if (sd.type === 'egg' && id === 147) add(`${an}: Drakboet`);
+        if (sd.type === 'sky' && [144, 145, 146].includes(id)) add(`${an}: ${{ 144: 'Istoppen', 145: 'Åsktoppen', 146: 'Eldtoppen' }[id]} ovanför molnen`);
       }
     }
     if (id === 138 || id === 140) add('Grottan: Gruvhyddan (fossil)');

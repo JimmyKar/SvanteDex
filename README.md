@@ -4,7 +4,7 @@ En Pokédex med spel för Svante (6 år) och Selma (9 år) på iPad. Allt är p�
 
 **Appen:** https://jimmykar.github.io/SvanteDex/. Öppna den i Safari och välj Dela → Lägg till på hemskärmen.
 
-> **Senast uppdaterad:** 20 december 2026 (Drakfjället: Drakboet, Fossilklippan och Vattenfallet). Den här filen hålls aktuell vid varje ändring, så att arbetet kan fortsätta i en ny session.
+> **Senast uppdaterad:** 20 december 2026 (Drakfjället: ovanför molnen med Articuno, Zapdos och Moltres). Den här filen hålls aktuell vid varje ändring, så att arbetet kan fortsätta i en ny session.
 
 ---
 
@@ -71,7 +71,11 @@ En Pokédex med spel för Svante (6 år) och Selma (9 år) på iPad. Allt är p�
   - **Fossilklippan:** man gräver med Morbror Olof, hittar en bärnsten och väcker Aerodactyl (nivå 34).
   - **Drakboet:** man tar hand om ett drakägg och värmer det en gång om dagen. Efter tre dagar kläcks en Dratini (nivå 20).
   - Kartan har berg, moln och ett vattenfall.
-  - **Kommer snart:** topparna ovanför molnen med Articuno, Zapdos och Moltres.
+  - **Molnen:** när Embla är besegrad flyger en Dragonite upp barnet ovanför molnen. Där finns tre toppar, och varje fågel följer med när man har klarat tre uppgifter (nivå 50):
+    - **Istoppen** med Articuno: gåtor om is och kyla som följer läsnivån.
+    - **Åsktoppen** med Zapdos: räkna blixtar efter räknesteget.
+    - **Eldtoppen** med Moltres: vilken typ är stark mot vad?
+  - **Articuno, Zapdos och Moltres** finns nu bara här och är borta från Stranden, Snöberget, Himlaskogen och Vulkanen.
 - **Professor Carl** ger tips via lampknappen.
 
 ### Lillemors trädgård
@@ -176,7 +180,7 @@ Knappen **Tillsammans** på startsidan syns när det finns minst två tränare. 
 | `aventyr-carl.js` | Professor Carl och Var finns den? |
 | `aventyr-strid.js` | Läs- och mattefrågor, vilda Pokémon, strider och laget |
 | `aventyr-pussel.js` | Det hemliga pusslet: bitarna, gåtorna, pusselramen och bilden av Drakfjället |
-| `aventyr-drak.js` | Platser på Drakfjället: Drakboet med drakägget och kartans berg |
+| `aventyr-drak.js` | Platser på Drakfjället: Drakboet med drakägget, kartans berg och topparna ovanför molnen med de tre fåglarna |
 | `aventyr-karta.js` | Välj första Pokémon, områden, kartan och stigen, Safariparken, Mörka djupet och `window.Aventyr` |
 | `byn.js` | Byarnas affärer och garderoben |
 | `hus.js` | Mitt hus |

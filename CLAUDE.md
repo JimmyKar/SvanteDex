@@ -11,7 +11,7 @@ En ny version av koden får aldrig göra att gamla sparningar slutar fungera.
 1. **Byt aldrig namn på en sparnyckel och ta aldrig bort någon.** Nycklarna är:
    - `svantedex-profiles` – listan med tränare (namn, utseende, läsnivå)
    - `svantedex-p<id>-seen`, `-fav`, `-memory` – SvanteDex för varje tränare
-   - `svantedex-p<id>-adventure` – äventyret (har fältet `v`, just nu `v: 2`; fältet `deep` och området `djupet` hör till Mörka djupet; fältet `extra` hör till sidostigar och hyddor; `extra.palm.done` är Mankey i palmen, `extra.fish.bottle` är flaskposten och `extra.puzzle` är det hemliga pusslet: `got`, `placed`, `done`; `extra.drak.met` betyder att man har träffat Morbror Olof; `extra.egg` är drakägget: `taken`, `warm`, `hatched`)
+   - `svantedex-p<id>-adventure` – äventyret (har fältet `v`, just nu `v: 2`; fältet `deep` och området `djupet` hör till Mörka djupet; fältet `extra` hör till sidostigar och hyddor; `extra.palm.done` är Mankey i palmen, `extra.fish.bottle` är flaskposten och `extra.puzzle` är det hemliga pusslet: `got`, `placed`, `done`; `extra.drak.met` betyder att man har träffat Morbror Olof; `extra.egg` är drakägget: `taken`, `warm`, `hatched`; `extra.peaks` är topparna ovanför molnen: `is`, `ask`, `eld`)
    - `svantedex-p<id>-stories` – lästa sagor (lista med saga-id:n, standard `[]`)
    - `svantedex-p<id>-chapters` – kapitelboken (`{ resa: { n: lästa kapitel, day: dag för senaste } }`, ett nytt kapitel per dag)
    - `svantedex-p<id>-house` – Mitt hus (möbler, tapet, golv, Pokémon som bor där och deras glädje, `sets` för klara möbelset, `candy` för dagens godis, `built` och `rooms` för utbyggda rum, `dinner`, `seekDay` och `chest`; standard är en säng och en matta)

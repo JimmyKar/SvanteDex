@@ -1,4 +1,6 @@
 // Äventyret: platserna på Drakfjället (PLAN.md Plan 21, steg 4 och senare steg 5).
+// Ovanför molnen (steg 5): när Embla är besegrad flyger en Dragonite upp barnet till tre toppar med Articuno, Zapdos och Moltres.
+// Sparas i state.extra.peaks: { is, ask, eld } (true när fågeln har följt med). Standard tomt.
 // Drakboet: ett drakägg som man värmer en gång om dagen i tre dagar. Sedan kläcks en Dratini.
 // Sparas i state.extra.egg: { taken: dag, warm: [dagar], hatched }. Standard tomt.
 // Fossilklippan och Vattenfallet använder de vanliga sidostigarna (dig och spot) i aventyr-sidostigar.js och aventyr-fiske.js.
@@ -6,7 +8,7 @@
 (() => {
   const AV = window.AventyrInre;
   if (!AV) return; // ingen spelare vald än
-  const { ME, PR, BY_ID, esc, speak, markSeen, EX, state, save, make, modal, todayStr, OLOF_LOOK } = AV;
+  const { ME, PR, LV, BY_ID, img, esc, speak, stopSpeaking, I, view, $, shuffle, markSeen, EX, state, save, make, modal, todayStr, OLOF_LOOK } = AV;
   // Finns i en fil som läses in senare. Anropas först när allt är inläst.
   const fwd = (n) => (...x) => AV[n](...x);
   const renderMap = fwd('renderMap');
@@ -76,5 +78,92 @@
     <g fill="#fff" opacity=".8"><ellipse cx="30" cy="6" rx="10" ry="3"/><ellipse cx="52" cy="10" rx="8" ry="2.5"/></g>
   </svg>`;
 
-  Object.assign(AV, { DRAKBO, visitEgg, eggLabel, DRAK_DECO });
+  // ---------- Ovanför molnen ----------
+  const PEAKS = () => { const p = EX().peaks = EX().peaks || {}; return p; };
+  const SKY = '<svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24"><path d="M2 20l6-10 4 6 3-4 7 8z" fill="#fff"/><path d="M6 9a3 3 0 0 1 0-6 4 4 0 0 1 7.5-1A3 3 0 0 1 14 9z" fill="#fff" opacity=".85"/></svg>';
+  const r = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+  // Istoppen: gåtor om is och kyla
+  const ICE_Q = {
+    latt: [['Vad är kallt och vitt?', 'Snö', 'Sol', 'Eld'], ['Vad blir vatten när det fryser?', 'Is', 'Saft', 'Sand'], ['Vad har man på händerna när det är kallt?', 'Vantar', 'Glasögon', 'Skor'], ['Vem bygger man av snö?', 'En snögubbe', 'En båt', 'En kaka']],
+    mellan: [['Vilken årstid faller det mest snö?', 'Vintern', 'Sommaren', 'Våren'], ['Vad händer med en istapp i solen?', 'Den smälter', 'Den växer', 'Den sjunger'], ['Vad kallas ett hus av snöblock?', 'En igloo', 'En stuga', 'Ett tält'], ['Vilken Pokémon har fjädrar av is?', 'Articuno', 'Pikachu', 'Charmander']],
+    svar: [['Vatten fryser till is när det blir kallt. Vid hur många grader fryser vatten?', 'Noll grader', 'Femtio grader', 'Hundra grader'], ['En glaciär är en jättestor flod av is som rör sig väldigt sakta. Var finns glaciärer?', 'Högt uppe i kalla berg', 'I varma öknar', 'Under ett hus'], ['När Articuno flyger börjar det snöa. Vad gör att det snöar?', 'Det är kallt i luften', 'Solen skiner', 'Det är sommar'], ['Isbjörnar har tjock päls och fett under skinnet. Varför?', 'För att hålla värmen', 'För att simma snabbt', 'För att synas']]
+  };
+  const iceQ = () => shuffle([...ICE_Q[LV()]]).slice(0, 3).map(([q, a, b, c]) => ({ q, ans: a, opts: shuffle([a, b, c]) }));
+  // Åsktoppen: räkna blixtar, efter räknesteget
+  const thunderQ = () => Array.from({ length: 3 }, () => {
+    const s = PR.step('math'); let q, ans, sp = 1;
+    if (s === 0) { ans = r(2, 6); q = `Zapdos skickar ${ans} blixtar. Räkna dem!`; }
+    else if (s === 1) { const a = r(2, 6), b = r(1, 4); ans = a + b; q = `Först kommer ${a} blixtar och sedan ${b} till. Hur många blixtar är det?`; }
+    else if (s === 2) { const a = r(9, 18), b = r(2, 8); ans = a - b; q = `Det blixtrar ${a} gånger. ${b} av blixtarna träffar molnen. Hur många träffar inte molnen?`; }
+    else if (s === 3) { const a = r(3, 5), b = pick([2, 5, 10]); ans = a * b; sp = b; q = `Zapdos flyger ${a} varv och skickar ${b} blixtar varje varv. Hur många blixtar blir det?`; }
+    else if (s === 4) { const a = r(3, 9), b = r(3, 9); ans = a * b; sp = b; q = `Zapdos skickar ${b} blixtar i ${a} omgångar. Hur många blixtar blir det?`; }
+    else { const b = r(4, 9), a = r(3, 9); ans = a; q = `${a * b} blixtar delas lika på ${b} moln. Hur många blixtar får varje moln?`; }
+    const set = new Set([ans]); for (const d of shuffle([1, -1, 2, -2, sp, -sp, 3])) { if (set.size >= 4) break; if (ans + d > 0) set.add(ans + d); }
+    return { q, ans: String(ans), opts: shuffle([...set]).map(String) };
+  });
+  const pick = (a) => a[Math.floor(Math.random() * a.length)];
+  // Eldtoppen: vilken typ är stark mot vad?
+  const FIRE_Q = [['Vilken typ är stark mot eld?', 'Vatten', 'Gräs', 'Insekt'], ['Vilken typ är stark mot gräs?', 'Eld', 'Vatten', 'Sten'], ['Vilken typ är stark mot vatten?', 'Elektrisk', 'Eld', 'Sten'], ['Vilken typ har Moltres?', 'Eld', 'Is', 'Vatten'], ['Vilken typ är stark mot flyg?', 'Sten', 'Gräs', 'Insekt'], ['Vilken typ är stark mot is?', 'Eld', 'Vatten', 'Is']];
+  const fireQ = () => shuffle([...FIRE_Q]).slice(0, 3).map(([q, a, b, c]) => ({ q, ans: a, opts: shuffle([a, b, c]) }));
+  const PEAK_LIST = [
+    ['is', 'Istoppen', 144, '#9FD8F5', 'Articuno sitter på den isiga toppen. Den vill bara följa med den som kan svara på tre isgåtor.', iceQ, 'read'],
+    ['ask', 'Åsktoppen', 145, '#FFE27A', 'Det blixtrar runt Zapdos på toppen. Den vill bara följa med den som kan räkna dess blixtar.', thunderQ, 'math'],
+    ['eld', 'Eldtoppen', 146, '#F5A07A', 'Moltres flammar på den brinnande toppen. Den vill bara följa med den som kan sina typer.', fireQ, 'read']
+  ];
+  const visitPeak = async (k) => {
+    const [, name, id, , hello, makeQ, skill] = PEAK_LIST.find((p) => p[0] === k), P = PEAKS(), bird = BY_ID.get(id).name;
+    if (P[k]) { await modal({ title: name, pic: id, text: `${bird} har redan följt med dig. Toppen är tom och stilla nu.` }); return; }
+    const go = await modal({ title: name, pic: id, text: hello, buttons: [['nej', 'Inte nu'], ['ja', 'Jag försöker!', 'yellow']] });
+    if (go !== 'ja') return;
+    const Q = makeQ();
+    for (let i = 0; i < Q.length; i++) {
+      let first = true;
+      for (;;) {
+        const a = await modal({ title: `${name}: ${i + 1} av ${Q.length}`, pic: id, text: Q[i].q, buttons: Q[i].opts.map((o, j) => [`o${j}`, esc(o), 'carl-opt']) });
+        const ok = Q[i].opts[+a.slice(1)] === Q[i].ans;
+        if (first) PR.skillResult(skill, ok);
+        first = false;
+        if (ok) break;
+        await modal({ title: 'Inte riktigt', pic: id, text: `${bird} väntar. Försök igen!`, buttons: [['ok', 'Jag försöker igen', 'yellow']] });
+      }
+    }
+    const m = make(id, 50), toTeam = state.team.length < 6;
+    (toTeam ? state.team : state.box).push(m);
+    if (!state.caught.includes(id)) state.caught.push(id);
+    P[k] = true; save(); markSeen(id);
+    if (window.Sfx) window.Sfx.play('catch');
+    await modal({ title: `${bird} följer med dig!`, pic: id, big: true, text: `Du klarade alla tre! ${bird} breder ut sina vingar och landar bredvid dig. ${toTeam ? 'Den är nu med i ditt lag.' : 'Laget är fullt, så den vilar i lådan.'}`, buttons: [['ok', 'Hurra!', 'yellow']] });
+    renderSky();
+  };
+  const renderSky = () => {
+    stopSpeaking();
+    const P = PEAKS(), n = PEAK_LIST.filter(([k]) => P[k]).length;
+    const text = n === 3 ? `Alla tre fåglarna har följt med dig, ${ME.name}! Du är en riktig mästare ovanför molnen.` : 'Dragonite har flugit upp dig ovanför molnen. Här finns tre toppar. På varje topp bor en legendarisk fågel. Vilken topp vill du besöka?';
+    view.innerHTML = `<div class="bar"><button type="button" class="btn" id="skyBack">${I.back}Flyg ner</button><span class="adv-pill">${n} av 3 fåglar</span></div>
+      <section class="sky-box">
+        <img class="sky-dragon" src="${img(149)}" alt="">
+        <div class="sky-peaks">${PEAK_LIST.map(([k, nm, id, col]) => `<button type="button" class="sky-peak${P[k] ? ' done' : ''}" data-peak="${k}" style="--c:${col}">
+          <svg viewBox="0 0 100 80" aria-hidden="true"><path d="M4 80L50 6l46 74z" fill="var(--c)"/><path d="M38 26L50 6l12 20-6 4-6-3-6 3z" fill="#fff" opacity=".85"/></svg>
+          <img src="${img(id)}" alt="" class="${P[k] ? '' : 'shadow'}"><b>${nm}</b><span>${P[k] ? `${BY_ID.get(id).name} följde med` : 'Utmaning'}</span></button>`).join('')}</div>
+        <div class="sky-clouds" aria-hidden="true"></div>
+      </section>
+      <div class="panel sky-say"><p class="read-text">${esc(text)}</p><button type="button" class="btn round" id="skyRead" aria-label="Läs upp">${I.speaker}</button></div>`;
+    speak(text);
+    $('#skyBack', view).addEventListener('click', renderMap);
+    $('#skyRead', view).addEventListener('click', () => speak(text));
+    view.querySelectorAll('[data-peak]').forEach((b) => b.addEventListener('click', () => visitPeak(b.dataset.peak)));
+  };
+  const visitSky = async () => {
+    if (!state.badges.includes('drak')) { await modal({ title: 'Molnen', pic: 149, text: 'Högt uppe bland molnen flyger en Dragonite. Den vill bara bära den som har vunnit mot Drakledaren Embla.' }); return; }
+    const first = !EX().peaks;
+    if (first) {
+      const a = await modal({ title: 'Dragonite', pic: 149, big: true, text: `En stor, snäll Dragonite landar bredvid dig. Morbror Olof ropar: Den vill flyga dig upp ovanför molnen, ${ME.name}! Där uppe finns tre toppar. Håll i dig!`, buttons: [['nej', 'Inte nu'], ['ja', 'Flyg!', 'yellow']] });
+      if (a !== 'ja') return;
+      PEAKS(); save();
+    }
+    renderSky();
+  };
+  const skyLabel = () => { const P = EX().peaks || {}; const n = ['is', 'ask', 'eld'].filter((k) => P[k]).length; return n ? `Molnen ${n}/3` : 'Molnen'; };
+
+  Object.assign(AV, { DRAKBO, visitEgg, eggLabel, DRAK_DECO, SKY, visitSky, skyLabel, PEAK_LIST });
 })();

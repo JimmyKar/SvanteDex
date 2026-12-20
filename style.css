@@ -694,3 +694,19 @@ svg { flex: none; }
 .egg-dots span { width: 22px; height: 22px; border-radius: 50%; border: 3px solid #F28C28; background: #fff; }
 .egg-dots span.on { background: #F28C28; }
 @media (prefers-reduced-motion: reduce) { .egg-svg { animation: none !important; } }
+
+/* ---------- Ovanför molnen (aventyr-drak.js) ---------- */
+.sky-box { position: relative; margin-top: 12px; padding: 24px 12px 70px; border-radius: 28px; overflow: hidden; background: linear-gradient(#5E93D6, #AFD2F2 70%, #E8F2FB); }
+.sky-dragon { position: absolute; left: 50%; top: 6px; width: 90px; margin-left: -45px; image-rendering: pixelated; animation: julBob 2.4s ease-in-out infinite; }
+.sky-peaks { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 110px; }
+.sky-peak { position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 0 0 8px; border: 0; background: none; cursor: pointer; font-weight: 800; }
+.sky-peak svg { width: 100%; height: auto; }
+.sky-peak img { position: absolute; top: -40px; width: 96px; height: 96px; image-rendering: pixelated; }
+.sky-peak img.shadow { filter: brightness(0) opacity(.35); }
+.sky-peak b { font-family: Fredoka, sans-serif; font-size: 22px; background: rgba(255,255,255,.9); border-radius: 12px; padding: 0 10px; }
+.sky-peak span { font-size: 15px; background: rgba(255,255,255,.75); border-radius: 10px; padding: 0 8px; }
+.sky-peak.done b { background: #FFE27A; }
+.sky-clouds { position: absolute; left: -5%; right: -5%; bottom: -10px; height: 90px; background: radial-gradient(ellipse at 15% 60%, #fff 0 30%, transparent 31%), radial-gradient(ellipse at 45% 50%, #fff 0 34%, transparent 35%), radial-gradient(ellipse at 80% 60%, #fff 0 30%, transparent 31%); }
+.sky-say { display: flex; gap: 12px; align-items: flex-start; margin: 12px 0; }
+.sky-say .read-text { flex: 1; }
+@media (prefers-reduced-motion: reduce) { .sky-dragon { animation: none; } }

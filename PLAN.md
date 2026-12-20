@@ -3,7 +3,7 @@
 Allt nedan ska byggas. Bygg ett steg i taget. Varje steg är litet nog för en kort arbetsstund.
 Läs CLAUDE.md först. Följ reglerna där, särskilt om sparade framsteg.
 
-## Status: Plan 1–16, Plan 17 steg 1–3 och 5–7 och Plan 18–20 är klara. Nu: Plan 21, Drakfjället (steg 1–4, 6 och 7 är klara, kvar är steg 5, 8 och 9). Nästa: Slöjdboden (Plan 17 steg 4) när det är dags. Nästa steg är inte bestämt än. Se "Idéer för nästa steg" i README.md.
+## Status: Plan 1–16, Plan 17 steg 1–3 och 5–7 och Plan 18–20 är klara. Nu: Plan 21, Drakfjället (steg 1–7 är klara, kvar är steg 8, extra, och steg 9, avslut). Nästa: Slöjdboden (Plan 17 steg 4) när det är dags. Nästa steg är inte bestämt än. Se "Idéer för nästa steg" i README.md.
 
 Börja här: läs CLAUDE.md och README.md. Planerna nedan beskriver vad som har byggts och var koden finns.
 
@@ -365,9 +365,9 @@ Ett nytt område med två delar: en dal med drakar längst ner och tre toppar ov
 2. **Pusselramen** ✅ KLART: en knapp på kartan när man har första biten. Man drar bitarna till rätt plats. Bilden är dold tills alla 9 ligger där. Då visas en dal med en drake och toppar över molnen, och namnet **Drakfjället**. Vägen öppnas när alla 7 märken också är klara.
 3. **Dalen** ✅ KLART (platserna i steg 4 saknas än): en ny karta (dimmiga berg, vattenfall, klippor). Starkare tränare än i Spökskogen. Vilda Pokémon är bland andra Gyarados, Lapras, Onix, Seadra, Arbok och Charizard. Morbror Olof möter barnen vid starten.
 4. **Speciella platser i dalen** ✅ KLART: Drakboet (ett drakägg som kläcks till Dratini efter några dagar), Fossilklippan (bärnsten väcker Aerodactyl) och Vattenfallet (fiske med Dratini och Gyarados).
-5. **Ovanför molnen** ⏳: en vild Dragonite flyger barnet upp. Tre toppar, en isig, en med åska och en brinnande, med Articuno, Zapdos och Moltres. Varje fågel har en utmaning innan man får försöka fånga den.
+5. **Ovanför molnen** ✅ KLART: en vild Dragonite flyger barnet upp. Tre toppar, en isig, en med åska och en brinnande, med Articuno, Zapdos och Moltres. Varje fågel har en utmaning innan man får försöka fånga den.
 6. **Ledaren och åttonde märket** ✅ KLART: en ny ledare längst upp i dalen. Se upp med allt som räknar "alla märken" (`allBadges`, Carls tips, albumet och Mewtwo-dörren). Sju märken krävs fortfarande för pusslet.
-7. **Flytta** ✅ KLART för drakarna och Aerodactyl (fåglarna flyttas i steg 5, när topparna finns): Dratini, Dragonair, Dragonite, Aerodactyl, Articuno, Zapdos och Moltres finns sedan bara på Drakfjället. Ta bort dem från de vilda listorna i Snöberget, Himlaskogen, Stranden, Vulkanen, Grottan och Safariparken. Luftballongen i Himlaskogen ger i dag Dragonair och behöver ett nytt pris. Fossil i Gruvhyddan ger fortfarande Omanyte och Kabuto. Den som redan har fångat dem behåller dem (sparade data ändras inte).
+7. **Flytta** ✅ KLART (drakarna och Aerodactyl i steg 3, fåglarna i steg 5): Dratini, Dragonair, Dragonite, Aerodactyl, Articuno, Zapdos och Moltres finns sedan bara på Drakfjället. Ta bort dem från de vilda listorna i Snöberget, Himlaskogen, Stranden, Vulkanen, Grottan och Safariparken. Luftballongen i Himlaskogen ger i dag Dragonair och behöver ett nytt pris. Fossil i Gruvhyddan ger fortfarande Omanyte och Kabuto. Den som redan har fångat dem behåller dem (sparade data ändras inte).
 8. **Extra** ⏳: en albumsida för Drakfjället, drakkläder (drakhuva och drakvingar), en saga, tips från Carl och uppdaterad Var finns den?
 9. **Test och avslut** ⏳: gamla sparningar med och utan de flyttade Pokémon, ett helt pussel och alla gamla områden.
 
@@ -389,3 +389,9 @@ Steg 4 gjordes 20 december: ny fil `aventyr-drak.js` (mellan `-pussel` och `-kar
 - `DRAK_DECO` ritar berg, moln och vattenfall på kartan.
 - Var finns den? döljer namnet även för fiske och sidoplatser tills pusslet är klart.
 - `APP` v55. Testat i Chrome: ägget över tre låtsade dagar, grävspelet startar, fiskeplatsen, kartan och gamla sparningar. Inga fel.
+
+Steg 5 gjordes 20 december:
+- Platsen `drak-moln` (sidtypen `sky`) vid ledaren. Den är låst tills Drakmärket är vunnet. Sedan flyger Dragonite upp barnet (`visitSky`, `renderSky`).
+- `PEAK_LIST` innehåller tre toppar med tre uppgifter var: Istoppen (`iceQ`, läsgåtor i tre nivåer), Åsktoppen (`thunderQ`, efter räknesteget) och Eldtoppen (`fireQ`, typer). Fel svar betyder bara att man försöker igen. När man klarar en topp följer fågeln med på nivå 50 (`extra.peaks`).
+- Fåglarna 144, 145 och 146 är borttagna från Stranden, Snöberget, Himlaskogen och Vulkanen. Var finns den? visar "Istoppen ovanför molnen" och så vidare, med "En hemlig plats" tills pusslet är klart.
+- `APP` v56. Testat i Chrome: låst före Embla, flygturen, alla tre toppar med fel och rätt svar och gamla sparningar. Inga fel.

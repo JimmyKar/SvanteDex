@@ -12,7 +12,7 @@
     state, save, resetState, area, prog, unlocked, isNight, ICON, isFight, caughtCount, doorOpen, DOOR,
     startMewtwo, deepInfo, stopStyle, labelOf, pill, stats, modal, renderWild, startBattle, renderTeam,
     CARL_LOOK, Carl, whereIs, PALM, visitPalm, spotHtml, visitPiece, renderPuzzle, puzzleBtn, MAIN, puzzleDone,
-    secretOpen, OLOF_LOOK, DRAKBO, visitEgg, eggLabel, DRAK_DECO
+    secretOpen, OLOF_LOOK, DRAKBO, visitEgg, eggLabel, DRAK_DECO, SKY, visitSky, skyLabel
   } = AV;
 
   const stopsOf = (a) => {
@@ -174,6 +174,8 @@
           ? `<button type="button" class="stop side-hut" data-side="${sd.id}" style="left:${mx(sd.x)}%;top:${my(sd.y)}%" aria-label="Igloon"><span class="dotbig" style="background:#BFE3F5">${IGLOO}</span><span class="stop-label">Igloon${q.started && !q.done ? ` ${(q.got || []).length}/3` : ''}</span></button>`
           : sd.type === 'race'
           ? `<button type="button" class="stop side-hut" data-side="${sd.id}" style="left:${mx(sd.x)}%;top:${my(sd.y)}%" aria-label="${sd.race ? sd.race.label : 'Pulkabacken'}"><span class="dotbig" style="background:${sd.race ? '#8E6C4A' : '#E8483B'}">${SLED}</span><span class="stop-label">${sd.race ? sd.race.label : 'Pulkabacken'}</span></button>`
+          : sd.type === 'sky'
+          ? `<button type="button" class="stop side-hut" data-side="${sd.id}" style="left:${mx(sd.x)}%;top:${my(sd.y)}%" aria-label="Molnen"><span class="dotbig" style="background:#7FB6E8">${SKY}</span><span class="stop-label">${skyLabel()}</span></button>`
           : sd.type === 'egg'
           ? `<button type="button" class="stop side-hut" data-side="${sd.id}" style="left:${mx(sd.x)}%;top:${my(sd.y)}%" aria-label="Drakboet"><span class="dotbig" style="background:#5A6FB0">${DRAKBO}</span><span class="stop-label">${eggLabel()}</span></button>`
           : sd.type === 'quiz'
@@ -269,7 +271,7 @@
     if ($('#safariOut', view)) $('#safariOut', view).addEventListener('click', () => leaveSafari());
     view.querySelectorAll('[data-side]').forEach((b) => b.addEventListener('click', () => {
       const sd = (a.sides || []).find((x) => x.id === b.dataset.side);
-      if (sd.type === 'trail') visitTrail(sd); else if (sd.type === 'sleeper') visitSleeper(sd); else if (sd.type === 'fish') visitFish(); else if (sd.type === 'spot') visitSpot(sd); else if (sd.type === 'dig') visitDig(sd); else if (sd.type === 'egg') visitEgg(sd); else if (sd.type === 'spring') visitSpring(); else if (sd.type === 'quiz') visitQuiz(sd); else if (sd.type === 'collect') visitCollect(); else if (sd.type === 'race') visitRace(sd); else if (sd.type === 'nest') visitNest(sd); else if (sd.type === 'house') visitHouse(sd); else visitLotta();
+      if (sd.type === 'trail') visitTrail(sd); else if (sd.type === 'sleeper') visitSleeper(sd); else if (sd.type === 'fish') visitFish(); else if (sd.type === 'spot') visitSpot(sd); else if (sd.type === 'dig') visitDig(sd); else if (sd.type === 'egg') visitEgg(sd); else if (sd.type === 'sky') visitSky(sd); else if (sd.type === 'spring') visitSpring(); else if (sd.type === 'quiz') visitQuiz(sd); else if (sd.type === 'collect') visitCollect(); else if (sd.type === 'race') visitRace(sd); else if (sd.type === 'nest') visitNest(sd); else if (sd.type === 'house') visitHouse(sd); else visitLotta();
     }));
     view.querySelectorAll('[data-b]').forEach((b) => b.addEventListener('click', () => {
       const i = +b.dataset.b;
