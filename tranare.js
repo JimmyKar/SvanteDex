@@ -428,7 +428,10 @@
     // Akt 2: Topis bastubod i Isgrottan. Skridskorna behövs för isglidet.
     { id: 'ft-skridskor', name: 'Skridskor', slot: 'feet', price: 70, village: 'is', set: { feet: 'skridskor' } },
     { id: 'h-vitmossa', name: 'Vit mössa', slot: 'head', price: 35, village: 'is', set: { head: 'mossa', headColor: '#F4F2FA' } },
-    { id: 'n-bastuhandduk', name: 'Bastuhandduk', slot: 'neck', price: 30, village: 'is', set: { neck: '#FFFFFF' } }
+    { id: 'n-bastuhandduk', name: 'Bastuhandduk', slot: 'neck', price: 30, village: 'is', set: { neck: '#FFFFFF' } },
+    // Akt 2: Verkstaden på Stålberget och Lotte Marts tredje våning. Ficklampan är utrustning (slot 'gear', syns inte på figuren).
+    { id: 'u-ficklampa', name: 'Ficklampa', slot: 'gear', price: 60, village: 'stal', set: {} },
+    { id: 'b-ryggsack', name: 'Ryggsäck', slot: 'back', price: 50, village: 'stal', set: { back: '#E8483B', backType: 'pack' } }
   ];
   const ITEM = Object.fromEntries(ITEMS.map((i) => [i.id, i]));
   const FREE = ITEMS.filter((i) => i.price === 0 && !i.reward).map((i) => i.id);

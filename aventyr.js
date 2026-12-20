@@ -262,7 +262,16 @@
       sides: [{ id: 'is-bastu', type: 'mo', kind: 'bastu', from: 1, x: 96, y: 42, label: 'Topis bastu' },
         { id: 'is-vak', type: 'spot', from: 2, x: 72, y: 96, label: 'Isvaken', text: 'Ett runt hål i isen. Här nappar det året om!' },
         { id: 'is-glid', type: 'mo', kind: 'isglid', from: 6, x: 34, y: 12, label: 'Isglidet' }] },
-    { id: 'stal', land: 'morgon', soon: true, name: 'Stålberget', base: 42, badge: 'Stålmärket', bg: '#E2E4EA', wildColor: '#9A9AB8', wildIcon: 'rock' }
+    { id: 'stal', land: 'morgon', name: 'Stålberget', base: 42, layout: LAYOUT_A, mirror: false, bg: '#D5D8E2', deco: '#B9BDCB', road: '#EEF0F5', sky: '#5A6180',
+      wildLabel: 'Berg', wildColor: '#9A9AB8', wildIcon: 'rock',
+      wild: [[74, 20], [75, 16], [81, 16], [95, 14], [227, 12], [82, 10], [41, 10], [215, 8], [208, 3], [246, 2]],
+      night: [[198, 15], [228, 12], [42, 12]],
+      trainers: [['Gruvarbetaren Ylva', [[74, 43], [95, 44], [81, 44]]], ['Mekanikern Arvid', [[82, 44], [205, 45], [227, 46]]]],
+      leader: ['Stålledaren Rune', [[208, 46], [227, 47], [205, 47], [82, 48], [212, 50]]], badge: 'Stålmärket',
+      // Mörkret, platserna och slutet på kartan sköts av aventyr-stalberget.js
+      sides: [{ id: 'stal-verkstad', type: 'mo', kind: 'verkstad', from: 0, x: 4, y: 44, label: 'Verkstaden' },
+        { id: 'stal-station', type: 'mo', kind: 'vaxlar', from: 3, x: 22, y: 30, label: 'Stationen' },
+        { id: 'stal-gruva', type: 'mo', kind: 'gruva', from: 6, x: 66, y: 10, label: 'Gruvan' }] }
   ];
   const AREA = Object.fromEntries([...AREAS, DEEP, SAFARI, MASTER, ...MORGON].map((a) => [a.id, a]));
   const landAreas = () => inMorgon() ? MORGON : AREAS;
@@ -316,7 +325,9 @@
   };
 
   // Kväll (18–06): fler Pokémon som gillar mörker (PLAN.md plan 3 steg 3)
-  const isNight = () => { const h = new Date().getHours(); return h >= 18 || h < 6; };
+  // I Morgonlandet är det natt hela tiden från Stålberget tills Morgonklockan ringer igen (beats.natt utan beats.morgon).
+  const longNight = () => inMorgon() && !!(state.extra && state.extra.beats && state.extra.beats.natt && !state.extra.beats.morgon);
+  const isNight = () => { if (longNight()) return true; const h = new Date().getHours(); return h >= 18 || h < 6; };
   const NIGHT = [[41, 20], [92, 14], [43, 14], [48, 12], [35, 5], [39, 5]];
   const rollWild = (pool) => {
     const a0 = area();
@@ -411,7 +422,7 @@
   const TYPE_ROWS = [['water', 'fire'], ['fire', 'grass'], ['grass', 'water'], ['electric', 'water'], ['flying', 'grass'], ['rock', 'fire'], ['ground', 'electric'], ['psychic', 'fighting'], ['ice', 'dragon']];
 
   Object.assign(AV, {
-    MASTER, MORGON, KEY, inMorgon, landAreas, goLand, readMorgon,
+    MASTER, MORGON, KEY, inMorgon, longNight, landAreas, goLand, readMorgon,
     MAIN, puzzleDone, secretOpen, badgeTotal,
     SD, ME, PR, fmt, LV, BY_ID, TYPES, img, tint, esc, speak, stopSpeaking, I, wordsHtml, shuffle, markSeen,
     view, toast, heightText, heightCmp, $, wait, reduced, pick, SUPER, effect, movesFor, EVOLVE, maxHp, make,

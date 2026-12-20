@@ -451,3 +451,18 @@
 .is-pad { display: grid; grid-template-columns: repeat(3, 68px); grid-template-areas: ". u ." "l . r" ". d ."; gap: 6px; justify-content: center; margin: 8px 0; }
 .is-dir { width: 68px; height: 58px; padding: 0; display: grid; place-items: center; }
 .is-u { grid-area: u; } .is-d { grid-area: d; } .is-l { grid-area: l; } .is-r { grid-area: r; }
+/* Stålberget (aventyr-stalberget.js) */
+.sb-dark { position: absolute; inset: 0; background: rgba(6, 6, 22, .82); pointer-events: none; z-index: 1; }
+.sb-glow { position: absolute; width: 180px; height: 180px; transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(circle, rgba(255,226,122,.45), transparent 70%); pointer-events: none; }
+.sb-box { text-align: center; margin-top: 12px; }
+.sb-box h1 { margin: 4px 0 8px; }
+.sb-tree { display: flex; flex-direction: column; gap: 10px; margin: 14px auto; width: min(100%, calc(var(--leaves) * 104px)); }
+.sb-row { display: flex; justify-content: center; gap: 6px; }
+.sb-train { display: grid; place-items: center; }
+.sb-sw { display: grid; place-items: center; height: 58px; border: 0; border-radius: 14px; background: #E2E4EA; color: #8A90A8; cursor: pointer; }
+.sb-sw.on { background: #FFF3C4; color: #1D2342; box-shadow: inset 0 0 0 3px #F2C318; }
+.sb-stn { flex: 1; padding: 10px 4px; border-radius: 12px; background: #EEF0F5; font-weight: 800; font-size: 15px; }
+.sb-stn.goal { background: #DFF3D6; box-shadow: inset 0 0 0 3px #3FA34D; }
+.sb-stn.here { background: #F2C318; }
+.sb-map { width: 220px; height: 150px; margin: 4px auto; border-radius: 12px; background: radial-gradient(circle at 70% 40%, #1D2342 0 14px, transparent 15px), radial-gradient(circle at 70% 40%, rgba(255,226,122,.8) 0 26px, transparent 40px), #E9D9B0; box-shadow: inset 0 0 0 4px #C9A86A, 0 0 30px rgba(255,226,122,.6); }
+.sb-dark ~ .side-hut, .sb-dark ~ .me { z-index: 2; }

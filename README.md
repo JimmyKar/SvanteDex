@@ -4,7 +4,7 @@ En Pokédex med spel för Svante (6 år) och Selma (9 år) på iPad. Allt är p�
 
 **Appen:** https://jimmykar.github.io/SvanteDex/. Öppna den i Safari och välj Dela → Lägg till på hemskärmen.
 
-> **Senast uppdaterad:** 20 december 2026 (akt 2: Isgrottan med Topis bastu, isglidet, skridskor, Sams vändning och Isledaren Tove). Den här filen hålls aktuell vid varje ändring, så att arbetet kan fortsätta i en ny session.
+> **Senast uppdaterad:** 20 december 2026 (akt 2: Stålberget med den långa natten, ficklampan, tågväxlarna, gruvan, Stålledaren Rune och den hela kartan). Den här filen hålls aktuell vid varje ändring, så att arbetet kan fortsätta i en ny session.
 
 ---
 
@@ -144,7 +144,13 @@ En Pokédex med spel för Svante (6 år) och Selma (9 år) på iPad. Allt är p�
   - **Isvaken:** fiske.
   - **Sam** (liten kille med brun pottfrisyr) står på stigen och vill kämpa. Efter striden ångrar han sig, berättar att Nattskuggan gav honom Murkrow och att han gömmer sig i Nattborgen, och lämnar tillbaka den stulna kartbiten. Nu syns han också som figur vid lyktfesten.
   - **Isledaren Tove** ger Ismärket och kartbit sju, och varnar för att det snart blir natt i hela landet.
-- Stålberget syns i listan men byggs senare ("Vägen byggs, kommer snart").
+- **Stålberget** (område 8, nivå 42–48): Geodude, Onix, Magnemite, Skarmory, Steelix och Larvitar som supersällsynta.
+  - **Den långa natten:** när man kommer hit blir det natt i hela Morgonlandet (alla områden visar Kväll och har kvälls-Pokémon) tills Morgonklockan ringer igen.
+  - **Mörkret:** stigen är beckmörk tills något lyser: en elektrisk eller eld-Pokémon, en sådan hjälpare, eller en ficklampa.
+  - **Verkstaden:** **Ficklampa** (60 mynt, utrustning som inte syns på figuren) och **Ryggsäck**. De finns också på Lotte Marts tredje våning.
+  - **Stationen:** tåget står still i mörkret. Man hjälper Tobias att lägga om **tågväxlarna** så att spåret leder till rätt station (fyra eller åtta stationer efter nivå). Första gången rullar tåget igen och Judith och Siw jublar. Sedan en gång om dagen.
+  - **Gruvan:** gräv en gång om dagen och hitta en låda, metall eller en Onix (ibland Steelix).
+  - **Stålledaren Rune** ger Stålmärket och den sista kartbiten. Kartan blir hel och visar **Nattborgen**. Stigen slutar med "Nattborgen väntar" (byggs i nästa steg).
 - Julklappar, byten och trädgården lägger alltid saker i Kanto, även om man är i Morgonlandet.
 
 ### Lillemors trädgård
@@ -256,6 +262,7 @@ Knappen **Tillsammans** på startsidan syns när det finns minst två tränare. 
 | `aventyr-klocktornet.js` | Akt 2: Klocktornet (vändningen med Nattskuggan, Brända tornet, Urverket, Klockspelet, Holger) |
 | `aventyr-virvel.js` | Akt 2: Virvelöarna (flyget, souvenirbutiken, strömmarna, dykning, Virvelgrottan, Nora) |
 | `aventyr-isgrottan.js` | Akt 2: Isgrottan (Topis bastu och utmaning, bastuboden, isglidet, Sams vändning, Tove) |
+| `aventyr-stalberget.js` | Akt 2: Stålberget (den långa natten, mörkret och ljuset, Verkstaden, tågväxlarna, Gruvan, Rune och den hela kartan) |
 | `aventyr-lyktstaden.js` | Akt 2: Lyktstaden (marknaden, Lotte Mart, lyktfesten, stationen med tåget, tidtabellen och paketen, Linh) |
 | `aventyr-karta.js` | Välj första Pokémon, områden, kartan och stigen, Safariparken, Mörka djupet och `window.Aventyr` |
 | `byn.js` | Byarnas affärer och garderoben |
@@ -271,7 +278,7 @@ Knappen **Tillsammans** på startsidan syns när det finns minst två tränare. 
 | `CLAUDE.md` | Regler för den som bygger vidare |
 | `PLAN.md` | Allt som har byggts och idéer för nästa steg |
 
-**Så hänger äventyrets filer ihop:** de femton `aventyr`-filerna läses in i ordningen i `index.html` (`aventyr.js`, `-sidostigar`, `-fiske`, `-carl`, `-strid`, `-pussel`, `-drak`, `-mastar`, `-morgon`, `-ruinerna`, `-lyktstaden`, `-klocktornet`, `-virvel`, `-isgrottan`, `-karta`). Nya områden i Morgonlandet kan läggas i egna filer efter `-morgon` och fylla i krokarna där (se `index.html`). Var och en är en egen funktion som hämtar det den behöver från `window.AventyrInre` och lägger dit det som andra filer använder (`Object.assign(AV, {...})` sist i filen). Funktioner som finns i en fil längre fram hämtas med `fwd('namn')`. Det sparade läget (`state`) är ett och samma objekt i alla filer. Därför byts det aldrig ut: `resetState()` tömmer det i stället.
+**Så hänger äventyrets filer ihop:** de sexton `aventyr`-filerna läses in i ordningen i `index.html` (`aventyr.js`, `-sidostigar`, `-fiske`, `-carl`, `-strid`, `-pussel`, `-drak`, `-mastar`, `-morgon`, `-ruinerna`, `-lyktstaden`, `-klocktornet`, `-virvel`, `-isgrottan`, `-stalberget`, `-karta`). Nya områden i Morgonlandet kan läggas i egna filer efter `-morgon` och fylla i krokarna där (se `index.html`). Var och en är en egen funktion som hämtar det den behöver från `window.AventyrInre` och lägger dit det som andra filer använder (`Object.assign(AV, {...})` sist i filen). Funktioner som finns i en fil längre fram hämtas med `fwd('namn')`. Det sparade läget (`state`) är ett och samma objekt i alla filer. Därför byts det aldrig ut: `resetState()` tömmer det i stället.
 
 **Två länder:** `state` är antingen Kanto (`svantedex-p<id>-adventure`) eller Morgonlandet (`svantedex-p<id>-morgon`). `goLand()` i `aventyr.js` sparar det land man lämnar och lägger in det andra i samma `state`-objekt. `inMorgon()` och `landAreas()` säger vilket land som gäller. Morgonlandets områden ligger i `MORGON` (med `land: 'morgon'`, och `soon: true` för de som inte är byggda). `Aventyr.edit` ändrar alltid Kanto.
 

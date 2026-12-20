@@ -68,7 +68,7 @@
   const FLOORS = [
     ['Våning 1: Kläder', ['h-nonla', 's-siden-rod', 's-siden-gul']],
     ['Våning 2: Möbler', ['m-lykta', 'm-lyktslinga']],
-    ['Våning 3: Utrustning', []]
+    ['Våning 3: Utrustning', ['u-ficklampa', 'b-ryggsack']]
   ];
   const visitLotte = async () => {
     let floor = 0;
@@ -76,7 +76,7 @@
       const [title, ids] = FLOORS[floor], w = PR.wallet();
       const list = ids.map((id) => PR.ITEM[id]).filter(Boolean);
       const ans = await modal({ title: `Lotte Mart · ${title}`,
-        text: floor === 2 ? 'Här ska det finnas cyklar, ficklampor och ryggsäckar. Skylten säger: Kommer snart!' : `Välkommen till Lotte Mart! Du har ${w.coins} mynt.`,
+        text: floor === 2 ? `Ficklampor och ryggsäckar! Cyklarna kommer snart. Du har ${w.coins} mynt.` : `Välkommen till Lotte Mart! Du har ${w.coins} mynt.`,
         html: list.length ? `<div class="mo-shop">${list.map((it) => `<p><b>${esc(it.name)}</b> · ${PR.owns(it.id) ? 'Köpt' : `${it.price} mynt`}</p>`).join('')}</div>` : '',
         buttons: [['nej', 'Gå ut'], ['upp', floor < 2 ? 'Rulltrappan upp' : 'Rulltrappan ner'],
           ...list.filter((it) => !PR.owns(it.id)).map((it) => [it.id, `${esc(it.name)} (${it.price})`, 'yellow'])] });
@@ -86,8 +86,8 @@
       if (!it) return;
       if (!PR.buy(it.id)) { await modal({ title: 'Lotte Mart', text: `Den kostar ${it.price} mynt, och du har ${PR.wallet().coins}. Samla lite mer!` }); continue; }
       if (window.Sfx) window.Sfx.play('coin');
-      await modal({ title: 'Tack för köpet!', fig: it.slot === 'hem' ? '' : PR.avatar(PR.wear(ME.look, it), 120),
-        text: it.slot === 'hem' ? `${it.name} finns nu i Mitt hus.` : `Du köpte ${it.name}. Byt kläder i garderoben i Byn.` });
+      await modal({ title: 'Tack för köpet!', fig: it.slot === 'hem' || it.slot === 'gear' ? '' : PR.avatar(PR.wear(ME.look, it), 120),
+        text: it.slot === 'hem' ? `${it.name} finns nu i Mitt hus.` : it.slot === 'gear' ? `Du köpte ${it.name}. Den lyser upp mörka ställen.` : `Du köpte ${it.name}. Byt kläder i garderoben i Byn.` });
     }
   };
 

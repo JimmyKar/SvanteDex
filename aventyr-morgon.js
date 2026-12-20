@@ -510,7 +510,7 @@
   // Loppis: tre begagnade saker varje dag, halva priset
   const loppisToday = () => {
     const owned = (id) => PR.owns(id);
-    const cloth = PR.ITEMS.filter((it) => it.price > 0 && it.price <= 300 && it.village && !['hem', 'tapet', 'golv', 'lyx'].includes(it.slot) && !owned(it.id));
+    const cloth = PR.ITEMS.filter((it) => it.price > 0 && it.price <= 300 && it.village && !['hem', 'tapet', 'golv', 'lyx', 'gear'].includes(it.slot) && !owned(it.id));
     const home = PR.ITEMS.filter((it) => it.price > 0 && it.price <= 300 && it.village && it.slot === 'hem' && !owned(it.id));
     let h = [...today()].reduce((x, c) => (x * 31 + c.charCodeAt(0)) >>> 0, 11);
     const take = (list, n) => { const out = []; const l = [...list]; while (out.length < n && l.length) { h = (h * 1103515245 + 12345) >>> 0; out.push(l.splice(h % l.length, 1)[0]); } return out; };
