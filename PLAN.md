@@ -421,7 +421,7 @@ Bestämt:
 - **Pokémon:** nästa generation, nr 152–251.
 - **Öppnas** när man har blivit Mästare (`extra.master.champ > 0`).
 - **Resan:** Kapten Sara kör båten från Mästarön. Farmor Lotta och Farfar Stefan, som har rest mycket, möter upp och är guider.
-- **Laget:** nystart med en ny start-Pokémon (Chikorita, Cyndaquil eller Totodile). De gamla Pokémon stannar hemma, och båten går fram och tillbaka. Hur de gamla får följa med står under "De gamla Pokémon" nedan (förslag).
+- **Laget:** nystart med en ny start-Pokémon (Chikorita, Cyndaquil eller Totodile). De gamla Pokémon stannar hemma, och båten går fram och tillbaka. Hur de gamla får följa med står under "De gamla Pokémon" nedan.
 - **Akt 2 ska vara större än akt 1.** Mer text är okej, men allt ska gå att läsa högt.
 - **Ägg:** babyformer kläcks ur ägg (Pichu, Cleffa, Igglybuff, Togepi, Tyrogue, Smoochum, Elekid, Magby), ungefär som drakägget.
 - **Sparning:** inget gammalt får ändras eller försvinna. Morgonlandet får eget lag, egen låda och egna områden som nya fält med standardvärden. Om formatet måste ändras höjs `v` och gamla sparningar flyttas över.
@@ -432,8 +432,8 @@ Ordning (ett steg i taget):
 2. **Fakta för 152–251** i `data.js`, i omgångar (lättläst svenska, Läs högt). Siffrorna kommer från PokéAPI:s tabeller på GitHub. Kanto-Pokémon ändras inte, så till exempel Pikachus sida visar inte Pichu.
    - Omgång 1 ✅: 152–181 (Chikorita till Ampharos). Testat som Mästare och som vanlig tränare.
    - Omgång 2 ✅: 182–205 (Bellossom till Forretress). Typen **Mörker** (`dark`) är tillagd: `TYPES` i `app.js` och `MOVE`/`SUPER` i `aventyr.js` (Mörkerbett; superbra mot Psykisk och Spöke; Kamp, Insekt och Fe är superbra mot Mörker). Ingen Kanto-strid ändras. Typknapparna i SvanteDex och sant-falskt-spelet visar bara typer som finns bland de Pokémon man kan se, och Carl nämner Mörker bara för Mästare.
-   - Omgång 3 ⏳: 206–228.
-   - Omgång 4 ⏳: 229–251.
+   - Omgång 3 ✅: 206–229 (Dunsparce till Houndoom; Houndoom kom med så att Houndours utvecklingskedja blir hel).
+   - Omgång 4 ⏳: 230–251.
 3. **Sparning för Morgonlandet** ⏳: eget lag, egen låda, egna områden och uppdragsboken. Testa med gamla sparningar.
 4. **Resan, start-Pokémon och Färjestad** ⏳: Sara, Lotta och Stefan, kartan, Vera och första märket. Uppdragsboken och dag/natt byggs här, så att senare områden bara lägger till saker.
 5. **Gamla Pokémon som hjälpare** ⏳ (se "De gamla Pokémon").
@@ -534,7 +534,7 @@ Varje steg är ett eget bygge med test och push. Akt 2 är stor, minst lika stor
 - **Veckodagar:** lyktfest på lördagar och insektstävling på tisdagar, torsdagar och lördagar.
 - **Gänget Gråväder** och Nattskuggans skugga dyker upp här och där.
 
-## De gamla Pokémon (förslag, måste lösas så att det inte blir för lätt)
+## De gamla Pokémon (bestämt)
 De gamla lagen är på nivå 60 eller mer. Akt 2 börjar på nivå 5 och slutar runt nivå 60.
 - **Efter första märket** får de gamla följa med som **hjälpare**, men inte i strider. De bor i stugan, syns bredvid tränaren och hjälper till i sidospår. Till exempel lyser Pikachu i mörkret, Snorlax bär tunga saker, Lapras simmar ut till öar och Charizard värmer Topis frusna bastu.
 - **Efter slutet på akt 2** får de kämpa igen. Då finns efterspelet: Lugia, Celebi och starkare ledare på nivå 65–75.

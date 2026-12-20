@@ -4,7 +4,7 @@ En Pokédex med spel för Svante (6 år) och Selma (9 år) på iPad. Allt är p�
 
 **Appen:** https://jimmykar.github.io/SvanteDex/. Öppna den i Safari och välj Dela → Lägg till på hemskärmen.
 
-> **Senast uppdaterad:** 20 december 2026 (akt 2: fakta för Pokémon 152–205 och typen Mörker). Den här filen hålls aktuell vid varje ändring, så att arbetet kan fortsätta i en ny session.
+> **Senast uppdaterad:** 20 december 2026 (akt 2: fakta för Pokémon 152–229; planen för akt 2 utökad). Den här filen hålls aktuell vid varje ändring, så att arbetet kan fortsätta i en ny session.
 
 ---
 
@@ -183,7 +183,7 @@ Knappen **Tillsammans** på startsidan syns när det finns minst två tränare. 
 |---|---|
 | `index.html` | Sidan som laddar allt |
 | `style.css`, `aventyr.css` | Utseende |
-| `data.js` | Fakta och svenska texter för Pokémon 1–205. Nr 152 och uppåt (akt 2) syns bara för den som är Mästare. Siffror från PokéAPI:s tabeller på GitHub. |
+| `data.js` | Fakta och svenska texter för Pokémon 1–229. Nr 152 och uppåt (akt 2) syns bara för den som är Mästare. Siffror från PokéAPI:s tabeller på GitHub. |
 | `tranare.js` | Tränare, figurer, kläder, mynt, föräldrarsida motorn för anpassad svårighet och hur många Pokémon som syns i SvanteDex (`dexMax`) |
 | `app.js` | Uppslagsverket, minispelen och navigeringen |
 | `aventyr.js` | Äventyrets grund: attacker, utveckling, områden, sparat läge, ikoner och rutan som frågar saker |
