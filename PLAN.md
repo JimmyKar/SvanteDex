@@ -439,8 +439,26 @@ Ordning (ett steg i taget):
 10. **SvanteDex, album, sagor och spel** ⏳ med de nya Pokémon.
 11. **Slutet på akt 2** ⏳.
 
+**Resorna:**
+- **Båt:** Kapten Sara kör från Mästarön till Färjestad. Där tar Farmor Lotta och Farfar Stefan emot, och man väljer start-Pokémon.
+- **Tåg:** Morgontåget går mellan städerna. **Tobias** (världens snällaste och hjälpsammaste) kör tåget och hjälper alltid till med tips och vila. Hans barn **Judith och Siw** åker med och visar sina Pokémon.
+- **Flyg:** till Virvelöarna, och senare snabbt hem till de gamla områdena.
+
+**Åtta områden med nya ledare** (ordningen kan ändras):
+1. **Färjestad**, hamnstaden. Vindledaren Vera (flygande). Skolan där **fröken Anna och fröken Sara** har läs- och mattefrågor som ger belöningar. Fröken Sara är inte samma person som Kapten Sara.
+2. **Bärskogen**. Skogsledaren Ivar (insekt och gräs). **Fritids** där **Abbe och Per-Arne** passar Pokémon-ägg. Där kläcks babyformerna.
+3. **Ruinerna**. Stenledaren Greta. En jättesten spärrar vägen tills **Store starke Macke** lyfter bort den.
+4. **Lyktstaden**, en blinkning till Vietnam: lyktor, risterrasser och en flytande marknad med **drakfruktsjuice** (läker laget) och **stekt ris** (middag i Mitt hus). Lyktledaren Linh (eld).
+5. **Klocktornet**. Klockledaren Holger. Raikou, Entei och Suicune visar sig här.
+6. **Virvelöarna** (man flyger dit). Vattenledaren Nora. Lugia gömmer sig här.
+7. **Isgrottan**. Isledaren Tove. Vid sjön har **Topi** (den galne finske killen) en bastu och hittar på galna saker, som ett dopp i isvaken.
+8. **Stålberget**. Stålledaren Rune.
+
+**Kompisar:** Ruth, Nathanael och Sam dyker upp längs vägen och vill kämpa. Sam kan vara en rival som kommer tillbaka flera gånger och blir starkare.
+
+**SvanteDex:** de nya Pokémon syns först när man har blivit Mästare.
+
 Inte bestämt än:
-- Hur många områden och vad de heter.
-- Vilka ledarna är.
-- Om de nya Pokémon syns i SvanteDex redan innan man blir Mästare.
+- Historien i akt 2 och hur den slutar.
+- Hur alla nya personer ser ut (frågas när de byggs).
 - Senare kanske: utveckling av vänskap (Crobat, Espeon, Umbreon) och av byte med syskonet (Steelix, Scizor, Kingdra).
