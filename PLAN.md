@@ -3,7 +3,7 @@
 Allt nedan ska byggas. Bygg ett steg i taget. Varje steg är litet nog för en kort arbetsstund.
 Läs CLAUDE.md först. Följ reglerna där, särskilt om sparade framsteg.
 
-## Status: Plan 1–15 är klara (senast klistermärkesalbumet). Nästa steg är inte bestämt. Se idéerna i README.md. Nästa steg är inte bestämt än. Se "Idéer för nästa steg" i README.md.
+## Status: Plan 1–16 är klara (senast lättare att göra Pokémon pigga). Nästa steg är inte bestämt. Se idéerna i README.md. Nästa steg är inte bestämt än. Se "Idéer för nästa steg" i README.md.
 
 Börja här: läs CLAUDE.md och README.md. Planerna nedan beskriver vad som har byggts och var koden finns.
 
@@ -315,3 +315,9 @@ A1 → A2 → C1 → C2 → C3 → B1 → B2 → B3 → C4.
 - Klistra in: 5 mynt per nytt märke och 30 mynt per full sida, en gång (`seen` och `pages`).
 - Ny nyckel `svantedex-p<id>-album` (standard `{}`). `APP` v46.
 - Test i Chrome: en gammal sparning gav 27 märken och 135 mynt en gång (inte igen vid omladdning), en tom sparning gav ett tomt album utan att något sparades, och alla sidor i appen öppnas utan fel.
+
+## Plan 16 ✅ KLART: göra Pokémon pigga
+Barnen tyckte att det var konstigt att hela Pokémon. Orsaker: knappen Vila flyttade Pokémon till lådan, men där blev de aldrig piggare. Drycker gick bara att ge i strider mot tränare.
+- `aventyr-strid.js`: knappen **Dryck** på trötta Pokémon under Laget (samma mängd som i strid). Dryck finns nu också i strider mot vilda Pokémon. **Ta med** från lådan gör Pokémon helt pigg (den har vilat), och lådan visar texten "Vilar, blir pigg när du tar med den". Märken visar `av ${AREAS.length}` i stället för `av 4`.
+- `aventyr-karta.js` och `aventyr-carl.js`: tipset om trötta Pokémon säger "ge dem en dryck" när inget Center är passerat.
+- Inget sparformat ändrat. `APP` v47. Testat i Chrome: dryck på kartan, vila och ta med, Center, dryck i vild strid, inga fel.

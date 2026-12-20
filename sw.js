@@ -1,5 +1,5 @@
 // SvanteDex – sparar appen och bilderna så att den fungerar utan internet.
-const APP = 'svantedex-app-v46';
+const APP = 'svantedex-app-v47';
 const IMG = 'svantedex-img-v1';
 const FONT = 'svantedex-font-v1';
 const SHELL = ['./', 'index.html', 'style.css', 'tranare.js', 'app.js', 'data.js', 'aventyr.js', 'aventyr-sidostigar.js', 'aventyr-fiske.js', 'aventyr-carl.js', 'aventyr-strid.js', 'aventyr-karta.js', 'aventyr.css', 'byn.js', 'berattelser.js', 'hus.js', 'sfx.js', 'matte.js', 'syskon.js', 'jul.js', 'album.js', 'manifest.webmanifest', 'icon-180.png', 'icon-512.png'];

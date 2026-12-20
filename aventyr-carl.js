@@ -29,7 +29,7 @@
     const tired = state.team.filter((m) => m.hp <= maxHp(m) * 0.3).length;
     const centerPassed = STOPS.some((st, i) => st.kind === 'center' && i <= pos);
     if (state.caught.length <= 1) lines.push(`Gå till ${a.wildLabel.toLowerCase()} och fånga din första Pokémon! Läs frågan noga och svara rätt, så får du kasta en stjärnboll.`);
-    if (tired >= Math.ceil(state.team.length / 2)) lines.push(centerPassed ? 'Ditt lag är trött. Tryck på Center på stigen så blir alla pigga igen.' : 'Ditt lag är trött. Det finns ett Center längre fram på stigen.');
+    if (tired >= Math.ceil(state.team.length / 2)) lines.push(centerPassed ? 'Ditt lag är trött. Tryck på Center på stigen så blir alla pigga igen.' : (state.potions > 0 ? 'Ditt lag är trött. Tryck på Laget och ge dem en dryck, eller gå till Center längre fram på stigen.' : 'Ditt lag är trött. Det finns ett Center längre fram på stigen.'));
     if (state.balls === 0) lines.push('Du har inga stjärnbollar. Kistor och tränare ger fler, och på ett Center får du alltid minst tre.');
     const sideLeft = (a.sides || []).find((sd) => pos >= sd.from && (['trail', 'sleeper', 'dig', 'quiz', 'nest', 'house'].includes(sd.type) ? !(EX().trail || {})[sd.id] && !(sd.night && !isNight()) : sd.type === 'fish' ? !(EX().quest.fabbe || {}).rod : sd.type === 'collect' ? !(EX().quest.signe || {}).done : !sd.type && !(EX().quest.lotta || {}).done));
     if (a.deep) lines.push('Du är i Mörka djupet! Utgången är längst bort på stigen. Vinn mot den som vaktar den, så kommer du upp.');

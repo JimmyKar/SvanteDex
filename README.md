@@ -4,7 +4,7 @@ En Pokédex med spel för Svante (6 år) och Selma (9 år) på iPad. Allt är p�
 
 **Appen:** https://jimmykar.github.io/SvanteDex/. Öppna den i Safari och välj Dela → Lägg till på hemskärmen.
 
-> **Senast uppdaterad:** 20 december 2026 (julafton och klistermärkesalbum). Den här filen hålls aktuell vid varje ändring, så att arbetet kan fortsätta i en ny session.
+> **Senast uppdaterad:** 20 december 2026 (lättare att göra Pokémon pigga). Den här filen hålls aktuell vid varje ändring, så att arbetet kan fortsätta i en ny session.
 
 ---
 
@@ -49,6 +49,12 @@ En Pokédex med spel för Svante (6 år) och Selma (9 år) på iPad. Allt är p�
 - **Varje dag:** glittrande gräs med en ovanlig Pokémon och Morfar Anders Dagens spår.
 - **Kvälls-Pokémon** efter klockan 18.
 - **Alla 151 går att fånga.** Den som har alla får en fest och Mew-kronan.
+- **Göra Pokémon pigga igen:**
+  - **Center** på stigen: där blir hela laget pigga, och man får minst tre stjärnbollar. Efteråt kan man trycka på Center (Vila här) igen när man vill.
+  - **Dryck:** ge den under **Laget** eller i en strid, både mot tränare och vilda Pokémon.
+  - **Vila i lådan:** tryck Vila under Laget. När man tar med Pokémon igen är den helt pigg.
+  - **Varma källan** i Vulkanen gör hela laget piggt.
+  - Om alla i laget blir trötta går man två steg tillbaka och alla blir pigga.
 - **Professor Carl** ger tips via lampknappen.
 
 ### Mitt hus

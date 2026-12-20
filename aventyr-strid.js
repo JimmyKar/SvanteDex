@@ -260,14 +260,15 @@
           ${movesFor(me.id).map((mv, k) => `<button type="button" class="move" data-k="${k}" style="background:${tint(mv.type, 30)}">
             <span class="display">${mv.name}</span><span class="mt"><span class="dot" style="background:${TYPES[mv.type][1]}"></span>${typeName(mv.type)}</span></button>`).join('')}
           <button type="button" class="act" id="swap">Byt Pokémon</button>
-          ${wildFight ? '<button type="button" class="act" id="flee">Spring iväg</button>' : `<button type="button" class="act" id="potion">${ICON.potion()} Dryck (${state.potions})</button>`}
+          <button type="button" class="act" id="potion">${ICON.potion()} Dryck (${state.potions})</button>
+          ${wildFight ? '<button type="button" class="act" id="flee">Spring iväg</button>' : ''}
         </div>`;
       $('#sayMsg', view).addEventListener('click', () => speak($('#msg', view).textContent));
       $('#tipBtn', view).addEventListener('click', () => { if (!busy) Carl.open({ where: 'battle', me, foe: foes[fi] }); });
       view.querySelectorAll('.move').forEach((b) => b.addEventListener('click', () => turn(movesFor(me.id)[+b.dataset.k])));
       $('#swap', view).addEventListener('click', swap);
       if (wildFight) $('#flee', view).addEventListener('click', () => { if (!busy) { save(); renderMap(); } });
-      else $('#potion', view).addEventListener('click', usePotion);
+      $('#potion', view).addEventListener('click', usePotion);
     };
     const say = async (text, ms = 1300) => { const el = $('#msg', view); if (el) el.textContent = text; await wait(reduced() ? 500 : ms); };
     const ready = () => { const el = $('#msg', view); if (el) el.textContent = `Vad ska ${name(me)} göra?`; };
@@ -438,9 +439,10 @@
     <div class="tm${where === 'team' && i === 0 ? ' lead' : ''}">
       <span class="tm-pic" style="background:${tint(BY_ID.get(m.id).types[0], 30)}"><img src="${img(m.id)}" alt=""></span>
       <span class="tm-info"><b class="display">${esc(name(m))}</b>
-        <span>Nivå ${m.lvl}${where === 'team' && i === 0 ? ' · Först i striden' : ''}${m.hp <= 0 ? ' · Trött' : ''}</span>${hpBar(m)}
+        <span>Nivå ${m.lvl}${where === 'team' && i === 0 ? ' · Först i striden' : ''}${m.hp <= 0 ? ' · Trött' : ''}${where === 'box' && m.hp < maxHp(m) ? ' · Vilar, blir pigg när du tar med den' : ''}</span>${hpBar(m)}
         ${EVOLVE[m.id] ? `<span class="tm-evo">Utvecklas på nivå ${Math.min(...EVOLVE[m.id].map(([, l]) => l))}</span>` : ''}</span>
       <span class="tm-btns">
+        ${where === 'team' && m.hp < maxHp(m) && state.potions > 0 ? `<button type="button" class="btn" data-drink="${m.uid}">${ICON.potion(22)} Dryck</button>` : ''}
         ${where === 'team' && i > 0 ? `<button type="button" class="btn" data-first="${m.uid}">Först</button>` : ''}
         ${where === 'team' && state.team.length > 1 ? `<button type="button" class="btn" data-rest="${m.uid}">Vila</button>` : ''}
         ${where === 'box' ? `<button type="button" class="btn" data-join="${m.uid}" ${state.team.length >= 6 ? 'disabled' : ''}>Ta med</button>` : ''}
@@ -454,7 +456,7 @@
       <div class="team-grid">${state.team.map((m, i) => card(m, 'team', i)).join('')}</div>
       <div class="adv-head"><h2>Vilar i lådan</h2><span>Fångade: ${state.caught.length} av 151</span></div>
       ${state.box.length ? `<div class="team-grid">${state.box.map((m, i) => card(m, 'box', i)).join('')}</div>` : '<p class="hint" style="font-size:18px">Här hamnar Pokémon när laget är fullt.</p>'}
-      <div class="adv-head"><h2>Märken</h2><span>${state.badges.length} av 4</span></div>
+      <div class="adv-head"><h2>Märken</h2><span>${state.badges.length} av ${AREAS.length}</span></div>
       <div class="badges-row">${AREAS.map((a) => `<span class="badge-slot${state.badges.includes(a.id) ? ' got' : ''}">${ICON.crown(state.badges.includes(a.id) ? '#C9A227' : '#C5CBDD', 30)}<span>${a.badge}</span></span>`).join('')}</div>
       <p style="text-align:center;margin-top:24px"><button type="button" class="btn" id="reset">Börja om äventyret</button></p>`;
     $('#toMap', view).addEventListener('click', renderMap);
@@ -466,10 +468,21 @@
       const i = state.team.findIndex((m) => String(m.uid) === b.dataset.rest);
       state.box.push(...state.team.splice(i, 1)); save(); renderTeam();
     }));
+    view.querySelectorAll('[data-drink]').forEach((b) => b.addEventListener('click', () => {
+      const m = state.team.find((x) => String(x.uid) === b.dataset.drink);
+      if (!m || state.potions <= 0) return;
+      state.potions--;
+      m.hp = Math.min(maxHp(m), m.hp + 15 + m.lvl * 2);
+      save(); renderTeam();
+      const t = m.hp >= maxHp(m) ? `${name(m)} dricker och är helt pigg!` : `${name(m)} dricker och blir piggare!`; toast(t); speak(t);
+    }));
     view.querySelectorAll('[data-join]').forEach((b) => b.addEventListener('click', () => {
       if (state.team.length >= 6) return;
       const i = state.box.findIndex((m) => String(m.uid) === b.dataset.join);
-      state.team.push(...state.box.splice(i, 1)); save(); renderTeam();
+      const m = state.box.splice(i, 1)[0], tired = m.hp < maxHp(m);
+      m.hp = maxHp(m); // den har vilat i lådan
+      state.team.push(m); save(); renderTeam();
+      if (tired) { const t = `${name(m)} har vilat och är pigg igen!`; toast(t); speak(t); }
     }));
     $('#reset', view).addEventListener('click', async () => {
       const ans = await modal({ title: 'Vill du börja om?', text: 'Alla fångade Pokémon i äventyret försvinner. SvanteDex påverkas inte.', say: false,
