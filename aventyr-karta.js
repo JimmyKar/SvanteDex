@@ -176,7 +176,7 @@
     const colSd = (a.sides || []).find((sd) => !sd.type || sd.type === 'collect');
     const qk = colSd ? (colSd.quest || 'lotta') : 'lotta', snowy = !!(colSd && colSd.type === 'collect');
     const q = (state.extra && state.extra.quest && state.extra.quest[qk]) || {};
-    const sides = (a.sides || []).filter((sd) => pos >= sd.from).map((sd) => {
+    const sides = (a.sides || []).filter((sd) => pos >= sd.from && (sd.type !== 'mo' || AV.moShow(sd))).map((sd) => {
       const f = STOPS[sd.from];
       return `<svg class="side-road" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M${f.x} ${f.y}L${sd.x} ${sd.y}" fill="none" stroke="${a.road}" stroke-width="12" stroke-dasharray="2 14" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>
         ${sd.type === 'mo'
@@ -254,8 +254,8 @@
               <span class="stop-label">${label}</span>
             </button>`;
         }).join('')}
-        ${sides}${gardenBtn}${palmBtn}${spotHtml(a.id, mx, my)}${berries}${doorBtn}${glitterBtn}
-        <span class="me" style="left:${mx(cur.x)}%;top:${my(cur.y)}%"><span class="me-name">${esc(ME.name)}</span><span class="me-row">${PR.avatar(ME.look, 44)}${ME.look.companion ? `<img class="me-pet" src="${img(ME.look.companion)}" alt="">` : ''}</span></span>
+        ${a.land ? AV.moExtra(a, STOPS, mx, my) : ''}${sides}${gardenBtn}${palmBtn}${spotHtml(a.id, mx, my)}${berries}${doorBtn}${glitterBtn}
+        <span class="me" style="left:${mx(cur.x)}%;top:${my(cur.y)}%"><span class="me-name">${esc(ME.name)}</span><span class="me-row">${PR.avatar(ME.look, 44)}${ME.look.companion ? `<img class="me-pet" src="${img(ME.look.companion)}" alt="">` : ''}${inMorgon() ? AV.helperImgs() : ''}</span></span>
       </div>
       <div class="adv-foot">
         <p>${esc(hint)}${canSearch ? `<br><span class="small">Tryck på ${a.wildLabel.toLowerCase()} du har gått förbi för att leta efter fler Pokémon.</span>` : ''}${state.team.some((m) => m.hp < maxHp(m)) ? (STOPS.some((s, i) => s.kind === 'center' && i <= pos) ? '<br><span class="small">Trötta Pokémon? Tryck på Center för att vila.</span>' : state.potions > 0 ? '<br><span class="small">Trötta Pokémon? Tryck på Laget och ge dem en dryck.</span>' : '<br><span class="small">Trötta Pokémon? Det finns ett Center längre fram.</span>') : ''}</p>
@@ -318,6 +318,7 @@
         if (nextArea && unlocked(nextArea)) { state.area = nextArea.id; prog(); save(); renderMap(); }
         return;
       }
+      if (a.land && AV.moBlocked(a, P.pos)) { AV.moBlock(a); return; }
       P.pos++; save();
       if (a.id === 'grotta' && !deepInfo().seen && P.pos >= DEEP_AT) { fallDown(); return; }
       arrive(P.pos);

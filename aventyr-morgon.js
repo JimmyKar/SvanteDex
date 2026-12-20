@@ -193,6 +193,7 @@
       e.beats.fyren = true; save();
       await nightScene();
     }
+    if (WIN[a.id]) await WIN[a.id](a);
     if (a.id === 'bar' && !e.beats.ivar) {
       e.beats.ivar = true; save();
       await modal({ title: 'Skogsledaren Ivar', fig: PR.avatar(IVAR, 120),
@@ -204,6 +205,9 @@
       const ans = await modal({ title: `Nu kan du gå till ${next.name}!`, buttons: [['stay', 'Stanna här'], ['go', `Till ${next.name}`, 'yellow']] });
       if (ans === 'go') { state.area = next.id; prog(); save(); }
     }
+    // Efter första märket: de gamla Pokémon får följa med som hjälpare (öppnar en egen skärm)
+    if (!e.beats.helpers && kantoMons().length) { await helpersIntro(); return 'keep'; }
+    e.beats.helpers = true; save();
   };
 
   // Läskigt men tryggt: en kort scen, sedan något tryggt.
@@ -263,7 +267,19 @@
   const moStop = (sd, mx, my) => `<button type="button" class="stop side-hut" data-side="${sd.id}" style="left:${mx(sd.x)}%;top:${my(sd.y)}%" aria-label="${esc(sd.label)}">
       <span class="dotbig" style="background:${sd.kind === 'fyren' && !fyrenLit() && MO().beats.fyren ? '#120E1F' : COLOR[sd.kind]}">${ICONS[sd.kind]}${doneMark(sd) ? `<span class="tick">${ICON.check}</span>` : ''}</span>
       <span class="stop-label">${esc(sd.label)}</span></button>`;
-  const visitMo = (sd) => ({ willys: visitWillys, skola: visitSkola, fyren: visitFyren, gast: visitGast, fritids: visitFritids, loppis: visitLoppis, tavling: visitTavling, helgedom: visitHelgedom })[sd.kind]();
+  // Andra filer (till exempel aventyr-ruinerna.js) lägger till sina platser i SIDES, ICONS och COLOR.
+  const SIDES = {};
+  const visitMo = (sd) => SIDES[sd.kind](sd);
+  // Platser som bara syns ibland: SHOW[kind] = () => true/false
+  const SHOW = {};
+  const moShow = (sd) => !SHOW[sd.kind] || SHOW[sd.kind](sd);
+  // Extra saker på kartan och stopp på stigen, per område: EXTRA[id](a, STOPS, mx, my), BLOCK[id] = { at, done: () => bool, run: async () => {} }
+  const EXTRA = {}, BLOCK = {};
+  const moExtra = (a, STOPS, mx, my) => EXTRA[a.id] ? EXTRA[a.id](a, STOPS, mx, my) : '';
+  const moBlocked = (a, pos) => !!(BLOCK[a.id] && BLOCK[a.id].at === pos && !BLOCK[a.id].done());
+  const moBlock = (a) => BLOCK[a.id].run();
+  // Händelser per område: ARRIVE[id](a) första gången, WIN[id](a) efter ledaren
+  const ARRIVE = {}, WIN = {};
 
   // Willys: mat och dryck
   const WARES = [
@@ -361,15 +377,22 @@
       d = MO().dag = { day: today(), id: dayTarget(), uid0: state.uid, done: false }; save();
     }
     const nm = BY_ID.get(d.id).name;
-    if (d.done) { await modal({ title: 'Farmor Lotta och Farfar Stefan', html: fig, text: `Tack för i dag, ${ME.name}! I morgon har vi ett nytt uppdrag åt dig.` }); return; }
+    if (d.done) {
+      const ans = await modal({ title: 'Farmor Lotta och Farfar Stefan', html: fig, text: `Tack för i dag, ${ME.name}! I morgon har vi ett nytt uppdrag åt dig.`,
+        buttons: MO().beats.helpers ? [['hjalp', 'Mina hjälpare'], ['ok', 'Okej!', 'yellow']] : [['ok', 'Okej!', 'yellow']] });
+      if (ans === 'hjalp') renderHelpers();
+      return;
+    }
     if (caughtSince(d.id, d.uid0)) {
       d.done = true; state.balls += 3; save();
       const coins = AV.SD.earn(20, 'adv');
       await modal({ title: 'Farmor Lotta och Farfar Stefan', html: fig, pic: d.id, big: true, text: `Du fångade en ${nm}! Vad fin den är. Här får du ${coins} mynt och 3 stjärnbollar.`, buttons: [['ok', 'Tack!', 'yellow']] });
       renderMap(); return;
     }
-    await modal({ title: 'Dagens uppdrag', html: fig, pic: d.id,
-      text: `Hej ${ME.name}! I dag vill vi gärna se en ${nm}. Fånga en ny och kom hit och visa oss, så får du en present.${a0night(d.id) ? ' Den syns bara på kvällen.' : ''}` });
+    const ans = await modal({ title: 'Dagens uppdrag', html: fig, pic: d.id,
+      text: `Hej ${ME.name}! I dag vill vi gärna se en ${nm}. Fånga en ny och kom hit och visa oss, så får du en present.${a0night(d.id) ? ' Den syns bara på kvällen.' : ''}`,
+      buttons: MO().beats.helpers ? [['hjalp', 'Mina hjälpare'], ['ok', 'Okej!', 'yellow']] : [['ok', 'Okej!', 'yellow']] });
+    if (ans === 'hjalp') renderHelpers();
   };
 
   // Fyren: tänds igen med en elektrisk Pokémon
@@ -377,7 +400,7 @@
     const fig = PR.avatar(GOSTA, 120);
     if (!MO().beats.fyren) { await modal({ title: 'Fyrvaktaren Gösta', fig, text: `Hej ${ME.name}! Jag heter Gösta och tar hand om fyren. Den lyser varje natt så att båtarna hittar hem.` }); return; }
     if (fyrenLit()) { await modal({ title: 'Fyrvaktaren Gösta', fig, text: `Fyren lyser igen, tack vare dig! Men den där med de gula ögonen … jag har inte sett den sedan dess. Akta dig i mörkret, ${ME.name}.` }); return; }
-    const el = [...state.team, ...state.box].find((m) => BY_ID.get(m.id).types.includes('electric'));
+    const el = [...state.team, ...state.box].find((m) => BY_ID.get(m.id).types.includes('electric')) || helperWith(['electric']);
     if (!el) {
       await modal({ title: 'Fyrvaktaren Gösta', fig,
         text: `Fyren har inte lyst sedan den där kvällen. Lampan behöver el! Har du en Pokémon av typen Elektrisk? Mareep brukar finnas i gräset här i Färjestad.` });
@@ -409,8 +432,12 @@
   // Första gången i ett område
   const arrive = async (a) => {
     const e = MO(), k = 'arrive-' + a.id;
-    if (e.beats[k]) return;
+    if (e.beats[k]) {
+      if (state.badges.length && !e.beats.helpers && kantoMons().length) { setTimeout(() => { if (!document.querySelector('.adv-modal')) helpersIntro(); }, 600); return; }
+      helperGift(); return;
+    }
     e.beats[k] = true; save();
+    if (ARRIVE[a.id]) return ARRIVE[a.id](a);
     if (a.id === 'bar') {
       await modal({ title: 'Bärskogen', text: 'Vad konstigt! Alla bärbuskar är tomma. Någon har plockat varenda bär.' });
       await modal({ title: 'Vem är det där?', fig: PR.avatar(DIMMA, 120), big: true,
@@ -541,7 +568,78 @@
     await modal({ title: 'Den gamla stenen', text: 'Mitt i skogen står en gammal sten med en blomma inristad. Det är alldeles tyst här. Det känns som om något sover … Kanske vaknar det en dag.' });
   };
 
+  // ---------- De gamla Pokémon som hjälpare (Plan 23 steg 5) ----------
+  // Efter första märket får upp till tre Pokémon från Kanto följa med. De kämpar inte, men syns bredvid tränaren,
+  // hjälper till i sidospår (helperWith) och hittar en liten present varje dag. Sparas i state.extra.helpers = [{ uid, id, lvl }]
+  // (bara en kopia av id och nivå; Kanto-sparningen ändras inte). state.extra.hgift = dagen för senaste presenten.
+  const HMAX = 3;
+  const helpers = () => (Array.isArray(MO().helpers) ? MO().helpers : []).filter((h) => BY_ID.has(h.id));
+  const helperWith = (types) => helpers().find((h) => BY_ID.get(h.id).types.some((t) => types.includes(t))) || null;
+  const helperIs = (ids) => helpers().find((h) => ids.includes(h.id)) || null;
+  const kantoMons = () => {
+    let k = null;
+    try { k = JSON.parse(localStorage.getItem(AV.KEY) || 'null'); } catch (e) { k = null; }
+    const seen = new Set();
+    return k && Array.isArray(k.team) ? [...k.team, ...(k.box || [])].filter((m) => m && BY_ID.has(m.id) && !seen.has(m.uid) && seen.add(m.uid)) : [];
+  };
+  const helperImgs = () => helpers().map((h) => `<img class="mo-helper" src="${img(h.id)}" alt="">`).join('');
+  const helpersIntro = async () => {
+    MO().beats.helpers = true; save();
+    if (!kantoMons().length) return;
+    await modal({ title: 'Kapten Sara', fig: PR.avatar(SARA_LOOK, 120), big: true,
+      text: `Grattis till märket, ${ME.name}! Jag har varit hemma och hämtat post. Dina gamla Pokémon saknar dig så mycket! Upp till tre av dem får följa med hit som hjälpare. De kämpar inte här, men de kan hjälpa dig på många sätt.`,
+      buttons: [['ok', 'Välj hjälpare!', 'yellow']] });
+    renderHelpers();
+  };
+  const renderHelpers = () => {
+    stopSpeaking();
+    const mons = kantoMons(), pickd = new Set(helpers().map((h) => h.uid));
+    const draw = () => {
+      view.innerHTML = `<div class="bar"><button type="button" class="btn" id="moBack">${I.back}Stigen</button>${stats()}</div>
+        <section class="panel mo-box"><h1>Mina hjälpare</h1>
+          <div class="mo-say"><p class="read-text">Välj upp till tre Pokémon från Kanto. De följer med dig och hjälper till, men de kämpar inte här. Du har valt ${pickd.size} av ${HMAX}.</p><button type="button" class="btn round" id="moRead" aria-label="Läs upp">${I.speaker}</button></div>
+          <div class="mo-helpers">${mons.map((m) => `<button type="button" class="mo-hcard${pickd.has(m.uid) ? ' on' : ''}" data-u="${m.uid}">
+            <img src="${img(m.id)}" alt=""><b>${esc(BY_ID.get(m.id).name)}</b><small>Nivå ${m.lvl}</small>${pickd.has(m.uid) ? `<span class="mo-hcheck">${ICON.check}</span>` : ''}</button>`).join('')}</div>
+          <button type="button" class="btn yellow big" id="moDone">Klar!</button>
+        </section>`;
+      $('#moRead', view).addEventListener('click', () => speak('Välj upp till tre Pokémon från Kanto. De följer med dig och hjälper till, men de kämpar inte här.'));
+      $('#moBack', view).addEventListener('click', done);
+      $('#moDone', view).addEventListener('click', done);
+      view.querySelectorAll('.mo-hcard').forEach((b) => b.addEventListener('click', () => {
+        const u = +b.dataset.u;
+        if (pickd.has(u)) pickd.delete(u);
+        else if (pickd.size >= HMAX) { AV.toast(`Du kan ha ${HMAX} hjälpare. Ta bort en först.`); speak(`Du kan ha ${HMAX} hjälpare.`); return; }
+        else pickd.add(u);
+        draw();
+      }));
+    };
+    const done = () => {
+      MO().helpers = mons.filter((m) => pickd.has(m.uid)).map((m) => ({ uid: m.uid, id: m.id, lvl: m.lvl }));
+      save(); renderMap();
+      const h = helpers();
+      if (h.length) AV.toast(`${h.map((x) => BY_ID.get(x.id).name).join(', ')} följer med dig!`);
+    };
+    draw();
+  };
+  // En liten present från en hjälpare, en gång om dagen
+  const helperGift = () => {
+    const h = helpers();
+    if (!h.length || MO().hgift === today()) return;
+    setTimeout(async () => {
+      if (document.querySelector('.adv-modal') || !inMorgon() || MO().hgift === today()) return;
+      MO().hgift = today();
+      const x = h[rnd(h.length)], nm = BY_ID.get(x.id).name, kind = rnd(3);
+      if (kind === 0) state.balls += 3; else if (kind === 1) state.potions += 1;
+      save();
+      const coins = kind === 2 ? AV.SD.earn(15, 'adv') : 0;
+      await modal({ title: `${nm} har hittat något!`, pic: x.id, text: `${nm} kommer springande med något i munnen. Det är ${['3 stjärnbollar', 'en dryck', `${coins} mynt`][kind]}! Bra jobbat, ${nm}!`, buttons: [['ok', 'Tack!', 'yellow']] });
+      renderMap();
+    }, 700);
+  };
+
   // ---------- Uppdragsboken ----------
+  // Andra filer lägger till rader här: QUESTS.push(() => [[klar, rubrik, text], ...])
+  const QUESTS = [];
   const quests = () => {
     const d = dag(), out = [];
     out.push([lexDone(), 'Dagens läxa', lexDone() ? 'Klar för i dag. Ny läxa i morgon!' : 'Gå till Skolan i Färjestad.']);
@@ -551,6 +649,8 @@
       out.push([g.has && g.warm.includes(today()), 'Ägget på fritids', g.has ? `Värm ägget en gång om dagen (${g.warm.length} av 3).` : `Hämta ett ägg hos Abbe och Per-Arne. Du har kläckt ${g.hatched.length} av ${BABIES.length}.`]);
       if (contestDay()) out.push([tav().day === today() && !!tav().score, 'Insektstävlingen', 'I dag är det tävling i Bärskogen!']);
     }
+    if (MO().beats.helpers) out.push([helpers().length > 0, 'Hjälpare', helpers().length ? `${helpers().map((x) => BY_ID.get(x.id).name).join(', ')} hjälper dig. Byt hos Lotta och Stefan.` : 'Välj gamla Pokémon som hjälpare hos Lotta och Stefan i Färjestad.']);
+    for (const f of QUESTS) out.push(...f());
     if (MO().beats.fyren) out.push([fyrenLit(), 'Tänd fyren', fyrenLit() ? 'Fyren lyser igen!' : 'Fyrvaktaren Gösta behöver en Pokémon av typen Elektrisk.']);
     out.push([MO().karta.got.length >= MORGON.length, 'Kartan', `${MO().karta.got.length} av ${MORGON.length} kartbitar. Varje ledare har en bit.`]);
     return out;
@@ -569,6 +669,9 @@
     $('#moRead', view).addEventListener('click', () => speak(text));
   };
 
-  Object.assign(AV, { morgonArrive: arrive, goMorgon, goHome, renderMorgonStart: renderStart, renderMorgonWorld: renderWorld, renderKarta, kartaBtn, kantoCard, morgonLeaderWin: leaderWin, morgonHint,
+  Object.assign(SIDES, { willys: visitWillys, skola: visitSkola, fyren: visitFyren, gast: visitGast, fritids: visitFritids, loppis: visitLoppis, tavling: visitTavling, helgedom: visitHelgedom });
+  Object.assign(AV, { MO, MO_SIDES: SIDES, MO_SHOW: SHOW, MO_EXTRA: EXTRA, MO_BLOCK: BLOCK, MO_ARRIVE: ARRIVE, MO_WIN: WIN, MO_ICONS: ICONS, MO_COLOR: COLOR, MO_QUESTS: QUESTS,
+    moShow, moExtra, moBlocked, moBlock, helpers, helperWith, helperIs, helperImgs, renderHelpers, rnd,
+    morgonArrive: arrive, goMorgon, goHome, renderMorgonStart: renderStart, renderMorgonWorld: renderWorld, renderKarta, kartaBtn, kantoCard, morgonLeaderWin: leaderWin, morgonHint,
     moStop, visitMo, questBtn, renderQuests });
 })();

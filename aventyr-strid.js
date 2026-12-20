@@ -407,7 +407,7 @@
       const rw = PR.checkRewards();
       if (rw.length) await modal({ title: 'En belöning!', text: `Du fick ${rw.join(' och ')}! Titta i garderoben i byn.`, fig: PR.avatar(PR.wear(ME.look, PR.ITEMS.find((it) => it.name === rw[0])), 130), big: true });
       if (cfg.kind === 'leader' && area().master) { await AV.championWin(cfg); return; }
-      if (cfg.kind === 'leader' && area().land) { await AV.morgonLeaderWin(cfg, coins); renderMap(); return; }
+      if (cfg.kind === 'leader' && area().land) { if (await AV.morgonLeaderWin(cfg, coins) !== 'keep') renderMap(); return; }
       if (cfg.kind === 'leader') {
         const nextArea = AREAS[AREAS.indexOf(area()) + 1];
         if (area().secret) {

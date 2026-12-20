@@ -354,3 +354,29 @@
 @keyframes moWiggle { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-8deg); } 75% { transform: rotate(8deg); } }
 .mo-shop s { color: #8A90A8; font-weight: 600; }
 @media (prefers-reduced-motion: reduce) { .mo-egg.wiggle { animation: none; } }
+.mo-helper { width: 34px; height: 34px; object-fit: contain; margin-left: -6px; filter: drop-shadow(0 2px 0 rgba(0,0,0,.15)); }
+.mo-helpers { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px; margin: 12px 0 18px; }
+.mo-hcard { position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 10px 6px; border-radius: 18px; border: 3px solid #E3E6EF; background: #fff; font: inherit; color: inherit; cursor: pointer; }
+.mo-hcard img { width: 80px; height: 80px; object-fit: contain; }
+.mo-hcard b { font-size: 17px; }
+.mo-hcard small { font-size: 14px; color: #5A6180; }
+.mo-hcard.on { border-color: #3FA34D; background: #E3F3DD; }
+.mo-hcheck { position: absolute; top: 6px; right: 6px; width: 26px; height: 26px; border-radius: 50%; background: #3FA34D; display: grid; place-items: center; }
+/* Ruinerna (aventyr-ruinerna.js) */
+.ru-box { text-align: center; margin-top: 12px; }
+.ru-box h1 { margin: 4px 0 8px; }
+.ru-slots { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
+.ru-pool { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin: 18px 0 8px; }
+.ru-tile { width: 84px; height: 104px; overflow: hidden; border-radius: 14px; background: #E8DFC9; box-shadow: inset 0 0 0 3px #CDBE9C; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.ru-tile img { width: 128px; height: 128px; margin: -26px 0 -30px; object-fit: contain; image-rendering: pixelated; }
+.ru-tile b { font-size: 18px; line-height: 1; margin-top: -4px; }
+.ru-tile.empty { background: #fff; box-shadow: inset 0 0 0 3px #CDBE9C; border: 3px dashed #CDBE9C; box-sizing: border-box; }
+.ru-tile.gone { visibility: hidden; }
+.ru-pick { padding: 0; border: 0; background: none; cursor: pointer; font: inherit; color: inherit; }
+.ru-pick .ru-tile { background: #F7EFD9; box-shadow: 0 4px 0 #CDBE9C; }
+.ru-wrong { animation: ruShake .5s; }
+@keyframes ruShake { 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); } }
+.ru-glow .ru-tile { background: #2A2350; box-shadow: 0 0 18px #FFE27A; }
+.ru-glow .ru-tile b { color: #FFE27A; }
+.ru-boulder { position: absolute; transform: translate(-50%, -50%); width: 70px; height: 56px; border-radius: 48% 52% 40% 44%; background: radial-gradient(circle at 35% 30%, #A39A8A, #6E6557); box-shadow: inset -6px -8px 0 rgba(0,0,0,.18), 0 4px 0 rgba(0,0,0,.15); z-index: 2; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .ru-wrong { animation: none; } }

@@ -438,9 +438,9 @@ Ordning (ett steg i taget):
 4. **Resan, start-Pokémon och Färjestad** ✅ (grunden): kortet Morgonlandet under Områden för Mästare, båten dit och hem, välkomsten med Lotta och Stefan, Chikorita/Cyndaquil/Totodile, kartan med åtta bitar, Färjestad (vilda, kvälls-Pokémon, Mia, Kalle, Vindledaren Vera), Vindmärket och första kartbiten, den läskiga fyrscenen och varm choklad. Utvecklingar för nya Pokémon (bara nya id:n i `EVOLVE`). De andra sju områdena syns som "Vägen byggs".
    - 4b ✅: sidospår i Färjestad: Willys (bollar, dryck, drakfruktsjuice), Skolan (dagens läxa, läsning eller räkning varannan dag, tre frågor som följer läs- och räknestegen), Lotta och Stefan (dagens uppdrag: fånga en viss Pokémon), Hamnen (fiske med egen fiskebok) och Fyren (tänds med en elektrisk Pokémon, Fyrvaktaren Gösta). Uppdragsboken med knappen Uppdrag. Testat med gamla sparningar.
    - Kvar till senare steg: fiskeboden (spön och beten, hör till fisket), Dagens resmål när det finns fler områden, och utseendet för fröken Anna och fröken Sara.
-5. **Gamla Pokémon som hjälpare** ⏳ (se "De gamla Pokémon").
+5. **Gamla Pokémon som hjälpare** ✅: efter Vindmärket väljer man upp till tre Pokémon från Kanto (kopior, Kanto ändras inte). De syns bredvid tränaren, ger en present varje dag och hjälper i sidospår (`helperWith(typer)`, `helperIs(id:n)`): fyren, jättestenen. Byt hos Lotta och Stefan.
 6. **Bärskogen** ✅: vilda och kvälls-Pokémon, lysande ögon i buskarna, Kapten Dimma första gången, fritids (ägg som värms tre dagar och kläcks till en av åtta bebisar, kurragömma), Loppis (tre saker per dag till halva priset, `PR.buyAt`), insektstävlingen (tis, tor, lör), Den gamla stenen (Celebi, stängd), Tim och Lisa, Skogsledaren Ivar och kartbit 2. Rättat: Mörker syns inte längre som svar i fångstfrågorna för den som inte är Mästare.
-7. **Ruinerna** ⏳ med Unown-orden och Macke.
+7. **Ruinerna** ✅: jättestenen (Macke, två räknefrågor eller en stark hjälpare), Unown-väggen (tre ord om dagen efter läsnivå, bokstäverna samlas, AKTA NATTEN), kammaren (12 bokstäver: målningen av nattväktaren och Larvitar), Elsa, Oskar och Stenledaren Greta (kartbit 3). Ny fil `aventyr-ruinerna.js`; `aventyr-morgon.js` har krokar för nya områden.
 8. **Lyktstaden** ⏳ med marknaden, lyktmönstret och tåget.
 9. **Klocktornet och vändningen** ⏳.
 10. **Virvelöarna** ⏳ med flyget och strömmarna.
@@ -612,7 +612,7 @@ Utrustning sparas som vanliga saker i `owned` (nya sak-id:n i `ITEMS`).
 - Nya sidor i albumet och nya sagor (till exempel om nattväktaren). Kapitelboken fortsätter.
 - Professor Carl ger tips per brev, och båten går hem till de gamla områdena.
 
-**Väntar på utseende** (föräldern beskriver dem senare, tills dess tillfälligt utseende): fröken Anna, fröken Sara, Abbe, Per-Arne. Ruth, Nathanael och Sam är inte med än, de läggs in när utseendet är bestämt.
+**Väntar på utseende** (föräldern beskriver dem senare, tills dess tillfälligt utseende): fröken Anna, fröken Sara, Abbe, Per-Arne, Store starke Macke. Ruth, Nathanael och Sam är inte med än, de läggs in när utseendet är bestämt.
 
 Inte bestämt än:
 - Hur gänget ser ut. Ledaren heter **Kapten Dimma**, en sömnig typ i nattmössa som gäspar hela tiden.
