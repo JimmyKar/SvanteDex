@@ -448,7 +448,7 @@ Ordning (ett steg i taget):
 12. **Stålberget** ✅: den långa natten (`beats.natt`, `longNight()`: natt i hela Morgonlandet tills Morgonklockan ringer), beckmörk stig tills något lyser (elektrisk eller eld-Pokémon, hjälpare eller ficklampa), Verkstaden och Lotte Marts tredje våning (`u-ficklampa` med ny slot `gear`, `b-ryggsack`), Stationen med tågväxlarna (Tobias, Judith och Siw), Gruvan (Onix och Steelix), Ylva, Arvid och Stålledaren Rune. Den hela kartan visar Nattborgen. Ny fil `aventyr-stalberget.js`. Cykeln är inte gjord än.
 13. **Nattborgen och slutstriden** ✅: kortet och båten dit (när kartan är hel), Sam och Kapten Dimma vid porten, mörka vilda Pokémon och två Skuggvakter, Unown-dörren (MORGON), slutstriden mot Nattskuggan (nivå 52–57, inget märke). Ny fil `aventyr-nattborgen.js`, området `NATTBORG` i `aventyr.js`.
 14. **Morgonen, legendarerna och slutet på akt 2** ✅: nattväktaren under huvan, klockkläppen tillbaka, Morgonklockan ringer (natten slutar), soluppgången med Ho-Oh, festen med alla, 300 mynt, 10 stjärnbollar och Morgonsolens mantel (`r-morgonmantel`), hjälparna får följa med i laget, "Slut på akt 2. Fortsättning följer!". Efteråt kan Ho-Oh (Klocktornet), Lugia (Virvelgrottan) och Celebi (den gamla stenen) fångas. `APP` v79. Testat hela finalen och med gamla sparningar.
-   - Kvar efter akt 2: starkare ledare (nivå 65–75), cykeln, Celebi-kransen för alla 251, Stugan och fler kopplingar till akt 1.
+   - Vid v79 återstod bland annat starkare ledare (nivå 65–75), cykeln, Celebi-kransen för alla 251, Stugan och fler kopplingar till akt 1.
 15. **Kopplingar till akt 1** (läggs till efter hand):
    - Omgång 1 ✅: drakfruktsfrö på flytande marknaden (ett om dagen, första gratis, `extra.dfro`) som växer hos Lillemor (3 dagar, möbeln `g-drakfrukt`, räknas som grönsak i Köket), Rismatta (`m-rismatta`) på Lotte Marts andra våning, albumsidan Morgonlandet (8 märken, bara för Mästare, `master: true`), sagan "Nattväktaren och lyktorna" (syns efter `beats.slut`, ger `m-nattlykta`). `APP` v80. Testat med gamla sparningar och som vanlig tränare (sidan och sagan syns inte).
    - Omgång 2 ✅: Professor Carls brev (nio brev, knappen Brev, `extra.brev`), kusinerna Hugo, Sixten och Nanna i Färjestad efter slutet (en strid om dagen, nivå 55–63, `extra.kusin`, `onWin`/`onLose` i `startBattle`), Morfar Anders och Lillemor på lyktfesten efter slutet (`beats.familj`). Ny fil `aventyr-efter.js`. `APP` v81. Testat med gamla sparningar.
@@ -456,8 +456,15 @@ Ordning (ett steg i taget):
 16. **Efter akt 2: ledarna kämpar igen** ✅: tryck på en vunnen ledare i Morgonlandet efter slutet. Utvecklade lag på nivå 65–75 (`65 + områdets nummer + vinster`, högst +3), en gång om dagen per ledare (`extra.revansch`), 60 mynt och 4 stjärnbollar. Ledarpokalen (`m-ledarpokal`) när alla åtta är vunna igen. `APP` v83.
 17. **Cykeln** ✅: `u-cykel` (utrustning, 150 mynt) på Lotte Marts tredje våning, och Cykelbanan i Färjestad: tre filer, stenar och pölar, högst två krockar för att vinna mot Judith och Siw, pris en gång om dagen (`extra.cykel`). `APP` v84.
    - ✅ Celebi-kransen (v85). Fest på kartan i båda länderna när alla 251 är fångade. Garderoben visar om tränaren redan fått kransen. Testat i Chromium med äldre testsparningar vid 250 och 251 samt efter omladdning.
-   - ✅ Stugan vid hamnen (v86). Egen nyckel, boende, veranda, loft och möbler. Test med äldre sparningar i Chromium.
+18. ✅ **Stugan vid hamnen** (v86). Egen nyckel, boende, veranda, loft och möbler. Test med äldre sparningar i Chromium.
    - ✅ Akvarium och drakfruktsträdgård (v87). Test i Chromium med äldre sparningar, sidbyte, omladdning, dagbyte, skörd och matning.
+
+   - ✅ v88. Samma rismatta i båda husen. Gamla köp gäller. Kuddar med initialer, tydligare uppläsning och test av offlineköp i Chromium.
+19. ✅ **[Granskning av akt 2](GRANSKNING-AKT-2.md)** utförd. Följande är fortfarande öppet, i rekommenderad ordning.
+   - [ ] Återuppta avbrutna scener vid Sam, ledarna och finalen utan förlorade eller dubbla belöningar. Skydda oläsbara sparningar.
+   - [ ] Gör alla 251 nåbara från varje startval. Rätta ledtrådar och övergången från Mästarön till läxan.
+   - [ ] Rätta tidtabellen, fiskeboken, erfarenheten, ordlistorna och uppdragsboken.
+   - [ ] Prova ett kort vägval i Virvelöarna. Testa med barnen innan fler områden får liknande moment.
 
 Varje steg är ett eget bygge med test och push. Akt 2 är stor, minst lika stor som akt 1, och tar många omgångar.
 
@@ -609,7 +616,7 @@ Utrustning sparas som vanliga saker i `owned` (nya sak-id:n i `ITEMS`).
 - **Glittrande gräs** med en ovanlig Pokémon, som i akt 1.
 
 ## Fånga alla
-- Den som har fångat alla nya Pokémon får en fest och en Celebi-krans.
+- Målet är en fest och en Celebi-krans för alla 251 i båda länderna tillsammans. Se öppna fel i punkt 19.
 
 ## Familjen i akt 2
 - Kusinerna Hugo, Sixten och Nanna kommer på besök och vill kämpa eller hjälpa till.
@@ -621,7 +628,7 @@ Utrustning sparas som vanliga saker i `owned` (nya sak-id:n i `ITEMS`).
 - Nya sidor i albumet och nya sagor (till exempel om nattväktaren). Kapitelboken fortsätter.
 - Professor Carl ger tips per brev, och båten går hem till de gamla områdena.
 
-**Väntar på utseende** (föräldern beskriver dem senare, tills dess tillfälligt utseende): fröken Anna, fröken Sara, Abbe, Per-Arne, Store starke Macke, Tobias, Topi. Judith och Siw nämns bara i text. Sam är klar (liten kille med brun pottfrisyr). Ruth och Nathanael är inte med än. Ruth, Nathanael och Sam är inte med än, de läggs in när utseendet är bestämt.
+**Väntar på utseende** (föräldern beskriver dem senare, tills dess tillfälligt utseende): fröken Anna, fröken Sara, Abbe, Per-Arne, Store starke Macke, Tobias, Topi. Judith och Siw nämns bara i text. Sam är klar (liten kille med brun pottfrisyr). Ruth och Nathanael är inte med än. Vänta på beskrivning innan Ruth och Nathanael läggs in.
 
 Inte bestämt än:
 - Hur gänget ser ut. Ledaren heter **Kapten Dimma**, en sömnig typ i nattmössa som gäspar hela tiden.

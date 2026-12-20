@@ -4,7 +4,7 @@ En Pokédex med spel för Svante (6 år) och Selma (9 år) på iPad. Allt är p�
 
 **Appen:** https://jimmykar.github.io/SvanteDex/. Öppna den i Safari och välj Dela → Lägg till på hemskärmen.
 
-> **Senast uppdaterad:** 20 december 2026 (Stugans akvarium och trädgård, v87). Den här filen hålls aktuell vid varje ändring, så att arbetet kan fortsätta i en ny session.
+> **Senast uppdaterad:** 20 december 2026 (Stugan och granskning av akt 2, v88). Den här filen hålls aktuell vid varje ändring, så att arbetet kan fortsätta i en ny session.
 
 ---
 
@@ -49,7 +49,7 @@ En Pokédex med spel för Svante (6 år) och Selma (9 år) på iPad. Allt är p�
 - **Varje dag:** glittrande gräs med en ovanlig Pokémon och Morfar Anders Dagens spår.
 - **Kvälls-Pokémon** efter klockan 18.
 - **Alla 151 går att fånga.** Den som har alla får en fest och Mew-kronan.
-- **Alla 251.** När du har fångat alla i Kanto och Morgonlandet blir det fest på kartan. Du får Celebi-kransen i garderoben.
+- **Alla 251.** När du har fångat alla i Kanto och Morgonlandet blir det fest på kartan. Du får Celebi-kransen i garderoben. **Känt fel** – utdelningen fungerar med en komplett testsparning men alla 251 går ännu inte att fånga från en ny sparning.
 - **Göra Pokémon pigga igen:**
   - **Center** på stigen: där blir hela laget pigga, och man får minst tre stjärnbollar. Efteråt kan man trycka på Center (Vila här) igen när man vill.
   - **Dryck:** ge den under **Laget** eller i en strid, både mot tränare och vilda Pokémon.
@@ -97,7 +97,7 @@ En Pokédex med spel för Svante (6 år) och Selma (9 år) på iPad. Allt är p�
 - **Välkomsten:** Farmor Lotta och Farfar Stefan tar emot i Färjestad, visar sin sönderrivna karta (åtta bitar) och berättar att Morgonklockan har tystnat.
 - **Färjestad** (område 1, nivå 3–9): nya vilda Pokémon (och andra på kvällen), Seglaren Mia, Fiskarpojken Kalle och **Vindledaren Vera** som ger Vindmärket och den första kartbiten.
 - **Kartan** (knappen på stigen) visar vilka kartbitar man har.
-- **Stugan** finns vid Laget i Färjestad. Bjud in två vänner från Morgonlandet eller bland hjälparna. Veranda och loft ger plats för två till. Möblera med rismatta, hängmatta, tågbana, stjärnkikare och lyktor. Köpta lyktor kan användas i båda husen.
+- **Stugan** finns vid Laget i Färjestad. Bjud in två vänner från Morgonlandet eller bland hjälparna. Veranda och loft ger plats för två till. Möblera med rismatta, hängmatta, tågbana, stjärnkikare och lyktor. Lyktor och rismatta kan användas i båda husen. Varje vän får en kudde med sin första bokstav.
   - **Bygg** ett akvarium för 65 mynt. Det visar fiskar från Morgonlandets fiskebok med namn, antal och rekordvikt. Trädgården kostar 50 mynt. Så gratis, vattna två olika dagar, skörda tre drakfrukter och dela med vännerna i stugan.
 - **Sidospår i Färjestad:**
   - **Willys:** fem stjärnbollar (20 mynt), en dryck (8 mynt) eller drakfruktsjuice (15 mynt, hela laget blir piggt).
@@ -297,13 +297,18 @@ Knappen **Tillsammans** på startsidan syns när det finns minst två tränare. 
 | `sfx.js` | Ljudeffekter |
 | `sw.js` | Offline och uppdateringar (höj `APP` vid varje ändring) |
 | `CLAUDE.md` | Regler för den som bygger vidare |
+| `GRANSKNING-AKT-2.md` | Tester och förbättringsförslag för Morgonlandet |
 | `PLAN.md` | Allt som har byggts och idéer för nästa steg |
 
-**Så hänger äventyrets filer ihop:** de arton `aventyr`-filerna läses in i ordningen i `index.html` (`aventyr.js`, `-sidostigar`, `-fiske`, `-carl`, `-strid`, `-pussel`, `-drak`, `-mastar`, `-morgon`, `-ruinerna`, `-lyktstaden`, `-klocktornet`, `-virvel`, `-isgrottan`, `-stalberget`, `-nattborgen`, `-efter`, `-karta`). Nya områden i Morgonlandet kan läggas i egna filer efter `-morgon` och fylla i krokarna där (se `index.html`). Var och en är en egen funktion som hämtar det den behöver från `window.AventyrInre` och lägger dit det som andra filer använder (`Object.assign(AV, {...})` sist i filen). Funktioner som finns i en fil längre fram hämtas med `fwd('namn')`. Det sparade läget (`state`) är ett och samma objekt i alla filer. Därför byts det aldrig ut: `resetState()` tömmer det i stället.
+**Så hänger äventyrets filer ihop:** de nitton `aventyr`-filerna läses in i ordningen i `index.html` (`aventyr.js`, `-sidostigar`, `-fiske`, `-carl`, `-strid`, `-pussel`, `-drak`, `-mastar`, `-morgon`, `-ruinerna`, `-lyktstaden`, `-klocktornet`, `-virvel`, `-isgrottan`, `-stalberget`, `-nattborgen`, `-efter`, `-stuga`, `-karta`). Nya områden i Morgonlandet kan läggas i egna filer efter `-morgon` och fylla i krokarna där (se `index.html`). Var och en är en egen funktion som hämtar det den behöver från `window.AventyrInre` och lägger dit det som andra filer använder (`Object.assign(AV, {...})` sist i filen). Funktioner som finns i en fil längre fram hämtas med `fwd('namn')`. Det sparade läget (`state`) är ett och samma objekt i alla filer. Därför byts det aldrig ut: `resetState()` tömmer det i stället.
 
 **Två länder:** `state` är antingen Kanto (`svantedex-p<id>-adventure`) eller Morgonlandet (`svantedex-p<id>-morgon`). `goLand()` i `aventyr.js` sparar det land man lämnar och lägger in det andra i samma `state`-objekt. `inMorgon()` och `landAreas()` säger vilket land som gäller. Morgonlandets områden ligger i `MORGON` (med `land: 'morgon'`, och `soon: true` för de som inte är byggda). `Aventyr.edit` ändrar alltid Kanto.
 
 ---
+
+## Granskning av akt 2
+
+[Granskningen av Morgonlandet](GRANSKNING-AKT-2.md) beskriver tester, spelupplevelse och öppna fel. Högst prioritet har avbrott vid Sam, Rune och finalen. Följ dialogerna hela vägen till nästa vanliga karta innan du stänger spelet. Andra kända brister gäller bland annat samlingen, läxan direkt efter mästarvinsten och fiskeboken.
 
 ## Idéer för nästa steg
 - **Slöjdboden hos Lillemor:** väva, fläta, sticka och tälja. Det man gör blir möbler, och stickade halsdukar kan sättas på Pokémon.

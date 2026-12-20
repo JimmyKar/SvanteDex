@@ -12,7 +12,9 @@
   const load = () => {
     const s = JSON.parse(localStorage.getItem(key) || '{}');
     if (!s || typeof s !== 'object' || Array.isArray(s)) throw Error();
-    return { guests: [], hidden: [], stage: 0, watered: '', fruit: 0, ...s };
+    const home = { guests: [], hidden: [], stage: 0, watered: '', fruit: 0, ...s };
+    if (!Array.isArray(home.guests) || !Array.isArray(home.hidden)) throw Error();
+    return home;
   };
   const save = s => {
     try { localStorage.setItem(key, JSON.stringify(s)); return true; }
@@ -55,6 +57,11 @@
       ${show('s-matta') ? '<ellipse cx="354" cy="306" rx="140" ry="19" fill="#fce284" stroke="#357d71" stroke-width="5"/><ellipse cx="354" cy="306" rx="119" ry="13" fill="none" stroke="#daa148" stroke-width="4"/>' : ''}
       ${show('s-vila') ? '<path d="M442 225Q514 264 597 209Q542 324 442 225" fill="#ef695d" stroke="#a0443e" stroke-width="4"/><path d="M457 235q61 45 123-9" stroke="#ffde85" stroke-width="6" fill="none"/>' : ''}
       ${show('s-kikare') ? '<path d="M224 225l-28 65m28-65 30 65m-30-65v67" stroke="#684154" stroke-width="6"/><g transform="translate(224 225) rotate(-28)"><path d="M-30 0H42" stroke="#244366" stroke-width="16"/><path d="M-10 0H42" stroke="#e59d39" stroke-width="22"/><path d="M41-15v30" stroke="#275470" stroke-width="8"/></g>' : ''}
+      ${s.guests.filter(id => BY_ID.has(id)).slice(0,4).map((id,i,list) =>
+        `<g transform="translate(${354+(i-(list.length-1)/2)*46} 286)">
+          <rect x="-22" y="-21" width="44" height="36" rx="15" fill="${['#ad3952','#1d6a68','#544286','#99441b'][i]}" stroke="#fff3dd" stroke-width="3"/>
+          <text y="6" fill="white" text-anchor="middle" font-size="26" font-weight="bold">${esc(BY_ID.get(id).name[0])}</text>
+        </g>`).join('')}
       ${show('s-tag') ? '<path d="M101 321H593" stroke="#4c3642" stroke-width="7" stroke-dasharray="7 4"/><g class="stuga-tag"><path d="M119 315v-19h29v19m8 0v-24h23v10h19v14" fill="#df4a42"/><path d="M114 293h38m2-5h29m7 12v-12" stroke="#294056" stroke-width="6"/>'+repeat(4,i=>`<circle cx="${124+i*22}" cy="316" r="6" fill="#28394e"/>`)+'</g>' : ''}
     </svg>`;
   };
@@ -92,16 +99,18 @@
     const visitors = s.guests.filter(id => BY_ID.has(id));
     const residents = visitors.map(id => button('guest:'+id, name(id)+' ♥', true)).join('');
     const items = ids => ids.map(id => {
-      if (!owned(id)) return button('buy:'+id, title(id)+' · '+PR.ITEM[id].price+' mynt');
+      // Samma pris och köp som på Lotte Mart. Behåll s-matta i hidden.
+      const product = id === 's-matta' ? 'm-rismatta' : id;
+      if (!owned(id)) return button('buy:'+product, title(product)+' · '+PR.ITEM[product].price+' mynt');
       if (builds.includes(id)) return button('visit:'+id, title(id)+' ✓', true);
-      return button('toggle:'+id, title(id)+(s.hidden.includes(id) ? ' · Visa' : ' · Ta bort'), !s.hidden.includes(id));
+      return button('toggle:'+id, title(id)+(s.hidden.includes(id) ? ' · Visa' : ' · Göm'), !s.hidden.includes(id));
     }).join('');
     let text, content;
     const fish = state.extra?.fish?.book || {};
     const ids = Object.keys(fish).map(Number).filter(id => BY_ID.has(id) && fish[id]?.c);
     const ready = s.watered !== AV.todayStr();
     if (tab === 's-tank') {
-      text = ids.length ? `Du har ${ids.length} sorters fisk. Tryck på en fisk så får du höra vad den väger.` : 'Fiska i hamnen! Fångar du en fisk får den simma här.';
+      text = ids.length ? `Här simmar ${ids.length === 1 ? 'en sorts fisk' : ids.length+' sorters fisk'}. Tryck på en fisk så får du höra vad den väger.` : 'Fiska i hamnen! Fångar du en fisk får den simma här.';
       content = (page ? button('page:'+(page-1), 'Förra') : '') + (6*page+6 < ids.length ? button('page:'+(page+1), 'Nästa') : '');
     } else if (tab === 's-odla') {
       text = ['Sätt ett frö i jorden. Du får frön här.', 'En liten planta! '+(ready ? 'Vattna den.' : 'Vattna i morgon.'), 'Nu blommar det! '+(ready ? 'Vattna igen.' : 'Vattna igen i morgon.'), 'Tre drakfrukter är mogna!'][s.stage];
@@ -114,19 +123,19 @@
       content = all.slice(page*12, page*12+12).map(id => button('guest:'+id, name(id), visitors.includes(id))).join('') +
         (pages > 1 ? `<div class="stuga-rad">${page ? button('page:'+(page-1), 'Förra') : ''} Sida ${page+1} av ${pages} ${page+1 < pages ? button('page:'+(page+1), 'Nästa') : ''}</div>` : '');
     } else if (tab === 'shop') {
-      text = 'Bygg ut din stuga. Loft och veranda ger plats för en vän till var.';
+      text = 'Loftet ger en plats till. Verandan också. I akvariet ser du din fångst.';
       content = items(builds);
     } else if (tab === 'decor') {
       text = 'Välj vad som ska synas. Du får behålla allt du köper.';
       content = items(furniture);
     } else {
-      text = visitors.length ? 'Tryck på en vän för att mysa tillsammans.' : 'Din egen stuga i Färjestad! Tryck på Bjud in för att få sällskap.';
+      text = visitors.length ? 'Tryck på en vän för att mysa eller flytta ut.' : 'Din egen stuga i Färjestad! Tryck på Bjud in för att få sällskap.';
       content = residents || 'Här finns plats för '+beds()+' vänner.';
     }
     if (tab==='home') {
       const extras = ['s-tank','s-odla'].filter(owned);
       if (extras.length) content += '<div class="stuga-rad">'+items(extras)+'</div>';
-      else text += ' Tryck på Bygg för att få ett akvarium eller en trädgård.';
+      else text += ' Välj Bygg för att se vad du kan köpa.';
     }
     view.innerHTML = `<div class="bar">${button('back', I.back+'Stigen')}<strong>${SD.coinIcon(24)} ${PR.wallet().coins} mynt</strong></div>
       <section class="stuga"><div class="stuga-rad"><h1>Stugan</h1>${button('read', I.speaker+'Läs högt')}</div>
@@ -135,10 +144,13 @@
       <p>${esc(text)}</p><div class="stuga-rad stuga-val">${content}</div></section>`;
     const root = view.querySelector('.stuga');
     view.querySelectorAll('[data-stuga]').forEach(b => b.onclick = async () => {
-      if (!root.isConnected) return;
+      if (!root.isConnected || view.querySelector('.adv-modal')) return;
       const [act, id] = b.dataset.stuga.split(':');
       if (act === 'back') return AV.renderMap();
-      if (act === 'read') return speak('Hemma. Bjud in. Bygg. Möblera. '+text+' '+(root.querySelector('.stuga-hav')?.innerText || '')+' '+root.querySelector('.stuga-val').innerText);
+      if (act === 'read') {
+        const choices = [...root.querySelectorAll('.stuga-hav button, .stuga-val button')].map(b => b.innerText).join('. ');
+        return speak([text, choices || root.querySelector('.stuga-val').innerText, 'Hemma. Bjud in. Bygg. Möblera.'].join(' '));
+      }
       if (act in tabs) return render(act);
       if (act === 'page') return render(tab,+id);
       if (act === 'buy') {

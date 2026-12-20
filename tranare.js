@@ -436,7 +436,7 @@
     // Stugan. Köpet och mynten sparas tillsammans i plånboken.
     { id: 's-veranda', name: 'Veranda', slot: 'stuga', price: 80 },
     { id: 's-loft', name: 'Loft', slot: 'stuga', price: 120 },
-    { id: 's-tank', name: 'Akvarium', slot: 'stuga', price: 65 },
+    { id: 's-tank', name: 'Hamnens akvarium', slot: 'stuga', price: 65 },
     { id: 's-odla', name: 'Trädgård', slot: 'stuga', price: 50 },
     { id: 's-matta', name: 'Rismatta', slot: 'stuga', price: 20 },
     { id: 's-vila', name: 'Hängmatta', slot: 'stuga', price: 35 },
@@ -498,7 +498,13 @@
     return got;
   };
   const spend = (n) => { const w = wallet(); if (w.coins < n) return false; w.coins -= n; saveWallet(w); return true; };
-  const owns = (id) => FREE.includes(id) || wallet().owned.includes(id);
+  // Rismattan såldes med eget id i Stugan i v86–87. Behåll båda köpen.
+  const owns = (id) => {
+    if (FREE.includes(id)) return true;
+    const { owned } = wallet();
+    if (id === 'm-rismatta' || id === 's-matta') return owned.includes('m-rismatta') || owned.includes('s-matta');
+    return owned.includes(id);
+  };
   const buy = (id) => {
     const it = ITEM[id], w = wallet();
     if (!it || owns(id) || w.coins < it.price) return false;
