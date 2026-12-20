@@ -181,6 +181,7 @@
         ${winter() ? '<span class="tg-glass" aria-hidden="true"></span>' : ''}
         <span class="tg-scene-lm">${lillemor(90)}</span>
         <button type="button" class="tg-shed" id="tgShed" aria-label="Slöjdboden"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M10 46L50 14l40 32z" fill="#B5651D"/><rect x="18" y="44" width="64" height="48" fill="#C0392B"/><rect x="42" y="60" width="16" height="32" fill="#7A3B12"/><rect x="24" y="54" width="12" height="10" fill="#BFE3F5"/><rect x="64" y="54" width="12" height="10" fill="#BFE3F5"/><rect x="26" y="30" width="48" height="12" rx="2" fill="#FFF6DB"/></svg><span>Slöjdboden</span><small>Öppnar snart</small></button>
+        ${window.Pussel && window.Pussel.available('tradgard') ? `<button type="button" class="tg-piece" id="tgPiece" aria-label="Något glittrar">${window.Pussel.symbol('tradgard', 44)}</button>` : ''}
         ${visit && !visit.done ? `<button type="button" class="tg-visitor" id="tgVisit" aria-label="${esc(BY_ID.get(visit.id).name)} på besök"><img src="${img(visit.id)}" alt=""></button>` : ''}
         <div class="tg-boxes">${g.boxes.map((b, i) => `
           <div class="tg-plot${ready(b) ? ' ready' : ''}">
@@ -205,6 +206,7 @@
       const p = $('.tg-bubble .read-text', view); if (p) p.textContent = t;
     });
     if ($('#tgVisit', view)) $('#tgVisit', view).addEventListener('click', () => renderVisit(visit));
+    if ($('#tgPiece', view)) $('#tgPiece', view).addEventListener('click', renderPiece);
   };
 
   const water = (i) => {
@@ -316,6 +318,26 @@
       g.visit.done = true; g.joined += 1; saveG(g);
       SFX('catch');
       renderGarden(`Rätt! ${p.name} vill följa med dig. Den finns nu i ${where} i äventyret.`);
+    }));
+  };
+
+  // ---------- Pusselbiten hos Lillemor (aventyr-pussel.js) ----------
+  const renderPiece = () => {
+    stopSpeaking();
+    const R = window.Pussel.riddle('tradgard');
+    const text = `Titta, något glittrar bland blommorna! Det är en pusselbit. Lös min gåta, så får du den. ${R.q}`;
+    view.innerHTML = `${bar()}<section class="panel tg-box"><h1>En pusselbit!</h1><div class="tg-found">${window.Pussel.symbol('tradgard', 72)}</div>${talk(text)}
+      <div class="tg-opts">${R.opts.map((o, i) => `<button type="button" class="btn big tg-opt" data-o="${i}">${esc(o)}</button>`).join('')}</div>
+      <button type="button" class="btn" id="tgBack">Tillbaka</button></section>`;
+    bindTalk(text); speak(text);
+    $('#tgBack', view).addEventListener('click', () => renderGarden());
+    let firstTry = true;
+    view.querySelectorAll('[data-o]').forEach((b) => b.addEventListener('click', () => {
+      const ok = R.opts[+b.dataset.o] === R.ans;
+      if (firstTry) PR.skillResult('read', ok); firstTry = false;
+      if (!ok) { b.classList.add('wrong'); b.disabled = true; SFX('wrong'); speak('Inte riktigt. Läs gåtan igen!'); return; }
+      const n = window.Pussel.add('tradgard'); SFX('catch');
+      renderGarden(`Rätt! Här är pusselbiten. Nu har du ${n} av ${window.Pussel.total}. Lägg den i pusslet på kartan i äventyret.`);
     }));
   };
 

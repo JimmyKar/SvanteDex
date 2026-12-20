@@ -4,7 +4,7 @@ En Pokédex med spel för Svante (6 år) och Selma (9 år) på iPad. Allt är p�
 
 **Appen:** https://jimmykar.github.io/SvanteDex/. Öppna den i Safari och välj Dela → Lägg till på hemskärmen.
 
-> **Senast uppdaterad:** 20 december 2026 (bananer till Professor Carl). Den här filen hålls aktuell vid varje ändring, så att arbetet kan fortsätta i en ny session.
+> **Senast uppdaterad:** 20 december 2026 (det hemliga pusslet). Den här filen hålls aktuell vid varje ändring, så att arbetet kan fortsätta i en ny session.
 
 ---
 
@@ -55,6 +55,12 @@ En Pokédex med spel för Svante (6 år) och Selma (9 år) på iPad. Allt är p�
   - **Vila i lådan:** tryck Vila under Laget. När man tar med Pokémon igen är den helt pigg.
   - **Varma källan** i Vulkanen gör hela laget piggt.
   - Om alla i laget blir trötta går man två steg tillbaka och alla blir pigga.
+- **Det hemliga pusslet** (öppnar Drakfjället, som byggs nu): 9 pusselbitar.
+  - När ett områdes ledare är besegrad glittrar en bit nära en speciell plats: Trädkojan i Skogen, Sandslottet på Stranden, Kristallspåret i Grottan, Varma källan i Vulkanen, Igloon på Snöberget, Fågelholken i Himlaskogen och Hemsökta huset i Spökskogen.
+  - En bit finns i Grottan när man har tagit sig ut ur Mörka djupet, och en hos Lillemor efter första skörden.
+  - Man tar en bit genom att lösa en gåta som passar läsnivån. Carl tipsar om var nästa bit finns.
+  - Knappen **Pusslet** på kartan öppnar pusselramen. Där trycker man på en bit och sedan på rutan med samma bild.
+  - När alla bitar ligger på plats visas bilden och namnet **Drakfjället**. Vägen dit öppnas när alla märken är klara, och själva området kommer i nästa steg.
 - **Professor Carl** ger tips via lampknappen.
 
 ### Lillemors trädgård
@@ -158,6 +164,7 @@ Knappen **Tillsammans** på startsidan syns när det finns minst två tränare. 
 | `aventyr-fiske.js` | Fisket, fiskespelet och fiskeboken |
 | `aventyr-carl.js` | Professor Carl och Var finns den? |
 | `aventyr-strid.js` | Läs- och mattefrågor, vilda Pokémon, strider och laget |
+| `aventyr-pussel.js` | Det hemliga pusslet: bitarna, gåtorna, pusselramen och bilden av Drakfjället |
 | `aventyr-karta.js` | Välj första Pokémon, områden, kartan och stigen, Safariparken, Mörka djupet och `window.Aventyr` |
 | `byn.js` | Byarnas affärer och garderoben |
 | `hus.js` | Mitt hus |
@@ -172,7 +179,7 @@ Knappen **Tillsammans** på startsidan syns när det finns minst två tränare. 
 | `CLAUDE.md` | Regler för den som bygger vidare |
 | `PLAN.md` | Allt som har byggts och idéer för nästa steg |
 
-**Så hänger äventyrets filer ihop:** de sex `aventyr`-filerna läses in i ordningen ovan (se `index.html`). Var och en är en egen funktion som hämtar det den behöver från `window.AventyrInre` och lägger dit det som andra filer använder (`Object.assign(AV, {...})` sist i filen). Funktioner som finns i en fil längre fram hämtas med `fwd('namn')`. Det sparade läget (`state`) är ett och samma objekt i alla filer. Därför byts det aldrig ut: `resetState()` tömmer det i stället.
+**Så hänger äventyrets filer ihop:** de sju `aventyr`-filerna läses in i ordningen i `index.html` (`aventyr.js`, `-sidostigar`, `-fiske`, `-carl`, `-strid`, `-pussel`, `-karta`) (se `index.html`). Var och en är en egen funktion som hämtar det den behöver från `window.AventyrInre` och lägger dit det som andra filer använder (`Object.assign(AV, {...})` sist i filen). Funktioner som finns i en fil längre fram hämtas med `fwd('namn')`. Det sparade läget (`state`) är ett och samma objekt i alla filer. Därför byts det aldrig ut: `resetState()` tömmer det i stället.
 
 ---
 

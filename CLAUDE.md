@@ -11,7 +11,7 @@ En ny version av koden får aldrig göra att gamla sparningar slutar fungera.
 1. **Byt aldrig namn på en sparnyckel och ta aldrig bort någon.** Nycklarna är:
    - `svantedex-profiles` – listan med tränare (namn, utseende, läsnivå)
    - `svantedex-p<id>-seen`, `-fav`, `-memory` – SvanteDex för varje tränare
-   - `svantedex-p<id>-adventure` – äventyret (har fältet `v`, just nu `v: 2`; fältet `deep` och området `djupet` hör till Mörka djupet; fältet `extra` hör till sidostigar och hyddor; `extra.palm.done` är Mankey i palmen och `extra.fish.bottle` är flaskposten)
+   - `svantedex-p<id>-adventure` – äventyret (har fältet `v`, just nu `v: 2`; fältet `deep` och området `djupet` hör till Mörka djupet; fältet `extra` hör till sidostigar och hyddor; `extra.palm.done` är Mankey i palmen, `extra.fish.bottle` är flaskposten och `extra.puzzle` är det hemliga pusslet: `got`, `placed`, `done`)
    - `svantedex-p<id>-stories` – lästa sagor (lista med saga-id:n, standard `[]`)
    - `svantedex-p<id>-chapters` – kapitelboken (`{ resa: { n: lästa kapitel, day: dag för senaste } }`, ett nytt kapitel per dag)
    - `svantedex-p<id>-house` – Mitt hus (möbler, tapet, golv, Pokémon som bor där och deras glädje, `sets` för klara möbelset, `candy` för dagens godis, `built` och `rooms` för utbyggda rum, `dinner`, `seekDay` och `chest`; standard är en säng och en matta)
@@ -45,7 +45,7 @@ README.md är det som används för att fortsätta i en ny session, så den mås
 ## Bra att veta
 
 - **Planerat:** se `PLAN.md` för allt som har byggts och nästa utbyggnad. Bygg ett steg i taget.
-- **Filer:** `index.html`, `style.css`, `app.js` (SvanteDex och minispelen), `data.js` (fakta och svenska texter för 151 Pokémon), `tranare.js` (tränare, figur, kläder, mynt, föräldrarsida), `aventyr.js` + `aventyr.css` (äventyrets grund: områden, sparat läge, ikoner), `aventyr-sidostigar.js`, `aventyr-fiske.js`, `aventyr-carl.js`, `aventyr-strid.js` och `aventyr-karta.js` (resten av äventyret, se README för hur de delar på saker via `window.AventyrInre`), `byn.js` (affärer och garderob), `berattelser.js` (Pokémon-sagor), `hus.js` (Mitt hus), `sfx.js` (ljudeffekter), `matte.js` (Sifferjakten, räknespelet; filen och nyckeln heter fortfarande matte), `syskon.js` (Tillsammans: brevlåda, uppdrag och byten; skriver i det aktiva äventyret bara via `Aventyr.edit`), `jul.js` (julafton; skriver också i äventyret bara via `Aventyr.edit`), `tradgard.js` (Lillemors trädgård; skriver i äventyret bara via `Aventyr.edit`), `album.js` (klistermärkesalbumet; läser de andra nycklarna men ändrar dem aldrig), `sw.js` (offline).
+- **Filer:** `index.html`, `style.css`, `app.js` (SvanteDex och minispelen), `data.js` (fakta och svenska texter för 151 Pokémon), `tranare.js` (tränare, figur, kläder, mynt, föräldrarsida), `aventyr.js` + `aventyr.css` (äventyrets grund: områden, sparat läge, ikoner), `aventyr-sidostigar.js`, `aventyr-fiske.js`, `aventyr-carl.js`, `aventyr-strid.js`, `aventyr-pussel.js` och `aventyr-karta.js` (resten av äventyret, se README för hur de delar på saker via `window.AventyrInre`), `byn.js` (affärer och garderob), `berattelser.js` (Pokémon-sagor), `hus.js` (Mitt hus), `sfx.js` (ljudeffekter), `matte.js` (Sifferjakten, räknespelet; filen och nyckeln heter fortfarande matte), `syskon.js` (Tillsammans: brevlåda, uppdrag och byten; skriver i det aktiva äventyret bara via `Aventyr.edit`), `jul.js` (julafton; skriver också i äventyret bara via `Aventyr.edit`), `tradgard.js` (Lillemors trädgård; skriver i äventyret bara via `Aventyr.edit`), `album.js` (klistermärkesalbumet; läser de andra nycklarna men ändrar dem aldrig), `sw.js` (offline).
 - **Höj `APP`-versionen i `sw.js`** vid varje ändring, och lägg till nya filer i `SHELL`, annars får iPaden inte den nya koden.
 - **Äventyrets filer:** om en ny sak i en `aventyr`-fil används i en annan fil måste den läggas till i `Object.assign(AV, {...})` sist i filen och hämtas i den andra. Skriv aldrig `state = ...`, använd `resetState()`.
 - **Klassnamn i CSS** får inte krocka mellan skärmarna. Kontrollera att ett nytt klassnamn inte redan används någon annanstans.
@@ -53,5 +53,7 @@ README.md är det som används för att fortsätta i en ny session, så den mås
 - **Föräldrarsidans lösenord** finns bara som SHA-256-kontrollsumma i `tranare.js`. Skriv aldrig in själva lösenordet i koden.
 - **Personer:** Lillemor är Morfar Anders fru och speciell för barnen. Hon älskar att odla och kan slöjd. Hon är lång och smal, har runda glasögon och grått hår ner mot axlarna. Kalla henne bara Lillemor.
 - **Moster Signe** (Varma källan i Vulkanen) är lång och smal och har långt, rakt, ljust hår ända ner till rumpan (`hairStyle: 'rakt'`, `tall: true`). Hon är inte samma person som kompisen Signe.
+- **Morbror Olof** bor på Drakfjället och hjälper barnen där. Han har kort brunt hår (nästan inget) och mustasch.
+- **Drakledaren Embla** är ledare på Drakfjället (åttonde märket).
 - **Figurer:** `tall: true` i ett utseende gör figuren lång och smal. Det används för vuxna (Lillemor, Moster Signe).
 - **Texter** ska vara korta och lätta att läsa. Allt viktigt ska kunna läsas upp med Läs högt.

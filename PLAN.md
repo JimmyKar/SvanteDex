@@ -356,13 +356,13 @@ Svante tyckte att Räkna Pokémon var enformigt och lite för lätt. Det ska for
 
 # Plan 21: Drakfjället (hemligt namn tills pusslet är klart)
 
-Ett nytt område med två delar: en dal med drakar längst ner och tre toppar ovanför molnen. Morbror Olof bor där och hjälper barnen. Det finns en ny ledare och ett åttonde märke. Området låses upp med ett pussel, och alla sju tidigare märken måste vara klara.
+Ett nytt område med två delar: en dal med drakar längst ner och tre toppar ovanför molnen. Morbror Olof bor där och hjälper barnen. Han har kort brunt hår (nästan inget) och mustasch, och figuren behöver kunna rita mustasch. Ledaren heter Drakledaren Embla. Det finns en ny ledare och ett åttonde märke. Området låses upp med ett pussel, och alla sju tidigare märken måste vara klara.
 
-1. **Pusselbitarna** ⏳: 9 bitar, sparade i `extra.puzzle` (`got`, `placed`; standard tomt).
+1. **Pusselbitarna** ✅ KLART: 9 bitar, sparade i `extra.puzzle` (`got`, `placed`; standard tomt).
    - Bitarna i de 7 områdena syns som en glittrande prick på kartan nära en speciell plats, när områdets ledare är besegrad: Skogen (Trädkojan), Stranden (Sandslottet), Grottan (Kristallspåret), Vulkanen (Varma källan), Snöberget (Igloon), Himlaskogen (Fågelholken) och Spökskogen (Hemsökta huset).
    - En bit i Mörka djupet när man har tagit sig ut, och en hos Lillemor efter första skörden.
    - Man tar en bit genom att lösa en liten gåta som passar läsnivån. Carl ger ledtrådar.
-2. **Pusselramen** ⏳: en knapp på kartan när man har första biten. Man drar bitarna till rätt plats. Bilden är dold tills alla 9 ligger där. Då visas en dal med en drake och toppar över molnen, och namnet **Drakfjället**. Vägen öppnas när alla 7 märken också är klara.
+2. **Pusselramen** ✅ KLART: en knapp på kartan när man har första biten. Man drar bitarna till rätt plats. Bilden är dold tills alla 9 ligger där. Då visas en dal med en drake och toppar över molnen, och namnet **Drakfjället**. Vägen öppnas när alla 7 märken också är klara.
 3. **Dalen** ⏳: en ny karta (dimmiga berg, vattenfall, klippor). Starkare tränare än i Spökskogen. Vilda Pokémon är bland andra Gyarados, Lapras, Onix, Seadra, Arbok och Charizard. Morbror Olof möter barnen vid starten.
 4. **Speciella platser i dalen** ⏳: Drakboet (ett drakägg som kläcks till Dratini efter några dagar), Fossilklippan (bärnsten väcker Aerodactyl) och Vattenfallet (fiske med Dratini och Gyarados).
 5. **Ovanför molnen** ⏳: en vild Dragonite flyger barnet upp. Tre toppar, en isig, en med åska och en brinnande, med Articuno, Zapdos och Moltres. Varje fågel har en utmaning innan man får försöka fånga den.
@@ -370,3 +370,5 @@ Ett nytt område med två delar: en dal med drakar längst ner och tre toppar ov
 7. **Flytta** ⏳: Dratini, Dragonair, Dragonite, Aerodactyl, Articuno, Zapdos och Moltres finns sedan bara på Drakfjället. Ta bort dem från de vilda listorna i Snöberget, Himlaskogen, Stranden, Vulkanen, Grottan och Safariparken. Luftballongen i Himlaskogen ger i dag Dragonair och behöver ett nytt pris. Fossil i Gruvhyddan ger fortfarande Omanyte och Kabuto. Den som redan har fångat dem behåller dem (sparade data ändras inte).
 8. **Extra** ⏳: en albumsida för Drakfjället, drakkläder (drakhuva och drakvingar), en saga, tips från Carl och uppdaterad Var finns den?
 9. **Test och avslut** ⏳: gamla sparningar med och utan de flyttade Pokémon, ett helt pussel och alla gamla områden.
+
+Steg 1–2 gjordes 20 december: ny fil `aventyr-pussel.js` (mellan `-strid` och `-karta`). `PIECES` innehåller område, plats, symbol, villkor och gåtor i tre nivåer. Glittret ritas med `spotHtml` i kartan, och `visitPiece` visar gåtan. Pusselramen (`renderPuzzle`) fungerar så att man trycker på en bit och sedan på rätt ruta, och `renderReveal` visar bilden och namnet. Knappen `#puzzleBtn` sitter högst upp på kartan, och Carls tips kommer från `puzzleHint`. Lillemors bit finns i `tradgard.js` via `window.Pussel`. `APP` v52. Testat i Chrome: gåta, Lillemors bit, alla nio lagda, bilden visas, gamla sparningar och inga fel.
