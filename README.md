@@ -4,7 +4,7 @@ En Pokédex med spel för Svante (6 år) och Selma (9 år) på iPad. Allt är p�
 
 **Appen:** https://jimmykar.github.io/SvanteDex/. Öppna den i Safari och välj Dela → Lägg till på hemskärmen.
 
-> **Senast uppdaterad:** 20 december 2026 (akt 2 är klar: Nattborgen, slutstriden mot Nattskuggan, Morgonklockan, festen, Ho-Oh, Lugia och Celebi). Den här filen hålls aktuell vid varje ändring, så att arbetet kan fortsätta i en ny session.
+> **Senast uppdaterad:** 21 december 2026 (kopplingar mellan akt 2 och akt 1: drakfruktsfrön till trädgården, Rismatta, albumsidan Morgonlandet och sagan om nattväktaren). Den här filen hålls aktuell vid varje ändring, så att arbetet kan fortsätta i en ny session.
 
 ---
 
@@ -118,8 +118,8 @@ En Pokédex med spel för Svante (6 år) och Selma (9 år) på iPad. Allt är p�
   - **Kammaren under Ruinerna** öppnas med 12 olika Unown-bokstäver: en målning av en ensam nattväktare, och en Larvitar som sover där.
   - **Stenledaren Greta** ger Stenmärket och kartbit tre, och berättar om nattväktaren som försvann för hundra år sedan.
 - **Lyktstaden** (område 4, nivå 20–26), en blinkning till Vietnam: lyktor som gungar över kartan, eld-Pokémon i gränderna och på kvällen Houndour, Murkrow och Misdreavus.
-  - **Flytande marknaden:** stekt ris (20 mynt: hela laget blir pigga och får lite erfarenhet) och drakfruktsjuice (15 mynt).
-  - **Lotte Mart:** varuhus med rulltrappa. Våning 1 kläder (Konisk stråhatt, röd och gul sidenskjorta), våning 2 möbler (Röd lykta, Lyktslinga), våning 3 utrustning ("Kommer snart").
+  - **Flytande marknaden:** stekt ris (20 mynt: hela laget blir pigga och får lite erfarenhet) och drakfruktsjuice (15 mynt). Varje dag finns också ett **drakfruktsfrö** (det första gratis, sedan 10 mynt) som hamnar hos Lillemor i Kanto (`extra.dfro` = dagen).
+  - **Lotte Mart:** varuhus med rulltrappa. Våning 1 kläder (Konisk stråhatt, röd och gul sidenskjorta), våning 2 möbler (Röd lykta, Lyktslinga, Rismatta), våning 3 utrustning (Ficklampa, Ryggsäck).
   - **Lyktfesten:** första gången slocknar lyktorna en efter en, två gula ögon lyser och **Sam** visar sig i mörkret (bara text än så länge). Man tänder lyktorna igen genom att trycka i samma ordning som de lyser (tre omgångar, längre efter nivå). Sedan kan man hjälpa till en gång om dagen, med dubbla mynt på lördagar.
   - **Stationen:** **Tobias** kör Morgontåget (Judith och Siw åker med). Tåget går till alla områden man har varit i. Tidtabellen är tre klockfrågor om dagen, och Tobias har ett paket om dagen att lämna på ett ställe i ett annat område.
   - **Lyktledaren Linh** ger Lyktmärket och kartbit fyra, och berättar att Sam sprang mot Klocktornet med Kapten Dimma.
@@ -173,6 +173,7 @@ Lillemor är Morfar Anders fru. Hon älskar att odla och är duktig på slöjd. 
 - **Huset:** tulpaner, solrosor och pumpa blir möbler i Mitt hus. Grönsakerna i korgen gör middagen i Köket extra god, så att alla får två hjärtan. Lillemor hälsar på i huset en gång.
 - **Syskonen** kan vattna varandras plantor. Den andra får veta det nästa gång.
 - **Belöningar:** första skörden ger en Trädgårdshatt. Albumet har en sjunde sida, Trädgården, med 8 märken. Det finns en ny saga, "Lillemor och det lilla fröet".
+- **Drakfrukt:** fröet köps på flytande marknaden i Lyktstaden (akt 2). Det växer på tre dagar och ger två drakfrukter. Första skörden ger möbeln **Drakfruktskaktus**. Drakfrukt räknas som grönsak till middagen i Köket.
 - **Bananer:** bananfröet hittar man på två sätt.
   - **Mankey i palmen på Stranden:** en ny plats vid stigens början. Man räknar Mankeys bananer, med en uppgift som passar räknesteget, och får ett bananfrö.
   - **Flaskpost:** när man har fiskat minst tre Pokémon kan man fiska upp en flaska med ett brev från Kapten Kokos och ett bananfrö. Det händer bara en gång.
@@ -213,7 +214,7 @@ Knappen **Tillsammans** på startsidan syns när det finns minst två tränare. 
 - **Byt Pokémon:** den ena lägger upp en Pokémon och har kvar den tills bytet är klart. Nästa gång syskonet spelar väljer hen vad hen ger tillbaka, eller säger nej tack. Kadabra, Machoke, Graveler och Haunter utvecklas när de byts.
 
 ### Spel och läsning
-- **Sagor:** sexton sagor med text på flera nivåer och två frågor efteråt. Några handlar om familjen (Morfar Anders, Farmor Lotta) och en julsaga visas bara i december.
+- **Sagor:** sexton sagor (och en sjuttonde, "Nattväktaren och lyktorna", som syns först efter slutet på akt 2 och ger möbeln **Nattväktarens lykta**) med text på flera nivåer och två frågor efteråt. Några handlar om familjen (Morfar Anders, Farmor Lotta) och en julsaga visas bara i december.
 - **Kapitelboken** "Svantes/Selmas stora resa": fem kapitel där barnets tränare är huvudperson. Ett nytt kapitel öppnas varje dag.
 - **Sifferjakten** (räknespel):
   - Pokémon-butiken: räkna ihop och ge tillbaka växel.
@@ -222,7 +223,7 @@ Knappen **Tillsammans** på startsidan syns när det finns minst två tränare. 
 - **Gissa vem?**, **Memory**, **Vem är störst?**, **Sant eller falskt?** och **Bokstavsjakt**.
 
 ### Klistermärkesalbumet
-- Finns under **Spel → Klistermärken**. Nio temasidor, alltså 74 märken (Trädgården har 10, de andra 8). Den åttonde sidan heter "Hemligt" tills det hemliga pusslet är klart: Samla, Typer, Äventyr, Fiske, Läsa och räkna, Hemma och tillsammans och Trädgården.
+- Finns under **Spel → Klistermärken**. Nio temasidor, alltså 74 märken (Trädgården har 10, de andra 8). Den som är Mästare har också en tionde sida, **Morgonlandet** (8 märken: resan, ägget, Unown, lyktfesten, drakfrukten, åtta märken, morgonen och de tre legendarerna). Den åttonde sidan heter "Hemligt" tills det hemliga pusslet är klart: Samla, Typer, Äventyr, Fiske, Läsa och räkna, Hemma och tillsammans och Trädgården.
 - Märkena ges **automatiskt** för saker man gör, även sådant man gjorde innan albumet fanns. Exempel: 10 fångade Pokémon, 5 vatten-Pokémon, första märket, tio fiskar, fem lästa sagor, Räkneracet på en minut, ett nytt rum i huset, första brevet till syskonet och julklappen.
 - På startsidan visas en röd prick på Spel och ett meddelande när nya märken finns. Man trycker **Klistra in i albumet** och får 5 mynt per märke och 30 mynt för varje full sida.
 - Tomma rutor visar en skugga av Pokémon och ett frågetecken. Trycker man på en ruta läses det upp hur man får märket.
@@ -300,7 +301,7 @@ Knappen **Tillsammans** på startsidan syns när det finns minst två tränare. 
 - "Syskonet har den!" i Pokédexen.
 - Läsrapport på föräldrarsidan.
 - Fler ägg som kläcks (drakägget på Drakfjället finns redan).
-- **Efter akt 2:** starkare ledare (nivå 65–75), cykeln, Celebi-kransen för den som fångat alla 251, Stugan och fler kopplingar till akt 1 (albumsidor, sagor, trädgård). Se PLAN.md (Plan 23).
+- **Efter akt 2:** starkare ledare (nivå 65–75), cykeln, Celebi-kransen för den som fångat alla 251, Stugan och fler kopplingar till akt 1 (Professor Carls brev, kapitelboken, kusinerna och Morfar Anders och Lillemor på lyktfesten). Se PLAN.md (Plan 23).
 - Fler klistermärken (till exempel för minispelen, som inte sparar något än).
 - Högtider som påsk, sommar och halloween.
 

@@ -33,7 +33,7 @@
       fish: { n: +fish.n || 0, places: arr(fish.places).length, kinds: Object.keys(obj(fish.book)).length, claimed: arr(fish.claimed).length },
       seen: arr(rd(PR.key('seen'), [])).filter((x) => x >= 1 && x <= 151).length,
       stories: arr(rd(PR.key('stories'), [])).length,
-      storyTotal: B && Array.isArray(B.STORIES) ? B.STORIES.filter((s) => !s.season).length : 99,
+      storyTotal: B && Array.isArray(B.STORIES) ? B.STORIES.filter((s) => !s.season && !s.after).length : 99,
       chapters: +obj(obj(rd(PR.key('chapters'), {})).resa).n || 0,
       matte: +obj(rd(PR.key('matte'), {})).best || 0,
       furniture: arr(house.items).length + arr(obj(house.garden).items).length + roomItems,
@@ -44,6 +44,8 @@
       tg: (() => { const t = obj(rd(PR.key('tradgard'), {})); return { met: !!t.met, harvests: +t.harvests || 0, kinds: arr(t.kinds), joined: +t.joined || 0, dinners: +t.dinners || 0, helps: +t.helps || 0, carl: +t.carl || 0, bananSeed: +obj(t.seeds).banan > 0 || arr(t.kinds).includes('banan') }; })(),
       bananFound: !!(obj(ex.palm).done || fish.bottle),
       ms: obj(ex.master), teamMax: arr(a.team).concat(arr(a.box)).reduce((m, x) => Math.max(m, +obj(x).lvl || 0), 0), teamSize: arr(a.team).length,
+      mo: (() => { const m = obj(rd(PR.key('morgon'), {})), e = obj(m.extra); return { here: !!e.intro, badges: arr(m.badges).length, caught: new Set(arr(m.caught)), beats: obj(e.beats), agg: arr(obj(e.agg).hatched).length, unown: arr(obj(e.unown).got).length, lykt: +obj(e.lykt).n || 0 }; })(),
+      dfro: arr(obj(rd(PR.key('tradgard'), {})).kinds).includes('drakfrukt'),
       pz: obj(ex.puzzle), drakMet: !!obj(ex.drak).met, egg: !!obj(ex.egg).hatched, amber: !!obj(ex.trail)['drak-klippa'], peaks: obj(ex.peaks), drakBadge: arr(a.badges).includes('drak')
     };
   };
@@ -142,10 +144,24 @@
       ['m-champ', 'Mästaren', 'Vinn mot Farbror Danne och bli Mästare.', 151, (c) => +c.ms.champ >= 1],
       ['m-60', 'Nivå 60', 'Träna en Pokémon till nivå 60.', 65, (c) => c.teamMax >= 60],
       ['m-igen', 'Mästare igen', 'Bli Mästare två gånger.', 6, (c) => +c.ms.champ >= 2]
+    ] },
+    // Akt 2. Sidan syns bara för den som är Mästare (master: true).
+    { id: 'morgon', name: 'Morgonlandet', master: true, shape: 'hex', color: '#F5A04A', stickers: [
+      ['mo-resa', 'Morgonlandet', 'Åk med Kapten Sara till Morgonlandet.', 152, (c) => c.mo.here],
+      ['mo-agg', 'Bebisen', 'Värm ett ägg på fritids tills det kläcks.', 175, (c) => c.mo.agg >= 1],
+      ['mo-unown', 'Tolv bokstäver', 'Hitta tolv Unown-bokstäver i Ruinerna.', 201, (c) => c.mo.unown >= 12],
+      ['mo-lykt', 'Lyktfesten', 'Tänd lyktorna på lyktfesten.', 170, (c) => c.mo.lykt >= 1],
+      ['mo-drak', 'Drakfrukt', 'Odla en drakfrukt hos Lillemor.', 182, (c) => c.dfro],
+      ['mo-marken', 'Åtta märken', 'Vinn alla åtta märken i Morgonlandet.', 248, (c) => c.mo.badges >= 8],
+      ['mo-morgon', 'Morgonen', 'Ring i Morgonklockan så att solen går upp.', 250, (c) => !!c.mo.beats.morgon],
+      ['mo-legend', 'Tre legendarer', 'Fånga Ho-Oh, Lugia och Celebi.', 249, (c) => [249, 250, 251].every((id) => c.mo.caught.has(id))]
     ] }
   ];
   const pageName = (p) => { if (!p.secretName) return p.name; const a = obj(rd(PR.key('adventure'), {})); return obj(obj(a.extra).puzzle).done ? p.name : p.secretName; };
   const ALL = PAGES.flatMap((p) => p.stickers.map((s) => ({ id: s[0], name: s[1], how: s[2], pk: s[3], test: s[4], page: p })));
+  // Sidor som syns just nu (sidor med master: true bara för den som är Mästare).
+  const SHOWN = () => PAGES.filter((p) => !p.master || PR.dexMax() > 151);
+  const shownCount = () => SHOWN().reduce((s, p) => s + p.stickers.length, 0);
   const BYID = Object.fromEntries(ALL.map((s) => [s.id, s]));
 
   // ---------- Sparat ----------
@@ -226,22 +242,23 @@
       saveAlbum(a);
       const got = PR.earn(coins + bonus, 'adv');
       if (window.Sfx) window.Sfx.play('catch');
-      pageNo = Math.max(0, PAGES.indexOf(fresh[0].page));
+      pageNo = Math.max(0, SHOWN().indexOf(fresh[0].page));
       renderPage();
       toast(bonus ? `Du fick ${got} mynt! En sida är full!` : `Du fick ${got} mynt!`);
     });
   };
 
   const renderPage = (selId) => {
-    const al = readAlbum(), P = PAGES[pageNo];
+    const PG = SHOWN(); if (pageNo >= PG.length) pageNo = 0;
+    const al = readAlbum(), P = PG[pageNo];
     const cnt = (p) => p.stickers.filter((s) => al.got[s[0]]).length;
     const full = cnt(P) === P.stickers.length;
     const sel = selId ? BYID[selId] : null;
     const text = sel ? (al.got[sel.id] ? `${sel.name}. ${sel.how} Det har du klarat!` : `${sel.name}. ${sel.how}`)
       : full ? `${pageName(P)}. Sidan är full. Bra jobbat, ${ME.name}!` : `${pageName(P)}. Du har ${cnt(P)} av ${P.stickers.length} klistermärken på den här sidan. Tryck på en ruta för att se hur du får märket.`;
-    view.innerHTML = `<div class="bar"><a class="btn" href="#spel">${I.back}Spel</a><span class="alb-count">${total()} av ${ALL.length}</span></div>
+    view.innerHTML = `<div class="bar"><a class="btn" href="#spel">${I.back}Spel</a><span class="alb-count">${total()} av ${shownCount()}</span></div>
       <h1 class="alb-title">${esc(PR.genitive(ME.name))} klistermärken</h1>
-      <div class="alb-tabs" role="tablist">${PAGES.map((p, i) => `<button type="button" class="chip${i === pageNo ? ' on' : ''}" role="tab" aria-selected="${i === pageNo}" data-pg="${i}"><span class="dot" style="background:${p.color}"></span>${esc(pageName(p))} <small>${cnt(p)}/${p.stickers.length}</small></button>`).join('')}</div>
+      <div class="alb-tabs" role="tablist">${PG.map((p, i) => `<button type="button" class="chip${i === pageNo ? ' on' : ''}" role="tab" aria-selected="${i === pageNo}" data-pg="${i}"><span class="dot" style="background:${p.color}"></span>${esc(pageName(p))} <small>${cnt(p)}/${p.stickers.length}</small></button>`).join('')}</div>
       <section class="alb-page${full ? ' full' : ''}" style="--pc:${P.color}">
         <div class="alb-grid">${P.stickers.map(([id]) => { const s = BYID[id], got = !!al.got[id]; return `<button type="button" class="alb-slot${sel && sel.id === id ? ' sel' : ''}" data-st="${id}" aria-label="${esc(s.name)}${got ? '' : ', saknas'}">${sticker(s, got)}<span class="alb-name">${got ? esc(s.name) : '?'}</span></button>`; }).join('')}</div>
         ${full ? '<p class="alb-full">Sidan är full!</p>' : ''}
@@ -249,7 +266,7 @@
       <div class="panel alb-say">
         <p class="read-text">${wordsHtml(text)}</p>${readBtn}
       </div>
-      <div class="alb-nav"><button type="button" class="btn big" id="albPrev" ${pageNo ? '' : 'disabled'}>Förra sidan</button><button type="button" class="btn big" id="albNext" ${pageNo < PAGES.length - 1 ? '' : 'disabled'}>Nästa sida</button></div>`;
+      <div class="alb-nav"><button type="button" class="btn big" id="albPrev" ${pageNo ? '' : 'disabled'}>Förra sidan</button><button type="button" class="btn big" id="albNext" ${pageNo < PG.length - 1 ? '' : 'disabled'}>Nästa sida</button></div>`;
     bindRead(text);
     view.querySelectorAll('[data-pg]').forEach((b) => b.addEventListener('click', () => { pageNo = +b.dataset.pg; stopSpeaking(); renderPage(); }));
     view.querySelectorAll('[data-st]').forEach((b) => b.addEventListener('click', () => {
@@ -268,7 +285,7 @@
     if (dot) { dot.textContent = u; dot.hidden = u === 0; }
   };
 
-  window.Album = { render, check, unseen, total, home, count: ALL.length };
+  window.Album = { render, check, unseen, total, home, get count() { return shownCount(); } };
   if (location.hash === '#album') render();
   else if (!location.hash.replace('#', '')) home(document.getElementById('spelBtn'));
 })();

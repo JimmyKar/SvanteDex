@@ -449,7 +449,9 @@ Ordning (ett steg i taget):
 13. **Nattborgen och slutstriden** ✅: kortet och båten dit (när kartan är hel), Sam och Kapten Dimma vid porten, mörka vilda Pokémon och två Skuggvakter, Unown-dörren (MORGON), slutstriden mot Nattskuggan (nivå 52–57, inget märke). Ny fil `aventyr-nattborgen.js`, området `NATTBORG` i `aventyr.js`.
 14. **Morgonen, legendarerna och slutet på akt 2** ✅: nattväktaren under huvan, klockkläppen tillbaka, Morgonklockan ringer (natten slutar), soluppgången med Ho-Oh, festen med alla, 300 mynt, 10 stjärnbollar och Morgonsolens mantel (`r-morgonmantel`), hjälparna får följa med i laget, "Slut på akt 2. Fortsättning följer!". Efteråt kan Ho-Oh (Klocktornet), Lugia (Virvelgrottan) och Celebi (den gamla stenen) fångas. `APP` v79. Testat hela finalen och med gamla sparningar.
    - Kvar efter akt 2: starkare ledare (nivå 65–75), cykeln, Celebi-kransen för alla 251, Stugan och fler kopplingar till akt 1.
-15. **Kopplingar till akt 1** ⏳ (trädgård, hus, album, sagor) läggs till efter hand.
+15. **Kopplingar till akt 1** (läggs till efter hand):
+   - Omgång 1 ✅: drakfruktsfrö på flytande marknaden (ett om dagen, första gratis, `extra.dfro`) som växer hos Lillemor (3 dagar, möbeln `g-drakfrukt`, räknas som grönsak i Köket), Rismatta (`m-rismatta`) på Lotte Marts andra våning, albumsidan Morgonlandet (8 märken, bara för Mästare, `master: true`), sagan "Nattväktaren och lyktorna" (syns efter `beats.slut`, ger `m-nattlykta`). `APP` v80. Testat med gamla sparningar och som vanlig tränare (sidan och sagan syns inte).
+   - Kvar: Professor Carls brev, kapitelboken, kusinerna, Morfar Anders och Lillemor på lyktfesten.
 
 Varje steg är ett eget bygge med test och push. Akt 2 är stor, minst lika stor som akt 1, och tar många omgångar.
 

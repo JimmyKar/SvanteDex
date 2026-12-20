@@ -44,9 +44,11 @@
     solros: ['Solros', 3, 'blomma', '#F7C72C', 'g-solros'],
     pumpa: ['Pumpa', 4, 'gron', '#F28C28', 'g-pumpa'],
     // Banan: fröet hittar man hos Mankey på Stranden eller i en flaskpost. Professor Carl älskar bananer.
-    banan: ['Banan', 5, 'gron', '#F7D33C', null]
+    banan: ['Banan', 5, 'gron', '#F7D33C', null],
+    // Drakfrukt: fröet köper man på flytande marknaden i Lyktstaden (akt 2). Det blir en kaktus i Mitt hus.
+    drakfrukt: ['Drakfrukt', 3, 'gron', '#E8679E', 'g-drakfrukt']
   };
-  const plural = { radisa: 'rädisor', morot: 'morötter', jordgubbe: 'jordgubbar', tulpan: 'tulpaner', solros: 'solrosor', pumpa: 'pumpor', banan: 'bananer' };
+  const plural = { radisa: 'rädisor', morot: 'morötter', jordgubbe: 'jordgubbar', tulpan: 'tulpaner', solros: 'solrosor', pumpa: 'pumpor', banan: 'bananer', drakfrukt: 'drakfrukter' };
   // Lillemor ger ett nytt frö varje dag. De sista sorterna kommer när man har skördat lite.
   const dailySeed = (g) => {
     const open = ['radisa', 'morot', 'tulpan', 'jordgubbe', ...(g.harvests >= 2 ? ['solros'] : []), ...(g.harvests >= 4 ? ['pumpa'] : [])];
@@ -77,6 +79,7 @@
       else if (b.seed === 'tulpan') p += `<path d="M38 34c0-12 6-16 12-16s12 4 12 16c-4 4-20 4-24 0z" fill="${c}"/><path d="M44 22l6 8 6-8" fill="none" stroke="#fff" stroke-width="1.5" opacity=".6"/>`;
       else if (b.seed === 'pumpa') p += '<ellipse cx="50" cy="62" rx="22" ry="14" fill="#F28C28"/><path d="M40 52v20M60 52v20M50 48v28" stroke="#D86E12" stroke-width="2"/><rect x="47" y="42" width="6" height="8" rx="2" fill="#6B4423"/>';
       else if (b.seed === 'banan') p = '<path d="M50 72V26" stroke="#8E6C4A" stroke-width="6" stroke-linecap="round"/><path d="M50 28C36 14 18 18 10 28 26 24 38 26 50 32zM50 28C64 14 82 18 90 28 74 24 62 26 50 32zM50 30C44 16 50 6 56 4 54 14 54 22 50 32z" fill="#5FAE48"/><path d="M52 34c6 2 10 8 10 16-2-6-6-10-10-12zM48 34c-6 2-10 8-10 16 2-6 6-10 10-12zM50 36c4 4 4 12 2 18-1-6-2-12-2-18z" fill="#F7D33C" stroke="#C9A227" stroke-width="1"/>';
+      else if (b.seed === 'drakfrukt') p = '<path d="M50 72V40M50 58L36 50V36M50 52l14-8V30" stroke="#5FAE48" stroke-width="7" stroke-linecap="round" fill="none"/><ellipse cx="36" cy="32" rx="6" ry="8" fill="#E8679E"/><ellipse cx="64" cy="26" rx="6" ry="8" fill="#E8679E"/><ellipse cx="50" cy="36" rx="5" ry="7" fill="#E8679E"/>';
       else if (b.seed === 'jordgubbe') p += `<path d="M38 40c-4 6 0 14 6 12 4-2 4-10-6-12zM62 40c4 6 0 14-6 12-4-2-4-10 6-12z" fill="${c}"/><circle cx="50" cy="30" r="5" fill="#fff"/><circle cx="50" cy="30" r="2" fill="#F7C72C"/>`;
       else p += `<path d="M44 64c0-10 2-18 6-20 4 2 6 10 6 20z" fill="${c}"/>`;
     }
@@ -171,6 +174,7 @@
       helped.length ? `${[...new Set(helped.map((h) => h.from))].join(' och ')} har vattnat åt dig. Så snällt!` : '',
       gift ? `Hej ${ME.name}! I dag får du ett frö av mig: ${PLANTS[gift][0].toLowerCase()}.` : `Hej igen, ${ME.name}!`,
       g.seeds.banan > 0 && !g.kinds.includes('banan') && !g.boxes.some((b) => b.seed === 'banan') ? 'Oj, ett bananfrö! Det växer bara i mitt varma växthus, och det tar fem dagar. Visste du att Professor Carl älskar bananer?' : '',
+      g.seeds.drakfrukt > 0 && !g.kinds.includes('drakfrukt') && !g.boxes.some((b) => b.seed === 'drakfrukt') ? 'Ett drakfruktsfrö från Lyktstaden! Så spännande. Det blir en kaktus med rosa frukter. Den tar tre dagar.' : '',
       anyReady ? 'Något är färdigt! Tryck på det för att skörda.' : needWater ? 'Plantorna är törstiga. Tryck på Vattna.' : empty ? 'Du har en tom låda. Tryck på plustecknet och så ett frö.' : 'Nu får plantorna växa i natt. Kom tillbaka i morgon!',
       visit && !visit.done ? `Titta, en ${BY_ID.get(visit.id).name} har kommit på besök!` : ''
     ].filter(Boolean).join(' ');
@@ -249,7 +253,7 @@
     const g = readG(), b = g.boxes[i];
     if (!b || !ready(b)) return;
     const id = b.seed, [nm, days, sort, , furn] = PLANTS[id];
-    const n = id === 'pumpa' ? 1 : id === 'banan' ? 2 : 3;
+    const n = id === 'pumpa' ? 1 : id === 'banan' || id === 'drakfrukt' ? 2 : 3;
     g.basket[id] = (+g.basket[id] || 0) + n;
     g.seeds[id] = (+g.seeds[id] || 0) + 1; // ett frö tillbaka, så man kan odla igen
     g.harvests += 1;
@@ -345,12 +349,12 @@
   // Köket i Mitt hus: en grönsak gör middagen extra god. Returnerar namnet på grönsaken eller null.
   const useVeggie = () => {
     const g = readG();
-    const id = ['pumpa', 'morot', 'radisa', 'jordgubbe'].find((x) => (+g.basket[x] || 0) > 0);
+    const id = ['pumpa', 'morot', 'radisa', 'jordgubbe', 'drakfrukt'].find((x) => (+g.basket[x] || 0) > 0);
     if (!id) return null;
     g.basket[id] -= 1; g.dinners += 1; saveG(g);
     return PLANTS[id][0].toLowerCase();
   };
-  const veggies = () => { const g = readG(); return ['pumpa', 'morot', 'radisa', 'jordgubbe'].reduce((s, x) => s + (+g.basket[x] || 0), 0); };
+  const veggies = () => { const g = readG(); return ['pumpa', 'morot', 'radisa', 'jordgubbe', 'drakfrukt'].reduce((s, x) => s + (+g.basket[x] || 0), 0); };
   // Lillemor hälsar på i Mitt hus en gång. Returnerar texten första gången, annars null.
   const houseGreeting = () => {
     const g = readG();

@@ -180,13 +180,25 @@
         [94, "Nu gillar Gengar natten.", "Gengar tittar upp och ler. Nu tycker den om natten.", "Gengar tittar upp mot tusen blinkande stjärnor och ler sitt största leende. Natten är ju vacker."]
       ],
       questions: [["Vad var Gengar rädd för?", "Mörkret", "Vatten", "Snö"], ["Vad fanns i mörkret?", "Stjärnor", "Kakor", "Bollar"]] }
+    ,{ id: "nattvaktaren", title: "Nattväktaren och lyktorna", cover: 198, after: "slut", reward: "m-nattlykta",
+      pages: [
+        [198, "Det var en gång en nattväktare.", "För länge sedan fanns en nattväktare i Morgonlandet. Han tände lyktorna varje kväll.", "För hundra år sedan bodde en nattväktare i Morgonlandet. Varje kväll gick han runt med sin lykta och tände alla lyktorna i staden."],
+        [198, "Han var ensam.", "Alla andra sov när han jobbade. Bara Murkrow höll honom sällskap.", "Men när han arbetade sov alla andra. Den enda som höll honom sällskap var en liten Murkrow som satt på hans axel."],
+        [164, "Natten blev hans vän.", "Till slut tyckte han bara om natten. Han glömde hur fin morgonen var.", "Natt efter natt gick han ensam i mörkret. Till slut tyckte han bara om natten, och han glömde hur fin och varm morgonen var."],
+        [250, "Men {namn} ringde i klockan.", "Men så kom {namn} och ringde i Morgonklockan. Solen gick upp!", "Men en dag kom {namn} till Morgonlandet och ringde i Morgonklockan. Solen steg upp över bergen, och Ho-Oh flög i ljuset."],
+        [198, "Nattväktaren blev glad.", "Nattväktaren såg solen och log. Han hade saknat den.", "Nattväktaren kisade mot solen och började le. Han hade saknat morgonen mer än han visste, och nu var han inte ensam längre."],
+        [181, "Nu tänder han lyktorna igen.", "Nu tänder han lyktorna i Lyktstaden. Och alla barn vinkar till honom.", "Nu tänder han lyktorna i Lyktstaden varje kväll igen. Barnen vinkar, Murkrow kraxar glatt, och på morgonen dricker han drakfruktsjuice i solen."]
+      ],
+      questions: [["Vem höll nattväktaren sällskap?", "Murkrow", "Pikachu", "Snorlax"], ["Vad hade nattväktaren glömt?", "Hur fin morgonen var", "Var han bodde", "Sitt namn"]] }
   ];
 
   const CHKEY = PR.key('chapters');
   const today = () => { const d = new Date(); return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; };
   const readCh = () => { try { const v = JSON.parse(localStorage.getItem(CHKEY) || 'null'); const r = v && v.resa ? v.resa : {}; return { n: +r.n || 0, day: r.day || '' }; } catch (e) { return { n: 0, day: '' }; } };
   const saveCh = (c) => { try { localStorage.setItem(CHKEY, JSON.stringify({ resa: c })); } catch (e) {} };
-  const inSeason = (st) => !st.season || (st.season === 'jul' && (new Date().getMonth() === 11 || (new Date().getMonth() === 0 && new Date().getDate() <= 6)));
+  // Sagor med after: visas först när det händelsen har hänt i Morgonlandet (extra.beats i svantedex-p<id>-morgon).
+  const afterOk = (st) => { if (!st.after) return true; try { const m = JSON.parse(localStorage.getItem(PR.key('morgon')) || 'null'); return !!(m && m.extra && m.extra.beats && m.extra.beats[st.after]); } catch (e) { return false; } };
+  const inSeason = (st) => afterOk(st) && !st.season || (st.season === 'jul' && (new Date().getMonth() === 11 || (new Date().getMonth() === 0 && new Date().getDate() <= 6)));
 
   // Kapitelbok: ett nytt kapitel per dag. Framsteg i svantedex-p<id>-chapters: { resa: { n, day } }
   const BOOK = { id: 'resa', cover: 25, chapters: [
@@ -323,15 +335,16 @@
       markRead(st.id);
       if (st.chapter) { const c = readCh(); if (st.chapter === c.n + 1) saveCh({ n: c.n + 1, day: today() }); }
       const coins = rf === st.questions.length ? SD.earn(5, 'mini') : 0;
+      const gift = st.reward && PR.buy(st.reward) ? PR.ITEM[st.reward].name : '';
       view.innerHTML = `
         <div class="bar"><button type="button" class="btn" id="toList">${I.back}Sagor</button></div>
         <div class="quiz story-end">
           <div class="story-pic big" style="background:${tint(BY_ID.get(st.cover).types[0], 30)}"><img src="${img(st.cover)}" alt=""></div>
           <h1>Bra läst, ${esc(SD.ME.name)}!</h1>
-          <p class="lead">${first ? 'Du har läst en ny saga.' : 'Du läste sagan igen.'}${coins ? ` Du fick ${coins} mynt!` : ''}</p>
+          <p class="lead">${first ? 'Du har läst en ny saga.' : 'Du läste sagan igen.'}${coins ? ` Du fick ${coins} mynt!` : ''}${gift ? ` Du fick också ${esc(gift.toLowerCase())} till Mitt hus!` : ''}</p>
           <button type="button" class="btn yellow big" id="more">Fler sagor</button>
         </div>`;
-      speak(`Bra läst, ${SD.ME.name}!${coins ? ` Du fick ${coins} mynt!` : ''}`);
+      speak(`Bra läst, ${SD.ME.name}!${coins ? ` Du fick ${coins} mynt!` : ''}${gift ? ` Du fick också ${gift.toLowerCase()} till Mitt hus!` : ''}`);
       $('#toList', view).addEventListener('click', renderList);
       $('#more', view).addEventListener('click', renderList);
     }));

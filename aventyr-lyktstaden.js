@@ -35,14 +35,28 @@
     .map(([x, y, c], k) => `<span class="ly-lantern" style="left:${x}%;top:${y}%;--c:${c};animation-delay:${k * 0.4}s" aria-hidden="true"></span>`).join('');
 
   // ---------- Flytande marknaden ----------
+  // Drakfruktsfrö till Lillemors trädgård: ett om dagen, det första är gratis. MO().dfro = dagen man senast fick ett.
+  const froOk = () => !!window.Tradgard && MO().dfro !== today();
+  const froPrice = () => MO().dfro ? '10 mynt' : 'gratis';
+  const buyFro = async (fig) => {
+    const first = !MO().dfro;
+    if (!first && !PR.spend(10)) { await modal({ title: 'Flytande marknaden', fig, text: `Fröet kostar 10 mynt, och du har ${PR.wallet().coins}. Kom tillbaka senare!` }); return; }
+    window.Tradgard.addSeed('drakfrukt');
+    MO().dfro = today(); save();
+    if (window.Sfx) window.Sfx.play('coin');
+    const met = window.Tradgard.met();
+    await modal({ title: 'Ett drakfruktsfrö!', fig,
+      text: `${first ? 'Försäljaren ler: Det första fröet får du gratis! ' : ''}Drakfrukt växer på en kaktus och blir rosa och söt. ${met ? 'Fröet ligger nu hos Lillemor. Så det i hennes trädgård när du är hemma i Kanto!' : 'Lillemor i Skogen i Kanto kan hjälpa dig att odla det.'}` });
+  };
   const visitMarknad = async () => {
     const fig = PR.avatar(SELLER, 120);
     for (;;) {
       const w = PR.wallet();
       const ans = await modal({ title: 'Flytande marknaden', fig,
         text: `Båtarna ligger tätt på kanalen. Försäljaren ropar: Xin chào! Hej! Vad vill du ha? Du har ${w.coins} mynt.`,
-        html: `<div class="mo-shop"><p><b>Stekt ris</b> · 20 mynt<br><span>Hela laget äter, blir pigga och får lite erfarenhet.</span></p><p><b>Drakfruktsjuice</b> · 15 mynt<br><span>Hela laget blir pigga.</span></p></div>`,
-        buttons: [['nej', 'Hejdå!'], ['ris', 'Stekt ris (20)', 'yellow'], ['juice', 'Drakfruktsjuice (15)', 'yellow']] });
+        html: `<div class="mo-shop"><p><b>Stekt ris</b> · 20 mynt<br><span>Hela laget äter, blir pigga och får lite erfarenhet.</span></p><p><b>Drakfruktsjuice</b> · 15 mynt<br><span>Hela laget blir pigga.</span></p>${froOk() ? `<p><b>Drakfruktsfrö</b> · ${froPrice()}<br><span>Lillemor kan odla det i sin trädgård hemma i Kanto.</span></p>` : ''}</div>`,
+        buttons: [['nej', 'Hejdå!'], ['ris', 'Stekt ris (20)', 'yellow'], ['juice', 'Drakfruktsjuice (15)', 'yellow'], ...(froOk() ? [['fro', `Drakfruktsfrö (${froPrice()})`, 'yellow']] : [])] });
+      if (ans === 'fro') { await buyFro(fig); continue; }
       if (ans !== 'ris' && ans !== 'juice') return;
       const price = ans === 'ris' ? 20 : 15;
       if (!PR.spend(price)) { await modal({ title: 'Flytande marknaden', fig, text: `Det kostar ${price} mynt, och du har ${PR.wallet().coins}. Kom tillbaka senare!` }); continue; }
@@ -67,7 +81,7 @@
   // ---------- Lotte Mart: ett varuhus med tre våningar ----------
   const FLOORS = [
     ['Våning 1: Kläder', ['h-nonla', 's-siden-rod', 's-siden-gul']],
-    ['Våning 2: Möbler', ['m-lykta', 'm-lyktslinga']],
+    ['Våning 2: Möbler', ['m-lykta', 'm-lyktslinga', 'm-rismatta']],
     ['Våning 3: Utrustning', ['u-ficklampa', 'b-ryggsack']]
   ];
   const visitLotte = async () => {
