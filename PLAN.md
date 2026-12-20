@@ -421,7 +421,8 @@ Bestämt:
 - **Pokémon:** nästa generation, nr 152–251.
 - **Öppnas** när man har blivit Mästare (`extra.master.champ > 0`).
 - **Resan:** Kapten Sara kör båten från Mästarön. Farmor Lotta och Farfar Stefan, som har rest mycket, möter upp och är guider.
-- **Laget:** nystart med en ny start-Pokémon (Chikorita, Cyndaquil eller Totodile). De gamla Pokémon stannar hemma, och båten går fram och tillbaka. De gamla får följa med senare, till exempel efter det första märket.
+- **Laget:** nystart med en ny start-Pokémon (Chikorita, Cyndaquil eller Totodile). De gamla Pokémon stannar hemma, och båten går fram och tillbaka. Hur de gamla får följa med står under "De gamla Pokémon" nedan (förslag).
+- **Akt 2 ska vara större än akt 1.** Mer text är okej, men allt ska gå att läsa högt.
 - **Ägg:** babyformer kläcks ur ägg (Pichu, Cleffa, Igglybuff, Togepi, Tyrogue, Smoochum, Elekid, Magby), ungefär som drakägget.
 - **Sparning:** inget gammalt får ändras eller försvinna. Morgonlandet får eget lag, egen låda och egna områden som nya fält med standardvärden. Om formatet måste ändras höjs `v` och gamla sparningar flyttas över.
 - "Alla 151", Mew-kronan och albummärkena för Kanto behåller sin betydelse.
@@ -435,7 +436,7 @@ Ordning (ett steg i taget):
    - Omgång 4 ⏳: 229–251.
 3. **Sparning för Morgonlandet** ⏳: eget lag, egen låda, egna områden och uppdragsboken. Testa med gamla sparningar.
 4. **Resan, start-Pokémon och Färjestad** ⏳: Sara, Lotta och Stefan, kartan, Vera och första märket. Uppdragsboken och dag/natt byggs här, så att senare områden bara lägger till saker.
-5. **Gamla Pokémon får följa med** ⏳ efter första märket.
+5. **Gamla Pokémon som hjälpare** ⏳ (se "De gamla Pokémon").
 6. **Bärskogen** ⏳ med fritids, äggen och insektstävlingen.
 7. **Ruinerna** ⏳ med Unown-orden och Macke.
 8. **Lyktstaden** ⏳ med marknaden, lyktmönstret och tåget.
@@ -532,6 +533,76 @@ Varje steg är ett eget bygge med test och push. Akt 2 är stor, minst lika stor
 - **Dag och natt:** vissa Pokémon syns bara på natten (Hoothoot, Murkrow, Gastly). Man kan "slå upp tältet" för att det ska bli natt i spelet.
 - **Veckodagar:** lyktfest på lördagar och insektstävling på tisdagar, torsdagar och lördagar.
 - **Gänget Gråväder** och Nattskuggans skugga dyker upp här och där.
+
+## De gamla Pokémon (förslag, måste lösas så att det inte blir för lätt)
+De gamla lagen är på nivå 60 eller mer. Akt 2 börjar på nivå 5 och slutar runt nivå 60.
+- **Efter första märket** får de gamla följa med som **hjälpare**, men inte i strider. De bor i stugan, syns bredvid tränaren och hjälper till i sidospår. Till exempel lyser Pikachu i mörkret, Snorlax bär tunga saker, Lapras simmar ut till öar och Charizard värmer Topis frusna bastu.
+- **Efter slutet på akt 2** får de kämpa igen. Då finns efterspelet: Lugia, Celebi och starkare ledare på nivå 65–75.
+- Så får barnen ha med sina favoriter hela tiden, men striderna blir aldrig för lätta.
+
+## Nivåer
+- Område 1–8 ungefär nivå 5–50, Nattborgen ungefär 55–60, efterspelet 65–75.
+
+## Affärer och marknader (fler än i akt 1)
+- **Willys** (Färjestad): mat och dryck. Drakfruktsjuice, drycker, godis till Pokémon i huset, beten till fisket och ingredienser till stekt ris.
+- **Lotte Mart** (Lyktstaden): ett stort varuhus med flera våningar: kläder, leksaker, möbler och utrustning. Nya saker på varje våning.
+- **Loppis** (Bärskogen): begagnade kläder och möbler. Nya saker varje dag, billigt, och ibland något ovanligt. Man kan bara köpa, inte sälja, så att inget som redan är köpt försvinner.
+- **Den flytande marknaden** (Lyktstaden): stekt ris, drakfruktsjuice, lyktor, en konisk stråhatt och sidenkläder.
+- **Fiskeboden** i hamnen (Färjestad): spön, beten, fiskehattar och regnställ.
+- **Klockmakaren** (Klocktornet): klockor och armbandsur.
+- **Verkstaden** (Stålberget): cykel, ficklampa och verktyg.
+- **Topis bastubod** (Isgrottan): mössor, vantar, bastuhandduk och skridskor.
+- **Souvenirbutiken** på flygplatsen (Virvelöarna): snäckor, solhattar och dykmask.
+
+## Utrustning (nytt i akt 2)
+Utrustning syns på figuren och gör att man kan göra nya saker:
+- **Cykel:** snabbare på stigen, man kan hoppa över ett steg ibland.
+- **Ficklampa:** lyser i mörka grottor och i den långa natten. Läskiga scener blir ljusare.
+- **Kamera:** för Farfar Stefans fotouppdrag.
+- **Dykmask:** dyka vid Virvelöarna och hitta saker under vattnet.
+- **Skridskor:** behövs för isglidet i Isgrottan.
+- **Ryggsäck:** plats för fler drycker och bollar.
+- **Fiskespön:** Gammalt spö, Bra spö och Superspö. Bättre spö ger fler och ovanligare fiskar.
+- **Paraply och regnställ:** för regniga dagar.
+Utrustning sparas som vanliga saker i `owned` (nya sak-id:n i `ITEMS`).
+
+## Kläder
+- Nya kläder i varje affär, ungefär dubbelt så många som i akt 1.
+- **Klädset** som hör ihop, till exempel Nattväktaren, Lyktfesten, Fiskaren och Fjällvandraren. Har man på sig hela setet händer något litet, som att figuren får ett eget ljus eller en egen dans.
+- Belöningar från historien: Kapten Dimmas nattmössa, Morgonsolens mantel efter slutet och en Ho-Oh-fjäder.
+
+## Stugan i Färjestad (ett eget hus i Morgonlandet)
+- Man får en liten stuga vid hamnen när man kommer till Morgonlandet. Den byggs ut med mynt: veranda, loft, ett akvarium och en trädgård med drakfrukt.
+- Nya möbler: lyktor, lyktslinga, rismatta, hängmatta, akvarium, tågbana och stjärnkikare.
+- De gamla Pokémon (hjälparna) och de nya kan bo där.
+- Sparas under en egen ny nyckel, så att Mitt hus inte ändras.
+
+## Fisket i akt 2 (mer än i akt 1)
+- **Fiskeplatser:** hamnen, havet med Kapten Saras båt, Lyktstadens kanaler, risterrassernas dammar, Virvelöarna och isvaken hos Topi.
+- **Spön:** Gammalt spö, Bra spö och Superspö. Bättre spö ger fler och ovanligare fiskar.
+- **Beten** från Willys och fiskeboden lockar olika fiskar.
+- **Nattfiske** med lampa: Chinchou och Lanturn kommer bara när det är mörkt.
+- **Fisketävling** varje söndag: den tyngsta fisken vinner, och det finns ett veckorekord.
+- **Fiskboken** fortsätter med nya sidor, och den som fångar alla fiskar får en egen hatt.
+- **Akvariet** i stugan visar de fiskar man har fångat.
+- **Skatter:** flaskpost, gamla kistor och kartbitsledtrådar kan nappa.
+
+## En hemlighet mitt i spelet
+- **Kammaren under Ruinerna:** den öppnas när man har hittat tillräckligt många Unown-bokstäver. Väggmålningarna där visar en nattväktare från länge sedan, en ledtråd om vem Nattskuggan är. Där sover också en Larvitar som man kan fånga.
+
+## Varje dag
+- **Lotta och Stefans Dagens resmål:** ett ställe där det finns något extra i dag.
+- **Dagens läxa** från fröken Anna och fröken Sara.
+- **Loppis** har nya saker varje dag.
+- **Tobias paket**, ett nytt varje dag.
+- **Glittrande gräs** med en ovanlig Pokémon, som i akt 1.
+
+## Fånga alla
+- Den som har fångat alla nya Pokémon får en fest och en Celebi-krans.
+
+## Familjen i akt 2
+- Kusinerna Hugo, Sixten och Nanna kommer på besök och vill kämpa eller hjälpa till.
+- Morfar Anders och Lillemor kommer till lyktfesten. Professor Carl skickar brev.
 
 ## Kopplingar till akt 1
 - Drakfruktsfrön från Lyktstaden kan odlas i Lillemors trädgård.
