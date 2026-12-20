@@ -433,15 +433,21 @@ Ordning (ett steg i taget):
    - Omgång 2 ⏳: 182–205.
    - Omgång 3 ⏳: 206–228. Här kommer typen **Mörker** (`dark`) för första gången. Den måste läggas till i `TYPES` i `app.js` och i typtabellen i äventyret.
    - Omgång 4 ⏳: 229–251.
-3. **Sparning för Morgonlandet** ⏳: eget lag, egen låda och egna områden. Testa med gamla sparningar.
-4. **Resan och start-Pokémon** ⏳: Sara, Lotta och Stefan, välj start-Pokémon.
-5. **Första området och första ledaren** ⏳.
-6. **Gamla Pokémon får följa med** ⏳ efter första märket.
-7. **Fler områden och ledare** ⏳.
-8. **Äggen med babyformer** ⏳.
-9. **Legendarer** ⏳: Raikou, Entei, Suicune, Lugia, Ho-Oh och Celebi (hemlig, som Mew).
-10. **SvanteDex, album, sagor och spel** ⏳ med de nya Pokémon.
-11. **Slutet på akt 2** ⏳.
+3. **Sparning för Morgonlandet** ⏳: eget lag, egen låda, egna områden och uppdragsboken. Testa med gamla sparningar.
+4. **Resan, start-Pokémon och Färjestad** ⏳: Sara, Lotta och Stefan, kartan, Vera och första märket. Uppdragsboken och dag/natt byggs här, så att senare områden bara lägger till saker.
+5. **Gamla Pokémon får följa med** ⏳ efter första märket.
+6. **Bärskogen** ⏳ med fritids, äggen och insektstävlingen.
+7. **Ruinerna** ⏳ med Unown-orden och Macke.
+8. **Lyktstaden** ⏳ med marknaden, lyktmönstret och tåget.
+9. **Klocktornet och vändningen** ⏳.
+10. **Virvelöarna** ⏳ med flyget och strömmarna.
+11. **Isgrottan** ⏳ med Topi, isglidet och Sams vändning.
+12. **Stålberget** ⏳ i den långa natten, med tågväxlarna.
+13. **Nattborgen och slutstriden** ⏳.
+14. **Morgonen, legendarerna och slutet på akt 2** ⏳: Ho-Oh, Lugia, Celebi.
+15. **Kopplingar till akt 1** ⏳ (trädgård, hus, album, sagor) läggs till efter hand.
+
+Varje steg är ett eget bygge med test och push. Akt 2 är stor, minst lika stor som akt 1, och tar många omgångar.
 
 **Resorna:**
 - **Båt:** Kapten Sara kör från Mästarön till Färjestad. Där tar Farmor Lotta och Farfar Stefan emot, och man väljer start-Pokémon.
@@ -462,21 +468,79 @@ Ordning (ett steg i taget):
 
 **SvanteDex:** de nya Pokémon syns först när man har blivit Mästare.
 
-**Historien** (alla tre idéerna ihop):
-- **Början:** i Färjestad visar Lotta och Stefan en gammal karta från en resa för länge sedan. Den är sönderriven i åtta bitar. De berättar också att Morgonklockan i Klocktornet har slutat ringa, så solen kommer upp sent i Morgonlandet.
-- **Gänget Gråväder** ställer till det i varje område, och barnen löser det. Varje ledare ger en kartbit tillsammans med märket.
-  1. Färjestad: gänget har målat båtarna grå.
-  2. Bärskogen: alla bär är plockade.
-  3. Ruinerna: gänget har rullat jättestenen (Macke hjälper).
-  4. Lyktstaden: lyktorna är släckta.
-  5. Klocktornet: gänget har tagit klockkläppen. Det är därför klockan är tyst.
-  6. Virvelöarna: flyget är inställt på grund av gråväder.
-  7. Isgrottan: Topis bastu är frusen.
-  8. Stålberget: tåget är stoppat (Tobias behöver hjälp).
-- **Varför?** Gänget ville sova länge på morgonen och tyckte att klockan väckte dem för tidigt. Till slut ångrar de sig, lämnar tillbaka kläppen och blir snälla.
-- **Slutet:** Morgonklockan ringer igen, solen går upp och **Ho-Oh** kommer flygande. Den hela kartan visar vägen till en hemlig grotta under Virvelöarna där **Lugia** sover. Sedan kommer "Slut på akt 2".
+## Historien (läskigare och mer spännande)
+
+**Grundtanken:** Morgonklockan i Klocktornet väcker solen varje morgon. Någon vill att det aldrig mer ska bli morgon.
+
+**Skurken – Nattskuggan** (arbetsnamn): en lång gestalt i svart kappa med huva. Man ser bara två lysande gula ögon. Han viskar i stället för att prata och följs av Murkrow och Houndour. Han vill att Morgonlandet ska bli Nattlandet för alltid, så att han och hans mörker-Pokémon får bestämma.
+
+**Gänget Gråväder och Kapten Dimma** är inte de riktiga skurkarna. De ville bara sova länge. Nattskuggan lurade dem: "Hjälp mig att stoppa klockan, så får ni sova för alltid."
+
+**Läskigt men tryggt** (barnen är 6 och 9 år):
+- Det läskiga är stämningen: mörker, lysande ögon i buskarna, viskningar, ljus som slocknar ett i taget och en skugga som följer efter på kartan.
+- Ingen blir skadad och familjen är aldrig i fara. Läskiga scener är korta och följs alltid av något tryggt (Lotta och Stefan, Tobias, ett Center).
+- Förslag: en knapp **"Tänd lyktan"** i läskiga scener som gör allt ljusare, och en inställning **"Mindre läskigt"** på föräldrarsidan.
+
+**Hur det går:**
+1. **Färjestad:** Lotta och Stefan visar sin gamla karta, sönderriven i åtta bitar. Klockan har tystnat och solen kommer upp sent. På natten slocknar fyren, och någon med gula ögon står på klipporna.
+2. **Bärskogen:** gänget har plockat alla bär. Kapten Dimma syns för första gången, gäspande, och barnen tror att han är skurken. I skogen finns lysande ögon som försvinner när man tittar.
+3. **Ruinerna:** jättestenen spärrar vägen tills Macke lyfter den. Unown-bokstäverna på väggen bildar en varning: "AKTA NATTEN".
+4. **Lyktstaden:** lyktorna släcks en efter en under lyktfesten. Barnen tänder dem igen. Sam dyker upp och verkar veta mer än han säger.
+5. **Klocktornet – vändningen:** barnen hinner ifatt Kapten Dimma i tornet. Han är livrädd och säger: "Det var inte min idé!" Då blir allt mörkt. Nattskuggan visar sig för första gången, tar klockkläppen och en av kartbitarna och försvinner i dimman. Kapten Dimma byter sida och börjar hjälpa barnen.
+6. **Virvelöarna:** flyget ställs in i ett konstigt mörkt oväder. Lugia hörs sjunga under vattnet, men syns inte.
+7. **Isgrottan – Sams vändning:** det visar sig att Sam har hjälpt Nattskuggan för att få en ovanlig Pokémon (Murkrow). Han ångrar sig, lämnar tillbaka den stulna kartbiten och blir barnens vän.
+8. **Stålberget – den långa natten:** Nattskuggan har gjort det natt i hela landet. Tåget står still i mörkret. Barnen lyser upp vägen med ljus-Pokémon (Ampharos, Chinchou, Lanturn) och får igång tåget med Tobias.
+9. **Nattborgen:** den hela kartan visar en borg gömd i dimman. Där finns mörka gångar, lysande ögon och klurigheter. Slutstriden är mot Nattskuggan med mörker-Pokémon (Murkrow, Houndoom, Umbreon, Tyranitar). Barnen får tillbaka klockkläppen.
+10. **Morgonen:** klockan ringer, solen går upp och **Ho-Oh** kommer flygande. Huvan faller av Nattskuggan: han är bara en ensam gammal man som har varit i mörkret så länge att han glömt hur fin morgonen är. Han blir Morgonlandets **nattväktare**, som tänder lyktorna varje kväll. Dag och natt behövs båda.
+11. **Efteråt:** Lugias grotta under Virvelöarna öppnas, och Celebis helgedom i Bärskogen vaknar. Sedan kommer "Slut på akt 2".
+
+## Klurigt (tre svårighetsnivåer, som pusselgåtorna i akt 1)
+- **Unown-ord** i Ruinerna: Unown ser ut som bokstäver. Man pusslar ihop dem till ord för att öppna dörrar (läsning).
+- **Klockan** i Klocktornet: ställ visarna, och lär dig hel, halv och kvart (matte).
+- **Klockspelets melodi:** lyssna och spela upp den igen (minne).
+- **Lyktmönstret** i Lyktstaden: tänd lyktorna i rätt ordning.
+- **Tidtabellen:** läs när tåget går och räkna ut hur länge man måste vänta.
+- **Dimlabyrinten:** gå genom dimman med ledtrådar som "två steg mot fyren, sedan vänster".
+- **Strömmarna** på Virvelöarna: vänd pilarna så att båten kommer fram.
+- **Isglidet** i Isgrottan: man glider tills man stöter i något och ska hitta rätt väg.
+- **Tågväxlarna** på Stålberget: ställ växlarna så att tåget kommer till rätt station.
+- **Kartbitarnas gåtor:** några bitar ges inte direkt utan finns bakom en gåta.
+- **Nattborgens dörr:** öppnas med ett ord som man har samlat ihop under resan.
+
+## Sidospår per område
+1. **Färjestad:** skolan (läxor av fröken Anna och fröken Sara), hamnen (fiske med nya fiskar) och fyren som ska tändas igen (Mareep).
+2. **Bärskogen:** fritids (ägg och lekar med Abbe och Per-Arne), insektstävlingen och Celebis helgedom (stängd till slutet).
+3. **Ruinerna:** Unown-kammaren och Mackes styrkeprov.
+4. **Lyktstaden:** den flytande marknaden (stekt ris och drakfruktsjuice), risterrasserna och lyktfesten.
+5. **Klocktornet:** det brända tornet (Raikou, Entei och Suicune) och klockspelet.
+6. **Virvelöarna:** flygplatsen, strömmarna och Lugias grotta (stängd till slutet).
+7. **Isgrottan:** Topis bastu och isvaken, och isglidet.
+8. **Stålberget:** gruvan med Onix och tågväxlarna.
+
+## Uppdrag som görs på olika ställen (Uppdragsboken)
+- **Tobias paket:** hämta på en station och lämna på en annan.
+- **Judith och Siws bortsprungna Pokémon:** en gömmer sig i varje område.
+- **Gråvädersspåren:** åtta sömniga gängmedlemmar gömmer sig runt om i landet. Hittar man alla blir det något extra.
+- **Unown-alfabetet:** bokstäver finns spridda i hela landet och blir en albumsida.
+- **Stekt ris-receptet:** ris från terrasserna, ägg från fritids och grönsaker från Lillemors trädgård.
+- **Farfar Stefans fotouppdrag:** fota vissa Pokémon på olika ställen till hans resedagbok.
+- **Lyktstenarna:** tio små lysande stenar är gömda i landet.
+- **Dagens läxa** från fröken Anna och fröken Sara (en om dagen, ger mynt eller klistermärken).
+- **Topis galna utmaningar** och **Mackes styrkeprov**, som kommer tillbaka på nya ställen.
+
+## Händelser
+- **Dag och natt:** vissa Pokémon syns bara på natten (Hoothoot, Murkrow, Gastly). Man kan "slå upp tältet" för att det ska bli natt i spelet.
+- **Veckodagar:** lyktfest på lördagar och insektstävling på tisdagar, torsdagar och lördagar.
+- **Gänget Gråväder** och Nattskuggans skugga dyker upp här och där.
+
+## Kopplingar till akt 1
+- Drakfruktsfrön från Lyktstaden kan odlas i Lillemors trädgård.
+- Nya möbler till Mitt hus: lyktor, lyktslinga och rismatta.
+- Nya sidor i albumet och nya sagor (till exempel om nattväktaren). Kapitelboken fortsätter.
+- Professor Carl ger tips per brev, och båten går hem till de gamla områdena.
 
 Inte bestämt än:
+- Skurkens namn (arbetsnamn Nattskuggan) och om "Mindre läskigt" ska finnas.
 - Hur gänget ser ut. Ledaren heter **Kapten Dimma**, en sömnig typ i nattmössa som gäspar hela tiden.
 - Hur alla nya personer ser ut (frågas när de byggs).
 - Senare kanske: utveckling av vänskap (Crobat, Espeon, Umbreon) och av byte med syskonet (Steelix, Scizor, Kingdra).
