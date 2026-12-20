@@ -472,14 +472,14 @@ Varje steg är ett eget bygge med test och push. Akt 2 är stor, minst lika stor
 
 **Grundtanken:** Morgonklockan i Klocktornet väcker solen varje morgon. Någon vill att det aldrig mer ska bli morgon.
 
-**Skurken – Nattskuggan** (arbetsnamn): en lång gestalt i svart kappa med huva. Man ser bara två lysande gula ögon. Han viskar i stället för att prata och följs av Murkrow och Houndour. Han vill att Morgonlandet ska bli Nattlandet för alltid, så att han och hans mörker-Pokémon får bestämma.
+**Skurken – Nattskuggan:** en lång gestalt i svart kappa med huva. Man ser bara två lysande gula ögon. Han viskar i stället för att prata och följs av Murkrow och Houndour. Han vill att Morgonlandet ska bli Nattlandet för alltid, så att han och hans mörker-Pokémon får bestämma.
 
 **Gänget Gråväder och Kapten Dimma** är inte de riktiga skurkarna. De ville bara sova länge. Nattskuggan lurade dem: "Hjälp mig att stoppa klockan, så får ni sova för alltid."
 
 **Läskigt men tryggt** (barnen är 6 och 9 år):
 - Det läskiga är stämningen: mörker, lysande ögon i buskarna, viskningar, ljus som slocknar ett i taget och en skugga som följer efter på kartan.
 - Ingen blir skadad och familjen är aldrig i fara. Läskiga scener är korta och följs alltid av något tryggt (Lotta och Stefan, Tobias, ett Center).
-- Förslag: en knapp **"Tänd lyktan"** i läskiga scener som gör allt ljusare, och en inställning **"Mindre läskigt"** på föräldrarsidan.
+- Förslag: en knapp **"Tänd lyktan"** i läskiga scener som gör allt ljusare. Det blir ingen inställning för "mindre läskigt" (bestämt).
 
 **Hur det går:**
 1. **Färjestad:** Lotta och Stefan visar sin gamla karta, sönderriven i åtta bitar. Klockan har tystnat och solen kommer upp sent. På natten slocknar fyren, och någon med gula ögon står på klipporna.
@@ -540,7 +540,6 @@ Varje steg är ett eget bygge med test och push. Akt 2 är stor, minst lika stor
 - Professor Carl ger tips per brev, och båten går hem till de gamla områdena.
 
 Inte bestämt än:
-- Skurkens namn (arbetsnamn Nattskuggan) och om "Mindre läskigt" ska finnas.
 - Hur gänget ser ut. Ledaren heter **Kapten Dimma**, en sömnig typ i nattmössa som gäspar hela tiden.
 - Hur alla nya personer ser ut (frågas när de byggs).
 - Senare kanske: utveckling av vänskap (Crobat, Espeon, Umbreon) och av byte med syskonet (Steelix, Scizor, Kingdra).
