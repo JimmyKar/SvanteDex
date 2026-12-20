@@ -241,7 +241,7 @@
         buttons: [['nej', 'Hejdå'], ['res', 'Åk tåg', 'yellow'], ...(MO().tid === today() ? [] : [['tid', 'Hjälp med tidtabellen', 'yellow']]),
           ...(p.day === today() ? [] : [['pkt', 'Ta ett paket', 'yellow']])] });
       if (ans === 'res') {
-        const dests = MORGON.filter((a) => a.id !== state.area && been(a));
+        const dests = MORGON.filter((a) => a.id !== state.area && been(a) && !a.island); // öarna når man bara med flyg
         if (!dests.length) { await modal({ title: 'Tobias', fig, text: 'Tåget går till ställen du redan har varit på. Du har inte varit någon annanstans än!' }); continue; }
         const d = await modal({ title: 'Vart vill du åka?', fig, buttons: [['nej', 'Stanna här'], ...dests.map((a) => [a.id, a.name, 'yellow'])] });
         const a = AREA[d];

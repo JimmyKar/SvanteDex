@@ -22,12 +22,13 @@
     grotta: [[129, 25], [118, 22], [98, 18], [90, 14], [119, 8], [99, 4], [130, 1]],
     sno: [[86, 25], [90, 22], [129, 18], [87, 8], [91, 5], [131, 2]],
     drak: [[129, 22], [118, 18], [117, 12], [119, 10], [130, 8], [147, 8], [148, 2]],
-    farje: [[129, 25], [223, 20], [72, 18], [118, 15], [170, 10], [211, 8], [222, 6], [226, 3], [224, 2]]
+    farje: [[129, 25], [223, 20], [72, 18], [118, 15], [170, 10], [211, 8], [222, 6], [226, 3], [224, 2]],
+    virvel: [[129, 20], [72, 18], [223, 16], [116, 14], [222, 12], [211, 10], [90, 10], [226, 6], [117, 5], [224, 4], [130, 2], [230, 1]]
   };
-  const FISH_PLACE = { skog: 'Bäcken i Skogen', strand: 'Havet vid Stranden', grotta: 'Underjordiska sjön', sno: 'Isfisket i Snöberget', drak: 'Vattenfallet på Drakfjället', farje: 'Hamnen i Färjestad' };
+  const FISH_PLACE = { skog: 'Bäcken i Skogen', strand: 'Havet vid Stranden', grotta: 'Underjordiska sjön', sno: 'Isfisket i Snöberget', drak: 'Vattenfallet på Drakfjället', farje: 'Hamnen i Färjestad', virvel: 'Bryggan på Virvelöarna' };
   const RODS = { vanligt: ['Metspö', 1], bra: ['Bra spö', 2], super: ['Superspö', 3] };
   // Kvällsfiske: fler ovanliga fiskar efter klockan 18
-  const NIGHT_FISH = { skog: [[119, 8], [61, 6]], strand: [[73, 8], [121, 5], [130, 2]], grotta: [[130, 3], [99, 6]], sno: [[87, 8], [91, 6]], drak: [[148, 3], [130, 4]], farje: [[170, 10], [171, 4], [211, 6]] };
+  const NIGHT_FISH = { skog: [[119, 8], [61, 6]], strand: [[73, 8], [121, 5], [130, 2]], grotta: [[130, 3], [99, 6]], sno: [[87, 8], [91, 6]], drak: [[148, 3], [130, 4]], farje: [[170, 10], [171, 4], [211, 6]], virvel: [[170, 12], [171, 6], [73, 4]] };
   // Fiskar-Fabbes utmaningar: [id, text, mynt, klar?]
   const CHALLENGES = [
     ['tio', 'Fiska upp 10 Pokémon', 10, (f) => f.n >= 10],

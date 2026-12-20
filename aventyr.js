@@ -240,7 +240,18 @@
       sides: [{ id: 'klock-brand', type: 'mo', kind: 'brand', from: 3, x: 82, y: 36, label: 'Brända tornet' },
         { id: 'klock-urverk', type: 'mo', kind: 'urverk', from: 6, x: 50, y: 64, label: 'Urverket' },
         { id: 'klock-spel', type: 'mo', kind: 'klockspel', from: 8, x: 6, y: 92, label: 'Klockspelet' }] },
-    { id: 'virvel', land: 'morgon', soon: true, name: 'Virvelöarna', base: 30, badge: 'Vågmärket', bg: '#D6EEF7', wildColor: '#3D8BEA', wildIcon: 'drop' },
+    { id: 'virvel', land: 'morgon', island: true, name: 'Virvelöarna', base: 30, layout: LAYOUT_A, mirror: false, bg: '#D6EEF7', deco: '#F6E7B8', road: '#FFF6DC', sky: '#BFE3F5',
+      wildLabel: 'Vatten', wildColor: '#3D8BEA', wildIcon: 'drop',
+      wild: [[72, 22], [120, 18], [98, 18], [79, 15], [116, 14], [90, 12], [183, 12], [222, 10], [223, 10], [211, 9], [117, 6], [184, 6], [226, 4], [131, 2]],
+      night: [[170, 18], [171, 8], [73, 6]],
+      trainers: [['Surfaren Leo', [[72, 31], [120, 32], [184, 33]]], ['Dykaren Ines', [[98, 32], [211, 33], [222, 34]]]],
+      leader: ['Vattenledaren Nora', [[226, 32], [171, 33], [224, 33], [195, 34], [230, 36]]], badge: 'Vågmärket',
+      // Platserna sköts av aventyr-virvel.js
+      sides: [{ id: 'virvel-flyg', type: 'mo', kind: 'flyg', from: 0, x: 4, y: 44, label: 'Flygplatsen' },
+        { id: 'virvel-fiske', type: 'spot', from: 2, x: 30, y: 96, label: 'Bryggan', text: 'Vågorna skvalpar mot bryggan. Här nappar havets Pokémon!' },
+        { id: 'virvel-strom', type: 'mo', kind: 'strom', from: 3, x: 22, y: 28, label: 'Strömmarna' },
+        { id: 'virvel-dyk', type: 'mo', kind: 'dyk', from: 6, x: 66, y: 10, label: 'Dykplatsen' },
+        { id: 'virvel-lugia', type: 'mo', kind: 'lugia', from: 9, x: 97, y: 90, label: 'Virvelgrottan' }] },
     { id: 'is', land: 'morgon', soon: true, name: 'Isgrottan', base: 36, badge: 'Ismärket', bg: '#E6F3F8', wildColor: '#7ACFCB', wildIcon: 'snow' },
     { id: 'stal', land: 'morgon', soon: true, name: 'Stålberget', base: 42, badge: 'Stålmärket', bg: '#E2E4EA', wildColor: '#9A9AB8', wildIcon: 'rock' }
   ];

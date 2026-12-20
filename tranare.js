@@ -141,6 +141,7 @@
     else if (L.back) { pack = `<rect x="78" y="80" width="22" height="38" rx="8" fill="${L.back}"/><rect x="82" y="96" width="14" height="10" rx="3" fill="#000" opacity=".12"/>`; straps = '<path d="M44 80v40M76 80v40" stroke="#6B4423" stroke-width="3.5" opacity=".7"/>'; }
     const stache = L.mustache ? `<path d="M47 65c4-5 9-5 13-1 4-4 9-4 13 1-4 3-9 3-13 0-4 3-9 3-13 0z" fill="${L.mustache}"/>` : '';
     const glasses = L.face === 'glasogon' ? '<circle cx="50" cy="56" r="7" fill="none" stroke="#1D2342" stroke-width="2.5"/><circle cx="70" cy="56" r="7" fill="none" stroke="#1D2342" stroke-width="2.5"/><path d="M57 56h6" stroke="#1D2342" stroke-width="2.5"/>'
+      : L.face === 'dykmask' ? '<rect x="37" y="47" width="46" height="18" rx="8" fill="#9FE0F5" stroke="#1D2342" stroke-width="3"/><path d="M60 48v16" stroke="#1D2342" stroke-width="2"/><path d="M37 53h-7M83 53h7" stroke="#1D2342" stroke-width="3"/><path d="M84 46v-14" stroke="#F2C318" stroke-width="5" stroke-linecap="round"/>'
       : L.face === 'solglas' ? '<rect x="41" y="50" width="16" height="11" rx="5" fill="#1D2342"/><rect x="63" y="50" width="16" height="11" rx="5" fill="#1D2342"/><path d="M57 54h6" stroke="#1D2342" stroke-width="2.5"/><path d="M44 53h5" stroke="#fff" stroke-width="1.5" opacity=".6"/>' : '';
     const scarf = L.neck ? `<rect x="42" y="73" width="36" height="10" rx="5" fill="${L.neck}"/><rect x="66" y="78" width="9" height="20" rx="3" fill="${L.neck}"/>` : '';
     const shoes = L.feet === 'simfotter' ? '<ellipse cx="47" cy="150" rx="15" ry="5" fill="#2EC4B6"/><ellipse cx="73" cy="150" rx="15" ry="5" fill="#2EC4B6"/>' : '<ellipse cx="49" cy="149" rx="11" ry="5" fill="#2B2B2B"/><ellipse cx="71" cy="149" rx="11" ry="5" fill="#2B2B2B"/>';
@@ -415,7 +416,10 @@
     { id: 's-siden-rod', name: 'Röd sidenskjorta', slot: 'shirt', price: 50, village: 'lykt', set: { shirt: '#C0392B', shirtPattern: null } },
     { id: 's-siden-gul', name: 'Gul sidenskjorta', slot: 'shirt', price: 50, village: 'lykt', set: { shirt: '#F2C318', shirtPattern: null } },
     { id: 'm-lykta', name: 'Röd lykta', slot: 'hem', price: 40, village: 'lykt', set: {} },
-    { id: 'm-lyktslinga', name: 'Lyktslinga', slot: 'hem', price: 60, village: 'lykt', set: {} }
+    { id: 'm-lyktslinga', name: 'Lyktslinga', slot: 'hem', price: 60, village: 'lykt', set: {} },
+    // Akt 2: souvenirbutiken på Virvelöarna. Dykmasken behövs för att dyka.
+    { id: 'f-dykmask', name: 'Dykmask', slot: 'face', price: 80, village: 'virvel', set: { face: 'dykmask' } },
+    { id: 'n-snacka', name: 'Snäckhalsband', slot: 'neck', price: 45, village: 'virvel', set: { neck: '#F4C2C2' } }
   ];
   const ITEM = Object.fromEntries(ITEMS.map((i) => [i.id, i]));
   const FREE = ITEMS.filter((i) => i.price === 0 && !i.reward).map((i) => i.id);
