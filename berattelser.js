@@ -194,8 +194,10 @@
 
   const CHKEY = PR.key('chapters');
   const today = () => { const d = new Date(); return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; };
-  const readCh = () => { try { const v = JSON.parse(localStorage.getItem(CHKEY) || 'null'); const r = v && v.resa ? v.resa : {}; return { n: +r.n || 0, day: r.day || '' }; } catch (e) { return { n: 0, day: '' }; } };
-  const saveCh = (c) => { try { localStorage.setItem(CHKEY, JSON.stringify({ resa: c })); } catch (e) {} };
+  // Sparas som { resa: { n, day }, morgon: { n, day } }. Andra böcker i nyckeln behålls när en bok sparas.
+  const readAllCh = () => { try { const v = JSON.parse(localStorage.getItem(CHKEY) || 'null'); return v && typeof v === 'object' && !Array.isArray(v) ? v : {}; } catch (e) { return {}; } };
+  const readCh = (book = 'resa') => { const r = readAllCh()[book] || {}; return { n: +r.n || 0, day: r.day || '' }; };
+  const saveCh = (c, book = 'resa') => { try { const all = readAllCh(); all[book] = c; localStorage.setItem(CHKEY, JSON.stringify(all)); } catch (e) {} };
   // Sagor med after: visas först när det händelsen har hänt i Morgonlandet (extra.beats i svantedex-p<id>-morgon).
   const afterOk = (st) => { if (!st.after) return true; try { const m = JSON.parse(localStorage.getItem(PR.key('morgon')) || 'null'); return !!(m && m.extra && m.extra.beats && m.extra.beats[st.after]); } catch (e) { return false; } };
   const inSeason = (st) => afterOk(st) && !st.season || (st.season === 'jul' && (new Date().getMonth() === 11 || (new Date().getMonth() === 0 && new Date().getDate() <= 6)));
@@ -239,6 +241,71 @@
     ], questions: [["Vem lyfte dem upp till molnen?", "Pidgey", "Zubat", "Squirtle"], ["Vad fick {namn} av Pikachu?", "En gyllene stjärnboll", "En kaka", "En karta"]] }
   ] };
 
+  // Kapitelbok nummer två: Resan till Morgonlandet (akt 2). Syns när man har kommit till Morgonlandet.
+  // Varje kapitel öppnas först när man har kommit så långt i äventyret (need), och högst ett nytt kapitel per dag.
+  // Framsteg i svantedex-p<id>-chapters: { morgon: { n, day } }, standard tomt.
+  const MO_SAVE = () => { try { const m = JSON.parse(localStorage.getItem(PR.key('morgon')) || 'null'); return m && typeof m === 'object' ? m : null; } catch (e) { return null; } };
+  const moBadges = (m) => (m && Array.isArray(m.badges) ? m.badges.length : 0);
+  const moBeat = (m, b) => !!(m && m.extra && m.extra.beats && m.extra.beats[b]);
+  const MBOOK = { id: 'morgon', title: 'Resan till Morgonlandet', cover: 163, type: 'normal', open: () => { const m = MO_SAVE(); return !!(m && m.extra && m.extra.intro); }, chapters: [
+    { title: "Båten till Morgonlandet", need: () => true, pages: [
+      [131, "{namn} åker båt.", "{namn} åker båt med Kapten Sara. Havet är stort och blått.", "{namn} står längst fram i Kapten Saras båt. Vågorna glittrar, och långt borta syns ett nytt land."],
+      [131, "Där är Morgonlandet!", "Där är Morgonlandet! Farmor Lotta och Farfar Stefan vinkar.", "Båten lägger till i Färjestad. På bryggan står Farmor Lotta och Farfar Stefan och vinkar med båda armarna."],
+      [163, "Kartan är sönder.", "Lotta och Stefan har en karta. Men den är sönderriven i åtta bitar.", "Lotta och Stefan visar en gammal karta. Den är sönderriven i åtta bitar, och varje ledare i landet har en bit."],
+      [163, "Klockan har tystnat.", "Morgonklockan har slutat ringa. Ingen vet varför.", "Farfar Stefan ser orolig ut. Morgonklockan har slutat ringa, säger han. Ingen vet varför, och nätterna blir allt längre."],
+      [152, "{namn} får en ny vän.", "{namn} får en ny Pokémon. Nu börjar äventyret!", "{namn} väljer en ny Pokémon som vän. Tillsammans ska de hitta alla kartbitarna och ta reda på vad som har hänt med klockan."]
+    ], questions: [["Vem körde båten?", "Kapten Sara", "Farfar Stefan", "Sam"], ["Hur många bitar var kartan riven i?", "Åtta", "Två", "Tjugo"]] },
+    { title: "Ägget på fritids", need: (m) => moBadges(m) >= 1, pages: [
+      [175, "På fritids finns ett ägg.", "I Bärskogen finns ett fritids. Där får {namn} ett ägg.", "Mitt i Bärskogen ligger ett fritids. Abbe och Per-Arne ger {namn} ett Pokémon-ägg som är varmt och prickigt."],
+      [175, "Ägget ska vara varmt.", "Ägget måste vara varmt varje dag. {namn} kramar det.", "Ett ägg behöver värme varje dag, säger Abbe. {namn} lindar in det i en filt och kramar det försiktigt."],
+      [175, "Krack! Ägget spricker!", "En dag hörs ett krack. Ut kommer en liten bebis!", "På tredje dagen hörs ett litet krack. Skalet spricker, och ut tittar en liten Pokémon-bebis med stora ögon."],
+      [163, "Någon har tagit bären.", "Men i skogen är alla bär borta. Vem har tagit dem?", "Men i skogen är något fel. Alla bär är borta från buskarna, och bland träden syns lysande ögon."],
+      [163, "Det är Kapten Dimma.", "Det är Kapten Dimma! Han gäspar och har nattmössa.", "Det är Kapten Dimma, en sömnig figur i nattmössa och pyjamas. Han gäspar stort och smyger iväg med en korg full av bär."]
+    ], questions: [["Vad fick {namn} på fritids?", "Ett ägg", "En boll", "En karta"], ["Vad hade Kapten Dimma på huvudet?", "En nattmössa", "En krona", "En keps"]] },
+    { title: "Bokstäverna på väggen", need: (m) => moBadges(m) >= 2, pages: [
+      [201, "Väggen har bokstäver.", "I Ruinerna finns en vägg. Den är full av konstiga bokstäver.", "I de gamla Ruinerna finns en stor stenvägg. Den är full av små svarta figurer som ser ut som bokstäver."],
+      [201, "Det är Unown!", "Bokstäverna är Pokémon. De heter Unown.", "Arkeologen Elsa förklarar att figurerna är Pokémon. De heter Unown, och det finns en för varje bokstav."],
+      [201, "AKTA NATTEN.", "{namn} läser bokstäverna. Det står AKTA NATTEN.", "{namn} läser bokstav för bokstav. Till slut står det två ord på väggen: AKTA NATTEN. Elsa blir alldeles tyst."],
+      [246, "En hemlig kammare.", "Bakom väggen finns ett rum. Där sover en liten Larvitar.", "Bakom väggen öppnas en hemlig kammare. Där sover en liten Larvitar, och på väggen finns en gammal målning."],
+      [198, "Målningen visar en man.", "Målningen visar en man med lykta. Vem är han?", "Målningen visar en gammal nattväktare med en lykta och en Murkrow på axeln. Vem var han, och var är han nu?"]
+    ], questions: [["Vad heter Pokémon som ser ut som bokstäver?", "Unown", "Onix", "Ditto"], ["Vad stod det på väggen?", "AKTA NATTEN", "HEJ HEJ", "GOD MORGON"]] },
+    { title: "Lyktorna slocknar", need: (m) => moBadges(m) >= 3, pages: [
+      [170, "Lyktstaden lyser.", "Lyktstaden har tusen lyktor. Det luktar stekt ris.", "Lyktstaden har tusen lyktor i alla färger. På kanalen ligger båtar som säljer stekt ris och drakfruktsjuice."],
+      [170, "Det är lyktfest!", "I kväll är det lyktfest. Alla dansar och sjunger.", "I kväll är det lyktfest. Musiken spelar, och alla dansar på gatorna under de färgglada lyktorna."],
+      [198, "Lyktorna slocknar!", "Plötsligt slocknar lyktorna. Det blir helt mörkt.", "Plötsligt slocknar lyktorna, en efter en. Musiken tystnar, och bakom en vägg lyser två gula ögon."],
+      [198, "En pojke i mörkret.", "En pojke springer iväg. Han heter Sam.", "En liten pojke med pottfrisyr springer iväg i mörkret. Han heter Sam, och han ser ledsen ut."],
+      [170, "{namn} tänder lyktorna.", "{namn} tänder lyktorna igen. Alla jublar!", "{namn} tänder lyktorna igen, i rätt ordning. Hela staden lyser och alla jublar. Men varför sprang Sam iväg?"]
+    ], questions: [["Vad finns det tusen av i Lyktstaden?", "Lyktor", "Hus", "Katter"], ["Vad hette pojken?", "Sam", "Hugo", "Bo"]] },
+    { title: "Klockan som tystnade", need: (m) => moBadges(m) >= 4, pages: [
+      [198, "Klocktornet är högt.", "{namn} klättrar upp i Klocktornet. Det knarrar.", "{namn} klättrar upp i det höga Klocktornet. Trappan knarrar, och vinden viner genom fönstren."],
+      [198, "Nattskuggan kommer!", "Högst upp står en svart skugga. Det är Nattskuggan!", "Högst upp står en svart skugga med gula ögon. Det är Nattskuggan, och han håller klockans kläpp i handen."],
+      [198, "Han tar kläppen.", "Nattskuggan tar kläppen och flyger iväg. Nu kan klockan aldrig ringa.", "Utan kläpp kan Morgonklockan aldrig ringa, skrattar Nattskuggan. Sedan försvinner han i mörkret med en kartbit."],
+      [163, "Kapten Dimma vaknar.", "Kapten Dimma blir ledsen. Han ville inte detta.", "Kapten Dimma gnuggar sig i ögonen. Han trodde att det bara var ett skämt. Nu vill han hjälpa {namn} i stället."],
+      [244, "Tre hundar springer.", "Tre stora Pokémon springer ut ur det brända tornet.", "Ur det brända tornet bredvid springer tre stora Pokémon ut i natten, snabba som vinden. Vart ska de?"]
+    ], questions: [["Vad tog Nattskuggan?", "Klockans kläpp", "En ballong", "En fisk"], ["Vem ville hjälpa {namn} efteråt?", "Kapten Dimma", "Nattskuggan", "Ingen"]] },
+    { title: "Stormen vid öarna", need: (m) => moBadges(m) >= 5, pages: [
+      [230, "{namn} flyger!", "Piloten Kim flyger {namn} till Virvelöarna.", "Piloten Kim flyger {namn} över havet till Virvelöarna. Under planet snurrar vattnet i stora virvlar."],
+      [230, "Strömmarna snurrar.", "Vattnet snurrar. Båten måste ta rätt väg.", "Runt öarna snurrar strömmarna. {namn} vänder pilarna så att den lilla båten kommer fram till ön."],
+      [249, "En sång i vattnet.", "Under vattnet hörs en sång. En stor vit skugga simmar förbi.", "Plötsligt hörs en vacker sång under vattnet. En stor vit skugga simmar förbi, och vågorna lugnar sig."],
+      [249, "Det är Lugia!", "Det är Lugia. Den sover i en grotta.", "Det är Lugia, säger Vattenledaren Nora. Den sover i Virvelgrottan och vaknar bara när något stort händer."],
+      [230, "Ovädret kommer från isen.", "Nora säger att ovädret kommer från Isgrottan.", "Nora pekar mot norr. Det mörka ovädret kommer från Isgrottan, säger hon. Där har någon sett Sam."]
+    ], questions: [["Hur kom {namn} till Virvelöarna?", "Med flygplan", "Med tåg", "Med cykel"], ["Vem sjöng under vattnet?", "Lugia", "Magikarp", "Kim"]] },
+    { title: "Sam ångrar sig", need: (m) => moBadges(m) >= 6, pages: [
+      [220, "Isgrottan är kall.", "I Isgrottan är allt is. Swinub letar svamp i snön.", "I Isgrottan glittrar isen överallt. Små Swinub letar svamp under snön med sina nosar."],
+      [220, "Topi har en bastu.", "Topi har en bastu. Han springer runt den och badar i isen!", "Den galne Topi har en bastu mitt i isen. Han springer runt den och hoppar sedan i en isvak. Brrr!"],
+      [198, "Sam vill kämpa.", "Där står Sam. Han vill kämpa mot {namn}.", "Längre in står Sam med sin Murkrow. Han vill kämpa, men händerna darrar och han ser ledsen ut."],
+      [198, "Sam gråter.", "Efter striden gråter Sam. Han säger förlåt.", "Efter striden börjar Sam gråta. Förlåt, säger han. Nattskuggan lovade att jag skulle bli stark om jag hjälpte honom."],
+      [198, "Sam blir en vän.", "Sam ger tillbaka kartbiten. Nu är de vänner.", "Sam ger tillbaka den stulna kartbiten. Nattskuggan gömmer sig i Nattborgen, viskar han. Från den dagen är Sam och {namn} vänner."]
+    ], questions: [["Vad letar Swinub efter?", "Svamp", "Bollar", "Lyktor"], ["Vad gav Sam tillbaka?", "Kartbiten", "Kläppen", "En mössa"]] },
+    { title: "Morgonen kommer tillbaka", need: (m) => moBeat(m, 'slut'), pages: [
+      [208, "Det blir natt överallt.", "På Stålberget blir det natt i hela landet.", "När {namn} kommer till Stålberget blir det natt i hela Morgonlandet. Bara ficklampor och lyktor lyser."],
+      [248, "Nattborgen är mörk.", "Kartan är hel. Den visar vägen till Nattborgen.", "Till slut är kartan hel, och den visar vägen till den mörka Nattborgen. Sam och Kapten Dimma följer med."],
+      [198, "Nattskuggan är nattväktaren!", "{namn} vinner. Under huvan finns en gammal man. Det är nattväktaren!", "{namn} vinner den sista striden. Huvan glider av, och där står den gamle nattväktaren från målningen. Han var bara ensam."],
+      [250, "Klockan ringer!", "{namn} ringer i Morgonklockan. Solen går upp!", "Nattväktaren ger tillbaka kläppen. {namn} ringer i Morgonklockan, solen går upp och Ho-Oh flyger i ljuset."],
+      [250, "Alla firar.", "Alla firar {namn}. Morgonen är tillbaka!", "Alla i Morgonlandet kommer för att fira. Nattväktaren tänder lyktor igen, och morgonen är tillbaka för alltid."]
+    ], questions: [["Vem var Nattskuggan?", "Nattväktaren", "Kapten Dimma", "Sam"], ["Vem flög i solljuset?", "Ho-Oh", "Pidgey", "Zubat"]] }
+  ] };
+
   const book = '<svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h7"/></svg>';
 
   const renderList = () => {
@@ -247,6 +314,11 @@
     const chOpen = ch.n < total && (ch.n === 0 || ch.day !== today());
     const chText = ch.n >= total ? 'Hela boken är läst!' : chOpen ? `Kapitel ${ch.n + 1} av ${total} väntar!` : 'Nästa kapitel kommer i morgon';
     const list = STORIES.filter(inSeason);
+    // Morgonlandets bok
+    const mOpen = MBOOK.open(), mc = readCh('morgon'), mTotal = MBOOK.chapters.length;
+    const mReady = mc.n < mTotal && MBOOK.chapters[mc.n].need(MO_SAVE());
+    const mNow = mReady && (mc.n === 0 || mc.day !== today());
+    const mText = mc.n >= mTotal ? 'Hela boken är läst!' : mNow ? `Kapitel ${mc.n + 1} av ${mTotal} väntar!` : mReady ? 'Nästa kapitel kommer i morgon' : 'Nästa kapitel kommer när du har rest vidare';
     view.innerHTML = `
       <div class="bar"><a class="btn" href="#spel">${I.back}Spel</a></div>
       <div class="quiz">
@@ -258,6 +330,11 @@
             <span class="display">${esc(PR.genitive(SD.ME.name))} stora resa</span><span class="hint">Kapitelbok · ${chText}</span>
             ${ch.n >= total ? '<span class="story-done">Läst</span>' : chOpen ? '<span class="story-new">Nytt!</span>' : ''}
           </button>
+          ${mOpen ? `<button type="button" class="story-card story-book" id="mbookBtn">
+            <span class="story-pic" style="background:${tint(MBOOK.type, 30)}"><img src="${img(MBOOK.cover)}" alt=""></span>
+            <span class="display">${esc(MBOOK.title)}</span><span class="hint">Kapitelbok · ${mText}</span>
+            ${mc.n >= mTotal ? '<span class="story-done">Läst</span>' : mNow ? '<span class="story-new">Nytt!</span>' : ''}
+          </button>` : ''}
           ${list.map((s) => `<button type="button" class="story-card" data-s="${s.id}">
             <span class="story-pic" style="background:${tint(BY_ID.get(s.cover).types[0], 30)}"><img src="${img(s.cover)}" alt=""></span>
             <span class="display">${esc(NM(s.title))}</span>
@@ -265,7 +342,12 @@
           </button>`).join('')}
         </div>
       </div>`;
-    $('#sayS', view).addEventListener('click', () => speak(`Sagor. ${PR.genitive(SD.ME.name)} stora resa. ${chText}. ${list.map((s) => NM(s.title)).join('. ')}`));
+    $('#sayS', view).addEventListener('click', () => speak(`Sagor. ${PR.genitive(SD.ME.name)} stora resa. ${chText}. ${mOpen ? `${MBOOK.title}. ${mText}. ` : ''}${list.map((s) => NM(s.title)).join('. ')}`));
+    if ($('#mbookBtn', view)) $('#mbookBtn', view).addEventListener('click', () => {
+      if (mc.n < mTotal && !mNow) { const t = mReady ? 'Nästa kapitel kommer i morgon. Då får du veta vad som händer!' : 'Nästa kapitel kommer när du har rest vidare i Morgonlandet.'; speak(t); SD.toast(t); return; }
+      const k = mc.n >= mTotal ? 0 : mc.n, c = MBOOK.chapters[k];
+      renderStory({ id: `morgon-${k + 1}`, title: `Kapitel ${k + 1}: ${c.title}`, cover: MBOOK.cover, pages: c.pages, questions: c.questions, chapter: k + 1, book: 'morgon' }, 0);
+    });
     view.querySelectorAll('[data-s]').forEach((b) => b.addEventListener('click', () => renderStory(STORIES.find((s) => s.id === b.dataset.s), 0)));
     $('#bookBtn', view).addEventListener('click', () => {
       if (!chOpen && ch.n < total) { speak('Nästa kapitel kommer i morgon. Då får du veta vad som händer!'); SD.toast('Nästa kapitel kommer i morgon!'); return; }
@@ -333,7 +415,7 @@
       if (k + 1 < st.questions.length) { renderQuestions(st, k + 1, rf); return; }
       const first = !readList().includes(st.id);
       markRead(st.id);
-      if (st.chapter) { const c = readCh(); if (st.chapter === c.n + 1) saveCh({ n: c.n + 1, day: today() }); }
+      if (st.chapter) { const bk = st.book || 'resa', c = readCh(bk); if (st.chapter === c.n + 1) saveCh({ n: c.n + 1, day: today() }, bk); }
       const coins = rf === st.questions.length ? SD.earn(5, 'mini') : 0;
       const gift = st.reward && PR.buy(st.reward) ? PR.ITEM[st.reward].name : '';
       view.innerHTML = `

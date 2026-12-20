@@ -4,7 +4,7 @@ En Pokédex med spel för Svante (6 år) och Selma (9 år) på iPad. Allt är p�
 
 **Appen:** https://jimmykar.github.io/SvanteDex/. Öppna den i Safari och välj Dela → Lägg till på hemskärmen.
 
-> **Senast uppdaterad:** 21 december 2026 (Professor Carls brev i Morgonlandet, kusinerna i Färjestad och Morfar Anders och Lillemor på lyktfesten). Den här filen hålls aktuell vid varje ändring, så att arbetet kan fortsätta i en ny session.
+> **Senast uppdaterad:** 21 december 2026 (kapitelboken "Resan till Morgonlandet"). Den här filen hålls aktuell vid varje ändring, så att arbetet kan fortsätta i en ny session.
 
 ---
 
@@ -220,6 +220,7 @@ Knappen **Tillsammans** på startsidan syns när det finns minst två tränare. 
 ### Spel och läsning
 - **Sagor:** sexton sagor (och en sjuttonde, "Nattväktaren och lyktorna", som syns först efter slutet på akt 2 och ger möbeln **Nattväktarens lykta**) med text på flera nivåer och två frågor efteråt. Några handlar om familjen (Morfar Anders, Farmor Lotta) och en julsaga visas bara i december.
 - **Kapitelboken** "Svantes/Selmas stora resa": fem kapitel där barnets tränare är huvudperson. Ett nytt kapitel öppnas varje dag.
+- **Kapitelboken "Resan till Morgonlandet"** syns när man har kommit till Morgonlandet: åtta kapitel som berättar akt 2 (båten, ägget, Unown, lyktfesten, Klocktornet, öarna, Sam och morgonen). Ett kapitel öppnas först när man har kommit så långt i äventyret, och högst ett nytt per dag, så att boken aldrig avslöjar något i förväg.
 - **Sifferjakten** (räknespel):
   - Pokémon-butiken: räkna ihop och ge tillbaka växel.
   - Räkna Pokémon: 8 uppgifter per omgång, blandade bland 15 sorter så att samma sort inte kommer två gånger i rad. Sorterna är räkna, plus, några springer iväg, gömda bakom busken, snabbtitt, talmönster, vilka är flest, tiokompisar, hur många fler, dubbelt och hälften, udda eller jämnt, vågen, rader, dela lika och vilket tal är störst. Vilka sorter som kommer beror på räknesteget. Steg 0 har tre svarsalternativ, och därefter är det fyra (två när svaret är ett ord).
@@ -281,7 +282,7 @@ Knappen **Tillsammans** på startsidan syns när det finns minst två tränare. 
 | `aventyr-karta.js` | Välj första Pokémon, områden, kartan och stigen, Safariparken, Mörka djupet och `window.Aventyr` |
 | `byn.js` | Byarnas affärer och garderoben |
 | `hus.js` | Mitt hus |
-| `berattelser.js` | Sagor och kapitelboken |
+| `berattelser.js` | Sagor och de två kapitelböckerna (`BOOK` och `MBOOK`) |
 | `matte.js` | Sifferjakten |
 | `syskon.js` | Tillsammans: brevlåda, veckans uppdrag och byten |
 | `tradgard.js` | Lillemors trädgård: första uppdraget, odling, besökande Pokémon och kopplingar till huset |
@@ -306,7 +307,7 @@ Knappen **Tillsammans** på startsidan syns när det finns minst två tränare. 
 - "Syskonet har den!" i Pokédexen.
 - Läsrapport på föräldrarsidan.
 - Fler ägg som kläcks (drakägget på Drakfjället finns redan).
-- **Efter akt 2:** starkare ledare (nivå 65–75), cykeln, Celebi-kransen för den som fångat alla 251, Stugan och en ny kapitelbok om Morgonlandet. Se PLAN.md (Plan 23).
+- **Efter akt 2:** starkare ledare (nivå 65–75), cykeln, Celebi-kransen för den som fångat alla 251, Stugan, och utseende för personerna som väntar. Se PLAN.md (Plan 23).
 - Fler klistermärken (till exempel för minispelen, som inte sparar något än).
 - Högtider som påsk, sommar och halloween.
 
