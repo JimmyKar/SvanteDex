@@ -401,7 +401,9 @@
     { id: 'r-labbrock', name: 'Carls labbrock', slot: 'shirt', price: 0, reward: 'Ge Professor Carl en banan', set: { shirt: '#FFFFFF', shirtPattern: 'labbrock' } },
     { id: 'r-bananhatt', name: 'Bananhatt', slot: 'head', price: 0, reward: 'Ge Professor Carl en banan', set: { head: 'banan', headColor: '#F7D33C' } },
     { id: 'r-drakhuva', name: 'Drakhuva', slot: 'head', price: 0, reward: 'Vinn Drakmärket', set: { head: 'drake', headColor: '#5BB8A0' } },
-    { id: 'r-drakvingar', name: 'Drakvingar', slot: 'back', price: 0, reward: 'Låt tre legendariska fåglar följa med dig', set: { back: '#5BB8A0', backType: 'vingar' } }
+    { id: 'r-drakvingar', name: 'Drakvingar', slot: 'back', price: 0, reward: 'Låt tre legendariska fåglar följa med dig', set: { back: '#5BB8A0', backType: 'vingar' } },
+    { id: 'r-mastarmantel', name: 'Mästarmantel', slot: 'back', price: 0, reward: 'Bli Mästare på Mästarön', set: { back: '#C9A227', backType: 'cape' } },
+    { id: 'm-mastarpokal', name: 'Mästarpokal', slot: 'hem', price: 0, reward: 'Bli Mästare på Mästarön', set: {} }
   ];
   const ITEM = Object.fromEntries(ITEMS.map((i) => [i.id, i]));
   const FREE = ITEMS.filter((i) => i.price === 0 && !i.reward).map((i) => i.id);
@@ -460,6 +462,7 @@
     if ((adv.badges || []).includes('drak')) give('r-drakhuva');
     const pk = (adv.extra && adv.extra.peaks) || {};
     if (pk.is && pk.ask && pk.eld) give('r-drakvingar');
+    if (adv.extra && adv.extra.master && adv.extra.master.champ > 0) { give('r-mastarmantel'); give('m-mastarpokal'); }
     if (got.length) saveWallet(w);
     return got;
   };
@@ -476,7 +479,8 @@
     const adv = readJSON(keyFor(p.id, 'adventure'), null);
     const seen = readJSON(keyFor(p.id, 'seen'), []);
     const badges = adv && adv.badges ? adv.badges.length : 0;
-    return `${LEVELS[p.level][0]} · Sett ${seen.length} av 151 · ${badges} märken`;
+    const champ = adv && adv.extra && adv.extra.master && adv.extra.master.champ > 0;
+    return `${LEVELS[p.level][0]} · Sett ${seen.length} av 151 · ${badges} märken${champ ? ' · Mästare' : ''}`;
   };
   const renderPicker = (root) => {
     root.innerHTML = `

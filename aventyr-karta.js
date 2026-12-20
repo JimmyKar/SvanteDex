@@ -12,7 +12,7 @@
     state, save, resetState, area, prog, unlocked, isNight, ICON, isFight, caughtCount, doorOpen, DOOR,
     startMewtwo, deepInfo, stopStyle, labelOf, pill, stats, modal, renderWild, startBattle, renderTeam,
     CARL_LOOK, Carl, whereIs, PALM, visitPalm, spotHtml, visitPiece, renderPuzzle, puzzleBtn, MAIN, puzzleDone,
-    secretOpen, OLOF_LOOK, DRAKBO, visitEgg, eggLabel, DRAK_DECO, SKY, visitSky, skyLabel
+    secretOpen, OLOF_LOOK, DRAKBO, visitEgg, eggLabel, DRAK_DECO, SKY, visitSky, skyLabel, MASTER
   } = AV;
 
   const stopsOf = (a) => {
@@ -105,9 +105,16 @@
         <span class="display">Safariparken</span>
         <span class="area-sub">Inga strider · 10 safaribollar för ${SAFARI_PRICE} mynt</span>
         <span class="area-badge">${state.badges.length >= 2 ? 'Kangaskhan, Tauros, Scyther …' : 'Öppnas med två märken'}</span>
-      </button>`;
+      </button>
+      ${state.badges.includes('drak') ? `<button type="button" class="area safari-card" id="masterBtn" style="background:${MASTER.bg}">
+        <span class="area-icon" style="background:#C9A227">${AV.SHIP}</span>
+        <span class="display">Mästarön</span>
+        <span class="area-sub">Turneringen · Nivå 52–62</span>
+        <span class="area-badge">${AV.isChamp() ? `${ICON.crown('#C9A227', 22)} Du är Mästaren!` : 'Fyra vakter och Mästaren'}</span>
+      </button>` : ''}`;
     $('#toMap', view).addEventListener('click', renderMap);
     $('#safariBtn', view).addEventListener('click', enterSafari);
+    if ($('#masterBtn', view)) $('#masterBtn', view).addEventListener('click', () => AV.goMaster());
     view.querySelectorAll('.area[data-a]').forEach((b) => b.addEventListener('click', () => {
       const a = AREA[b.dataset.a];
       if (!unlocked(a) && a.secret) { toast(`Vinn alla ${allBadges()} märken först!`); speak(`Vägen till ${a.name} öppnas när du har alla ${allBadges()} märken.`); return; }
@@ -139,6 +146,7 @@
     else if (a.deep && pos === STOPS.length - 1) { btnLabel = 'Klättra upp!'; hint = doorOpen() ? 'Där är stegen upp. Men vad är det för dörr som lyser?' : 'Där är stegen upp till Grottan!'; }
     else if (pos === STOPS.length - 1) {
       if (nextArea && unlocked(nextArea)) { btnLabel = `Till ${nextArea.name}`; hint = `Du har klarat ${a.name}!`; }
+      else if (a.master) { btnLabel = AV.isChamp() ? 'Du är Mästaren!' : 'Mästaren väntar'; btnOff = true; hint = AV.isChamp() ? 'Du kan göra turneringen igen. Gå tillbaka till Center och börja om.' : ''; }
       else if (a.secret) { btnLabel = 'Alla områden klara!'; btnOff = true; hint = 'Du har alla åtta märken. Du är en riktig drakmästare!'; }
       else { btnLabel = 'Alla områden klara!'; btnOff = true; hint = puzzleDone() ? `Du har alla ${allBadges()} märken. Du är en riktig Pokémon-mästare!` : `Du har alla ${allBadges()} märken. Men något hemligt väntar … Har du hittat alla pusselbitar?`; }
     } else {
@@ -174,6 +182,8 @@
           ? `<button type="button" class="stop side-hut" data-side="${sd.id}" style="left:${mx(sd.x)}%;top:${my(sd.y)}%" aria-label="Igloon"><span class="dotbig" style="background:#BFE3F5">${IGLOO}</span><span class="stop-label">Igloon${q.started && !q.done ? ` ${(q.got || []).length}/3` : ''}</span></button>`
           : sd.type === 'race'
           ? `<button type="button" class="stop side-hut" data-side="${sd.id}" style="left:${mx(sd.x)}%;top:${my(sd.y)}%" aria-label="${sd.race ? sd.race.label : 'Pulkabacken'}"><span class="dotbig" style="background:${sd.race ? '#8E6C4A' : '#E8483B'}">${SLED}</span><span class="stop-label">${sd.race ? sd.race.label : 'Pulkabacken'}</span></button>`
+          : sd.type === 'hall'
+          ? `<button type="button" class="stop side-hut" data-side="${sd.id}" style="left:${mx(sd.x)}%;top:${my(sd.y)}%" aria-label="Mästarhallen"><span class="dotbig" style="background:#C9A227">${AV.HALL}</span><span class="stop-label">Mästarhallen</span></button>`
           : sd.type === 'sky'
           ? `<button type="button" class="stop side-hut" data-side="${sd.id}" style="left:${mx(sd.x)}%;top:${my(sd.y)}%" aria-label="Molnen"><span class="dotbig" style="background:#7FB6E8">${SKY}</span><span class="stop-label">${skyLabel()}</span></button>`
           : sd.type === 'egg'
@@ -271,7 +281,7 @@
     if ($('#safariOut', view)) $('#safariOut', view).addEventListener('click', () => leaveSafari());
     view.querySelectorAll('[data-side]').forEach((b) => b.addEventListener('click', () => {
       const sd = (a.sides || []).find((x) => x.id === b.dataset.side);
-      if (sd.type === 'trail') visitTrail(sd); else if (sd.type === 'sleeper') visitSleeper(sd); else if (sd.type === 'fish') visitFish(); else if (sd.type === 'spot') visitSpot(sd); else if (sd.type === 'dig') visitDig(sd); else if (sd.type === 'egg') visitEgg(sd); else if (sd.type === 'sky') visitSky(sd); else if (sd.type === 'spring') visitSpring(); else if (sd.type === 'quiz') visitQuiz(sd); else if (sd.type === 'collect') visitCollect(); else if (sd.type === 'race') visitRace(sd); else if (sd.type === 'nest') visitNest(sd); else if (sd.type === 'house') visitHouse(sd); else visitLotta();
+      if (sd.type === 'trail') visitTrail(sd); else if (sd.type === 'sleeper') visitSleeper(sd); else if (sd.type === 'fish') visitFish(); else if (sd.type === 'spot') visitSpot(sd); else if (sd.type === 'dig') visitDig(sd); else if (sd.type === 'egg') visitEgg(sd); else if (sd.type === 'sky') visitSky(sd); else if (sd.type === 'hall') AV.visitHall(); else if (sd.type === 'spring') visitSpring(); else if (sd.type === 'quiz') visitQuiz(sd); else if (sd.type === 'collect') visitCollect(); else if (sd.type === 'race') visitRace(sd); else if (sd.type === 'nest') visitNest(sd); else if (sd.type === 'house') visitHouse(sd); else visitLotta();
     }));
     view.querySelectorAll('[data-b]').forEach((b) => b.addEventListener('click', () => {
       const i = +b.dataset.b;

@@ -3,7 +3,7 @@
 Allt nedan ska byggas. Bygg ett steg i taget. Varje steg är litet nog för en kort arbetsstund.
 Läs CLAUDE.md först. Följ reglerna där, särskilt om sparade framsteg.
 
-## Status: Plan 1–16, Plan 17 steg 1–3 och 5–7 och Plan 18–20 är klara. Plan 21, Drakfjället, är klar. Nu: Plan 22, Mästarön (slutet på akt 1). Nästa: Slöjdboden (Plan 17 steg 4) när det är dags. Nästa steg är inte bestämt än. Se "Idéer för nästa steg" i README.md.
+## Status: Plan 1–16, Plan 17 steg 1–3 och 5–7 och Plan 18–20 är klara. Plan 21, Drakfjället, och Plan 22, Mästarön (slutet på akt 1), är klara. Nästa stora steg: planera akt 2 (nya Pokémon). Nästa: Slöjdboden (Plan 17 steg 4) när det är dags. Nästa steg är inte bestämt än. Se "Idéer för nästa steg" i README.md.
 
 Börja här: läs CLAUDE.md och README.md. Planerna nedan beskriver vad som har byggts och var koden finns.
 
@@ -407,12 +407,12 @@ Steg 8 och 9 gjordes 20 december:
 
 Mästarön öppnas när man har alla åtta märken. Kapten Sara kör barnet dit med båten från Stranden. Mästaren är **Farbror Danne**. Svårigheten är fast och ganska utmanande.
 
-1. **Vägen dit** ⏳: när Drakmärket är vunnet erbjuder Kapten Sara en båttur. Mästarön blir ett eget område (som Safariparken, inte med i `AREAS`), så att "alla märken" och områdeslistan inte påverkas.
-2. **Träningsstranden** ⏳: vilda Pokémon på nivå 45–55, så att man kan träna inför turneringen. Ett Center finns på ön.
-3. **Mästarturneringen** ⏳: fem strider i rad mot 4 Mästarvakter (gamla ledare med nya lag på nivå 52–56) och sist Farbror Danne (nivå 58–62). Mellan striderna får man vila på Center och gå hem. Turneringen sparas, så man kan fortsätta en annan dag. Förlorar man börjar man om från första vakten, utan att tappa något annat.
-4. **Mästarhallen** ⏳: laget som vann sparas med bild och datum. Titeln "Mästaren <namn>" visas på tränarkortet.
-5. **Belöningar** ⏳: en pokal i Troférummet, en mästarmantel och en albumsida.
-6. **Firandet och slutet på akt 1** ⏳: alla från spelet gratulerar. Professor Carl visar en karta över ett land långt borta med skuggor av nya Pokémon. Sedan står det "Slut på akt 1. Fortsättning följer!", och man kan fortsätta spela som vanligt.
-7. **Test och avslut** ⏳.
+1. **Vägen dit** ✅: när Drakmärket är vunnet erbjuder Kapten Sara en båttur. Mästarön blir ett eget område (som Safariparken, inte med i `AREAS`), så att "alla märken" och områdeslistan inte påverkas.
+2. **Träningsstranden** ✅: vilda Pokémon på nivå 45–55, så att man kan träna inför turneringen. Ett Center finns på ön.
+3. **Mästarturneringen** ✅: fem strider i rad mot 4 Mästarvakter (gamla ledare med nya lag på nivå 52–56) och sist Farbror Danne (nivå 58–62). Mellan striderna får man vila på Center och gå hem. Turneringen sparas, så man kan fortsätta en annan dag. Förlorar man börjar man om från första vakten, utan att tappa något annat.
+4. **Mästarhallen** ✅: laget som vann sparas med bild och datum. Titeln "Mästaren <namn>" visas på tränarkortet.
+5. **Belöningar** ✅: en pokal i Troférummet, en mästarmantel och en albumsida.
+6. **Firandet och slutet på akt 1** ✅: alla från spelet gratulerar. Professor Carl visar en karta över ett land långt borta med skuggor av nya Pokémon. Sedan står det "Slut på akt 1. Fortsättning följer!", och man kan fortsätta spela som vanligt.
+7. **Test och avslut** ✅: testat med gammal sparning, hela turneringen, förlust, Mästarhallen, belöningar och albumet.
 
 **Akt 2** (planeras efter Mästarön): nästa omgång Pokémon. Mycket i appen utgår i dag från exakt 151, till exempel SvanteDex, "Alla 151", Mew, albumet och `data.js`.

@@ -710,3 +710,28 @@ svg { flex: none; }
 .sky-say { display: flex; gap: 12px; align-items: flex-start; margin: 12px 0; }
 .sky-say .read-text { flex: 1; }
 @media (prefers-reduced-motion: reduce) { .sky-dragon { animation: none; } }
+
+/* ---------- Mästarön (aventyr-mastar.js) ---------- */
+.ms-box { text-align: center; margin-top: 12px; position: relative; z-index: 1; }
+.ms-box h1 { margin: 4px 0 10px; }
+.ms-say { display: flex; gap: 12px; align-items: flex-start; text-align: left; max-width: 720px; margin: 10px auto; }
+.ms-say .read-text { flex: 1; }
+.ms-team { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 8px 0; }
+.ms-team span { display: flex; flex-direction: column; align-items: center; width: 96px; padding: 6px; border-radius: 16px; background: #FFF6DB; }
+.ms-team img { width: 72px; height: 72px; image-rendering: pixelated; }
+.ms-team b { font-size: 15px; }
+.ms-team small { font-size: 13px; opacity: .7; }
+.ms-entry { margin: 12px 0; padding: 8px; border-radius: 20px; background: #FBF4E2; }
+.ms-entry h2 { font-size: 20px; margin: 4px 0; }
+.ms-hero { display: flex; justify-content: center; animation: pop .6s; }
+.ms-guests { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 14px; margin: 10px 0; }
+.ms-guests span { display: flex; flex-direction: column; align-items: center; font-size: 14px; width: 86px; animation: pop .5s both; }
+.ms-confetti { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 2; }
+.ms-confetti span { position: absolute; top: -16px; width: 12px; height: 18px; border-radius: 3px; animation: msFall 2.6s ease-in forwards; }
+@keyframes msFall { to { transform: translateY(105vh) rotate(540deg); } }
+.ms-carl { display: flex; align-items: flex-end; justify-content: center; gap: 16px; flex-wrap: wrap; }
+.ms-map { position: relative; display: flex; gap: 10px; padding: 18px 22px; border-radius: 18px; background: #F3E3B5; box-shadow: inset 0 0 0 4px #D9C3A5; transform: rotate(-2deg); }
+.ms-map img { width: 80px; height: 80px; image-rendering: pixelated; filter: brightness(0) opacity(.75); }
+.ms-q { position: absolute; right: -10px; top: -14px; width: 40px; height: 40px; border-radius: 50%; background: #E8483B; color: #fff; font-family: Fredoka, sans-serif; font-size: 28px; display: grid; place-items: center; }
+.ms-the-end { font-family: Fredoka, sans-serif; font-size: 30px; font-weight: 600; margin: 14px 0; }
+@media (prefers-reduced-motion: reduce) { .ms-hero, .ms-guests span { animation: none; } }

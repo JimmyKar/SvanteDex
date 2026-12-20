@@ -43,6 +43,7 @@
       jul: Object.values(jul).some((y) => obj(y).eve),
       tg: (() => { const t = obj(rd(PR.key('tradgard'), {})); return { met: !!t.met, harvests: +t.harvests || 0, kinds: arr(t.kinds), joined: +t.joined || 0, dinners: +t.dinners || 0, helps: +t.helps || 0, carl: +t.carl || 0, bananSeed: +obj(t.seeds).banan > 0 || arr(t.kinds).includes('banan') }; })(),
       bananFound: !!(obj(ex.palm).done || fish.bottle),
+      ms: obj(ex.master), teamMax: arr(a.team).concat(arr(a.box)).reduce((m, x) => Math.max(m, +obj(x).lvl || 0), 0), teamSize: arr(a.team).length,
       pz: obj(ex.puzzle), drakMet: !!obj(ex.drak).met, egg: !!obj(ex.egg).hatched, amber: !!obj(ex.trail)['drak-klippa'], peaks: obj(ex.peaks), drakBadge: arr(a.badges).includes('drak')
     };
   };
@@ -131,6 +132,16 @@
       ['d-embla', 'Åttonde märket', 'Vinn mot Drakledaren Embla.', 148, (c) => c.drakBadge],
       ['d-faglar', 'Tre fåglar', 'Låt tre legendariska fåglar följa med dig.', 144, (c) => !!(c.peaks.is && c.peaks.ask && c.peaks.eld)],
       ['d-dragonite', 'Dragonite', 'Få en Dragonite.', 149, (c) => c.caught.has(149)]
+    ] },
+    { id: 'mastar', name: 'Mästarön', shape: 'circle', color: '#C9A227', stickers: [
+      ['m-on', 'Mästarön', 'Åk med Kapten Sara till Mästarön.', 130, (c) => !!c.ms.visited],
+      ['m-50', 'Nivå 50', 'Träna en Pokémon till nivå 50.', 68, (c) => c.teamMax >= 50],
+      ['m-lag', 'Fullt lag', 'Ha sex Pokémon i laget.', 133, (c) => c.teamSize >= 6],
+      ['m-vakt1', 'Första vakten', 'Vinn mot den första Mästarvakten.', 59, (c) => +c.ms.best >= 1],
+      ['m-vakt4', 'Alla vakter', 'Vinn mot alla fyra Mästarvakterna i rad.', 94, (c) => +c.ms.best >= 4],
+      ['m-champ', 'Mästaren', 'Vinn mot Farbror Danne och bli Mästare.', 151, (c) => +c.ms.champ >= 1],
+      ['m-60', 'Nivå 60', 'Träna en Pokémon till nivå 60.', 65, (c) => c.teamMax >= 60],
+      ['m-igen', 'Mästare igen', 'Bli Mästare två gånger.', 6, (c) => +c.ms.champ >= 2]
     ] }
   ];
   const pageName = (p) => { if (!p.secretName) return p.name; const a = obj(rd(PR.key('adventure'), {})); return obj(obj(a.extra).puzzle).done ? p.name : p.secretName; };

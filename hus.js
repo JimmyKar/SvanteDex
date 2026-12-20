@@ -58,6 +58,8 @@
   const svgOf = (id) => `<svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMax meet" aria-hidden="true">${furn(id)[1]}</svg>`;
   // Nya möbler (julpynt, leksaker och trädgård)
   Object.assign(F, {
+    // Mästarpokalen (aventyr-mastar.js)
+    'm-mastarpokal': [10, '<path d="M30 14h40v18c0 16-10 26-20 26S30 48 30 32z" fill="#F7C72C" stroke="#C9A227" stroke-width="3"/><path d="M30 20H18c0 14 6 20 14 20M70 20h12c0 14-6 20-14 20" fill="none" stroke="#C9A227" stroke-width="4"/><rect x="44" y="58" width="12" height="16" fill="#C9A227"/><rect x="30" y="74" width="40" height="12" rx="3" fill="#6B4423"/><path d="M50 22l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z" fill="#fff"/>'],
     // Från Lillemors trädgård (tradgard.js)
     'g-tulpaner': [10, '<path d="M38 62h24l-4 32H42z" fill="#BFE3F5" stroke="#7FB6D6" stroke-width="2"/><path d="M50 62V30M42 62L36 36M58 62l6-26" stroke="#4E9A3B" stroke-width="3"/><path d="M42 30c0-8 4-12 8-12s8 4 8 12c-3 3-13 3-16 0z" fill="#E8679E"/><path d="M30 36c0-7 3-10 6-10s7 3 7 10c-3 2-11 2-13 0z" fill="#E8483B"/><path d="M57 36c0-7 4-10 7-10s6 3 6 10c-2 2-10 2-13 0z" fill="#F7C72C"/>'],
     'g-solros': [12, '<rect x="30" y="80" width="40" height="16" rx="4" fill="#B5651D"/><path d="M42 80V30M60 80V44" stroke="#4E9A3B" stroke-width="4"/><path d="M42 60c-10 0-14-6-14-10 8 0 12 4 14 10zM60 66c10 0 14-6 14-10-8 0-12 4-14 10z" fill="#5FAE48"/>' + Array.from({ length: 10 }, (_, k) => `<ellipse cx="42" cy="18" rx="4" ry="8" fill="#F7C72C" transform="rotate(${k * 36} 42 28)"/>`).join('') + '<circle cx="42" cy="28" r="7" fill="#6B4423"/>' + Array.from({ length: 10 }, (_, k) => `<ellipse cx="60" cy="35" rx="3.5" ry="7" fill="#F7C72C" transform="rotate(${k * 36} 60 44)"/>`).join('') + '<circle cx="60" cy="44" r="6" fill="#6B4423"/>'],

@@ -400,11 +400,13 @@
       }
       state.balls += cfg.kind === 'leader' ? 4 : 2;
       const coins = SD.earn(cfg.kind === 'leader' ? 50 : 10, 'adv');
-      if (cfg.kind === 'leader' && !state.badges.includes(area().id)) state.badges.push(area().id);
+      if (cfg.kind === 'leader' && !area().master && !state.badges.includes(area().id)) state.badges.push(area().id);
+      if (area().master) AV.masterWin();
       save();
       await evolveCheck();
       const rw = PR.checkRewards();
       if (rw.length) await modal({ title: 'En belöning!', text: `Du fick ${rw.join(' och ')}! Titta i garderoben i byn.`, fig: PR.avatar(PR.wear(ME.look, PR.ITEMS.find((it) => it.name === rw[0])), 130), big: true });
+      if (cfg.kind === 'leader' && area().master) { await AV.championWin(cfg); return; }
       if (cfg.kind === 'leader') {
         const nextArea = AREAS[AREAS.indexOf(area()) + 1];
         if (area().secret) {
@@ -429,6 +431,7 @@
       renderMap();
     };
     const lose = async () => {
+      if (area().master && await AV.masterLose(cfg)) return;
       const P = prog();
       P.pos = Math.max(0, (wildFight ? P.pos : cfg.stopIndex) - 2);
       healAll();

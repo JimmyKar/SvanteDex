@@ -160,7 +160,20 @@
     wildLabel: 'Savann', wildColor: '#C89B3C', wildIcon: 'leaf',
     wild: [[128, 18], [84, 18], [111, 15], [115, 12], [102, 12], [123, 10], [127, 10], [29, 10], [32, 10], [30, 6], [33, 6], [49, 8], [113, 5]] };
   const SAFARI_PRICE = 30;
-  const AREA = Object.fromEntries([...AREAS, DEEP, SAFARI].map((a) => [a.id, a]));
+  // Mästarön (PLAN.md Plan 22, slutet på akt 1): öppnas med alla åtta märken. Inte med i AREAS, så "alla märken" påverkas inte.
+  // Först Träningsstranden (vilda Pokémon nivå 47–50), sedan ett Center och därefter turneringen:
+  // fyra Mästarvakter och sist Farbror Danne. Ger inget märke. Förlorar man börjar turneringen om (aventyr-mastar.js).
+  const MASTER = { id: 'mastar', name: 'Mästarön', master: true, base: 47, mirror: false,
+    kinds: ['start', 'grass', 'grass', 'grass', 'center', 'trainer', 'trainer', 'trainer', 'trainer', 'leader'],
+    layout: [[6, 84], [17, 62], [28, 82], [38, 60], [47, 80], [56, 52], [66, 70], [74, 44], [84, 60], [92, 18]],
+    bg: '#F4E7C5', deco: '#BFE3F5', road: '#FFF8E8', sky: '#BFE3F5',
+    wildLabel: 'Strand', wildColor: '#E8A33D', wildIcon: 'drop',
+    wild: [[130, 14], [59, 12], [68, 10], [76, 10], [112, 10], [103, 9], [121, 8], [91, 8], [65, 7], [131, 7], [134, 6], [135, 6], [136, 6], [94, 6], [143, 5]],
+    trainers: [['Vulkanledaren Saga', [[59, 52], [78, 52], [126, 53], [136, 53], [6, 54]]], ['Snöledaren Alicia', [[87, 53], [91, 53], [124, 54], [131, 55]]],
+      ['Spökledaren Luna', [[93, 54], [42, 54], [97, 55], [105, 55], [94, 56]]], ['Drakledaren Embla', [[142, 55], [130, 55], [148, 56], [149, 56]]]],
+    leader: ['Farbror Danne', [[65, 58], [68, 59], [143, 59], [130, 60], [6, 60], [151, 62]]], badge: null,
+    sides: [{ id: 'mastar-hall', type: 'hall', from: 0, x: 24, y: 30 }] };
+  const AREA = Object.fromEntries([...AREAS, DEEP, SAFARI, MASTER].map((a) => [a.id, a]));
 
   // ---------- Sparat läge ----------
   const fresh = () => ({ v: 2, uid: 1, team: [], box: [], caught: [], balls: 5, potions: 1, badges: [], area: 'skog', areas: {} });
@@ -241,7 +254,7 @@
       boss: ['#120E1F', '#FFE27A', ICON.ladder]
     }[kind];
   };
-  const labelOf = (kind) => kind === 'grass' ? area().wildLabel : LABEL[kind];
+  const labelOf = (kind) => kind === 'grass' ? area().wildLabel : kind === 'leader' && area().master ? 'Mästaren' : LABEL[kind];
 
   // ---------- Små byggstenar ----------
   const hpBar = (m) => {
@@ -281,6 +294,7 @@
   const TYPE_ROWS = [['water', 'fire'], ['fire', 'grass'], ['grass', 'water'], ['electric', 'water'], ['flying', 'grass'], ['rock', 'fire'], ['ground', 'electric'], ['psychic', 'fighting'], ['ice', 'dragon']];
 
   Object.assign(AV, {
+    MASTER,
     MAIN, puzzleDone, secretOpen, badgeTotal,
     SD, ME, PR, fmt, LV, BY_ID, TYPES, img, tint, esc, speak, stopSpeaking, I, wordsHtml, shuffle, markSeen,
     view, toast, heightText, heightCmp, $, wait, reduced, pick, SUPER, effect, movesFor, EVOLVE, maxHp, make,

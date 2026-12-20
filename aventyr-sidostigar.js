@@ -465,6 +465,8 @@
   // Drakfjället: Morbror Olof har kort brunt hår (nästan inget) och mustasch.
   const OLOF_LOOK = { skin: '#F1C7A8', hairStyle: 'snagg', hair: '#6B4423', head: null, mustache: '#6B4423', shirt: '#4E7A3D', pants: '#5A4632' };
   const TRAINER_LOOK = {
+    // Mästaren på Mästarön: lång, kort brunt hår och svarta glasögon
+    'Farbror Danne': { skin: '#F6D2B8', hairStyle: 'kort', hair: '#6B4423', head: null, face: 'glasogon', shirt: '#2B2B2B', pants: '#1D2342', back: '#C9A227', backType: 'cape', tall: true },
     'Drakledaren Embla': { skin: '#F6D2B8', hairStyle: 'flator', hair: '#3B2A1E', head: 'krona', headColor: '#5BB8A0', shirt: '#3A7D6B', shirtPattern: 'stjarna', pants: '#1D2342', back: '#5A6FB0', backType: 'cape' },
     'Klättraren Måns': { skin: '#E3B08B', hairStyle: 'kort', hair: '#2B2B2B', head: 'mossa', headColor: '#E8613B', shirt: '#F28C28', pants: '#5A6180' },
     'Drakvännen Kim': { skin: '#FBE0CC', hairStyle: 'tofs', hair: '#C8553D', head: null, shirt: '#5A6FB0', pants: '#1D2342', neck: '#FFC93C' },
@@ -535,7 +537,7 @@
   };
 
   Object.assign(AV, {
-    PALM, visitPalm, OLOF_LOOK, EX, HUT, PAWS, CRYSTAL, BALLOON, NEST, visitNest, LANTERN, HOUSE, visitHouse, BOAT, ZZZ, visitSleeper,
+    PALM, visitPalm, OLOF_LOOK, SARA_LOOK, SIGNE_LOOK, LOTTA_LOOK, STEFAN_LOOK, EX, HUT, PAWS, CRYSTAL, BALLOON, NEST, visitNest, LANTERN, HOUSE, visitHouse, BOAT, ZZZ, visitSleeper,
     FABBE_LOOK, PICK, visitDig, STEAM, visitSpring, FLAMEHUT, visitQuiz, ANDERS_LOOK, todayStr, dailyOpen,
     startDaily, IGLOO, SLED, visitCollect, visitRace, STAR, visitTrail, visitLotta, TRAINER_LOOK
   });

@@ -4,7 +4,7 @@ En Pokédex med spel för Svante (6 år) och Selma (9 år) på iPad. Allt är p�
 
 **Appen:** https://jimmykar.github.io/SvanteDex/. Öppna den i Safari och välj Dela → Lägg till på hemskärmen.
 
-> **Senast uppdaterad:** 20 december 2026 (Drakfjället klart: album, drakkläder, saga och tips). Den här filen hålls aktuell vid varje ändring, så att arbetet kan fortsätta i en ny session.
+> **Senast uppdaterad:** 20 december 2026 (Mästarön och slutet på akt 1). Den här filen hålls aktuell vid varje ändring, så att arbetet kan fortsätta i en ny session.
 
 ---
 
@@ -31,7 +31,7 @@ En Pokédex med spel för Svante (6 år) och Selma (9 år) på iPad. Allt är p�
 - **Mynt** fås i äventyret (utan tak) och i minispelen (högst 50 per dag).
 - **Sju byar** med kläder, frisyrer, hårfärger, möbler och en lyxsak var: Lövbyn, Strandbyn, Grottbyn, Eldbyn, Snöbyn, Molnbyn och Spökbyn.
 - I **garderoben** byter man kläder, frisyr och hårfärg, och väljer en följeslagare.
-- **Hemliga belöningar:** Mästarkeps, Pikachu-gul tröja, Skuggcape, Glödhatt, Fiskehatt, Stjärnmästarkeps, Mew-kronan, Tomteluvan (julklapp), Trädgårdshatten, Carls labbrock, Bananhatten, Drakhuvan och Drakvingarna.
+- **Hemliga belöningar:** Mästarkeps, Pikachu-gul tröja, Skuggcape, Glödhatt, Fiskehatt, Stjärnmästarkeps, Mew-kronan, Tomteluvan (julklapp), Trädgårdshatten, Carls labbrock, Bananhatten, Drakhuvan, Drakvingarna och Mästarmanteln.
 
 ### Äventyret
 - Man väljer **Bulbasaur, Charmander eller Squirtle** och går stigen genom **sju områden**: Skogen, Stranden, Grottan, Vulkanen, Snöberget, Himlaskogen och Spökskogen.
@@ -80,6 +80,14 @@ En Pokédex med spel för Svante (6 år) och Selma (9 år) på iPad. Allt är p�
   - **Albumet** har en åttonde sida med 8 märken. Den heter "Hemligt" tills pusslet är klart och sedan "Drakfjället".
   - Det finns en saga, "Morbror Olof och drakägget".
   - Carl påminner om att värma drakägget och om att flyga upp till Molnen.
+- **Mästarön** (slutet på akt 1): öppnas med alla åtta märken. Kortet finns under Områden.
+  - Första gången kör **Kapten Sara** dit med båten.
+  - **Träningsstranden** har vilda Pokémon från nivå 47. Sedan kommer ett Center.
+  - **Turneringen** består av fyra Mästarvakter i rad: Saga, Alicia, Luna och Embla med nya lag på nivå 52–56. Sist kommer **Mästaren Farbror Danne** (lång, kort brunt hår och svarta glasögon) med Alakazam, Machamp, Snorlax, Gyarados, Charizard och Mew på nivå 58–62.
+  - Svårigheten är fast. Blir hela laget trött i turneringen börjar den om från första vakten, men man tappar inget annat.
+  - Vinnaren får titeln "Mästare" på tränarkortet, **Mästarmanteln**, **Mästarpokalen** (en möbel) och ett lag i **Mästarhallen** med datum.
+  - Första gången firar alla från spelet, och sedan visar Professor Carl en karta med skuggor av nya Pokémon: **"Slut på akt 1. Fortsättning följer!"**
+  - Turneringen går att göra om. Mästarhallen kan visa slutet igen.
 - **Professor Carl** ger tips via lampknappen.
 
 ### Lillemors trädgård
@@ -144,7 +152,7 @@ Knappen **Tillsammans** på startsidan syns när det finns minst två tränare. 
 - **Gissa vem?**, **Memory**, **Vem är störst?**, **Sant eller falskt?** och **Bokstavsjakt**.
 
 ### Klistermärkesalbumet
-- Finns under **Spel → Klistermärken**. Åtta temasidor, alltså 66 märken (Trädgården har 10, de andra 8). Den åttonde sidan heter "Hemligt" tills det hemliga pusslet är klart: Samla, Typer, Äventyr, Fiske, Läsa och räkna, Hemma och tillsammans och Trädgården.
+- Finns under **Spel → Klistermärken**. Nio temasidor, alltså 74 märken (Trädgården har 10, de andra 8). Den åttonde sidan heter "Hemligt" tills det hemliga pusslet är klart: Samla, Typer, Äventyr, Fiske, Läsa och räkna, Hemma och tillsammans och Trädgården.
 - Märkena ges **automatiskt** för saker man gör, även sådant man gjorde innan albumet fanns. Exempel: 10 fångade Pokémon, 5 vatten-Pokémon, första märket, tio fiskar, fem lästa sagor, Räkneracet på en minut, ett nytt rum i huset, första brevet till syskonet och julklappen.
 - På startsidan visas en röd prick på Spel och ett meddelande när nya märken finns. Man trycker **Klistra in i albumet** och får 5 mynt per märke och 30 mynt för varje full sida.
 - Tomma rutor visar en skugga av Pokémon och ett frågetecken. Trycker man på en ruta läses det upp hur man får märket.
@@ -185,6 +193,7 @@ Knappen **Tillsammans** på startsidan syns när det finns minst två tränare. 
 | `aventyr-strid.js` | Läs- och mattefrågor, vilda Pokémon, strider och laget |
 | `aventyr-pussel.js` | Det hemliga pusslet: bitarna, gåtorna, pusselramen och bilden av Drakfjället |
 | `aventyr-drak.js` | Platser på Drakfjället: Drakboet med drakägget, kartans berg och topparna ovanför molnen med de tre fåglarna |
+| `aventyr-mastar.js` | Mästarön: båten, turneringen, Mästarhallen, firandet och slutet på akt 1 |
 | `aventyr-karta.js` | Välj första Pokémon, områden, kartan och stigen, Safariparken, Mörka djupet och `window.Aventyr` |
 | `byn.js` | Byarnas affärer och garderoben |
 | `hus.js` | Mitt hus |
@@ -199,7 +208,7 @@ Knappen **Tillsammans** på startsidan syns när det finns minst två tränare. 
 | `CLAUDE.md` | Regler för den som bygger vidare |
 | `PLAN.md` | Allt som har byggts och idéer för nästa steg |
 
-**Så hänger äventyrets filer ihop:** de åtta `aventyr`-filerna läses in i ordningen i `index.html` (`aventyr.js`, `-sidostigar`, `-fiske`, `-carl`, `-strid`, `-pussel`, `-drak`, `-karta`) (se `index.html`). Var och en är en egen funktion som hämtar det den behöver från `window.AventyrInre` och lägger dit det som andra filer använder (`Object.assign(AV, {...})` sist i filen). Funktioner som finns i en fil längre fram hämtas med `fwd('namn')`. Det sparade läget (`state`) är ett och samma objekt i alla filer. Därför byts det aldrig ut: `resetState()` tömmer det i stället.
+**Så hänger äventyrets filer ihop:** de nio `aventyr`-filerna läses in i ordningen i `index.html` (`aventyr.js`, `-sidostigar`, `-fiske`, `-carl`, `-strid`, `-pussel`, `-drak`, `-mastar`, `-karta`) (se `index.html`). Var och en är en egen funktion som hämtar det den behöver från `window.AventyrInre` och lägger dit det som andra filer använder (`Object.assign(AV, {...})` sist i filen). Funktioner som finns i en fil längre fram hämtas med `fwd('namn')`. Det sparade läget (`state`) är ett och samma objekt i alla filer. Därför byts det aldrig ut: `resetState()` tömmer det i stället.
 
 ---
 
@@ -211,7 +220,7 @@ Knappen **Tillsammans** på startsidan syns när det finns minst två tränare. 
 - "Syskonet har den!" i Pokédexen.
 - Läsrapport på föräldrarsidan.
 - Fler ägg som kläcks (drakägget på Drakfjället finns redan).
-- **Mästarön:** alla ledare med starkare lag och en final mot Mästaren (sparat till senare).
+- **Akt 2:** nästa omgång Pokémon (152–251). Det kräver planering, eftersom mycket i appen utgår från exakt 151.
 - Fler klistermärken (till exempel för minispelen, som inte sparar något än).
 - Högtider som påsk, sommar och halloween.
 - Generation 2 (Pokémon 152–251) med nya områden.

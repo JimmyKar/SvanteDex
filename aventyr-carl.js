@@ -152,7 +152,7 @@
         buttons: [...opts.map(([k, l]) => [k, esc(l), 'carl-opt']), ['x', 'Tack, Carl!']] });
       if (ans === 'x') return;
       let out = { text: '' };
-      if (ans === 'now') out.text = tipNow() + (AV.puzzleHint ? AV.puzzleHint() : '') + (AV.drakHint ? AV.drakHint() : '') + bananaHint();
+      if (ans === 'now') out.text = tipNow() + (AV.puzzleHint ? AV.puzzleHint() : '') + (AV.drakHint ? AV.drakHint() : '') + (AV.masterHint ? AV.masterHint() : '') + bananaHint();
       if (ans === 'here') out = tipHere();
       if (ans === 'types') out = tipTypes();
       if (ans === 'bnow') out.text = tipBattleNow(ctx.me, ctx.foe);
