@@ -4,7 +4,7 @@ En Pokédex med spel för Svante (6 år) och Selma (9 år) på iPad. Allt är p�
 
 **Appen:** https://jimmykar.github.io/SvanteDex/. Öppna den i Safari och välj Dela → Lägg till på hemskärmen.
 
-> **Senast uppdaterad:** 21 december 2026 (cykeln på Lotte Mart och cykelbanan i Färjestad). Den här filen hålls aktuell vid varje ändring, så att arbetet kan fortsätta i en ny session.
+> **Senast uppdaterad:** 20 december 2026 (Celebi-kransen, v85). Den här filen hålls aktuell vid varje ändring, så att arbetet kan fortsätta i en ny session.
 
 ---
 
@@ -31,7 +31,7 @@ En Pokédex med spel för Svante (6 år) och Selma (9 år) på iPad. Allt är p�
 - **Mynt** fås i äventyret (utan tak) och i minispelen (högst 50 per dag).
 - **Sju byar** med kläder, frisyrer, hårfärger, möbler och en lyxsak var: Lövbyn, Strandbyn, Grottbyn, Eldbyn, Snöbyn, Molnbyn och Spökbyn.
 - I **garderoben** byter man kläder, frisyr och hårfärg, och väljer en följeslagare.
-- **Hemliga belöningar:** Mästarkeps, Pikachu-gul tröja, Skuggcape, Glödhatt, Fiskehatt, Stjärnmästarkeps, Mew-kronan, Tomteluvan (julklapp), Trädgårdshatten, Carls labbrock, Bananhatten, Drakhuvan, Drakvingarna och Mästarmanteln.
+- **Hemliga belöningar:** Mästarkeps, Pikachu-gul tröja, Skuggcape, Glödhatt, Fiskehatt, Stjärnmästarkeps, Mew-kronan, Celebi-kransen, Tomteluvan (julklapp), Trädgårdshatten, Carls labbrock, Bananhatten, Drakhuvan, Drakvingarna och Mästarmanteln.
 
 ### Äventyret
 - Man väljer **Bulbasaur, Charmander eller Squirtle** och går stigen genom **sju områden**: Skogen, Stranden, Grottan, Vulkanen, Snöberget, Himlaskogen och Spökskogen.
@@ -49,6 +49,7 @@ En Pokédex med spel för Svante (6 år) och Selma (9 år) på iPad. Allt är p�
 - **Varje dag:** glittrande gräs med en ovanlig Pokémon och Morfar Anders Dagens spår.
 - **Kvälls-Pokémon** efter klockan 18.
 - **Alla 151 går att fånga.** Den som har alla får en fest och Mew-kronan.
+- **Alla 251.** När du har fångat alla i Kanto och Morgonlandet blir det fest på kartan. Du får Celebi-kransen i garderoben.
 - **Göra Pokémon pigga igen:**
   - **Center** på stigen: där blir hela laget pigga, och man får minst tre stjärnbollar. Efteråt kan man trycka på Center (Vila här) igen när man vill.
   - **Dryck:** ge den under **Laget** eller i en strid, både mot tränare och vilda Pokémon.
@@ -281,7 +282,7 @@ Knappen **Tillsammans** på startsidan syns när det finns minst två tränare. 
 | `aventyr-lyktstaden.js` | Akt 2: Lyktstaden (marknaden, Lotte Mart, lyktfesten, stationen med tåget, tidtabellen och paketen, Linh) |
 | `aventyr-efter.js` | Akt 2: Professor Carls brev, kusinerna i Färjestad, Morfar Anders och Lillemor på lyktfesten, ledarna som kämpar igen och cykelbanan |
 | `aventyr-nattborgen.js` | Akt 2: Nattborgen, dörren, slutstriden, Morgonklockan, festen, slutet och Ho-Oh, Lugia och Celebi efteråt |
-| `aventyr-karta.js` | Välj första Pokémon, områden, kartan och stigen, Safariparken, Mörka djupet och `window.Aventyr` |
+| `aventyr-karta.js` | Välj första Pokémon, områden, kartan och stigen, festerna för 151 och 251, Safariparken, Mörka djupet och `window.Aventyr` |
 | `byn.js` | Byarnas affärer och garderoben |
 | `hus.js` | Mitt hus |
 | `berattelser.js` | Sagor och de två kapitelböckerna (`BOOK` och `MBOOK`) |
@@ -309,7 +310,7 @@ Knappen **Tillsammans** på startsidan syns när det finns minst två tränare. 
 - "Syskonet har den!" i Pokédexen.
 - Läsrapport på föräldrarsidan.
 - Fler ägg som kläcks (drakägget på Drakfjället finns redan).
-- **Efter akt 2:** Celebi-kransen för den som fångat alla 251, Stugan, och utseende för personerna som väntar. Se PLAN.md (Plan 23).
+- **Efter akt 2:** Stugan och utseende för personerna som väntar. Se PLAN.md (Plan 23).
 - Fler klistermärken (till exempel för minispelen, som inte sparar något än).
 - Högtider som påsk, sommar och halloween.
 

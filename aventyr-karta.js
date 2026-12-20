@@ -135,6 +135,23 @@
     await modal({ title: 'Professor Carl', fig: PR.avatar(CARL_LOOK, 120), text: 'Det här har ingen gjort förut! Jag skriver ditt namn i min stora bok.', buttons: [['ok', 'Tack, Carl!', 'yellow']] });
     await modal({ title: 'Morfar Anders', fig: PR.avatar(ANDERS_LOOK, 120), text: `Jag är så stolt över dig, ${ME.name}! Här är Mew-kronan. Titta i garderoben i byn. Kram från morfar!`, buttons: [['ok', 'Tack, morfar!', 'yellow']] });
   };
+  // Räkna varje nummer en gång, även om samma art finns i båda länderna.
+  const party251 = () => {
+    const reward = 'r-celebikrans';
+    if (PR.owns(reward)) return;
+    let other;
+    if (inMorgon()) {
+      try { other = JSON.parse(localStorage.getItem(KEY)); } catch { return; }
+    } else other = AV.readMorgon();
+    if (!Array.isArray(other?.caught)) return;
+    const caught = new Set([...state.caught, ...other.caught]);
+    for (let id = 1; id <= 251; id++) if (!caught.has(id)) return;
+    if (!PR.buyAt(reward, 0)) return;
+    const look = { ...ME.look, ...PR.ITEM[reward].set };
+    modal({ title: 'Du har fångat alla 251!', big: true, fig: PR.avatar(look, 120),
+      text: `Hurra, ${ME.name}! Alla jublar. Det regnar blommor! Du får Celebi-kransen. Den finns i din garderob i byn.`,
+      buttons: [['ok', 'Hurra!', 'yellow']] });
+  };
   const renderMap = () => {
     stopSpeaking();
     const a = area(), STOPS = stopsOf(a), P = prog();
@@ -326,7 +343,14 @@
       if (a.id === 'grotta' && !deepInfo().seen && P.pos >= DEEP_AT) { fallDown(); return; }
       arrive(P.pos);
     });
-    if (!inMorgon() && caughtCount() >= 151 && !EX().all151) setTimeout(party151, 300);
+    const map = view.firstElementChild;
+    const celebrate = async () => {
+      if (!map.isConnected) return;
+      if (view.querySelector('.adv-modal')) { setTimeout(celebrate, 300); return; }
+      if (!inMorgon() && caughtCount() >= 151 && !EX().all151) await party151();
+      if (map.isConnected) party251();
+    };
+    setTimeout(celebrate, 300);
     view.querySelectorAll('.stop[data-i]').forEach((b) => b.addEventListener('click', () => {
       const i = +b.dataset.i, s = STOPS[i];
       if (s.kind === 'grass' && i <= P.pos) { renderWild(); return; }

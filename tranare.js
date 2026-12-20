@@ -123,6 +123,18 @@
     else if (L.head === 'tomte') head = `<path d="M31 45C31 27 43 17 59 17C72 17 86 24 95 38L89 42C86 37 83 34 80 33C84 37 87 41 88 45Z" fill="${L.headColor}"/><rect x="29" y="40" width="62" height="9" rx="4.5" fill="#fff"/><circle cx="93" cy="41" r="6" fill="#fff"/>`;
     else if (L.head === 'drake') head = `<path d="M40 26l-8-14 14 9zM80 26l8-14-14 9z" fill="#FFF3C4" stroke="#C9A227" stroke-width="1.5"/><path d="M28 60C27 34 42 20 60 20s33 14 32 40c-5-15-16-23-32-23S33 45 28 60z" fill="${L.headColor}"/><path d="M48 21l4-7 4 6 4-7 4 7 4-6 4 7" fill="${L.headColor}" stroke="#fff" stroke-width="1.2" opacity=".9"/><circle cx="44" cy="34" r="2.2" fill="#fff" opacity=".7"/><circle cx="76" cy="34" r="2.2" fill="#fff" opacity=".7"/>`;
     else if (L.head === 'banan') head = `<path d="M28 42C30 22 48 12 68 14c13 1 24 9 28 21-6-5-14-8-24-8-18 0-32 6-44 15z" fill="${L.headColor}" stroke="#C9A227" stroke-width="2"/><path d="M40 30c10-6 22-9 36-8" stroke="#C9A227" stroke-width="1.5" fill="none" opacity=".7"/><path d="M96 35l5-7" stroke="#6B4423" stroke-width="4" stroke-linecap="round"/><path d="M28 42l-4 3" stroke="#6B4423" stroke-width="4" stroke-linecap="round"/>`;
+    else if (L.head === 'krans') {
+      const leaf = '<path d="M0 0Q-10 0-10-10Q0-10 0 0" fill="#92D95A" stroke="#286B49"/>';
+      head = '<path d="M28 42Q60 28 92 42" fill="none" stroke="#28774B" stroke-width="6"/>';
+      for (const side of [-1, 1]) {
+        for (let i = 0; i < 4; i++) {
+          head += `<g transform="translate(${60 + side * (6 + i * 7)} ${35 + i * i * .7}) scale(${-side} 1)">${leaf}<g transform="rotate(-70)">${leaf}</g></g>`;
+        }
+      }
+      head += '<g transform="translate(60 35)">' + [0,72,144,216,288].map(a =>
+        `<ellipse transform="rotate(${a})" cy="-6" rx="4" ry="6" fill="#FFF2F8" stroke="#DD79A8"/>`).join('') +
+        '<circle r="4" fill="#FFD456" stroke="#A76B21"/></g>';
+    }
     else if (L.head === 'krona') head = `<path d="M36 42L40 18l10 12 10-16 10 16 10-12 4 24z" fill="${L.headColor}" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><circle cx="60" cy="34" r="4" fill="#E8679E"/><circle cx="46" cy="36" r="3" fill="#3D8BEA"/><circle cx="74" cy="36" r="3" fill="#5FAE48"/>`;
     else if (L.head === 'harband') head = `<path d="M35 42Q60 18 85 42" fill="none" stroke="${L.headColor}" stroke-width="7" stroke-linecap="round"/><circle cx="81" cy="33" r="5" fill="${L.headColor}"/><circle cx="88" cy="30" r="4" fill="${L.headColor}"/>`;
     const pattern = L.shirtPattern === 'rand' ? '<rect x="35" y="88" width="50" height="5" fill="#fff" opacity=".75"/><rect x="35" y="100" width="50" height="5" fill="#fff" opacity=".75"/><rect x="36" y="112" width="48" height="5" fill="#fff" opacity=".75"/>'
@@ -323,6 +335,7 @@
     { id: 'hc-vitt', name: 'Spökvitt hår', slot: 'hairColor', price: 50, village: 'spok', set: { hair: '#F4F2FA' } },
     { id: 'x-lyscape', name: 'Lysande spökcape', slot: 'back', price: 1600, village: 'spok', lyx: true, set: { back: '#C9B6FF', backType: 'lyscape' } },
     { id: 'r-sjumarken', name: 'Stjärnmästarkeps', slot: 'head', price: 0, reward: 'Vinn alla sju märken', set: { head: 'keps', headColor: '#1D2342', headEmblem: 'krona' } },
+    { id: 'r-celebikrans', name: 'Celebi-kransen', slot: 'head', price: 0, reward: 'Fånga alla 251 Pokémon', set: { head: 'krans' } },
     { id: 'r-mewkrona', name: 'Mew-kronan', slot: 'head', price: 0, reward: 'Fånga alla 151 Pokémon', set: { head: 'krona', headColor: '#F4A6C8' } },
     { id: 'r-fiskehatt', name: 'Fiskehatt', slot: 'head', price: 0, reward: 'Fiska upp tio Pokémon', set: { head: 'solhatt', headColor: '#3D8BEA' } },
     // Mitt hus: möbler (slot 'hem'), tapeter (slot 'tapet') och golv (slot 'golv')

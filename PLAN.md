@@ -455,7 +455,8 @@ Ordning (ett steg i taget):
    - Omgång 3 ✅: kapitelboken "Resan till Morgonlandet" (`MBOOK` i `berattelser.js`, åtta kapitel, sparas i `chapters.morgon`, kapitel öppnas efter märken och efter slutet, ett per dag). `APP` v82. Testat med gamla sparningar: den gamla bokens framsteg finns kvar.
 16. **Efter akt 2: ledarna kämpar igen** ✅: tryck på en vunnen ledare i Morgonlandet efter slutet. Utvecklade lag på nivå 65–75 (`65 + områdets nummer + vinster`, högst +3), en gång om dagen per ledare (`extra.revansch`), 60 mynt och 4 stjärnbollar. Ledarpokalen (`m-ledarpokal`) när alla åtta är vunna igen. `APP` v83.
 17. **Cykeln** ✅: `u-cykel` (utrustning, 150 mynt) på Lotte Marts tredje våning, och Cykelbanan i Färjestad: tre filer, stenar och pölar, högst två krockar för att vinna mot Judith och Siw, pris en gång om dagen (`extra.cykel`). `APP` v84.
-   - Kvar efter akt 2: Celebi-kransen för alla 251, Stugan.
+   - ✅ Celebi-kransen (v85). Fest på kartan i båda länderna när alla 251 är fångade. Garderoben visar om tränaren redan fått kransen. Testat i Chromium med äldre testsparningar vid 250 och 251 samt efter omladdning.
+   - Kvar efter akt 2: Stugan.
 
 Varje steg är ett eget bygge med test och push. Akt 2 är stor, minst lika stor som akt 1, och tar många omgångar.
 
