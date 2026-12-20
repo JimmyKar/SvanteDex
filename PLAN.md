@@ -454,7 +454,8 @@ Ordning (ett steg i taget):
    - Omgång 2 ✅: Professor Carls brev (nio brev, knappen Brev, `extra.brev`), kusinerna Hugo, Sixten och Nanna i Färjestad efter slutet (en strid om dagen, nivå 55–63, `extra.kusin`, `onWin`/`onLose` i `startBattle`), Morfar Anders och Lillemor på lyktfesten efter slutet (`beats.familj`). Ny fil `aventyr-efter.js`. `APP` v81. Testat med gamla sparningar.
    - Omgång 3 ✅: kapitelboken "Resan till Morgonlandet" (`MBOOK` i `berattelser.js`, åtta kapitel, sparas i `chapters.morgon`, kapitel öppnas efter märken och efter slutet, ett per dag). `APP` v82. Testat med gamla sparningar: den gamla bokens framsteg finns kvar.
 16. **Efter akt 2: ledarna kämpar igen** ✅: tryck på en vunnen ledare i Morgonlandet efter slutet. Utvecklade lag på nivå 65–75 (`65 + områdets nummer + vinster`, högst +3), en gång om dagen per ledare (`extra.revansch`), 60 mynt och 4 stjärnbollar. Ledarpokalen (`m-ledarpokal`) när alla åtta är vunna igen. `APP` v83.
-   - Kvar efter akt 2: cykeln, Celebi-kransen för alla 251, Stugan.
+17. **Cykeln** ✅: `u-cykel` (utrustning, 150 mynt) på Lotte Marts tredje våning, och Cykelbanan i Färjestad: tre filer, stenar och pölar, högst två krockar för att vinna mot Judith och Siw, pris en gång om dagen (`extra.cykel`). `APP` v84.
+   - Kvar efter akt 2: Celebi-kransen för alla 251, Stugan.
 
 Varje steg är ett eget bygge med test och push. Akt 2 är stor, minst lika stor som akt 1, och tar många omgångar.
 

@@ -491,3 +491,20 @@
 .nb-legends { display: flex; justify-content: center; gap: 10px; }
 .nb-legends img { width: 130px; height: 130px; object-fit: contain; }
 @media (prefers-reduced-motion: reduce) { .nb-bell.ring span { animation: none; } .nb-sun { transition: none; } }
+
+/* Cykelbanan i Färjestad (aventyr-efter.js) */
+.cy-box { text-align: center; }
+.cy-road { position: relative; height: 420px; max-height: 55vh; margin: 12px auto; max-width: 520px; border-radius: 22px; overflow: hidden;
+  background: linear-gradient(90deg, #7FBF5F 0 6%, #8E8A86 6% 94%, #7FBF5F 94%); }
+.cy-line { position: absolute; top: 0; bottom: 0; width: 0; border-left: 4px dashed rgba(255, 255, 255, .7); }
+.cy-me { position: absolute; bottom: 4%; transform: translateX(-50%); transition: left .12s ease-out; filter: drop-shadow(0 3px 2px rgba(0, 0, 0, .25)); }
+.cy-me svg { width: 64px; height: 44px; background: #fff; border-radius: 14px; padding: 2px; }
+.cy-obs { position: absolute; top: -10%; width: 54px; height: 40px; transform: translate(-50%, -50%); border-radius: 50% 46% 48% 52%; background: #6E6A66; box-shadow: inset -6px -6px 0 rgba(0, 0, 0, .2); }
+.cy-obs.pol { background: #5BA8D9; border-radius: 50%; height: 26px; width: 70px; box-shadow: none; opacity: .9; }
+.cy-obs.hit { animation: cy-hit .4s ease-out 2; }
+@keyframes cy-hit { 50% { transform: translate(-50%, -50%) scale(1.3); background: #E8483B; } }
+.cy-btns { display: flex; gap: 10px; justify-content: center; }
+.cy-btns .btn { flex: 1; max-width: 170px; min-height: 64px; }
+.cy-pic { display: flex; justify-content: center; }
+.cy-pic svg { width: 120px; height: 80px; }
+@media (prefers-reduced-motion: reduce) { .cy-me { transition: none; } .cy-obs.hit { animation: none; background: #E8483B; } }

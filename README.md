@@ -4,7 +4,7 @@ En Pokédex med spel för Svante (6 år) och Selma (9 år) på iPad. Allt är p�
 
 **Appen:** https://jimmykar.github.io/SvanteDex/. Öppna den i Safari och välj Dela → Lägg till på hemskärmen.
 
-> **Senast uppdaterad:** 21 december 2026 (ledarna i Morgonlandet kämpar igen på nivå 65–75 efter slutet, och Ledarpokalen). Den här filen hålls aktuell vid varje ändring, så att arbetet kan fortsätta i en ny session.
+> **Senast uppdaterad:** 21 december 2026 (cykeln på Lotte Mart och cykelbanan i Färjestad). Den här filen hålls aktuell vid varje ändring, så att arbetet kan fortsätta i en ny session.
 
 ---
 
@@ -119,7 +119,7 @@ En Pokédex med spel för Svante (6 år) och Selma (9 år) på iPad. Allt är p�
   - **Stenledaren Greta** ger Stenmärket och kartbit tre, och berättar om nattväktaren som försvann för hundra år sedan.
 - **Lyktstaden** (område 4, nivå 20–26), en blinkning till Vietnam: lyktor som gungar över kartan, eld-Pokémon i gränderna och på kvällen Houndour, Murkrow och Misdreavus.
   - **Flytande marknaden:** stekt ris (20 mynt: hela laget blir pigga och får lite erfarenhet) och drakfruktsjuice (15 mynt). Varje dag finns också ett **drakfruktsfrö** (det första gratis, sedan 10 mynt) som hamnar hos Lillemor i Kanto (`extra.dfro` = dagen).
-  - **Lotte Mart:** varuhus med rulltrappa. Våning 1 kläder (Konisk stråhatt, röd och gul sidenskjorta), våning 2 möbler (Röd lykta, Lyktslinga, Rismatta), våning 3 utrustning (Ficklampa, Ryggsäck).
+  - **Lotte Mart:** varuhus med rulltrappa. Våning 1 kläder (Konisk stråhatt, röd och gul sidenskjorta), våning 2 möbler (Röd lykta, Lyktslinga, Rismatta), våning 3 utrustning (Ficklampa, Ryggsäck, Cykel för 150 mynt).
   - **Lyktfesten:** första gången slocknar lyktorna en efter en, två gula ögon lyser och **Sam** visar sig i mörkret (bara text än så länge). Man tänder lyktorna igen genom att trycka i samma ordning som de lyser (tre omgångar, längre efter nivå). Sedan kan man hjälpa till en gång om dagen, med dubbla mynt på lördagar.
   - **Stationen:** **Tobias** kör Morgontåget (Judith och Siw åker med). Tåget går till alla områden man har varit i. Tidtabellen är tre klockfrågor om dagen, och Tobias har ett paket om dagen att lämna på ett ställe i ett annat område.
   - **Lyktledaren Linh** ger Lyktmärket och kartbit fyra, och berättar att Sam sprang mot Klocktornet med Kapten Dimma.
@@ -158,6 +158,7 @@ En Pokédex med spel för Svante (6 år) och Selma (9 år) på iPad. Allt är p�
   - **Morgonen:** båten skyndar till Klocktornet, man trycker tre gånger på Morgonklockan, och solen går upp. Den långa natten är slut (`beats.morgon`). **Ho-Oh** flyger runt tornet. Nattväktaren blir lykttändare i Lyktstaden.
   - **Festen:** alla från Morgonlandet kommer. Belöning: 300 mynt, 10 stjärnbollar och **Morgonsolens mantel** (`r-morgonmantel`). Nu får **hjälparna** från Kanto följa med i laget eller lådan (kopior, Kanto ändras inte). Sist står det "Slut på akt 2. Fortsättning följer!".
   - **Efteråt:** **Ho-Oh** högst upp i Klocktornet (nivå 60), **Lugia** i Virvelgrottan (nivå 60) och **Celebi** vid den gamla stenen i Bärskogen (nivå 55) kan fångas. Uppdragsboken visar dem.
+- **Cykelbanan** i Färjestad (syns med cykel eller fyra märken): styr cykeln mellan tre filer förbi stenar och pölar och tävla mot Judith och Siw. Högst två krockar vinner. Fler hinder och tätare för högre läsnivå och efter fler vinster. Vinst ger 25 mynt (40 utan krockar) en gång om dagen. Det går alltid att cykla för skojs skull.
 - **Brev från Professor Carl** (Morgonlandet): knappen **Brev** syns när ett brev väntar. Ett brev kommer när man har kommit fram, ett för varje märke och ett efter slutet (nio i allt). Varje brev har en Pokémon-fakta eller ett tips och en liten present (stjärnbollar, drycker eller mynt).
 - **Efter slutet:**
   - **Kusinerna** Hugo, Sixten och Nanna finns i Färjestad. En kusin om dagen vill kämpa med starka Pokémon från Morgonlandet (nivå 55–63, starkare för varje vinst). Vinst ger 3 stjärnbollar och 40 mynt. Förlorar man kan man försöka igen.
@@ -278,7 +279,7 @@ Knappen **Tillsammans** på startsidan syns när det finns minst två tränare. 
 | `aventyr-isgrottan.js` | Akt 2: Isgrottan (Topis bastu och utmaning, bastuboden, isglidet, Sams vändning, Tove) |
 | `aventyr-stalberget.js` | Akt 2: Stålberget (den långa natten, mörkret och ljuset, Verkstaden, tågväxlarna, Gruvan, Rune och den hela kartan) |
 | `aventyr-lyktstaden.js` | Akt 2: Lyktstaden (marknaden, Lotte Mart, lyktfesten, stationen med tåget, tidtabellen och paketen, Linh) |
-| `aventyr-efter.js` | Akt 2: Professor Carls brev, kusinerna i Färjestad, Morfar Anders och Lillemor på lyktfesten och ledarna som kämpar igen |
+| `aventyr-efter.js` | Akt 2: Professor Carls brev, kusinerna i Färjestad, Morfar Anders och Lillemor på lyktfesten, ledarna som kämpar igen och cykelbanan |
 | `aventyr-nattborgen.js` | Akt 2: Nattborgen, dörren, slutstriden, Morgonklockan, festen, slutet och Ho-Oh, Lugia och Celebi efteråt |
 | `aventyr-karta.js` | Välj första Pokémon, områden, kartan och stigen, Safariparken, Mörka djupet och `window.Aventyr` |
 | `byn.js` | Byarnas affärer och garderoben |
@@ -308,7 +309,7 @@ Knappen **Tillsammans** på startsidan syns när det finns minst två tränare. 
 - "Syskonet har den!" i Pokédexen.
 - Läsrapport på föräldrarsidan.
 - Fler ägg som kläcks (drakägget på Drakfjället finns redan).
-- **Efter akt 2:** cykeln, Celebi-kransen för den som fångat alla 251, Stugan, och utseende för personerna som väntar. Se PLAN.md (Plan 23).
+- **Efter akt 2:** Celebi-kransen för den som fångat alla 251, Stugan, och utseende för personerna som väntar. Se PLAN.md (Plan 23).
 - Fler klistermärken (till exempel för minispelen, som inte sparar något än).
 - Högtider som påsk, sommar och halloween.
 

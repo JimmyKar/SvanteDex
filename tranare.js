@@ -438,6 +438,7 @@
     { id: 'm-rismatta', name: 'Rismatta', slot: 'hem', price: 35, village: 'lykt', set: {} },
     { id: 'g-drakfrukt', name: 'Drakfruktskaktus', slot: 'hem', price: 0, reward: 'Odla en drakfrukt hos Lillemor', set: {} },
     { id: 'm-nattlykta', name: 'Nattväktarens lykta', slot: 'hem', price: 0, reward: 'Läs sagan om nattväktaren', set: {} },
+    { id: 'u-cykel', name: 'Cykel', slot: 'gear', price: 150, village: 'lykt', set: {} },
     { id: 'm-ledarpokal', name: 'Ledarpokalen', slot: 'hem', price: 0, reward: 'Vinn mot alla åtta ledare i Morgonlandet igen', set: {} }
   ];
   const ITEM = Object.fromEntries(ITEMS.map((i) => [i.id, i]));
