@@ -458,7 +458,21 @@ Ordning (ett steg i taget):
 
 **SvanteDex:** de nya Pokémon syns först när man har blivit Mästare.
 
+**Historien** (alla tre idéerna ihop):
+- **Början:** i Färjestad visar Lotta och Stefan en gammal karta från en resa för länge sedan. Den är sönderriven i åtta bitar. De berättar också att Morgonklockan i Klocktornet har slutat ringa, så solen kommer upp sent i Morgonlandet.
+- **Gänget Gråväder** ställer till det i varje område, och barnen löser det. Varje ledare ger en kartbit tillsammans med märket.
+  1. Färjestad: gänget har målat båtarna grå.
+  2. Bärskogen: alla bär är plockade.
+  3. Ruinerna: gänget har rullat jättestenen (Macke hjälper).
+  4. Lyktstaden: lyktorna är släckta.
+  5. Klocktornet: gänget har tagit klockkläppen. Det är därför klockan är tyst.
+  6. Virvelöarna: flyget är inställt på grund av gråväder.
+  7. Isgrottan: Topis bastu är frusen.
+  8. Stålberget: tåget är stoppat (Tobias behöver hjälp).
+- **Varför?** Gänget ville sova länge på morgonen och tyckte att klockan väckte dem för tidigt. Till slut ångrar de sig, lämnar tillbaka kläppen och blir snälla.
+- **Slutet:** Morgonklockan ringer igen, solen går upp och **Ho-Oh** kommer flygande. Den hela kartan visar vägen till en hemlig grotta under Virvelöarna där **Lugia** sover. Sedan kommer "Slut på akt 2".
+
 Inte bestämt än:
-- Historien i akt 2 och hur den slutar.
+- Vad gängets ledare heter och hur gänget ser ut.
 - Hur alla nya personer ser ut (frågas när de byggs).
 - Senare kanske: utveckling av vänskap (Crobat, Espeon, Umbreon) och av byte med syskonet (Steelix, Scizor, Kingdra).
