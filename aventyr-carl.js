@@ -6,7 +6,7 @@
   const {
     ME, PR, BY_ID, TYPES, img, tint, esc, stopSpeaking, shuffle, view, SUPER, effect, movesFor, EVOLVE, maxHp,
     name, AREAS, allBadges, DEEP, EX, FISH_POOLS, FISH_PLACE, NIGHT_FISH, dailyOpen, SAFARI, state, area,
-    prog, isNight, NIGHT, isFight, isBig, caughtCount, doorOpen, modal, TYPE_ROWS, save
+    prog, isNight, NIGHT, isFight, isBig, caughtCount, doorOpen, modal, TYPE_ROWS, save, unlocked, puzzleDone
   } = AV;
   // Finns i en fil som läses in senare. Anropas först när allt är inläst.
   const fwd = (n) => (...x) => AV[n](...x);
@@ -50,7 +50,7 @@
     }
     if (!a.deep && pos === STOPS.length - 1 && P.beaten.includes(pos)) {
       const next = AREAS[AREAS.indexOf(a) + 1];
-      lines.push(next ? `Du har klarat ${a.name}! Tryck på Till ${next.name} för att fortsätta.` : `Du har alla ${allBadges()} märken! Nu kan du försöka fånga alla 151. Du har ${state.caught.length}.`);
+      lines.push(next && unlocked(next) ? `Du har klarat ${a.name}! Tryck på Till ${next.name} för att fortsätta.` : `Du har alla ${allBadges()} märken! Nu kan du försöka fånga alla 151. Du har ${state.caught.length}.`);
     }
     const evo = state.team.map((m) => ({ m, l: (EVOLVE[m.id] || []).map(([, l]) => l)[0] })).filter((x) => x.l).sort((x, y) => (x.l - x.m.lvl) - (y.l - y.m.lvl))[0];
     if (evo && evo.l - evo.m.lvl <= 3) lines.push(`${name(evo.m)} utvecklas snart! Bara ${evo.l - evo.m.lvl} ${evo.l - evo.m.lvl === 1 ? 'nivå' : 'nivåer'} kvar.`);
@@ -192,7 +192,7 @@
     const tag = (w) => w <= 2 ? ' (supersällsynt)' : w <= 8 ? ' (ovanlig)' : '';
     for (const a of [...AREAS, DEEP, SAFARI]) {
       const hit = a.wild.find(([x]) => x === id);
-      if (hit) add(`${a.name}${tag(hit[1])}`);
+      if (hit) add(`${a.secret && !puzzleDone() ? 'En hemlig plats' : a.name}${tag(hit[1])}`);
       for (const sd of a.sides || []) {
         if (sd.prize && sd.prize[0] === id) add(`${a.name}: ${sd.label || SIDE_NAME[sd.id] || 'en sidostig'}`);
         if (sd.dig && sd.dig.choices.some(([c]) => c === id)) add(`${a.name}: ${sd.dig.label}`);

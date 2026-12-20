@@ -6,7 +6,7 @@
 (() => {
   const AV = window.AventyrInre;
   if (!AV) return; // ingen spelare vald än
-  const { PR, LV, esc, speak, stopSpeaking, I, view, $, shuffle, EX, state, save, modal, AREAS, img, wordsHtml } = AV;
+  const { PR, LV, esc, speak, stopSpeaking, I, view, $, shuffle, EX, state, save, modal, AREAS, MAIN, img, wordsHtml } = AV;
   // Finns i en fil som läses in senare. Anropas först när allt är inläst.
   const fwd = (n) => (...x) => AV[n](...x);
   const renderMap = fwd('renderMap');
@@ -142,10 +142,10 @@
   };
 
   const renderReveal = () => {
-    const ready = AREAS.every((a) => state.badges.includes(a.id));
+    const ready = MAIN.every((a) => state.badges.includes(a.id));
     const text = ready
-      ? 'Pusslet är klart! Bilden visar ett berg med en dal, ett vattenfall och tre toppar ovanför molnen. Det heter Drakfjället! Morbror Olof bor där. Han gör i ordning vägen, och snart kan du åka dit.'
-      : `Pusslet är klart! Bilden visar ett berg med en dal, ett vattenfall och tre toppar ovanför molnen. Det heter Drakfjället! Vägen dit öppnas när du har vunnit alla ${AREAS.length} märken.`;
+      ? 'Pusslet är klart! Bilden visar ett berg med en dal, ett vattenfall och tre toppar ovanför molnen. Det heter Drakfjället! Morbror Olof bor där. Nu är vägen öppen. Tryck på Områden på kartan för att åka dit.'
+      : `Pusslet är klart! Bilden visar ett berg med en dal, ett vattenfall och tre toppar ovanför molnen. Det heter Drakfjället! Vägen dit öppnas när du har vunnit alla ${MAIN.length} märken.`;
     view.innerHTML = `<div class="bar"><button type="button" class="btn" id="pzBack">${I.back}Kartan</button><span></span></div>
       <section class="panel pz-box">
         <div class="pz-reveal">${PICTURE()}<img class="pz-dragon" src="${img(149)}" alt=""><span class="pz-name">Drakfjället</span></div>

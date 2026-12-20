@@ -89,7 +89,7 @@
       leader: ['Strandledaren Mira', [[118, 10], [55, 11], [121, 12]]], badge: 'Vågmärket' },
     { id: 'grotta', name: 'Grottan', base: 10, layout: LAYOUT_B, mirror: false, bg: '#DCD5E8', deco: '#C3B8D6', road: '#F0EAF7',
       wildLabel: 'Grotta', wildColor: '#7B6A9E', wildIcon: 'rock',
-      wild: [[41, 30], [74, 28], [50, 22], [27, 20], [66, 15], [92, 15], [46, 12], [104, 10], [35, 9], [95, 9], [111, 6], [138, 2], [140, 2], [142, 1]],
+      wild: [[41, 30], [74, 28], [50, 22], [27, 20], [66, 15], [92, 15], [46, 12], [104, 10], [35, 9], [95, 9], [111, 6], [138, 2], [140, 2]],
       sides: [{ id: 'grotta-sjo', type: 'spot', from: 9, x: 92, y: 96, label: 'Underjordiska sjön', text: 'Djupt inne i grottan ligger en svart, stilla sjö. Vad kan simma där?' }, { id: 'grotta-fossil', type: 'dig', from: 2, x: 6, y: 88 },
         { id: 'grotta-vagn', type: 'race', from: 4, x: 46, y: 95, race: { look: 'stefan', key: 'vagn', title: 'Gruvvagnen med Farfar Stefan', label: 'Gruvvagnen', verb: 'åkte', hello: 'Hej {namn}! Hoppa in i gruvvagnen! Läs namnen snabbt, så rullar vagnen fortare på rälsen.' } },
         { id: 'grotta-clefairy', type: 'trail', crystal: true, from: 6, x: 42, y: 10, prize: [35, 12], h1: 'Följ de glittrande kristallerna!', found: 'Något glittrar i mörkret …' }],
@@ -104,15 +104,15 @@
       leader: ['Vulkanledaren Saga', [[78, 26], [126, 26], [59, 27], [6, 28]]], badge: 'Eldmärket' },
     { id: 'sno', name: 'Snöberget', base: 18, layout: LAYOUT_A, mirror: false, bg: '#DDEFFA', deco: '#F7FBFF', road: '#FFFFFF', sky: '#CFE6FF',
       wildLabel: 'Snö', wildColor: '#5BA8D9', wildIcon: 'snow',
-      wild: [[86, 25], [90, 25], [87, 18], [124, 15], [55, 12], [61, 12], [91, 8], [147, 6], [148, 3], [131, 2], [144, 1], [108, 4], [128, 4]],
+      wild: [[86, 25], [90, 25], [87, 18], [124, 15], [55, 12], [61, 12], [91, 8], [131, 2], [144, 1], [108, 4], [128, 4]],
       sides: [{ id: 'sno-isfiske', type: 'spot', from: 5, x: 36, y: 10, label: 'Isfisket', text: 'Någon har borrat ett hål i isen. Här kan man isfiska!' }, { id: 'sno-igloo', type: 'collect', quest: 'signe', from: 3, x: 19, y: 36 }, { id: 'sno-pulka', type: 'race', from: 7, x: 57, y: 88 }],
       berries: [[2, 31, 92], [6, 57, 52], [9, 96, 80]],
       trainers: [['Kusin Nanna', [[87, 23], [91, 24], [124, 24]]], ['Tränare Ville', [[55, 25], [148, 25], [61, 26]]]],
       leader: ['Snöledaren Alicia', [[87, 26], [124, 27], [91, 27], [131, 29]]], badge: 'Ismärket' },
     { id: 'himmel', name: 'Himlaskogen', base: 22, layout: LAYOUT_A, mirror: true, bg: '#E6EEFF', deco: '#FFFFFF', road: '#FFF6DC', sky: '#BFD8FF',
       wildLabel: 'Moln', wildColor: '#7F9BE0', wildIcon: 'cloud',
-      wild: [[17, 25], [22, 22], [84, 20], [12, 18], [39, 15], [96, 15], [63, 12], [83, 8], [122, 6], [123, 5], [137, 4], [145, 1], [149, 1], [113, 3], [127, 4]],
-      sides: [{ id: 'himmel-ballong', type: 'trail', balloon: true, from: 3, x: 82, y: 36, prize: [148, 24], h1: 'Ballongtur med Morfar Anders', ask: 'Vart flyger ballongen?', found: 'Bakom molnet slingrar sig något …' },
+      wild: [[17, 25], [22, 22], [84, 20], [12, 18], [39, 15], [96, 15], [63, 12], [83, 8], [122, 6], [123, 5], [137, 4], [145, 1], [113, 3], [127, 4]],
+      sides: [{ id: 'himmel-ballong', type: 'trail', balloon: true, from: 3, x: 82, y: 36, prize: [18, 24], h1: 'Ballongtur med Morfar Anders', ask: 'Vart flyger ballongen?', found: 'Bakom molnet flyger något stort …' },
         { id: 'himmel-holk', type: 'nest', from: 7, x: 42, y: 88 },
         { id: 'himmel-bro', type: 'trail', guide: 'sara', color: '#E8679E', from: 10, x: 6, y: 40, prize: [137, 26], label: 'Regnbågsbron', doneLabel: 'Bron klar', h1: 'Gå över Regnbågsbron', found: 'Något blinkar längst bort på bron …', hello: 'Ahoj {namn}! Regnbågsbron är hal. Läs vilken färg du ska gå på, så kommer du över!', done: 'Vilken fin promenad på regnbågen, {namn}!' }],
       trainers: [['Tränare Signe', [[17, 32], [39, 33], [12, 33]]], ['Tränare Hedda', [[84, 33], [96, 33], [22, 34]]]],
@@ -122,10 +122,20 @@
       wild: [[92, 24], [41, 20], [48, 18], [44, 15], [104, 14], [47, 12], [93, 10], [42, 10], [49, 8], [97, 8], [105, 5], [115, 4], [94, 1]],
       sides: [{ id: 'spok-hus', type: 'house', from: 2, x: 6, y: 88 }, { id: 'spok-glanta', type: 'trail', guide: 'bu', night: true, color: '#C9B6FF', from: 9, x: 92, y: 96, prize: [36, 30], label: 'Månskensgläntan', doneLabel: 'Gläntan', h1: 'Månskensgläntan', found: 'I gläntan dansar någon i månskenet …', hello: 'Buuu, {namn}! Ikväll lyser månen. Följ med till gläntan, så får du se något fint!', done: 'Visst var dansen vacker, {namn}?' }, { id: 'spok-lykta', type: 'trail', lantern: true, from: 6, x: 42, y: 10, prize: [94, 30], h1: 'Tänd lyktorna med Spöket Bu', ask: 'Vart går du?', found: 'Något skrattar i mörkret …' }],
       trainers: [['Kusin Hugo', [[93, 38], [105, 38], [42, 39]]], ['Kusin Sixten', [[97, 39], [49, 39], [115, 40]]]],
-      leader: ['Spökledaren Luna', [[105, 42], [97, 42], [42, 43], [94, 45]]], badge: 'Spökmärket' }
+      leader: ['Spökledaren Luna', [[105, 42], [97, 42], [42, 43], [94, 45]]], badge: 'Spökmärket' },
+    // Drakfjället (PLAN.md Plan 21): hemligt område. Öppnas när det hemliga pusslet är klart och alla sju märken är vunna.
+    // Dratini, Dragonair, Dragonite och Aerodactyl finns bara här. Morbror Olof möter barnen första gången.
+    { id: 'drak', name: 'Drakfjället', secret: true, base: 32, layout: LAYOUT_A, mirror: true, bg: '#D5DEE8', deco: '#B9C6D6', road: '#EEF2F7', sky: '#AFC3DA',
+      wildLabel: 'Fjäll', wildColor: '#5A6FB0', wildIcon: 'cloud',
+      wild: [[130, 20], [95, 18], [117, 16], [24, 15], [75, 14], [111, 12], [22, 12], [131, 8], [112, 8], [6, 6], [147, 6], [148, 3], [142, 2], [149, 1]],
+      sides: [],
+      trainers: [['Klättraren Måns', [[95, 40], [117, 41], [24, 41]]], ['Drakvännen Kim', [[112, 42], [22, 42], [130, 43]]]],
+      leader: ['Drakledaren Embla', [[142, 46], [130, 47], [148, 48], [149, 50]]], badge: 'Drakmärket' }
   ];
+  // De sju vanliga områdena. Drakfjället räknas inte in när man pratar om "alla märken".
+  const MAIN = AREAS.filter((a) => !a.secret);
   const COUNT_WORD = { 4: 'fyra', 5: 'fem', 6: 'sex', 7: 'sju', 8: 'åtta' };
-  const allBadges = () => COUNT_WORD[AREAS.length] || String(AREAS.length);
+  const allBadges = () => COUNT_WORD[MAIN.length] || String(MAIN.length);
   // Hemligt område under Grottan. Man ramlar ner och måste kämpa sig ut.
   const DEEP_AT = 5; // steget i Grottan där marken rasar
   const DEEP = { id: 'djupet', name: 'Mörka djupet', base: 12, deep: true, mirror: false,
@@ -143,7 +153,7 @@
     layout: [[8, 80], [20, 56], [34, 76], [46, 50], [58, 74], [70, 46], [82, 66], [92, 30]],
     bg: '#F3E6B5', deco: '#E2CC85', road: '#FFF8E2', sky: '#FFE9B0',
     wildLabel: 'Savann', wildColor: '#C89B3C', wildIcon: 'leaf',
-    wild: [[128, 18], [84, 18], [111, 15], [115, 12], [102, 12], [123, 10], [127, 10], [29, 10], [32, 10], [30, 6], [33, 6], [49, 8], [113, 5], [147, 2]] };
+    wild: [[128, 18], [84, 18], [111, 15], [115, 12], [102, 12], [123, 10], [127, 10], [29, 10], [32, 10], [30, 6], [33, 6], [49, 8], [113, 5]] };
   const SAFARI_PRICE = 30;
   const AREA = Object.fromEntries([...AREAS, DEEP, SAFARI].map((a) => [a.id, a]));
 
@@ -165,7 +175,11 @@
   save();
   const area = () => AREA[state.area] || AREAS[0];
   const prog = () => (state.areas[state.area] = state.areas[state.area] || { pos: 0, beaten: [], opened: [] });
-  const unlocked = (a) => { const i = AREAS.indexOf(a); return i === 0 || state.badges.includes(AREAS[i - 1].id); };
+  // Drakfjället öppnas när pusslet är klart och alla sju vanliga märken är vunna.
+  const puzzleDone = () => !!(state.extra && state.extra.puzzle && state.extra.puzzle.done);
+  const secretOpen = () => puzzleDone() && MAIN.every((a) => state.badges.includes(a.id));
+  const badgeTotal = () => MAIN.length + (secretOpen() || state.badges.includes('drak') ? 1 : 0);
+  const unlocked = (a) => { if (a.secret) return secretOpen(); const i = AREAS.indexOf(a); return i === 0 || state.badges.includes(AREAS[i - 1].id); };
 
   // Kväll (18–06): fler Pokémon som gillar mörker (PLAN.md plan 3 steg 3)
   const isNight = () => { const h = new Date().getHours(); return h >= 18 || h < 6; };
@@ -234,7 +248,7 @@
   const stats = () => `<div class="adv-stats">
       ${pill(`${ICON.ball(26)}<span>${state.balls}</span>`)}
       ${pill(`${ICON.potion(24)}<span>${state.potions}</span>`)}
-      ${pill(`${ICON.crown('#C9A227', 24)}<span>${state.badges.length}/${AREAS.length}</span>`)}
+      ${pill(`${ICON.crown('#C9A227', 24)}<span>${state.badges.length}/${badgeTotal()}</span>`)}
     </div>`;
 
   // Ruta som visas ovanpå skärmen. Returnerar vilken knapp som trycktes.
@@ -262,6 +276,7 @@
   const TYPE_ROWS = [['water', 'fire'], ['fire', 'grass'], ['grass', 'water'], ['electric', 'water'], ['flying', 'grass'], ['rock', 'fire'], ['ground', 'electric'], ['psychic', 'fighting'], ['ice', 'dragon']];
 
   Object.assign(AV, {
+    MAIN, puzzleDone, secretOpen, badgeTotal,
     SD, ME, PR, fmt, LV, BY_ID, TYPES, img, tint, esc, speak, stopSpeaking, I, wordsHtml, shuffle, markSeen,
     view, toast, heightText, heightCmp, $, wait, reduced, pick, SUPER, effect, movesFor, EVOLVE, maxHp, make,
     atkStat, defStat, name, xpNeed, healAll, KINDS, AREAS, allBadges, DEEP_AT, DEEP, SAFARI, SAFARI_PRICE,

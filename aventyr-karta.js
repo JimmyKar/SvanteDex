@@ -11,7 +11,8 @@
     SLED, visitCollect, visitRace, STAR, visitTrail, visitLotta, SAFARI, SAFARI_PRICE, AREA, TRAINER_LOOK,
     state, save, resetState, area, prog, unlocked, isNight, ICON, isFight, caughtCount, doorOpen, DOOR,
     startMewtwo, deepInfo, stopStyle, labelOf, pill, stats, modal, renderWild, startBattle, renderTeam,
-    CARL_LOOK, Carl, whereIs, PALM, visitPalm, spotHtml, visitPiece, renderPuzzle, puzzleBtn
+    CARL_LOOK, Carl, whereIs, PALM, visitPalm, spotHtml, visitPiece, renderPuzzle, puzzleBtn, MAIN, puzzleDone,
+    secretOpen, OLOF_LOOK
   } = AV;
 
   const stopsOf = (a) => {
@@ -88,13 +89,13 @@
       <div class="bar"><button type="button" class="btn" id="toMap">${I.back}Stigen</button>${stats()}</div>
       <div class="adv-head"><h1>Områden</h1><span>Vinn märket för att öppna nästa</span></div>
       <div class="world">
-        ${AREAS.map((a, i) => {
+        ${AREAS.filter((a) => !a.secret || puzzleDone()).map((a, i) => {
           const open = unlocked(a), has = state.badges.includes(a.id), here = a.id === state.area;
           return `<button type="button" class="area${open ? '' : ' locked'}${here ? ' here' : ''}" data-a="${a.id}" style="background:${a.bg}">
             <span class="area-icon" style="background:${open ? a.wildColor : '#8A90A8'}">${open ? ICON[a.wildIcon]('#fff') : ICON.lock}</span>
             <span class="display">${a.name}</span>
             <span class="area-sub">Område ${i + 1} · Nivå ${a.base}–${a.base + 6}</span>
-            <span class="area-badge">${has ? `${ICON.crown('#C9A227', 22)} ${a.badge}` : open ? 'Inget märke än' : 'Låst'}</span>
+            <span class="area-badge">${has ? `${ICON.crown('#C9A227', 22)} ${a.badge}` : open ? 'Inget märke än' : a.secret ? `Vinn alla ${allBadges()} märken först` : 'Låst'}</span>
             ${here ? '<span class="area-here">Du är här</span>' : ''}
           </button>`;
         }).join('')}
@@ -109,6 +110,7 @@
     $('#safariBtn', view).addEventListener('click', enterSafari);
     view.querySelectorAll('.area[data-a]').forEach((b) => b.addEventListener('click', () => {
       const a = AREA[b.dataset.a];
+      if (!unlocked(a) && a.secret) { toast(`Vinn alla ${allBadges()} märken först!`); speak(`Vägen till ${a.name} öppnas när du har alla ${allBadges()} märken.`); return; }
       if (!unlocked(a)) { const prev = AREAS[AREAS.indexOf(a) - 1]; toast(`Vinn ${prev.badge} i ${prev.name} först!`); speak(`Vinn ${prev.badge} först!`); return; }
       state.area = a.id; prog(); save(); renderMap();
     }));
@@ -136,8 +138,9 @@
     else if (a.safari && pos === STOPS.length - 1) { btnLabel = 'Gå ut'; hint = 'Här tar parken slut. Tryck på savannen du har gått förbi för att leta mer.'; }
     else if (a.deep && pos === STOPS.length - 1) { btnLabel = 'Klättra upp!'; hint = doorOpen() ? 'Där är stegen upp. Men vad är det för dörr som lyser?' : 'Där är stegen upp till Grottan!'; }
     else if (pos === STOPS.length - 1) {
-      if (nextArea) { btnLabel = `Till ${nextArea.name}`; hint = `Du har klarat ${a.name}!`; }
-      else { btnLabel = 'Alla områden klara!'; btnOff = true; hint = `Du har alla ${allBadges()} märken. Du är en riktig Pokémon-mästare!`; }
+      if (nextArea && unlocked(nextArea)) { btnLabel = `Till ${nextArea.name}`; hint = `Du har klarat ${a.name}!`; }
+      else if (a.secret) { btnLabel = 'Alla områden klara!'; btnOff = true; hint = 'Du har alla åtta märken. Du är en riktig drakmästare!'; }
+      else { btnLabel = 'Alla områden klara!'; btnOff = true; hint = puzzleDone() ? `Du har alla ${allBadges()} märken. Du är en riktig Pokémon-mästare!` : `Du har alla ${allBadges()} märken. Men något hemligt väntar … Har du hittat alla pusselbitar?`; }
     } else {
       const nxt = STOPS[pos + 1].kind;
       hint = { grass: `Nästa: ${a.wildLabel.toLowerCase()}. Kanske en vild Pokémon?`, chest: 'Nästa: en skattkista!', trainer: 'Nästa: en tränare vill kämpa!', center: 'Nästa: Pokémon-center. Där blir alla pigga.', leader: a.leader ? `Nästa: ${a.leader[0]}!` : '', boss: 'Nästa: utgången! Men någon står och vaktar den …' }[nxt];
@@ -247,6 +250,12 @@
     if ($('#palmStop', view)) $('#palmStop', view).addEventListener('click', visitPalm);
     if ($('#puzzleBtn', view)) $('#puzzleBtn', view).addEventListener('click', renderPuzzle);
     view.querySelectorAll('[data-piece]').forEach((b) => b.addEventListener('click', () => visitPiece(b.dataset.piece)));
+    if (a.id === 'drak' && !(EX().drak && EX().drak.met)) {
+      EX().drak = Object.assign(EX().drak || {}, { met: true }); save();
+      modal({ title: 'Morbror Olof', fig: PR.avatar(OLOF_LOOK, 120), big: true,
+        text: `Hej ${ME.name}! Vad roligt att du hittade hit. Jag är Morbror Olof, och här på Drakfjället bor jag. Här lever drakar som inte finns någon annanstans. Längst upp väntar Drakledaren Embla. Hon är den starkaste tränaren jag vet. Lycka till!`,
+        buttons: [['ok', 'Hej, Morbror Olof!', 'yellow']] });
+    }
     if ($('#glitterBtn', view)) $('#glitterBtn', view).addEventListener('click', async () => {
       EX().glitter = { day, done: [...gl.done, a.id] }; save();
       const rare = a.wild.filter(([, w]) => w >= 2 && w <= 12), [id, w] = rare[Math.floor(Math.random() * rare.length)];

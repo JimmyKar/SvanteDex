@@ -4,7 +4,7 @@ En Pokédex med spel för Svante (6 år) och Selma (9 år) på iPad. Allt är p�
 
 **Appen:** https://jimmykar.github.io/SvanteDex/. Öppna den i Safari och välj Dela → Lägg till på hemskärmen.
 
-> **Senast uppdaterad:** 20 december 2026 (det hemliga pusslet). Den här filen hålls aktuell vid varje ändring, så att arbetet kan fortsätta i en ny session.
+> **Senast uppdaterad:** 20 december 2026 (Drakfjället: dalen, Morbror Olof och Drakledaren Embla). Den här filen hålls aktuell vid varje ändring, så att arbetet kan fortsätta i en ny session.
 
 ---
 
@@ -60,7 +60,14 @@ En Pokédex med spel för Svante (6 år) och Selma (9 år) på iPad. Allt är p�
   - En bit finns i Grottan när man har tagit sig ut ur Mörka djupet, och en hos Lillemor efter första skörden.
   - Man tar en bit genom att lösa en gåta som passar läsnivån. Carl tipsar om var nästa bit finns.
   - Knappen **Pusslet** på kartan öppnar pusselramen. Där trycker man på en bit och sedan på rutan med samma bild.
-  - När alla bitar ligger på plats visas bilden och namnet **Drakfjället**. Vägen dit öppnas när alla märken är klara, och själva området kommer i nästa steg.
+  - När alla bitar ligger på plats visas bilden och namnet **Drakfjället**. Området öppnas när alla sju märken också är klara.
+- **Drakfjället** (hemligt åttonde område, nivå 32–38):
+  - Det syns under Områden först när pusslet är klart. Fram till dess står det "En hemlig plats" under Var finns den? i SvanteDex.
+  - **Morbror Olof** möter barnet första gången. Han har kort brunt hår (nästan inget) och mustasch.
+  - Det finns två tränare, Klättraren Måns och Drakvännen Kim, och ledaren **Drakledaren Embla**, som ger **Drakmärket**, det åttonde märket.
+  - **Dratini, Dragonair, Dragonite och Aerodactyl** finns bara här. Den som redan har fångat dem behåller dem. Luftballongen i Himlaskogen ger nu en Pidgeot.
+  - "Alla märken" betyder fortfarande de sju vanliga. Räknaren på kartan visar 7 tills Drakfjället är öppet och därefter 8.
+  - **Kommer snart:** Drakboet, Fossilklippan och Vattenfallet, och topparna ovanför molnen med Articuno, Zapdos och Moltres.
 - **Professor Carl** ger tips via lampknappen.
 
 ### Lillemors trädgård

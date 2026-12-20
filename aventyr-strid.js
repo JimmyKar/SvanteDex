@@ -8,7 +8,7 @@
     view, toast, heightText, heightCmp, $, wait, reduced, pick, effect, movesFor, EVOLVE, maxHp, make,
     atkStat, defStat, name, xpNeed, healAll, AREAS, allBadges, ANDERS_LOOK, TRAINER_LOOK, state, save,
     resetState, area, prog, rollWild, ICON, isBig, doorOpen, startMewtwo, deepInfo, hpBar, pill, stats, modal,
-    Carl
+    Carl, MAIN, secretOpen, badgeTotal, unlocked, OLOF_LOOK
   } = AV;
   // Finns i en fil som läses in senare. Anropas först när allt är inläst.
   const fwd = (n) => (...x) => AV[n](...x);
@@ -407,7 +407,10 @@
       if (rw.length) await modal({ title: 'En belöning!', text: `Du fick ${rw.join(' och ')}! Titta i garderoben i byn.`, fig: PR.avatar(PR.wear(ME.look, PR.ITEMS.find((it) => it.name === rw[0])), 130), big: true });
       if (cfg.kind === 'leader') {
         const nextArea = AREAS[AREAS.indexOf(area()) + 1];
-        if (nextArea) {
+        if (area().secret) {
+          await modal({ title: `Du fick ${cfg.badge}!`, big: true, text: `Du vann mot ${cfg.who}! Nu har du alla åtta märken. Du är en riktig drakmästare!`, buttons: [['ok', 'Hurra!', 'yellow']] });
+          await modal({ title: 'Morbror Olof', fig: PR.avatar(OLOF_LOOK, 120), text: `Wow, ${ME.name}! Du vann mot Embla. Det har bara några få klarat. Jag är så stolt över dig!`, buttons: [['ok', 'Tack, Morbror Olof!', 'yellow']] });
+        } else if (nextArea && !nextArea.secret) {
           const ans = await modal({ title: `Du fick ${cfg.badge}!`, big: true,
             text: `Du vann mot ${cfg.who} och fick 4 stjärnbollar och ${coins} mynt. Nu kan du gå till ${nextArea.name}!`,
             buttons: [['stay', 'Stanna här'], ['go', `Till ${nextArea.name}`, 'yellow']] });
@@ -415,6 +418,10 @@
         } else {
           await modal({ title: `Du har alla ${allBadges()} märken!`, big: true, text: 'Du är en riktig Pokémon-mästare! Fortsätt fånga tills du har alla 151.', buttons: [['ok', 'Hurra!', 'yellow']] });
           await modal({ title: 'Morfar Anders', fig: PR.avatar(ANDERS_LOOK, 120), text: `Wow, ${ME.name}! Alla ${allBadges()} märkena! Jag är så stolt över dig. Kram från morfar!`, buttons: [['ok', 'Tack, morfar!', 'yellow']] });
+          if (nextArea && unlocked(nextArea)) {
+            const go = await modal({ title: 'Vägen är öppen!', big: true, text: `Pusslet är klart och du har alla ${allBadges()} märken. Nu kan du åka till ${nextArea.name}!`, buttons: [['stay', 'Stanna här'], ['go', `Till ${nextArea.name}`, 'yellow']] });
+            if (go === 'go') { state.area = nextArea.id; prog(); save(); }
+          }
         }
       } else {
         await modal({ title: 'Du vann!', text: `${cfg.who} gav dig 2 stjärnbollar och ${coins} mynt.` });
@@ -456,7 +463,7 @@
       <div class="team-grid">${state.team.map((m, i) => card(m, 'team', i)).join('')}</div>
       <div class="adv-head"><h2>Vilar i lådan</h2><span>Fångade: ${state.caught.length} av 151</span></div>
       ${state.box.length ? `<div class="team-grid">${state.box.map((m, i) => card(m, 'box', i)).join('')}</div>` : '<p class="hint" style="font-size:18px">Här hamnar Pokémon när laget är fullt.</p>'}
-      <div class="adv-head"><h2>Märken</h2><span>${state.badges.length} av ${AREAS.length}</span></div>
+      <div class="adv-head"><h2>Märken</h2><span>${state.badges.length} av ${badgeTotal()}</span></div>
       <div class="badges-row">${AREAS.map((a) => `<span class="badge-slot${state.badges.includes(a.id) ? ' got' : ''}">${ICON.crown(state.badges.includes(a.id) ? '#C9A227' : '#C5CBDD', 30)}<span>${a.badge}</span></span>`).join('')}</div>
       <p style="text-align:center;margin-top:24px"><button type="button" class="btn" id="reset">Börja om äventyret</button></p>`;
     $('#toMap', view).addEventListener('click', renderMap);

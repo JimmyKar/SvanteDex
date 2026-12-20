@@ -50,6 +50,7 @@
   // look: skin, hairStyle, hair, head (keps|mossa|solhatt|hjalm|krona|tomte|harband|null), headColor, headEmblem (blad|stjarna|null),
   //       shirt, shirtPattern (rand|stjarna|null), pants, pantsStyle (shorts|null), face (glasogon|null), back (färg|null)
   //       tall (true: lång och smal, för vuxna figurer i spelet). hairStyle 'rakt' är långt rakt hår ner till rumpan.
+  //       mustache (färg: mustasch). hairStyle 'snagg' är kort hår, nästan inget.
   const avatar = (look, w = 120) => {
     const L = Object.assign({ skin: SKIN[1], hairStyle: 'kort', hair: HAIR[1], head: 'keps', headColor: '#E8483B', shirt: SHIRT[0], pants: PANTS[0] }, look || {});
     // Hår: hairBack ritas bakom ansiktet, hairFront framför. Mössor och kepsar ritas sist, ovanpå.
@@ -80,6 +81,9 @@
         break;
       case 'tvatofsar':
         hairFront += `<path d="M35 40c-14-2-21 12-17 28 5-6 10-10 17-12z" fill="${L.hair}"/><path d="M85 40c14-2 21 12 17 28-5-6-10-10-17-12z" fill="${L.hair}"/><circle cx="34" cy="43" r="4" fill="${tie}"/><circle cx="86" cy="43" r="4" fill="${tie}"/>`;
+        break;
+      case 'snagg':
+        hairFront = `<path d="M35 46c2-11 12-18 25-18s23 7 25 18c-7-6-15-9-25-9s-18 3-25 9z" fill="${L.hair}" opacity=".6"/>`;
         break;
       case 'spretigt':
         hairFront = `<path d="M31 50l1-15 7 6 3-15 8 9 4-13 6 11 6-11 4 13 8-9 3 15 7-6 1 15c-6-8-16-12-28-12s-22 4-29 12z" fill="${L.hair}"/>`;
@@ -128,6 +132,7 @@
     else if (L.back && L.backType === 'vingar') pack = `<path d="M38 84C18 66 4 80 8 112c8-10 18-14 30-16z" fill="${L.back}" stroke="#C9D6F0" stroke-width="2"/><path d="M82 84c20-18 34-4 30 28-8-10-18-14-30-16z" fill="${L.back}" stroke="#C9D6F0" stroke-width="2"/><path d="M14 98c6-6 14-8 22-8M106 98c-6-6-14-8-22-8" fill="none" stroke="#C9D6F0" stroke-width="2"/>`;
     else if (L.back && L.backType === 'surf') pack = `<g transform="rotate(14 96 92)"><rect x="86" y="36" width="22" height="112" rx="11" fill="${L.back}"/><rect x="95" y="40" width="4" height="104" fill="#fff" opacity=".7"/></g>`;
     else if (L.back) { pack = `<rect x="78" y="80" width="22" height="38" rx="8" fill="${L.back}"/><rect x="82" y="96" width="14" height="10" rx="3" fill="#000" opacity=".12"/>`; straps = '<path d="M44 80v40M76 80v40" stroke="#6B4423" stroke-width="3.5" opacity=".7"/>'; }
+    const stache = L.mustache ? `<path d="M47 65c4-5 9-5 13-1 4-4 9-4 13 1-4 3-9 3-13 0-4 3-9 3-13 0z" fill="${L.mustache}"/>` : '';
     const glasses = L.face === 'glasogon' ? '<circle cx="50" cy="56" r="7" fill="none" stroke="#1D2342" stroke-width="2.5"/><circle cx="70" cy="56" r="7" fill="none" stroke="#1D2342" stroke-width="2.5"/><path d="M57 56h6" stroke="#1D2342" stroke-width="2.5"/>'
       : L.face === 'solglas' ? '<rect x="41" y="50" width="16" height="11" rx="5" fill="#1D2342"/><rect x="63" y="50" width="16" height="11" rx="5" fill="#1D2342"/><path d="M57 54h6" stroke="#1D2342" stroke-width="2.5"/><path d="M44 53h5" stroke="#fff" stroke-width="1.5" opacity=".6"/>' : '';
     const scarf = L.neck ? `<rect x="42" y="73" width="36" height="10" rx="5" fill="${L.neck}"/><rect x="66" y="78" width="9" height="20" rx="3" fill="${L.neck}"/>` : '';
@@ -149,6 +154,7 @@
       <circle cx="50" cy="56" r="3.5" fill="#1D2342"/><circle cx="70" cy="56" r="3.5" fill="#1D2342"/>
       <circle cx="44" cy="64" r="4" fill="#F49A9A" opacity=".6"/><circle cx="76" cy="64" r="4" fill="#F49A9A" opacity=".6"/>
       <path d="M52 66c4 4 12 4 16 0" fill="none" stroke="#1D2342" stroke-width="2.5" stroke-linecap="round"/>
+      ${stache}
       ${glasses}
       ${head}
     ${L.tall ? '</g>' : ''}</svg>`;

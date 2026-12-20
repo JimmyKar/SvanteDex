@@ -11,7 +11,7 @@ En ny version av koden får aldrig göra att gamla sparningar slutar fungera.
 1. **Byt aldrig namn på en sparnyckel och ta aldrig bort någon.** Nycklarna är:
    - `svantedex-profiles` – listan med tränare (namn, utseende, läsnivå)
    - `svantedex-p<id>-seen`, `-fav`, `-memory` – SvanteDex för varje tränare
-   - `svantedex-p<id>-adventure` – äventyret (har fältet `v`, just nu `v: 2`; fältet `deep` och området `djupet` hör till Mörka djupet; fältet `extra` hör till sidostigar och hyddor; `extra.palm.done` är Mankey i palmen, `extra.fish.bottle` är flaskposten och `extra.puzzle` är det hemliga pusslet: `got`, `placed`, `done`)
+   - `svantedex-p<id>-adventure` – äventyret (har fältet `v`, just nu `v: 2`; fältet `deep` och området `djupet` hör till Mörka djupet; fältet `extra` hör till sidostigar och hyddor; `extra.palm.done` är Mankey i palmen, `extra.fish.bottle` är flaskposten och `extra.puzzle` är det hemliga pusslet: `got`, `placed`, `done`; `extra.drak.met` betyder att man har träffat Morbror Olof)
    - `svantedex-p<id>-stories` – lästa sagor (lista med saga-id:n, standard `[]`)
    - `svantedex-p<id>-chapters` – kapitelboken (`{ resa: { n: lästa kapitel, day: dag för senaste } }`, ett nytt kapitel per dag)
    - `svantedex-p<id>-house` – Mitt hus (möbler, tapet, golv, Pokémon som bor där och deras glädje, `sets` för klara möbelset, `candy` för dagens godis, `built` och `rooms` för utbyggda rum, `dinner`, `seekDay` och `chest`; standard är en säng och en matta)
@@ -55,5 +55,6 @@ README.md är det som används för att fortsätta i en ny session, så den mås
 - **Moster Signe** (Varma källan i Vulkanen) är lång och smal och har långt, rakt, ljust hår ända ner till rumpan (`hairStyle: 'rakt'`, `tall: true`). Hon är inte samma person som kompisen Signe.
 - **Morbror Olof** bor på Drakfjället och hjälper barnen där. Han har kort brunt hår (nästan inget) och mustasch.
 - **Drakledaren Embla** är ledare på Drakfjället (åttonde märket).
+- **Drakfjället** ligger sist i `AREAS` med `secret: true`. `MAIN` är de sju vanliga områdena. "Alla märken" (`allBadges`, Stjärnmästarkepsen, albumet, pusslet) betyder alltid de sju i `MAIN`. Använd `unlocked(a)`, `secretOpen()` och `badgeTotal()` i stället för att räkna med `AREAS.length`.
 - **Figurer:** `tall: true` i ett utseende gör figuren lång och smal. Det används för vuxna (Lillemor, Moster Signe).
 - **Texter** ska vara korta och lätta att läsa. Allt viktigt ska kunna läsas upp med Läs högt.

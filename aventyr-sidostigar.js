@@ -421,7 +421,7 @@
     }
     if (sd.balloon) {
       const fig = PR.avatar(ANDERS_LOOK, 120);
-      if ((EX().trail || {})[sd.id]) { await modal({ title: 'Morfar Anders', fig, text: `Vilken härlig ballongtur vi hade, ${ME.name}! Ta väl hand om Dragonair.` }); return; }
+      if ((EX().trail || {})[sd.id]) { await modal({ title: 'Morfar Anders', fig, text: `Vilken härlig ballongtur vi hade, ${ME.name}! Ta väl hand om din nya vän.` }); return; }
       const ans = await modal({ title: 'Morfar Anders', fig, text: `Hej ${ME.name}! Morfar har en luftballong. Ska vi flyga upp bland molnen? Du läser vägen!`, buttons: [['nej', 'Sen, morfar'], ['ja', 'Ja, morfar!', 'yellow']] });
       if (ans === 'ja') renderTrail(sd);
       return;
@@ -462,7 +462,12 @@
     renderMap();
   };
   // Motståndarnas utseende
+  // Drakfjället: Morbror Olof har kort brunt hår (nästan inget) och mustasch.
+  const OLOF_LOOK = { skin: '#F1C7A8', hairStyle: 'snagg', hair: '#6B4423', head: null, mustache: '#6B4423', shirt: '#4E7A3D', pants: '#5A4632' };
   const TRAINER_LOOK = {
+    'Drakledaren Embla': { skin: '#F6D2B8', hairStyle: 'flator', hair: '#3B2A1E', head: 'krona', headColor: '#5BB8A0', shirt: '#3A7D6B', shirtPattern: 'stjarna', pants: '#1D2342', back: '#5A6FB0', backType: 'cape' },
+    'Klättraren Måns': { skin: '#E3B08B', hairStyle: 'kort', hair: '#2B2B2B', head: 'mossa', headColor: '#E8613B', shirt: '#F28C28', pants: '#5A6180' },
+    'Drakvännen Kim': { skin: '#FBE0CC', hairStyle: 'tofs', hair: '#C8553D', head: null, shirt: '#5A6FB0', pants: '#1D2342', neck: '#FFC93C' },
     'Tränare Ella': { skin: '#F6D2B8', hairStyle: 'langt', hair: '#E0A43A', head: 'mossa', headColor: '#E8679E', shirt: '#E8679E', pants: '#3D5A8A' },
     'Tränare Max': { skin: '#E3B08B', hairStyle: 'kort', hair: '#6B4423', head: 'keps', headColor: '#3D8BEA', shirt: '#5FAE48', pants: '#1D2342' },
     'Skogsledaren Ida': { skin: '#B97C55', hairStyle: 'langt', hair: '#2B2B2B', head: 'keps', headColor: '#2F6E22', headEmblem: 'blad', shirt: '#5FAE48', shirtPattern: 'stjarna', pants: '#6B4423', back: '#2F6E22', backType: 'cape' },
@@ -530,7 +535,7 @@
   };
 
   Object.assign(AV, {
-    PALM, visitPalm, EX, HUT, PAWS, CRYSTAL, BALLOON, NEST, visitNest, LANTERN, HOUSE, visitHouse, BOAT, ZZZ, visitSleeper,
+    PALM, visitPalm, OLOF_LOOK, EX, HUT, PAWS, CRYSTAL, BALLOON, NEST, visitNest, LANTERN, HOUSE, visitHouse, BOAT, ZZZ, visitSleeper,
     FABBE_LOOK, PICK, visitDig, STEAM, visitSpring, FLAMEHUT, visitQuiz, ANDERS_LOOK, todayStr, dailyOpen,
     startDaily, IGLOO, SLED, visitCollect, visitRace, STAR, visitTrail, visitLotta, TRAINER_LOOK
   });
