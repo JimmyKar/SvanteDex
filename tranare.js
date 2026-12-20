@@ -451,6 +451,12 @@
     if (!it || owns(id) || w.coins < it.price) return false;
     w.coins -= it.price; w.owned.push(id); saveWallet(w); return true;
   };
+  // Köp till ett annat pris (Loppis i Morgonlandet)
+  const buyAt = (id, price) => {
+    const it = ITEM[id], w = wallet();
+    if (!it || owns(id) || w.coins < price) return false;
+    w.coins -= price; w.owned.push(id); saveWallet(w); return true;
+  };
   // Specialsaker: ges automatiskt när man klarar målet. Returnerar namnen på nya saker.
   const checkRewards = () => {
     if (!activeId()) return [];
@@ -701,7 +707,7 @@
 
   window.Profiles = {
     activeId, current, key, KANTO, dexMax, dexList, avatar, face, genitive, chooseAgain, LEVELS, step, textLevel, skillResult, readSkill,
-    ITEMS, ITEM, isOn, wear, wallet, earn, spend, owns, buy, setLook, checkRewards, TOGGLE, DAILY_MINI,
+    ITEMS, ITEM, isOn, wear, wallet, earn, spend, owns, buy, buyAt, setLook, checkRewards, TOGGLE, DAILY_MINI,
     renderStart: (root) => { if (data.list.length) renderPicker(root); else renderCreate(root); }
   };
 })();

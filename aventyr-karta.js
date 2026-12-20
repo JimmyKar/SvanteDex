@@ -161,6 +161,7 @@
     const canSearch = STOPS.some((s, i) => s.kind === 'grass' && i <= pos);
     const deco = [[3, 6, 9], [22, 20, 6], [56, 62, 7], [70, 8, 8], [44, 72, 5], [94, 70, 9]].map(([x, y, w]) => `<span class="tree" style="left:${a.mirror ? 100 - x - w : x}%;top:${y}%;width:${w}%;background:${a.deco}"></span>`).join('')
       + (a.id === 'drak' ? DRAK_DECO : '')
+      + (a.eyes ? [[30, 6], [8, 30], [88, 88], [52, 90]].map(([x, y], k) => `<span class="deep-eyes mo-eyes" style="left:${x}%;top:${y}%;animation-delay:${k * 1.7}s"><i></i><i></i></span>`).join('') : '')
       + (a.deep ? [[36, 12], [70, 80], [86, 40], [18, 86], [55, 8]].map(([x, y], k) => `<span class="deep-eyes" style="left:${x}%;top:${y}%;animation-delay:${k * 1.3}s"><i></i><i></i></span>`).join('') : '');
     // Hålet syns i Grottan när man har varit nere en gång
     const last = STOPS[STOPS.length - 1];
@@ -273,6 +274,7 @@
     if ($('#kartaBtn', view)) $('#kartaBtn', view).addEventListener('click', () => AV.renderKarta());
     if ($('#questBtn', view)) $('#questBtn', view).addEventListener('click', () => AV.renderQuests());
     view.querySelectorAll('[data-piece]').forEach((b) => b.addEventListener('click', () => visitPiece(b.dataset.piece)));
+    if (a.land) AV.morgonArrive(a);
     if (a.id === 'drak' && !(EX().drak && EX().drak.met)) {
       EX().drak = Object.assign(EX().drak || {}, { met: true }); save();
       modal({ title: 'Morbror Olof', fig: PR.avatar(OLOF_LOOK, 120), big: true,

@@ -347,3 +347,10 @@
 .mo-quests li.ok { background: #E3F3DD; }
 .mo-q-mark { flex: none; width: 30px; height: 30px; border-radius: 50%; border: 3px solid #C5CBDD; display: grid; place-items: center; }
 .mo-quests li.ok .mo-q-mark { background: #3FA34D; border-color: #3FA34D; }
+.mo-eyes { background: radial-gradient(ellipse, rgba(16,24,16,.75) 45%, transparent 72%); padding: 8px 10px; }
+.mo-egg { width: 110px; height: 140px; margin: 4px auto; border-radius: 50% 50% 46% 46% / 58% 58% 42% 42%; background: radial-gradient(circle at 30% 35%, #F28C28 0 9px, transparent 10px), radial-gradient(circle at 68% 55%, #5FAE48 0 11px, transparent 12px), radial-gradient(circle at 40% 75%, #3D8BEA 0 8px, transparent 9px), #FFF8E8; box-shadow: inset -10px -12px 0 rgba(0,0,0,.08), 0 4px 0 rgba(0,0,0,.12); }
+.mo-egg.wiggle { animation: moWiggle 1s ease-in-out infinite; }
+.mo-egg.crack { background-image: linear-gradient(115deg, transparent 47%, #1D2342 48% 50%, transparent 51%), radial-gradient(circle at 30% 35%, #F28C28 0 9px, transparent 10px), radial-gradient(circle at 68% 55%, #5FAE48 0 11px, transparent 12px), radial-gradient(circle at 40% 75%, #3D8BEA 0 8px, transparent 9px); }
+@keyframes moWiggle { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-8deg); } 75% { transform: rotate(8deg); } }
+.mo-shop s { color: #8A90A8; font-weight: 600; }
+@media (prefers-reduced-motion: reduce) { .mo-egg.wiggle { animation: none; } }

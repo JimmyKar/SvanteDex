@@ -193,6 +193,11 @@
       e.beats.fyren = true; save();
       await nightScene();
     }
+    if (a.id === 'bar' && !e.beats.ivar) {
+      e.beats.ivar = true; save();
+      await modal({ title: 'Skogsledaren Ivar', fig: PR.avatar(IVAR, 120),
+        text: `Kapten Dimma? Han är inte farlig, ${ME.name}. Han vill bara sova länge. Men i går natt såg jag honom prata med någon i en lång svart kappa … Någon med gula ögon. Var försiktig.` });
+    }
     const next = MORGON[MORGON.indexOf(a) + 1];
     if (next && next.soon) await modal({ title: `Vägen till ${next.name}`, text: `Bron till ${next.name} lagas just nu. Den blir klar snart! Under tiden kan du fånga fler Pokémon här.` });
     else if (next) {
@@ -242,16 +247,23 @@
     gast: '<svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg>',
     bok: '<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/><path d="M9 8h6"/></svg>'
   };
-  const COLOR = { willys: '#E8483B', skola: '#3D8BEA', fyren: '#2E2A48', gast: '#E8679E' };
+  const COLOR = { willys: '#E8483B', skola: '#3D8BEA', fyren: '#2E2A48', gast: '#E8679E', fritids: '#F28C28', loppis: '#8E6C4A', tavling: '#A6B91A', helgedom: '#4F9A8A' };
+  Object.assign(ICONS, {
+    fritids: '<svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="#fff"><ellipse cx="12" cy="13.5" rx="6.5" ry="8"/><path d="M8 10l2 2 2-2 2 2 2-2" stroke="#F28C28" stroke-width="1.6" fill="none"/></svg>',
+    loppis: '<svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"><path d="M12 4a2 2 0 0 1 2 2c0 1.2-2 1.6-2 3"/><path d="M12 9L3 16h18z"/></svg>',
+    tavling: '<svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4M12 14v4M8 21h8"/></svg>',
+    helgedom: '<svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"><path d="M6 21V11a6 6 0 0 1 12 0v10z"/><path d="M12 9c-2 2-2 4 0 6 2-2 2-4 0-6z" fill="#fff"/></svg>'
+  });
   const skola = () => { const k = MO().skola = MO().skola || {}; k.n = +k.n || 0; return k; };
   const lexDone = () => skola().day === today();
   const dag = () => MO().dag || {};
   const fyrenLit = () => !!(MO().fyren && MO().fyren.lit);
-  const doneMark = (sd) => (sd.kind === 'skola' && lexDone()) || (sd.kind === 'fyren' && fyrenLit()) || (sd.kind === 'gast' && dag().day === today() && dag().done);
+  const doneMark = (sd) => (sd.kind === 'skola' && lexDone()) || (sd.kind === 'fyren' && fyrenLit()) || (sd.kind === 'gast' && dag().day === today() && dag().done)
+    || (sd.kind === 'tavling' && tav().day === today() && !!tav().score);
   const moStop = (sd, mx, my) => `<button type="button" class="stop side-hut" data-side="${sd.id}" style="left:${mx(sd.x)}%;top:${my(sd.y)}%" aria-label="${esc(sd.label)}">
       <span class="dotbig" style="background:${sd.kind === 'fyren' && !fyrenLit() && MO().beats.fyren ? '#120E1F' : COLOR[sd.kind]}">${ICONS[sd.kind]}${doneMark(sd) ? `<span class="tick">${ICON.check}</span>` : ''}</span>
       <span class="stop-label">${esc(sd.label)}</span></button>`;
-  const visitMo = (sd) => ({ willys: visitWillys, skola: visitSkola, fyren: visitFyren, gast: visitGast })[sd.kind]();
+  const visitMo = (sd) => ({ willys: visitWillys, skola: visitSkola, fyren: visitFyren, gast: visitGast, fritids: visitFritids, loppis: visitLoppis, tavling: visitTavling, helgedom: visitHelgedom })[sd.kind]();
 
   // Willys: mat och dryck
   const WARES = [
@@ -381,11 +393,164 @@
     renderMap();
   };
 
+  // ---------- Bärskogen (Plan 23 steg 6) ----------
+  // Sparas i state.extra: agg: { warm: [dagar], hatched: [id], has }, lek: dag, tav: { day, score, id, best, wins }.
+  const DIMMA = { skin: '#F1C7A8', hairStyle: 'kort', hair: '#A86B3C', head: 'tomte', headColor: '#3D5A8A', shirt: '#BFD6F2', shirtPattern: 'rand', pants: '#BFD6F2' };
+  const ABBE = { skin: '#E3B08B', hairStyle: 'kort', hair: '#2B2B2B', head: 'keps', headColor: '#F28C28', shirt: '#F28C28', pants: '#3D5A8A', tall: true };
+  const PERARNE = { skin: '#F6D2B8', hairStyle: 'kort', hair: '#A86B3C', head: null, face: 'glasogon', shirt: '#5FAE48', pants: '#5A4632', tall: true };
+  const IVAR = { skin: '#E3B08B', hairStyle: 'langt', hair: '#6B4423', head: 'solhatt', headColor: '#5FAE48', shirt: '#7AC74C', shirtPattern: 'rand', pants: '#5A4632' };
+  Object.assign(TRAINER_LOOK, {
+    'Skogsledaren Ivar': IVAR,
+    'Insektsfångaren Tim': { skin: '#F6D2B8', hairStyle: 'kort', hair: '#E0A43A', head: 'keps', headColor: '#A6B91A', shirt: '#FFFFFF', pants: '#5A6180' },
+    'Bärplockaren Lisa': { skin: '#B97C55', hairStyle: 'tvatofsar', hair: '#2B2B2B', head: null, shirt: '#E8679E', pants: '#3D5A8A' }
+  });
+  const BABIES = [172, 173, 174, 175, 236, 238, 239, 240];
+
+  // Första gången i ett område
+  const arrive = async (a) => {
+    const e = MO(), k = 'arrive-' + a.id;
+    if (e.beats[k]) return;
+    e.beats[k] = true; save();
+    if (a.id === 'bar') {
+      await modal({ title: 'Bärskogen', text: 'Vad konstigt! Alla bärbuskar är tomma. Någon har plockat varenda bär.' });
+      await modal({ title: 'Vem är det där?', fig: PR.avatar(DIMMA, 120), big: true,
+        text: 'Bakom ett träd står en sömnig figur i nattmössa och pyjamas. Han har en korg full av bär. Han gäspar stort: "Ooaah … Kapten Dimma heter jag. Det här är mina bär nu!" Sedan smyger han iväg in i skogen.',
+        buttons: [['ok', 'Stopp!', 'yellow']] });
+      await modal({ title: 'Farfar Stefan', fig: PR.avatar(STEFAN_LOOK, 120), text: `Kapten Dimma! Kan det vara han som släckte fyren, ${ME.name}? Håll utkik. Och titta noga i buskarna. Ibland lyser det något där inne …` });
+    }
+  };
+
+  // Fritids: Abbe och Per-Arne passar Pokémon-ägg
+  const agg = () => { const g = MO().agg = MO().agg || {}; g.warm = Array.isArray(g.warm) ? g.warm : []; g.hatched = Array.isArray(g.hatched) ? g.hatched : []; return g; };
+  const visitFritids = async () => {
+    const fig = `<div class="mo-pair">${PR.avatar(ABBE, 110)}${PR.avatar(PERARNE, 110)}</div>`, g = agg();
+    const left = BABIES.filter((id) => !g.hatched.includes(id));
+    const ans = await modal({ title: 'Fritids', html: fig,
+      text: `Hej ${ME.name}! Vi är Abbe och Per-Arne. Här på fritids passar vi Pokémon-ägg och leker. Vad vill du göra?`,
+      buttons: [['nej', 'Hejdå'], ['lek', 'Leka', 'yellow'], ['agg', g.has ? 'Värma ägget' : 'Få ett ägg', 'yellow']] });
+    if (ans === 'lek') return playHide();
+    if (ans !== 'agg') return;
+    if (!g.has) {
+      if (!left.length) { await modal({ title: 'Abbe', html: fig, text: 'Du har kläckt alla våra ägg! Vilken fin samling bebisar du har.' }); return; }
+      if (g.lastHatch === today()) { await modal({ title: 'Per-Arne', html: fig, text: 'Ett ägg kläcktes ju nyss! Kom tillbaka i morgon, så har vi ett nytt ägg åt dig.' }); return; }
+      g.has = true; g.warm = []; save();
+      await modal({ title: 'Ett Pokémon-ägg!', html: `<div class="mo-egg"></div>`, big: true, text: 'Abbe ger dig ett prickigt ägg. Något rör sig där inne! Värm det här på fritids en gång om dagen. Efter tre dagar kläcks det.' });
+    }
+    if (g.warm.includes(today())) { await modal({ title: 'Ägget', html: `<div class="mo-egg"></div>`, text: `Du har redan värmt ägget i dag. Det har fått värme ${g.warm.length} av 3 dagar. Kom tillbaka i morgon!` }); renderMap(); return; }
+    g.warm.push(today()); save();
+    if (g.warm.length < 3) { await modal({ title: 'Du värmer ägget', html: `<div class="mo-egg wiggle"></div>`, text: `Mysigt och varmt! Ägget har fått värme ${g.warm.length} av 3 dagar.${g.warm.length === 2 ? ' Det knakar lite. I morgon kanske det kläcks!' : ''}` }); renderMap(); return; }
+    const pool = BABIES.filter((id) => !g.hatched.includes(id)), id = pool[rnd(pool.length)];
+    await modal({ title: 'Knack, knack …', html: `<div class="mo-egg wiggle crack"></div>`, text: 'Ägget skakar och spricker!', buttons: [['ok', 'Titta!', 'yellow']] });
+    g.has = false; g.warm = []; g.hatched.push(id); g.lastHatch = today();
+    const m = make(id, 5), toTeam = state.team.length < 6;
+    (toTeam ? state.team : state.box).push(m);
+    if (!state.caught.includes(id)) state.caught.push(id);
+    save(); markSeen(id);
+    if (window.Sfx) window.Sfx.play('catch');
+    await modal({ title: `Det blev en ${BY_ID.get(id).name}!`, pic: id, big: true, text: `En liten bebis-Pokémon! ${toTeam ? 'Den följer med i ditt lag.' : 'Laget är fullt, så den vilar i lådan.'} Abbe och Per-Arne har fler ägg. Kom tillbaka i morgon!`, buttons: [['ok', 'Hej lilla vän!', 'yellow']] });
+    renderMap();
+  };
+  // Kurragömma: en gång om dagen
+  const playHide = async () => {
+    const fig = PR.avatar(PERARNE, 110);
+    if (MO().lek === today()) { await modal({ title: 'Per-Arne', fig, text: 'Vi har redan lekt i dag. Kom tillbaka i morgon, så leker vi igen!' }); return; }
+    const pool = MORGON[1].wild.map(([id]) => id), id = pool[rnd(pool.length)], nm = BY_ID.get(id).name, spot = rnd(3);
+    const BUSH = ['Den stora busken', 'Stubben', 'Det höga gräset'];
+    for (let tries = 0; tries < 2; tries++) {
+      const pick = await modal({ title: 'Kurragömma', fig, text: tries ? 'Nej, inte där! Försök en gång till.' : `${nm} har gömt sig! Var tror du att den är?`,
+        buttons: BUSH.map((b, i) => [String(i), b, 'yellow']) });
+      if (+pick === spot) {
+        MO().lek = today(); save();
+        const coins = AV.SD.earn(10, 'adv');
+        await modal({ title: 'Hittad!', pic: id, text: `Där var ${nm}! Bra letat. Du fick ${coins} mynt.` });
+        return;
+      }
+    }
+    MO().lek = today(); save();
+    await modal({ title: 'Där var den!', pic: id, text: `${nm} gömde sig vid ${BUSH[spot].toLowerCase()}. Vi leker igen i morgon!` });
+  };
+
+  // Loppis: tre begagnade saker varje dag, halva priset
+  const loppisToday = () => {
+    const owned = (id) => PR.owns(id);
+    const cloth = PR.ITEMS.filter((it) => it.price > 0 && it.price <= 300 && it.village && !['hem', 'tapet', 'golv', 'lyx'].includes(it.slot) && !owned(it.id));
+    const home = PR.ITEMS.filter((it) => it.price > 0 && it.price <= 300 && it.village && it.slot === 'hem' && !owned(it.id));
+    let h = [...today()].reduce((x, c) => (x * 31 + c.charCodeAt(0)) >>> 0, 11);
+    const take = (list, n) => { const out = []; const l = [...list]; while (out.length < n && l.length) { h = (h * 1103515245 + 12345) >>> 0; out.push(l.splice(h % l.length, 1)[0]); } return out; };
+    return [...take(cloth, 2), ...take(home, 1)];
+  };
+  const LOPPIS = { skin: '#F6D2B8', hairStyle: 'knut', hair: '#D5D8E0', head: null, face: 'glasogon', shirt: '#C8553D', pants: '#5A4632', tall: true };
+  const visitLoppis = async () => {
+    for (;;) {
+      const list = loppisToday(), w = PR.wallet(), half = (it) => Math.max(5, Math.round(it.price / 2));
+      if (!list.length) { await modal({ title: 'Loppis', fig: PR.avatar(LOPPIS, 120), text: 'Oj, du har redan köpt allt! Kom tillbaka en annan dag.' }); return; }
+      const ans = await modal({ title: 'Loppis', fig: PR.avatar(LOPPIS, 120),
+        text: `Välkommen till Loppis! Här finns begagnade saker till halva priset. Nya saker varje dag. Du har ${w.coins} mynt.`,
+        html: `<div class="mo-shop">${list.map((it) => `<p><b>${esc(it.name)}</b> · ${half(it)} mynt <s>${it.price}</s><br><span>${it.slot === 'hem' ? 'Möbel till Mitt hus' : /hair/i.test(it.slot) ? 'Till frisyren' : 'Att ha på sig'}</span></p>`).join('')}</div>`,
+        buttons: [['nej', 'Hejdå!'], ...list.map((it) => [it.id, `${esc(it.name)} (${half(it)})`, 'yellow'])] });
+      const it = list.find((x) => x.id === ans);
+      if (!it) return;
+      if (!PR.buyAt(it.id, half(it))) { await modal({ title: 'Loppis', text: `Den kostar ${half(it)} mynt, och du har ${PR.wallet().coins}. Samla lite mer!` }); continue; }
+      if (window.Sfx) window.Sfx.play('coin');
+      await modal({ title: 'Fint fynd!', fig: it.slot === 'hem' ? '' : PR.avatar(PR.wear(ME.look, it), 120),
+        text: it.slot === 'hem' ? `Du köpte ${it.name}. Den finns nu i Mitt hus.` : `Du köpte ${it.name}. Byt kläder i garderoben i Byn.` });
+    }
+  };
+
+  // Insektstävlingen: tisdag, torsdag och lördag. Fånga en insekt, den finaste vinner.
+  const BUGS = [[165, 25], [167, 22], [10, 20], [13, 20], [11, 10], [14, 10], [204, 9], [193, 5], [123, 3], [214, 3], [127, 3], [12, 2], [15, 2]];
+  const tav = () => { const t = MO().tav = MO().tav || {}; t.wins = +t.wins || 0; return t; };
+  const contestDay = () => [2, 4, 6].includes(new Date().getDay());
+  const JUDGE = { skin: '#E3B08B', hairStyle: 'kort', hair: '#D5D8E0', mustache: '#D5D8E0', head: 'solhatt', headColor: '#A6B91A', shirt: '#FFFFFF', shirtPattern: 'rand', pants: '#5A4632' };
+  const scoreOf = (id, lvl) => { const w = (BUGS.find(([x]) => x === id) || [0, 10])[1]; return lvl + (w <= 3 ? 20 : w <= 10 ? 10 : 0); };
+  const visitTavling = async () => {
+    const fig = PR.avatar(JUDGE, 120), t = tav();
+    if (!contestDay()) { await modal({ title: 'Domaren Bo', fig, text: `Hej ${ME.name}! Insektstävlingen är på tisdagar, torsdagar och lördagar. Då får du fånga en insekt, och den finaste vinner!` }); return; }
+    if (t.day === today() && t.score) {
+      await modal({ title: 'Domaren Bo', fig, pic: t.id, text: `Din ${BY_ID.get(t.id).name} fick ${t.score} poäng i dag. Bra jobbat! Nästa tävling är snart.` }); return;
+    }
+    if (t.day === today() && t.caught) return judge();
+    const ans = await modal({ title: 'Insektstävlingen', fig,
+      text: 'Välkommen till tävlingen! Du får fånga en insekt i gräset här. Ju ovanligare och starkare den är, desto fler poäng. Tim och Lisa tävlar också. Vill du vara med?',
+      buttons: [['nej', 'Inte nu'], ['ja', 'Ja, jag tävlar!', 'yellow']] });
+    if (ans !== 'ja') return;
+    t.day = today(); t.caught = false; t.score = 0; save();
+    let r = rnd(BUGS.reduce((x, [, w]) => x + w, 0)), hit = BUGS[0];
+    for (const b of BUGS) { r -= b[1]; if (r < 0) { hit = b; break; } }
+    const lvl = 9 + rnd(6);
+    AV.renderWild({ id: hit[0], w: hit[1], lvl, chance: 0.85, label: 'Tävlingsinsekt', done: () => { t.caught = true; t.id = hit[0]; t.lvl = lvl; save(); setTimeout(judge, 50); } });
+  };
+  const judge = async () => {
+    const t = tav(), fig = PR.avatar(JUDGE, 120);
+    await AV.wait(400);
+    while (document.querySelector('.adv-modal')) await AV.wait(300);
+    const score = scoreOf(t.id, t.lvl), tim = 20 + rnd(6), lisa = 16 + rnd(6);
+    t.score = score; const place = 1 + [tim, lisa].filter((x) => x > score).length;
+    if (place === 1) t.wins += 1;
+    t.best = Math.max(+t.best || 0, score);
+    state.balls += place === 1 ? 5 : 2; save();
+    const coins = AV.SD.earn(place === 1 ? 40 : place === 2 ? 20 : 10, 'adv');
+    await modal({ title: place === 1 ? 'Du vann tävlingen!' : `Du kom på plats ${place}!`, fig, pic: t.id, big: place === 1,
+      text: `Din ${BY_ID.get(t.id).name} på nivå ${t.lvl} fick ${score} poäng. Tim fick ${tim} och Lisa fick ${lisa}. Du får ${coins} mynt och ${place === 1 ? 5 : 2} stjärnbollar.${place === 1 && t.wins === 1 ? ' Det är din första vinst!' : ''}`,
+      buttons: [['ok', 'Hurra!', 'yellow']] });
+    renderMap();
+  };
+
+  // Den gamla stenen (Celebis helgedom): stängd till slutet av akt 2
+  const visitHelgedom = async () => {
+    await modal({ title: 'Den gamla stenen', text: 'Mitt i skogen står en gammal sten med en blomma inristad. Det är alldeles tyst här. Det känns som om något sover … Kanske vaknar det en dag.' });
+  };
+
   // ---------- Uppdragsboken ----------
   const quests = () => {
     const d = dag(), out = [];
     out.push([lexDone(), 'Dagens läxa', lexDone() ? 'Klar för i dag. Ny läxa i morgon!' : 'Gå till Skolan i Färjestad.']);
     out.push([d.day === today() && d.done, 'Dagens uppdrag', d.day === today() ? (d.done ? 'Klart för i dag!' : `Fånga en ${BY_ID.get(d.id).name} och visa Lotta och Stefan.`) : 'Gå till Lotta och Stefan i Färjestad.']);
+    if (MO().beats['arrive-bar']) {
+      const g = agg();
+      out.push([g.has && g.warm.includes(today()), 'Ägget på fritids', g.has ? `Värm ägget en gång om dagen (${g.warm.length} av 3).` : `Hämta ett ägg hos Abbe och Per-Arne. Du har kläckt ${g.hatched.length} av ${BABIES.length}.`]);
+      if (contestDay()) out.push([tav().day === today() && !!tav().score, 'Insektstävlingen', 'I dag är det tävling i Bärskogen!']);
+    }
     if (MO().beats.fyren) out.push([fyrenLit(), 'Tänd fyren', fyrenLit() ? 'Fyren lyser igen!' : 'Fyrvaktaren Gösta behöver en Pokémon av typen Elektrisk.']);
     out.push([MO().karta.got.length >= MORGON.length, 'Kartan', `${MO().karta.got.length} av ${MORGON.length} kartbitar. Varje ledare har en bit.`]);
     return out;
@@ -404,6 +569,6 @@
     $('#moRead', view).addEventListener('click', () => speak(text));
   };
 
-  Object.assign(AV, { goMorgon, goHome, renderMorgonStart: renderStart, renderMorgonWorld: renderWorld, renderKarta, kartaBtn, kantoCard, morgonLeaderWin: leaderWin, morgonHint,
+  Object.assign(AV, { morgonArrive: arrive, goMorgon, goHome, renderMorgonStart: renderStart, renderMorgonWorld: renderWorld, renderKarta, kartaBtn, kantoCard, morgonLeaderWin: leaderWin, morgonHint,
     moStop, visitMo, questBtn, renderQuests });
 })();

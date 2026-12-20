@@ -4,7 +4,7 @@ En Pokédex med spel för Svante (6 år) och Selma (9 år) på iPad. Allt är p�
 
 **Appen:** https://jimmykar.github.io/SvanteDex/. Öppna den i Safari och välj Dela → Lägg till på hemskärmen.
 
-> **Senast uppdaterad:** 20 december 2026 (akt 2: Färjestad med Willys, Skolan, Lotta och Stefan, Hamnen, Fyren och Uppdragsboken). Den här filen hålls aktuell vid varje ändring, så att arbetet kan fortsätta i en ny session.
+> **Senast uppdaterad:** 20 december 2026 (akt 2: Bärskogen med Kapten Dimma, fritids och äggen, Loppis, insektstävlingen och Skogsledaren Ivar). Den här filen hålls aktuell vid varje ändring, så att arbetet kan fortsätta i en ny session.
 
 ---
 
@@ -102,9 +102,16 @@ En Pokédex med spel för Svante (6 år) och Selma (9 år) på iPad. Allt är p�
   - **Lotta och Stefan:** Dagens uppdrag, att fånga en viss Pokémon som är lätt att hitta. Ger 20 mynt och 3 stjärnbollar.
   - **Hamnen:** fiske med havets Pokémon (Remoraid, Chinchou, Qwilfish, Corsola, Mantine …). Fiskeboken i Morgonlandet är egen.
   - **Fyren:** efter den läskiga kvällen är fyren släckt. Fyrvaktaren Gösta behöver en Pokémon av typen Elektrisk (till exempel Mareep) för att tända den igen.
-- **Uppdragsboken** (knappen Uppdrag) visar dagens läxa, dagens uppdrag, fyren och kartan. Siffran på knappen visar hur många som är kvar.
+- **Uppdragsboken** (knappen Uppdrag) visar dagens läxa, dagens uppdrag, ägget, insektstävlingen (på tävlingsdagar), fyren och kartan. Siffran på knappen visar hur många som är kvar.
 - **Efter Vera:** en kort läskig scen när fyren slocknar och någon med gula ögon står på klipporna. Sedan varm choklad med Lotta och Stefan.
-- De sju andra områdena syns i listan men byggs senare ("Vägen byggs, kommer snart").
+- **Bärskogen** (område 2, nivå 9–15): insekter och gräs-Pokémon, på kvällen även Gastly och Murkrow. Lysande ögon blinkar i buskarna.
+  - **Kapten Dimma** visar sig första gången: en sömnig figur i nattmössa och pyjamas som har plockat alla bär.
+  - **Fritids:** Abbe och Per-Arne ger ett Pokémon-ägg. Man värmer det en gång om dagen, och efter tre dagar kläcks en bebis (Pichu, Cleffa, Igglybuff, Togepi, Tyrogue, Smoochum, Elekid eller Magby, alla olika). Man kan också leka kurragömma en gång om dagen (10 mynt).
+  - **Loppis:** tre begagnade saker varje dag (två kläder eller frisyrer och en möbel) till halva priset.
+  - **Insektstävlingen** (tisdag, torsdag och lördag): fånga en insekt. Ovanliga och starka ger fler poäng. Man tävlar mot Tim och Lisa om mynt och stjärnbollar.
+  - **Den gamla stenen:** Celebis helgedom, som sover tills slutet av akt 2.
+  - **Skogsledaren Ivar** ger Skogsmärket och kartbit nummer två, och berättar att Kapten Dimma har setts med någon i svart kappa.
+- De sex andra områdena syns i listan men byggs senare ("Vägen byggs, kommer snart").
 - Julklappar, byten och trädgården lägger alltid saker i Kanto, även om man är i Morgonlandet.
 
 ### Lillemors trädgård

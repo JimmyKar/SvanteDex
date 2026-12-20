@@ -439,7 +439,7 @@ Ordning (ett steg i taget):
    - 4b ✅: sidospår i Färjestad: Willys (bollar, dryck, drakfruktsjuice), Skolan (dagens läxa, läsning eller räkning varannan dag, tre frågor som följer läs- och räknestegen), Lotta och Stefan (dagens uppdrag: fånga en viss Pokémon), Hamnen (fiske med egen fiskebok) och Fyren (tänds med en elektrisk Pokémon, Fyrvaktaren Gösta). Uppdragsboken med knappen Uppdrag. Testat med gamla sparningar.
    - Kvar till senare steg: fiskeboden (spön och beten, hör till fisket), Dagens resmål när det finns fler områden, och utseendet för fröken Anna och fröken Sara.
 5. **Gamla Pokémon som hjälpare** ⏳ (se "De gamla Pokémon").
-6. **Bärskogen** ⏳ med fritids, äggen och insektstävlingen.
+6. **Bärskogen** ✅: vilda och kvälls-Pokémon, lysande ögon i buskarna, Kapten Dimma första gången, fritids (ägg som värms tre dagar och kläcks till en av åtta bebisar, kurragömma), Loppis (tre saker per dag till halva priset, `PR.buyAt`), insektstävlingen (tis, tor, lör), Den gamla stenen (Celebi, stängd), Tim och Lisa, Skogsledaren Ivar och kartbit 2. Rättat: Mörker syns inte längre som svar i fångstfrågorna för den som inte är Mästare.
 7. **Ruinerna** ⏳ med Unown-orden och Macke.
 8. **Lyktstaden** ⏳ med marknaden, lyktmönstret och tåget.
 9. **Klocktornet och vändningen** ⏳.
@@ -611,6 +611,8 @@ Utrustning sparas som vanliga saker i `owned` (nya sak-id:n i `ITEMS`).
 - Nya möbler till Mitt hus: lyktor, lyktslinga och rismatta.
 - Nya sidor i albumet och nya sagor (till exempel om nattväktaren). Kapitelboken fortsätter.
 - Professor Carl ger tips per brev, och båten går hem till de gamla områdena.
+
+**Väntar på utseende** (föräldern beskriver dem senare, tills dess tillfälligt utseende): fröken Anna, fröken Sara, Abbe, Per-Arne. Ruth, Nathanael och Sam är inte med än, de läggs in när utseendet är bestämt.
 
 Inte bestämt än:
 - Hur gänget ser ut. Ledaren heter **Kapten Dimma**, en sömnig typ i nattmössa som gäspar hela tiden.

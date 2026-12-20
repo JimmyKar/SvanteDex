@@ -20,7 +20,7 @@
   const leaveDeep = fwd('leaveDeep');
 
   // ---------- Läsfrågor ----------
-  const TYPE_LIST = Object.keys(TYPES);
+  const TYPE_LIST = Object.keys(TYPES).filter((t) => t !== 'dark' || PR.dexMax() > 151); // Mörker finns bara i akt 2
   const typeName = (t) => TYPES[t][0];
   const firstSentences = (p, n) => {
     const parts = p.text.match(/[^.!?]+[.!?]/g) || [p.text];
