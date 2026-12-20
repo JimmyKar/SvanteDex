@@ -508,3 +508,16 @@
 .cy-pic { display: flex; justify-content: center; }
 .cy-pic svg { width: 120px; height: 80px; }
 @media (prefers-reduced-motion: reduce) { .cy-me { transition: none; } .cy-obs.hit { animation: none; background: #E8483B; } }
+
+/* Stugan vid hamnen */
+.stuga { text-align:center; background:#fff5dc; border-radius:28px; padding:16px; }
+.stuga h1 { margin:0; font-size:34px; }
+.stuga p { font-size:21px; font-weight:800; margin:18px auto; }
+.stuga-vy { width:100%; max-width:840px; display:block; margin:14px auto; border-radius:22px; }
+.stuga-rad { display:flex; flex-wrap:wrap; gap:12px; justify-content:center; align-items:center; width:100%; }
+.stuga .btn { min-height:52px; padding:6px 16px; }
+.stuga-val { padding:16px 0; background:#d6eee7; border-radius:20px; }
+@media (prefers-reduced-motion:no-preference) {
+  .stuga-tag { animation: stuga-tur 7s ease-in-out infinite alternate; }
+  @keyframes stuga-tur { to { transform:translateX(380px); } }
+}

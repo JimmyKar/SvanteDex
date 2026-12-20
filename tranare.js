@@ -433,6 +433,13 @@
     { id: 'h-nonla', name: 'Konisk stråhatt', slot: 'head', price: 60, village: 'lykt', set: { head: 'nonla', headColor: '#E9C46A' } },
     { id: 's-siden-rod', name: 'Röd sidenskjorta', slot: 'shirt', price: 50, village: 'lykt', set: { shirt: '#C0392B', shirtPattern: null } },
     { id: 's-siden-gul', name: 'Gul sidenskjorta', slot: 'shirt', price: 50, village: 'lykt', set: { shirt: '#F2C318', shirtPattern: null } },
+    // Stugan. Köpet och mynten sparas tillsammans i plånboken.
+    { id: 's-veranda', name: 'Veranda', slot: 'stuga', price: 80 },
+    { id: 's-loft', name: 'Loft', slot: 'stuga', price: 120 },
+    { id: 's-matta', name: 'Rismatta', slot: 'stuga', price: 20 },
+    { id: 's-vila', name: 'Hängmatta', slot: 'stuga', price: 35 },
+    { id: 's-tag', name: 'Tågbana', slot: 'stuga', price: 55 },
+    { id: 's-kikare', name: 'Stjärnkikare', slot: 'stuga', price: 75 },
     { id: 'm-lykta', name: 'Röd lykta', slot: 'hem', price: 40, village: 'lykt', set: {} },
     { id: 'm-lyktslinga', name: 'Lyktslinga', slot: 'hem', price: 60, village: 'lykt', set: {} },
     // Akt 2: souvenirbutiken på Virvelöarna. Dykmasken behövs för att dyka.

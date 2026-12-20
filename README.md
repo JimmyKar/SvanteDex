@@ -4,7 +4,7 @@ En Pokédex med spel för Svante (6 år) och Selma (9 år) på iPad. Allt är p�
 
 **Appen:** https://jimmykar.github.io/SvanteDex/. Öppna den i Safari och välj Dela → Lägg till på hemskärmen.
 
-> **Senast uppdaterad:** 20 december 2026 (Celebi-kransen, v85). Den här filen hålls aktuell vid varje ändring, så att arbetet kan fortsätta i en ny session.
+> **Senast uppdaterad:** 20 december 2026 (Stugan, v86). Den här filen hålls aktuell vid varje ändring, så att arbetet kan fortsätta i en ny session.
 
 ---
 
@@ -97,6 +97,7 @@ En Pokédex med spel för Svante (6 år) och Selma (9 år) på iPad. Allt är p�
 - **Välkomsten:** Farmor Lotta och Farfar Stefan tar emot i Färjestad, visar sin sönderrivna karta (åtta bitar) och berättar att Morgonklockan har tystnat.
 - **Färjestad** (område 1, nivå 3–9): nya vilda Pokémon (och andra på kvällen), Seglaren Mia, Fiskarpojken Kalle och **Vindledaren Vera** som ger Vindmärket och den första kartbiten.
 - **Kartan** (knappen på stigen) visar vilka kartbitar man har.
+- **Stugan** finns vid Laget i Färjestad. Bjud in två vänner från Morgonlandet eller bland hjälparna. Veranda och loft ger plats för två till. Möblera med rismatta, hängmatta, tågbana, stjärnkikare och lyktor. Köpta lyktor kan användas i båda husen.
 - **Sidospår i Färjestad:**
   - **Willys:** fem stjärnbollar (20 mynt), en dryck (8 mynt) eller drakfruktsjuice (15 mynt, hela laget blir piggt).
   - **Skolan:** en läxa om dagen med tre frågor. Fröken Anna har läsläxor (läs texten och gissa vilken Pokémon det är) och fröken Sara räkneläxor, varannan dag. Svårigheten följer läs- och räknestegen. Ger mynt och stjärnbollar.
@@ -282,6 +283,7 @@ Knappen **Tillsammans** på startsidan syns när det finns minst två tränare. 
 | `aventyr-lyktstaden.js` | Akt 2: Lyktstaden (marknaden, Lotte Mart, lyktfesten, stationen med tåget, tidtabellen och paketen, Linh) |
 | `aventyr-efter.js` | Akt 2: Professor Carls brev, kusinerna i Färjestad, Morfar Anders och Lillemor på lyktfesten, ledarna som kämpar igen och cykelbanan |
 | `aventyr-nattborgen.js` | Akt 2: Nattborgen, dörren, slutstriden, Morgonklockan, festen, slutet och Ho-Oh, Lugia och Celebi efteråt |
+| `aventyr-stuga.js` | Stugan, boende och inredning. Egen nyckel `svantedex-p<id>-stuga`, köp i plånboken. |
 | `aventyr-karta.js` | Välj första Pokémon, områden, kartan och stigen, festerna för 151 och 251, Safariparken, Mörka djupet och `window.Aventyr` |
 | `byn.js` | Byarnas affärer och garderoben |
 | `hus.js` | Mitt hus |
@@ -310,7 +312,7 @@ Knappen **Tillsammans** på startsidan syns när det finns minst två tränare. 
 - "Syskonet har den!" i Pokédexen.
 - Läsrapport på föräldrarsidan.
 - Fler ägg som kläcks (drakägget på Drakfjället finns redan).
-- **Efter akt 2:** Stugan och utseende för personerna som väntar. Se PLAN.md (Plan 23).
+- **Efter akt 2:** Akvariet, odlingen och utseende för personerna som väntar. Se PLAN.md (Plan 23).
 - Fler klistermärken (till exempel för minispelen, som inte sparar något än).
 - Högtider som påsk, sommar och halloween.
 

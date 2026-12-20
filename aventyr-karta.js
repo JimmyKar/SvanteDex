@@ -278,11 +278,13 @@
       <div class="adv-foot">
         <p>${esc(hint)}${canSearch ? `<br><span class="small">Tryck på ${a.wildLabel.toLowerCase()} du har gått förbi för att leta efter fler Pokémon.</span>` : ''}${state.team.some((m) => m.hp < maxHp(m)) ? (STOPS.some((s, i) => s.kind === 'center' && i <= pos) ? '<br><span class="small">Trötta Pokémon? Tryck på Center för att vila.</span>' : state.potions > 0 ? '<br><span class="small">Trötta Pokémon? Tryck på Laget och ge dem en dryck.</span>' : '<br><span class="small">Trötta Pokémon? Det finns ett Center längre fram.</span>') : ''}</p>
         <div class="adv-foot-btns">
+          ${a.id === 'farje' ? '<button type="button" class="btn" id="stugaBtn">Stugan</button>' : ''}
           <button type="button" class="btn" id="teamBtn">${ICON.person('#1D2342', 24)}Laget</button>
           <button type="button" class="btn yellow big" id="go" ${btnOff ? 'disabled' : ''}>${esc(btnLabel)}${btnOff ? '' : I.next}</button>
         </div>
       </div>`;
 
+    if (a.id === 'farje') view.querySelector('#stugaBtn').onclick = AV.openStuga;
     $('#teamBtn', view).addEventListener('click', renderTeam);
     $('#tipBtn', view).addEventListener('click', () => Carl.open({ where: 'map' }));
     if ($('#dailyBtn', view)) $('#dailyBtn', view).addEventListener('click', startDaily);
