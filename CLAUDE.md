@@ -52,4 +52,6 @@ README.md är det som används för att fortsätta i en ny session, så den mås
 - **Bilder** hämtas från PokéAPI:s sprites på GitHub när appen körs. Kopiera inte in Pokémon-bilder i repot.
 - **Föräldrarsidans lösenord** finns bara som SHA-256-kontrollsumma i `tranare.js`. Skriv aldrig in själva lösenordet i koden.
 - **Personer:** Lillemor är Morfar Anders fru och speciell för barnen. Hon älskar att odla och kan slöjd. Hon är lång och smal, har runda glasögon och grått hår ner mot axlarna. Kalla henne bara Lillemor.
+- **Moster Signe** (Varma källan i Vulkanen) är lång och smal och har långt, rakt, ljust hår ända ner till rumpan (`hairStyle: 'rakt'`, `tall: true`). Hon är inte samma person som kompisen Signe.
+- **Figurer:** `tall: true` i ett utseende gör figuren lång och smal. Det används för vuxna (Lillemor, Moster Signe).
 - **Texter** ska vara korta och lätta att läsa. Allt viktigt ska kunna läsas upp med Läs högt.

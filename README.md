@@ -4,7 +4,7 @@ En Pokédex med spel för Svante (6 år) och Selma (9 år) på iPad. Allt är p�
 
 **Appen:** https://jimmykar.github.io/SvanteDex/. Öppna den i Safari och välj Dela → Lägg till på hemskärmen.
 
-> **Senast uppdaterad:** 20 december 2026 (fler sorters uppgifter i Räkna Pokémon). Den här filen hålls aktuell vid varje ändring, så att arbetet kan fortsätta i en ny session.
+> **Senast uppdaterad:** 20 december 2026 (Moster Signes nya utseende). Den här filen hålls aktuell vid varje ändring, så att arbetet kan fortsätta i en ny session.
 
 ---
 

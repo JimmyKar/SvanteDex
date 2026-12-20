@@ -60,7 +60,7 @@
   const stage = (b) => { if (!b.seed) return -1; if (ready(b)) return 3; return b.water === 0 ? 0 : b.water * 2 >= need(b) ? 2 : 1; };
 
   // ---------- Bilder ----------
-  const LILLEMOR = { skin: '#F6D2B8', hairStyle: 'lugg', hair: '#BFC3CC', head: null, face: 'glasogon', shirt: '#5FAE48', pants: '#3D5A8A', neck: '#E8679E' };
+  const LILLEMOR = { skin: '#F6D2B8', hairStyle: 'lugg', hair: '#BFC3CC', head: null, face: 'glasogon', shirt: '#5FAE48', pants: '#3D5A8A', neck: '#E8679E', tall: true };
   const lillemor = (w = 110) => `<span class="tg-lm">${PR.avatar(LILLEMOR, w)}</span>`;
   const plantSvg = (b, size = 90) => {
     const s = stage(b), c = b.seed ? PLANTS[b.seed][3] : '#5FAE48', flower = b.seed && PLANTS[b.seed][2] === 'blomma';

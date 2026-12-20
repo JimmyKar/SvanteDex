@@ -340,3 +340,7 @@ Svante tyckte att Räkna Pokémon var enformigt och lite för lätt. Det ska for
 - `roundTypes()` blandar sorterna, 8 per omgång, utan samma sort två gånger i rad.
 - `ask()` klarar färdiga svar (`choices`, till exempel Jämnt/Udda eller Pokémon-namn), valfritt antal alternativ (`n`, 3 på steg 0 och annars 4) och `after` för snabbtitten.
 - `APP` v49. Test i Chrome: 32 uppgifter på varje räknesteg 0–5, rätt svar fanns alltid bland alternativen och det kom inga fel.
+
+## Plan 19 ✅ KLART: Moster Signes utseende
+- Moster Signe är lång och smal och har långt, rakt, ljust hår ända ner till rumpan. Ny hårstil `rakt` och ny inställning `tall: true` i `PR.avatar` (`tranare.js`). `SIGNE_LOOK` i `aventyr-sidostigar.js`.
+- Lillemor använder också `tall: true` i stället för CSS-skalning. `APP` v50.

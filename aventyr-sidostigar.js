@@ -265,7 +265,8 @@
   };
 
   // Moster Signe och Varma källan (PLAN.md steg 8)
-  const SIGNE_LOOK = { skin: '#F6D2B8', hairStyle: 'langlockigt', hair: '#6B4423', head: 'solhatt', headColor: '#F6E7B8', shirt: '#2EC4B6', pants: '#FFFFFF', pantsStyle: 'shorts', face: 'solglas' };
+  // Moster Signe: lång och smal, långt rakt ljust hår ända ner till rumpan.
+  const SIGNE_LOOK = { skin: '#F6D2B8', hairStyle: 'rakt', hair: '#F3D27C', head: null, shirt: '#2EC4B6', pants: '#FFFFFF', pantsStyle: 'shorts', face: 'solglas', tall: true };
   const STEAM = '<svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M8 3c-2 2 2 3 0 6M12 3c-2 2 2 3 0 6M16 3c-2 2 2 3 0 6"/><path d="M3 15c3 0 3 2 6 2s3-2 6-2 3 2 6 2M5 20h14"/></svg>';
   const visitSpring = async () => {
     const q = EX().quest.signe = EX().quest.signe || { visits: 0 };

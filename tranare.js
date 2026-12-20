@@ -49,6 +49,7 @@
   // Tränarfiguren, ritad i SVG (egen design).
   // look: skin, hairStyle, hair, head (keps|mossa|solhatt|hjalm|krona|tomte|harband|null), headColor, headEmblem (blad|stjarna|null),
   //       shirt, shirtPattern (rand|stjarna|null), pants, pantsStyle (shorts|null), face (glasogon|null), back (färg|null)
+  //       tall (true: lång och smal, för vuxna figurer i spelet). hairStyle 'rakt' är långt rakt hår ner till rumpan.
   const avatar = (look, w = 120) => {
     const L = Object.assign({ skin: SKIN[1], hairStyle: 'kort', hair: HAIR[1], head: 'keps', headColor: '#E8483B', shirt: SHIRT[0], pants: PANTS[0] }, look || {});
     // Hår: hairBack ritas bakom ansiktet, hairFront framför. Mössor och kepsar ritas sist, ovanpå.
@@ -59,6 +60,9 @@
     switch (L.hairStyle) {
       case 'langt':
         hairBack = `<path d="M60 22c-20 0-32 14-32 34v42c0 5 4 8 9 8h9V64h28v42h9c5 0 9-3 9-8V56c0-20-12-34-32-34z" fill="${L.hair}"/>`;
+        break;
+      case 'rakt':
+        hairBack = `<path d="M60 22c-20 0-32 14-32 34v68c0 3 2 5 5 5h12V64h30v65h12c3 0 5-2 5-5V56c0-20-12-34-32-34z" fill="${L.hair}"/><path d="M36 70v54M84 70v54" stroke="#fff" stroke-width="1.5" opacity=".25"/>`;
         break;
       case 'flator':
         hairBack = `<path d="M33 50q-5 22 1 40M87 50q5 22-1 40" fill="none" stroke="${L.hair}" stroke-width="9" stroke-linecap="round"/><circle cx="34" cy="92" r="4" fill="${tie}"/><circle cx="86" cy="92" r="4" fill="${tie}"/>`;
@@ -126,7 +130,7 @@
       : L.face === 'solglas' ? '<rect x="41" y="50" width="16" height="11" rx="5" fill="#1D2342"/><rect x="63" y="50" width="16" height="11" rx="5" fill="#1D2342"/><path d="M57 54h6" stroke="#1D2342" stroke-width="2.5"/><path d="M44 53h5" stroke="#fff" stroke-width="1.5" opacity=".6"/>' : '';
     const scarf = L.neck ? `<rect x="42" y="73" width="36" height="10" rx="5" fill="${L.neck}"/><rect x="66" y="78" width="9" height="20" rx="3" fill="${L.neck}"/>` : '';
     const shoes = L.feet === 'simfotter' ? '<ellipse cx="47" cy="150" rx="15" ry="5" fill="#2EC4B6"/><ellipse cx="73" cy="150" rx="15" ry="5" fill="#2EC4B6"/>' : '<ellipse cx="49" cy="149" rx="11" ry="5" fill="#2B2B2B"/><ellipse cx="71" cy="149" rx="11" ry="5" fill="#2B2B2B"/>';
-    return `<svg aria-hidden="true" width="${w}" height="${Math.round(w * 160 / 120)}" viewBox="0 0 120 160" class="avatar">
+    return `<svg aria-hidden="true" width="${w}" height="${Math.round(w * 160 / 120)}" viewBox="0 0 120 160" class="avatar">${L.tall ? '<g transform="translate(60 158) scale(.86 1.1) translate(-60 -158)">' : ''}
       <ellipse cx="60" cy="154" rx="34" ry="5" fill="#000" opacity=".1"/>
       ${pack}
       ${legs}
@@ -145,7 +149,7 @@
       <path d="M52 66c4 4 12 4 16 0" fill="none" stroke="#1D2342" stroke-width="2.5" stroke-linecap="round"/>
       ${glasses}
       ${head}
-    </svg>`;
+    ${L.tall ? '</g>' : ''}</svg>`;
   };
 
 
