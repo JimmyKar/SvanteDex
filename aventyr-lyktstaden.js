@@ -180,6 +180,7 @@
         text: `Hurra! Hela Lyktstaden lyser igen och musiken börjar spela. Alla jublar! Du får ${coins} mynt och 5 stjärnbollar. Farfar Stefan säger: Sam vet något. Vi måste prata med honom.`, buttons: [['ok', 'Hurra!', 'yellow']] });
       renderMap(); return;
     }
+    if (e.beats.slut && !e.beats.familj && AV.familyVisit) await AV.familyVisit();
     if (l.day === today()) { await modal({ title: 'Lyktfesten', text: `Lyktorna lyser fint i kväll. Du har tänt dem ${l.n} ${l.n === 1 ? 'gång' : 'gånger'}. Kom tillbaka i morgon!${saturday() ? '' : ' På lördagar är det stor lyktfest med dubbla mynt.'}` }); return; }
     const ans = await modal({ title: saturday() ? 'Stora lyktfesten!' : 'Lyktfesten',
       text: saturday() ? 'I dag är det lördag och stor lyktfest! Hjälp till att tända lyktorna, så får du dubbla mynt.' : 'Lykttändarna behöver hjälp att tända lyktorna i rätt ordning. Vill du hjälpa till?', buttons: [['nej', 'Inte nu'], ['ja', 'Ja!', 'yellow']] });

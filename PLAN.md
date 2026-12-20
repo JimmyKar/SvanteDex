@@ -451,7 +451,8 @@ Ordning (ett steg i taget):
    - Kvar efter akt 2: starkare ledare (nivå 65–75), cykeln, Celebi-kransen för alla 251, Stugan och fler kopplingar till akt 1.
 15. **Kopplingar till akt 1** (läggs till efter hand):
    - Omgång 1 ✅: drakfruktsfrö på flytande marknaden (ett om dagen, första gratis, `extra.dfro`) som växer hos Lillemor (3 dagar, möbeln `g-drakfrukt`, räknas som grönsak i Köket), Rismatta (`m-rismatta`) på Lotte Marts andra våning, albumsidan Morgonlandet (8 märken, bara för Mästare, `master: true`), sagan "Nattväktaren och lyktorna" (syns efter `beats.slut`, ger `m-nattlykta`). `APP` v80. Testat med gamla sparningar och som vanlig tränare (sidan och sagan syns inte).
-   - Kvar: Professor Carls brev, kapitelboken, kusinerna, Morfar Anders och Lillemor på lyktfesten.
+   - Omgång 2 ✅: Professor Carls brev (nio brev, knappen Brev, `extra.brev`), kusinerna Hugo, Sixten och Nanna i Färjestad efter slutet (en strid om dagen, nivå 55–63, `extra.kusin`, `onWin`/`onLose` i `startBattle`), Morfar Anders och Lillemor på lyktfesten efter slutet (`beats.familj`). Ny fil `aventyr-efter.js`. `APP` v81. Testat med gamla sparningar.
+   - Kvar: en ny kapitelbok om Morgonlandet.
 
 Varje steg är ett eget bygge med test och push. Akt 2 är stor, minst lika stor som akt 1, och tar många omgångar.
 

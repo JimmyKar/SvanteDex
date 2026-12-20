@@ -4,7 +4,7 @@ En Pokédex med spel för Svante (6 år) och Selma (9 år) på iPad. Allt är p�
 
 **Appen:** https://jimmykar.github.io/SvanteDex/. Öppna den i Safari och välj Dela → Lägg till på hemskärmen.
 
-> **Senast uppdaterad:** 21 december 2026 (kopplingar mellan akt 2 och akt 1: drakfruktsfrön till trädgården, Rismatta, albumsidan Morgonlandet och sagan om nattväktaren). Den här filen hålls aktuell vid varje ändring, så att arbetet kan fortsätta i en ny session.
+> **Senast uppdaterad:** 21 december 2026 (Professor Carls brev i Morgonlandet, kusinerna i Färjestad och Morfar Anders och Lillemor på lyktfesten). Den här filen hålls aktuell vid varje ändring, så att arbetet kan fortsätta i en ny session.
 
 ---
 
@@ -158,6 +158,10 @@ En Pokédex med spel för Svante (6 år) och Selma (9 år) på iPad. Allt är p�
   - **Morgonen:** båten skyndar till Klocktornet, man trycker tre gånger på Morgonklockan, och solen går upp. Den långa natten är slut (`beats.morgon`). **Ho-Oh** flyger runt tornet. Nattväktaren blir lykttändare i Lyktstaden.
   - **Festen:** alla från Morgonlandet kommer. Belöning: 300 mynt, 10 stjärnbollar och **Morgonsolens mantel** (`r-morgonmantel`). Nu får **hjälparna** från Kanto följa med i laget eller lådan (kopior, Kanto ändras inte). Sist står det "Slut på akt 2. Fortsättning följer!".
   - **Efteråt:** **Ho-Oh** högst upp i Klocktornet (nivå 60), **Lugia** i Virvelgrottan (nivå 60) och **Celebi** vid den gamla stenen i Bärskogen (nivå 55) kan fångas. Uppdragsboken visar dem.
+- **Brev från Professor Carl** (Morgonlandet): knappen **Brev** syns när ett brev väntar. Ett brev kommer när man har kommit fram, ett för varje märke och ett efter slutet (nio i allt). Varje brev har en Pokémon-fakta eller ett tips och en liten present (stjärnbollar, drycker eller mynt).
+- **Efter slutet:**
+  - **Kusinerna** Hugo, Sixten och Nanna finns i Färjestad. En kusin om dagen vill kämpa med starka Pokémon från Morgonlandet (nivå 55–63, starkare för varje vinst). Vinst ger 3 stjärnbollar och 40 mynt. Förlorar man kan man försöka igen.
+  - **Morfar Anders och Lillemor** kommer till lyktfesten i Lyktstaden en gång. Morfar ger 50 mynt och Lillemor ett drakfruktsfrö.
 - Julklappar, byten och trädgården lägger alltid saker i Kanto, även om man är i Morgonlandet.
 
 ### Lillemors trädgård
@@ -272,6 +276,7 @@ Knappen **Tillsammans** på startsidan syns när det finns minst två tränare. 
 | `aventyr-isgrottan.js` | Akt 2: Isgrottan (Topis bastu och utmaning, bastuboden, isglidet, Sams vändning, Tove) |
 | `aventyr-stalberget.js` | Akt 2: Stålberget (den långa natten, mörkret och ljuset, Verkstaden, tågväxlarna, Gruvan, Rune och den hela kartan) |
 | `aventyr-lyktstaden.js` | Akt 2: Lyktstaden (marknaden, Lotte Mart, lyktfesten, stationen med tåget, tidtabellen och paketen, Linh) |
+| `aventyr-efter.js` | Akt 2: Professor Carls brev, kusinerna i Färjestad och Morfar Anders och Lillemor på lyktfesten |
 | `aventyr-nattborgen.js` | Akt 2: Nattborgen, dörren, slutstriden, Morgonklockan, festen, slutet och Ho-Oh, Lugia och Celebi efteråt |
 | `aventyr-karta.js` | Välj första Pokémon, områden, kartan och stigen, Safariparken, Mörka djupet och `window.Aventyr` |
 | `byn.js` | Byarnas affärer och garderoben |
@@ -287,7 +292,7 @@ Knappen **Tillsammans** på startsidan syns när det finns minst två tränare. 
 | `CLAUDE.md` | Regler för den som bygger vidare |
 | `PLAN.md` | Allt som har byggts och idéer för nästa steg |
 
-**Så hänger äventyrets filer ihop:** de sjutton `aventyr`-filerna läses in i ordningen i `index.html` (`aventyr.js`, `-sidostigar`, `-fiske`, `-carl`, `-strid`, `-pussel`, `-drak`, `-mastar`, `-morgon`, `-ruinerna`, `-lyktstaden`, `-klocktornet`, `-virvel`, `-isgrottan`, `-stalberget`, `-nattborgen`, `-karta`). Nya områden i Morgonlandet kan läggas i egna filer efter `-morgon` och fylla i krokarna där (se `index.html`). Var och en är en egen funktion som hämtar det den behöver från `window.AventyrInre` och lägger dit det som andra filer använder (`Object.assign(AV, {...})` sist i filen). Funktioner som finns i en fil längre fram hämtas med `fwd('namn')`. Det sparade läget (`state`) är ett och samma objekt i alla filer. Därför byts det aldrig ut: `resetState()` tömmer det i stället.
+**Så hänger äventyrets filer ihop:** de arton `aventyr`-filerna läses in i ordningen i `index.html` (`aventyr.js`, `-sidostigar`, `-fiske`, `-carl`, `-strid`, `-pussel`, `-drak`, `-mastar`, `-morgon`, `-ruinerna`, `-lyktstaden`, `-klocktornet`, `-virvel`, `-isgrottan`, `-stalberget`, `-nattborgen`, `-efter`, `-karta`). Nya områden i Morgonlandet kan läggas i egna filer efter `-morgon` och fylla i krokarna där (se `index.html`). Var och en är en egen funktion som hämtar det den behöver från `window.AventyrInre` och lägger dit det som andra filer använder (`Object.assign(AV, {...})` sist i filen). Funktioner som finns i en fil längre fram hämtas med `fwd('namn')`. Det sparade läget (`state`) är ett och samma objekt i alla filer. Därför byts det aldrig ut: `resetState()` tömmer det i stället.
 
 **Två länder:** `state` är antingen Kanto (`svantedex-p<id>-adventure`) eller Morgonlandet (`svantedex-p<id>-morgon`). `goLand()` i `aventyr.js` sparar det land man lämnar och lägger in det andra i samma `state`-objekt. `inMorgon()` och `landAreas()` säger vilket land som gäller. Morgonlandets områden ligger i `MORGON` (med `land: 'morgon'`, och `soon: true` för de som inte är byggda). `Aventyr.edit` ändrar alltid Kanto.
 
@@ -301,7 +306,7 @@ Knappen **Tillsammans** på startsidan syns när det finns minst två tränare. 
 - "Syskonet har den!" i Pokédexen.
 - Läsrapport på föräldrarsidan.
 - Fler ägg som kläcks (drakägget på Drakfjället finns redan).
-- **Efter akt 2:** starkare ledare (nivå 65–75), cykeln, Celebi-kransen för den som fångat alla 251, Stugan och fler kopplingar till akt 1 (Professor Carls brev, kapitelboken, kusinerna och Morfar Anders och Lillemor på lyktfesten). Se PLAN.md (Plan 23).
+- **Efter akt 2:** starkare ledare (nivå 65–75), cykeln, Celebi-kransen för den som fångat alla 251, Stugan och en ny kapitelbok om Morgonlandet. Se PLAN.md (Plan 23).
 - Fler klistermärken (till exempel för minispelen, som inte sparar något än).
 - Högtider som påsk, sommar och halloween.
 

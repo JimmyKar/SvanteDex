@@ -236,7 +236,7 @@
         <a class="btn" href="#spel">${I.back}Spel</a>
         <div class="adv-foot-btns">${dailyOpen(a) ? `<button type="button" class="btn daily-btn" id="dailyBtn">${PR.face(ANDERS_LOOK, 30)}Dagens spår</button>` : ''}<button type="button" class="btn tipbtn" id="tipBtn">${ICON.bulb}Tips</button>${stats()}</div>
       </div>
-      <div class="adv-head"><h1>${a.name}${isNight() && !a.deep ? ' <span class="night-chip">Kväll</span>' : ''}</h1>${a.safari ? `<div class="adv-foot-btns">${pill(`${ICON.ball(24)}<span>${(state.safari || {}).balls || 0} safaribollar</span>`)}<button type="button" class="btn" id="safariOut">Gå ut</button></div>` : a.deep ? '<span>Kämpa dig ut!</span>' : `<div class="adv-foot-btns">${inMorgon() ? AV.kartaBtn() + AV.questBtn() : puzzleBtn()}<a class="btn" href="#byn">${SD.coinIcon(24)}Byn</a><button type="button" class="btn" id="worldBtn">${ICON.world}Områden</button></div>`}</div>
+      <div class="adv-head"><h1>${a.name}${isNight() && !a.deep ? ' <span class="night-chip">Kväll</span>' : ''}</h1>${a.safari ? `<div class="adv-foot-btns">${pill(`${ICON.ball(24)}<span>${(state.safari || {}).balls || 0} safaribollar</span>`)}<button type="button" class="btn" id="safariOut">Gå ut</button></div>` : a.deep ? '<span>Kämpa dig ut!</span>' : `<div class="adv-foot-btns">${inMorgon() ? AV.kartaBtn() + AV.questBtn() + (AV.brevBtn ? AV.brevBtn() : '') : puzzleBtn()}<a class="btn" href="#byn">${SD.coinIcon(24)}Byn</a><button type="button" class="btn" id="worldBtn">${ICON.world}Områden</button></div>`}</div>
       <div class="adv-map${a.deep ? ' deep-map' : ''}${isNight() && !a.deep ? ' night-map' : ''}" style="background:${a.bg}">
         ${deco}${holeBtn}
         <svg class="road" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
@@ -274,6 +274,7 @@
     if ($('#puzzleBtn', view)) $('#puzzleBtn', view).addEventListener('click', renderPuzzle);
     if ($('#kartaBtn', view)) $('#kartaBtn', view).addEventListener('click', () => AV.renderKarta());
     if ($('#questBtn', view)) $('#questBtn', view).addEventListener('click', () => AV.renderQuests());
+    if ($('#brevBtn', view)) $('#brevBtn', view).addEventListener('click', () => AV.openBrev());
     view.querySelectorAll('[data-piece]').forEach((b) => b.addEventListener('click', () => visitPiece(b.dataset.piece)));
     if (a.land) AV.morgonArrive(a);
     if (a.id === 'drak' && !(EX().drak && EX().drak.met)) {

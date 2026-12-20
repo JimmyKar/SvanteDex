@@ -229,7 +229,7 @@
   };
 
   // ---------- Strid ----------
-  // cfg: { kind: 'trainer' | 'leader' | 'wild', who, team: [[id, nivå]], stopIndex, badge }
+  // cfg: { kind: 'trainer' | 'leader' | 'wild', who, team: [[id, nivå]], stopIndex, badge, look, onWin, onLose }
   const startBattle = (cfg) => {
     stopSpeaking();
     const foes = cfg.team.map(([id, lvl]) => make(id, lvl));
@@ -373,6 +373,8 @@
         await evolveCheck();
         renderMap(); return;
       }
+      // Strider utanför stigen (till exempel kusinerna) sköter vinsten själva.
+      if (cfg.onWin) { healAll(); save(); await evolveCheck(); await cfg.onWin(); return; }
       const P = prog();
       P.beaten.push(cfg.stopIndex);
       state.team.forEach((m) => { if (m.hp > 0) m.hp = Math.min(maxHp(m), m.hp + Math.round(maxHp(m) * 0.3)); });
@@ -434,6 +436,7 @@
     };
     const lose = async () => {
       if (area().master && await AV.masterLose(cfg)) return;
+      if (cfg.onLose) { healAll(); save(); await cfg.onLose(); return; }
       const P = prog();
       P.pos = Math.max(0, (wildFight ? P.pos : cfg.stopIndex) - 2);
       healAll();
