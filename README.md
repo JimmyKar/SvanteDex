@@ -4,7 +4,7 @@ En Pokédex med spel för Svante (6 år) och Selma (9 år) på iPad. Allt är p�
 
 **Appen:** https://jimmykar.github.io/SvanteDex/. Öppna den i Safari och välj Dela → Lägg till på hemskärmen.
 
-> **Senast uppdaterad:** 20 december 2026 (akt 2: Lyktstaden med marknaden, Lotte Mart, lyktfesten, Tobias och tåget, Sam och Lyktledaren Linh). Den här filen hålls aktuell vid varje ändring, så att arbetet kan fortsätta i en ny session.
+> **Senast uppdaterad:** 20 december 2026 (akt 2: Klocktornet med vändningen, Nattskuggan, Brända tornet, Urverket, Klockspelet och Klockledaren Holger). Den här filen hålls aktuell vid varje ändring, så att arbetet kan fortsätta i en ny session.
 
 ---
 
@@ -123,7 +123,14 @@ En Pokédex med spel för Svante (6 år) och Selma (9 år) på iPad. Allt är p�
   - **Lyktfesten:** första gången slocknar lyktorna en efter en, två gula ögon lyser och **Sam** visar sig i mörkret (bara text än så länge). Man tänder lyktorna igen genom att trycka i samma ordning som de lyser (tre omgångar, längre efter nivå). Sedan kan man hjälpa till en gång om dagen, med dubbla mynt på lördagar.
   - **Stationen:** **Tobias** kör Morgontåget (Judith och Siw åker med). Tåget går till alla områden man har varit i. Tidtabellen är tre klockfrågor om dagen, och Tobias har ett paket om dagen att lämna på ett ställe i ett annat område.
   - **Lyktledaren Linh** ger Lyktmärket och kartbit fyra, och berättar att Sam sprang mot Klocktornet med Kapten Dimma.
-- De fyra andra områdena syns i listan men byggs senare ("Vägen byggs, kommer snart").
+- **Klocktornet** (område 5, nivå 25–31): spöken och psykiska Pokémon i trapporna, Murkrow på kvällen. Morgonklockan högst upp är tyst.
+  - **Tornets topp (vändningen):** innan man når ledaren hinner man ifatt Kapten Dimma, som är livrädd. Allt blir mörkt och **Nattskuggan** visar sig för första gången (svart kappa, huva, bara gula ögon). Han tar klockkläppen och den senaste kartbiten. Kapten Dimma ångrar sig och lovar att hjälpa till. Sedan tröstar Lotta och Stefan.
+  - Den stulna kartbiten syns på kartan som "Stulen!" (`extra.karta.stolen`), men räknas fortfarande.
+  - **Brända tornet:** Raikou, Entei och Suicune vaknar och springer iväg ut i landet (de blir sedda i SvanteDex).
+  - **Urverket:** tre frågor om dagen där man läser en klocka med visare (hela timmar, halv och kvart efter nivå).
+  - **Klockspelet:** fyra klockor spelar en melodi som man spelar efter, en gång om dagen.
+  - **Klockledaren Holger** ger Klockmärket och kartbit fem.
+- De tre andra områdena syns i listan men byggs senare ("Vägen byggs, kommer snart").
 - Julklappar, byten och trädgården lägger alltid saker i Kanto, även om man är i Morgonlandet.
 
 ### Lillemors trädgård
@@ -232,6 +239,7 @@ Knappen **Tillsammans** på startsidan syns när det finns minst två tränare. 
 | `aventyr-mastar.js` | Mästarön: båten, turneringen, Mästarhallen, firandet och slutet på akt 1 |
 | `aventyr-morgon.js` | Akt 2: båten till och från Morgonlandet, start-Pokémon, Lotta och Stefans karta, områdeslistan, ledarvinster, hjälparna, Färjestad och Bärskogen. Har krokar (`MO_SIDES`, `MO_ARRIVE`, `MO_WIN`, `MO_BLOCK`, `MO_EXTRA`, `MO_SHOW`, `MO_QUESTS`) som andra filer fyller i |
 | `aventyr-ruinerna.js` | Akt 2: Ruinerna (jättestenen och Macke, Unown-väggen, kammaren, Greta) |
+| `aventyr-klocktornet.js` | Akt 2: Klocktornet (vändningen med Nattskuggan, Brända tornet, Urverket, Klockspelet, Holger) |
 | `aventyr-lyktstaden.js` | Akt 2: Lyktstaden (marknaden, Lotte Mart, lyktfesten, stationen med tåget, tidtabellen och paketen, Linh) |
 | `aventyr-karta.js` | Välj första Pokémon, områden, kartan och stigen, Safariparken, Mörka djupet och `window.Aventyr` |
 | `byn.js` | Byarnas affärer och garderoben |
@@ -247,7 +255,7 @@ Knappen **Tillsammans** på startsidan syns när det finns minst två tränare. 
 | `CLAUDE.md` | Regler för den som bygger vidare |
 | `PLAN.md` | Allt som har byggts och idéer för nästa steg |
 
-**Så hänger äventyrets filer ihop:** de tolv `aventyr`-filerna läses in i ordningen i `index.html` (`aventyr.js`, `-sidostigar`, `-fiske`, `-carl`, `-strid`, `-pussel`, `-drak`, `-mastar`, `-morgon`, `-ruinerna`, `-lyktstaden`, `-karta`). Nya områden i Morgonlandet kan läggas i egna filer efter `-morgon` och fylla i krokarna där (se `index.html`). Var och en är en egen funktion som hämtar det den behöver från `window.AventyrInre` och lägger dit det som andra filer använder (`Object.assign(AV, {...})` sist i filen). Funktioner som finns i en fil längre fram hämtas med `fwd('namn')`. Det sparade läget (`state`) är ett och samma objekt i alla filer. Därför byts det aldrig ut: `resetState()` tömmer det i stället.
+**Så hänger äventyrets filer ihop:** de tretton `aventyr`-filerna läses in i ordningen i `index.html` (`aventyr.js`, `-sidostigar`, `-fiske`, `-carl`, `-strid`, `-pussel`, `-drak`, `-mastar`, `-morgon`, `-ruinerna`, `-lyktstaden`, `-klocktornet`, `-karta`). Nya områden i Morgonlandet kan läggas i egna filer efter `-morgon` och fylla i krokarna där (se `index.html`). Var och en är en egen funktion som hämtar det den behöver från `window.AventyrInre` och lägger dit det som andra filer använder (`Object.assign(AV, {...})` sist i filen). Funktioner som finns i en fil längre fram hämtas med `fwd('namn')`. Det sparade läget (`state`) är ett och samma objekt i alla filer. Därför byts det aldrig ut: `resetState()` tömmer det i stället.
 
 **Två länder:** `state` är antingen Kanto (`svantedex-p<id>-adventure`) eller Morgonlandet (`svantedex-p<id>-morgon`). `goLand()` i `aventyr.js` sparar det land man lämnar och lägger in det andra i samma `state`-objekt. `inMorgon()` och `landAreas()` säger vilket land som gäller. Morgonlandets områden ligger i `MORGON` (med `land: 'morgon'`, och `soon: true` för de som inte är byggda). `Aventyr.edit` ändrar alltid Kanto.
 

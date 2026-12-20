@@ -118,7 +118,10 @@
   // ---------- Kartan med åtta bitar ----------
   const kartaHtml = () => {
     const got = MO().karta.got;
-    return `<div class="mo-karta" aria-label="Kartan, ${got.length} av ${MORGON.length} bitar">${MORGON.map((a, i) => got.includes(a.id)
+    const stolen = MO().karta.stolen;
+    return `<div class="mo-karta" aria-label="Kartan, ${got.length} av ${MORGON.length} bitar">${MORGON.map((a, i) => a.id === stolen
+      ? `<span class="mo-bit stolen"><span class="mo-shadow-eyes"><i></i><i></i></span><b>Stulen!</b></span>`
+      : got.includes(a.id)
       ? `<span class="mo-bit got" style="background:${a.bg}"><span class="mo-bit-ic" style="background:${a.wildColor}">${ICON[a.wildIcon]('#fff')}</span><b>${esc(a.name)}</b></span>`
       : `<span class="mo-bit"><b>${i + 1}</b></span>`).join('')}</div>`;
   };
@@ -127,14 +130,15 @@
     const n = MO().karta.got.length;
     const text = n === 0 ? 'Kartan är sönderriven i åtta bitar. Varje ledare i Morgonlandet har en bit.'
       : n < MORGON.length ? `Du har ${n} av ${MORGON.length} kartbitar. Varje ledare har en bit till.` : 'Kartan är hel! Den visar vägen till något hemligt …';
+    const st = MO().karta.stolen ? ` Men en bit är stulen av Nattskuggan! Den måste vi få tillbaka.` : '';
     view.innerHTML = `<div class="bar"><button type="button" class="btn" id="moBack">${I.back}Stigen</button>${stats()}</div>
       <section class="panel mo-box"><h1>Lotta och Stefans karta</h1>
         ${kartaHtml()}
-        <div class="mo-say"><p class="read-text">${esc(text)}</p><button type="button" class="btn round" id="moRead" aria-label="Läs upp">${I.speaker}</button></div>
+        <div class="mo-say"><p class="read-text">${esc(text + st)}</p><button type="button" class="btn round" id="moRead" aria-label="Läs upp">${I.speaker}</button></div>
       </section>`;
-    speak(text);
+    speak(text + st);
     $('#moBack', view).addEventListener('click', renderMap);
-    $('#moRead', view).addEventListener('click', () => speak(text));
+    $('#moRead', view).addEventListener('click', () => speak(text + st));
   };
   const MAPICON = '<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M4 5l5-2 6 2 5-2v16l-5 2-6-2-5 2z"/><path d="M9 3v16M15 5l-1 4 1 3-1 4 1 3"/></svg>';
   const kartaBtn = () => `<button type="button" class="btn" id="kartaBtn">${MAPICON}Kartan ${MO().karta.got.length}/${MORGON.length}</button>`;
@@ -672,7 +676,7 @@
   };
 
   Object.assign(SIDES, { willys: visitWillys, skola: visitSkola, fyren: visitFyren, gast: visitGast, fritids: visitFritids, loppis: visitLoppis, tavling: visitTavling, helgedom: visitHelgedom });
-  Object.assign(AV, { moTravel: sail, MO_DELIVER: DELIVER, MO, MO_SIDES: SIDES, MO_SHOW: SHOW, MO_EXTRA: EXTRA, MO_BLOCK: BLOCK, MO_ARRIVE: ARRIVE, MO_WIN: WIN, MO_ICONS: ICONS, MO_COLOR: COLOR, MO_QUESTS: QUESTS,
+  Object.assign(AV, { DIMMA_LOOK: DIMMA, moTravel: sail, MO_DELIVER: DELIVER, MO, MO_SIDES: SIDES, MO_SHOW: SHOW, MO_EXTRA: EXTRA, MO_BLOCK: BLOCK, MO_ARRIVE: ARRIVE, MO_WIN: WIN, MO_ICONS: ICONS, MO_COLOR: COLOR, MO_QUESTS: QUESTS,
     moShow, moExtra, moBlocked, moBlock, helpers, helperWith, helperIs, helperImgs, renderHelpers, rnd,
     morgonArrive: arrive, goMorgon, goHome, renderMorgonStart: renderStart, renderMorgonWorld: renderWorld, renderKarta, kartaBtn, kantoCard, morgonLeaderWin: leaderWin, morgonHint,
     moStop, visitMo, questBtn, renderQuests });

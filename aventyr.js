@@ -230,7 +230,16 @@
         { id: 'lykt-marknad', type: 'mo', kind: 'marknad', from: 2, x: 30, y: 96, label: 'Flytande marknaden' },
         { id: 'lykt-lotte', type: 'mo', kind: 'lotte', from: 3, x: 22, y: 30, label: 'Lotte Mart' },
         { id: 'lykt-lyktor', type: 'mo', kind: 'lyktor', from: 6, x: 68, y: 12, label: 'Lyktfesten' }] },
-    { id: 'klock', land: 'morgon', soon: true, name: 'Klocktornet', base: 25, badge: 'Klockmärket', bg: '#E5DDF0', wildColor: '#735797', wildIcon: 'ghost' },
+    { id: 'klock', land: 'morgon', name: 'Klocktornet', base: 25, layout: LAYOUT_A, mirror: true, bg: '#E5DDF0', deco: '#CFC2E6', road: '#F4EFFA', sky: '#B9A8D8',
+      wildLabel: 'Trappor', wildColor: '#735797', wildIcon: 'ghost',
+      wild: [[92, 22], [96, 20], [164, 18], [178, 15], [234, 15], [203, 12], [93, 10], [241, 8], [97, 6], [200, 6]],
+      night: [[198, 18], [200, 12], [93, 8]],
+      trainers: [['Klockputsaren Alma', [[96, 26], [178, 27], [164, 28]]], ['Spökjägaren Nils', [[92, 27], [200, 28], [93, 29]]]],
+      leader: ['Klockledaren Holger', [[241, 29], [203, 30], [164, 30], [97, 31], [217, 33]]], badge: 'Klockmärket',
+      // Platserna, tornets topp (vändningen) och klockan sköts av aventyr-klocktornet.js
+      sides: [{ id: 'klock-brand', type: 'mo', kind: 'brand', from: 3, x: 82, y: 36, label: 'Brända tornet' },
+        { id: 'klock-urverk', type: 'mo', kind: 'urverk', from: 6, x: 50, y: 64, label: 'Urverket' },
+        { id: 'klock-spel', type: 'mo', kind: 'klockspel', from: 8, x: 6, y: 92, label: 'Klockspelet' }] },
     { id: 'virvel', land: 'morgon', soon: true, name: 'Virvelöarna', base: 30, badge: 'Vågmärket', bg: '#D6EEF7', wildColor: '#3D8BEA', wildIcon: 'drop' },
     { id: 'is', land: 'morgon', soon: true, name: 'Isgrottan', base: 36, badge: 'Ismärket', bg: '#E6F3F8', wildColor: '#7ACFCB', wildIcon: 'snow' },
     { id: 'stal', land: 'morgon', soon: true, name: 'Stålberget', base: 42, badge: 'Stålmärket', bg: '#E2E4EA', wildColor: '#9A9AB8', wildIcon: 'rock' }
