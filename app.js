@@ -25,10 +25,13 @@
     ghost:    ['Spöke',     '#735797'],
     dragon:   ['Drake',     '#6F35FC'],
     steel:    ['Stål',      '#9A9AB8'],
-    fairy:    ['Fe',        '#D685AD']
+    fairy:    ['Fe',        '#D685AD'],
+    dark:     ['Mörker',    '#705746']
   };
-  const TYPE_ORDER = ['grass', 'fire', 'water', 'electric', 'psychic', 'normal', 'flying', 'bug', 'poison', 'ground', 'rock', 'fighting', 'ice', 'ghost', 'dragon', 'fairy', 'steel'];
+  const TYPE_ORDER = ['grass', 'fire', 'water', 'electric', 'psychic', 'normal', 'flying', 'bug', 'poison', 'ground', 'rock', 'fighting', 'ice', 'ghost', 'dragon', 'fairy', 'steel', 'dark'];
   const BY_ID = new Map(POKEMON.map((p) => [p.id, p]));
+  // Typer som finns bland de Pokémon som syns (Mörker kommer först i akt 2)
+  const DEX_TYPES = TYPE_ORDER.filter((t) => PR.dexList().some((p) => p.types.includes(t)));
   const img = (id) => `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${id}.png`;
   const num = (id) => '#' + String(id).padStart(3, '0');
   const tint = (t, pct = 22) => {
@@ -155,7 +158,7 @@
   let homeScroll = 0;
 
   const buildHome = () => {
-    const chips = [['all', 'Alla', '#1D2342'], ['unseen', 'Inte sett än', '#FFC93C'], ...TYPE_ORDER.map((t) => [t, TYPES[t][0], TYPES[t][1]])]
+    const chips = [['all', 'Alla', '#1D2342'], ['unseen', 'Inte sett än', '#FFC93C'], ...DEX_TYPES.map((t) => [t, TYPES[t][0], TYPES[t][1]])]
       .map(([k, label, c]) => `<button type="button" class="chip${k === 'all' ? ' on' : ''}" data-type="${k}" aria-pressed="${k === 'all'}"><span class="dot" style="background:${c}"></span>${label}</button>`).join('');
     const cards = DEX.map((p) => `
       <a class="card" href="#p-${p.id}" data-id="${p.id}" aria-label="${esc(p.name)}">
@@ -728,7 +731,7 @@
     if (kind < 0.65) {
       const truth = Math.random() < 0.5;
       const t = truth ? p.types[Math.floor(Math.random() * p.types.length)]
-        : TYPE_ORDER.filter((x) => !p.types.includes(x))[Math.floor(Math.random() * (TYPE_ORDER.length - p.types.length))];
+        : DEX_TYPES.filter((x) => !p.types.includes(x))[Math.floor(Math.random() * (DEX_TYPES.length - p.types.filter((x) => DEX_TYPES.includes(x)).length))];
       return { id: p.id, text: `${p.name} är ${TYPE_NOUN(t)}.`, truth,
         why: truth ? `Ja! ${p.name} är ${TYPE_NOUN(t)}.` : `Nej! ${p.name} är ${p.types.map(TYPE_NOUN).join(' och ')}.` };
     }

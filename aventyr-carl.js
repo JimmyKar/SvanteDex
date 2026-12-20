@@ -15,7 +15,7 @@
   // ---------- Professor Carl: tips anpassade efter hur långt man har kommit ----------
   const CARL_LOOK = { skin: '#F6D2B8', hairStyle: 'kort', hair: '#B8B8B8', head: null, face: 'glasogon', shirt: '#F4F4F4', pants: '#5A6180', neck: '#3D8BEA' };
   const typeList = (types) => { const n = types.map((t) => TYPES[t][0]); return n.length <= 1 ? (n[0] || '') : `${n.slice(0, -1).join(', ')} och ${n[n.length - 1]}`; };
-  const strongAgainst = (types) => Object.keys(SUPER).filter((atk) => types.some((t) => SUPER[atk].includes(t)));
+  const strongAgainst = (types) => Object.keys(SUPER).filter((atk) => atk !== 'dark' || PR.dexMax() > 151).filter((atk) => types.some((t) => SUPER[atk].includes(t)));
   const bestMove = (m, foe) => {
     const ms = movesFor(m.id).map((mv) => ({ mv, e: effect(mv.type, BY_ID.get(foe.id).types) * mv.power }));
     ms.sort((a, b) => b.e - a.e);

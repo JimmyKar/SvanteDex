@@ -430,8 +430,8 @@ Ordning (ett steg i taget):
 1. **Koden klarar fler än 151** ✅: `Profiles.dexMax()` och `dexList()` i `tranare.js` ger 151 för alla och alla Pokémon i `data.js` för den som är Mästare. SvanteDex, bildsparningen, bläddringen, spelen och tränarkortet använder dem. Kanto-saker ("Alla 151", Mew-kronan, lådan och albumet) räknar bara 1–151. Testat med gammal sparning och med en låtsas-Pokémon nr 152.
 2. **Fakta för 152–251** i `data.js`, i omgångar (lättläst svenska, Läs högt). Siffrorna kommer från PokéAPI:s tabeller på GitHub. Kanto-Pokémon ändras inte, så till exempel Pikachus sida visar inte Pichu.
    - Omgång 1 ✅: 152–181 (Chikorita till Ampharos). Testat som Mästare och som vanlig tränare.
-   - Omgång 2 ⏳: 182–205.
-   - Omgång 3 ⏳: 206–228. Här kommer typen **Mörker** (`dark`) för första gången. Den måste läggas till i `TYPES` i `app.js` och i typtabellen i äventyret.
+   - Omgång 2 ✅: 182–205 (Bellossom till Forretress). Typen **Mörker** (`dark`) är tillagd: `TYPES` i `app.js` och `MOVE`/`SUPER` i `aventyr.js` (Mörkerbett; superbra mot Psykisk och Spöke; Kamp, Insekt och Fe är superbra mot Mörker). Ingen Kanto-strid ändras. Typknapparna i SvanteDex och sant-falskt-spelet visar bara typer som finns bland de Pokémon man kan se, och Carl nämner Mörker bara för Mästare.
+   - Omgång 3 ⏳: 206–228.
    - Omgång 4 ⏳: 229–251.
 3. **Sparning för Morgonlandet** ⏳: eget lag, egen låda, egna områden och uppdragsboken. Testa med gamla sparningar.
 4. **Resan, start-Pokémon och Färjestad** ⏳: Sara, Lotta och Stefan, kartan, Vera och första märket. Uppdragsboken och dag/natt byggs här, så att senare områden bara lägger till saker.

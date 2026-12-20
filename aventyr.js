@@ -22,14 +22,15 @@
     normal: 'Tackla', fire: 'Eldslunga', water: 'Vattenstråle', grass: 'Bladvirvel', electric: 'Blixt',
     bug: 'Insektsbett', flying: 'Vindpust', poison: 'Giftsprut', ground: 'Jordskalv', rock: 'Stenkast',
     psychic: 'Tankevåg', fighting: 'Karateslag', ice: 'Isvind', ghost: 'Skuggslag', dragon: 'Drakklo',
-    fairy: 'Feglitter', steel: 'Stålslag'
+    fairy: 'Feglitter', steel: 'Stålslag', dark: 'Mörkerbett'
   };
   const SUPER = {
     fire: ['grass', 'bug', 'ice', 'steel'], water: ['fire', 'rock', 'ground'], grass: ['water', 'rock', 'ground'],
-    electric: ['water', 'flying'], ice: ['grass', 'flying', 'dragon', 'ground'], fighting: ['rock', 'ice', 'steel'],
+    electric: ['water', 'flying'], ice: ['grass', 'flying', 'dragon', 'ground'], fighting: ['rock', 'ice', 'steel', 'dark'],
     poison: ['grass', 'fairy'], ground: ['fire', 'electric', 'rock', 'poison', 'steel'], flying: ['grass', 'bug', 'fighting'],
-    psychic: ['fighting', 'poison'], bug: ['grass', 'psychic'], rock: ['fire', 'flying', 'bug', 'ice'],
-    ghost: ['psychic', 'ghost'], dragon: ['dragon'], fairy: ['dragon', 'fighting'], steel: ['rock', 'ice', 'fairy']
+    psychic: ['fighting', 'poison'], bug: ['grass', 'psychic', 'dark'], rock: ['fire', 'flying', 'bug', 'ice'],
+    ghost: ['psychic', 'ghost'], dragon: ['dragon'], fairy: ['dragon', 'fighting', 'dark'], steel: ['rock', 'ice', 'fairy'],
+    dark: ['psychic', 'ghost']
   };
   const effect = (moveType, targetTypes) => {
     let m = 1;
