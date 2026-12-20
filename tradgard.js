@@ -4,7 +4,8 @@
 // Slöjdboden finns men är inte öppen än.
 // Sparas i svantedex-p<id>-tradgard (standard {}):
 // { v: 1, met, quest: [hittade saker], seeds: { frö: antal }, boxes: [{ seed, water, last }], basket: { frö: antal },
-//   harvests, kinds: [skördade sorter], visit: { day, id, done }, joined, lmHouse, helped: [{ from, day }], gave: { day, seed }, helps, dinners }
+//   harvests, kinds: [skördade sorter], visit: { day, id, done }, joined, lmHouse, helped: [{ from, day }], gave: { day, seed }, helps, dinners,
+//   carl: antal bananer som Professor Carl har fått }
 (() => {
   const SD = window.SD;
   if (!SD || !SD.ME) return;
@@ -28,7 +29,7 @@
       v: 1, met: !!o.met, quest: arr(o.quest), seeds: obj(o.seeds), basket: obj(o.basket),
       boxes: arr(o.boxes).map((b) => ({ seed: obj(b).seed || null, water: +obj(b).water || 0, last: obj(b).last || '' })),
       harvests: +o.harvests || 0, kinds: arr(o.kinds), visit: o.visit && typeof o.visit === 'object' ? o.visit : null,
-      joined: +o.joined || 0, lmHouse: !!o.lmHouse, helped: arr(o.helped), gave: obj(o.gave), helps: +o.helps || 0, dinners: +o.dinners || 0
+      joined: +o.joined || 0, lmHouse: !!o.lmHouse, helped: arr(o.helped), gave: obj(o.gave), helps: +o.helps || 0, dinners: +o.dinners || 0, carl: +o.carl || 0
     };
   };
   const saveG = (g, pid = MYID) => wr(keyOf(pid), g);
@@ -41,9 +42,11 @@
     jordgubbe: ['Jordgubbe', 2, 'gron', '#D62B4A', null],
     tulpan: ['Tulpan', 2, 'blomma', '#E8679E', 'g-tulpaner'],
     solros: ['Solros', 3, 'blomma', '#F7C72C', 'g-solros'],
-    pumpa: ['Pumpa', 4, 'gron', '#F28C28', 'g-pumpa']
+    pumpa: ['Pumpa', 4, 'gron', '#F28C28', 'g-pumpa'],
+    // Banan: fröet hittar man hos Mankey på Stranden eller i en flaskpost. Professor Carl älskar bananer.
+    banan: ['Banan', 5, 'gron', '#F7D33C', null]
   };
-  const plural = { radisa: 'rädisor', morot: 'morötter', jordgubbe: 'jordgubbar', tulpan: 'tulpaner', solros: 'solrosor', pumpa: 'pumpor' };
+  const plural = { radisa: 'rädisor', morot: 'morötter', jordgubbe: 'jordgubbar', tulpan: 'tulpaner', solros: 'solrosor', pumpa: 'pumpor', banan: 'bananer' };
   // Lillemor ger ett nytt frö varje dag. De sista sorterna kommer när man har skördat lite.
   const dailySeed = (g) => {
     const open = ['radisa', 'morot', 'tulpan', 'jordgubbe', ...(g.harvests >= 2 ? ['solros'] : []), ...(g.harvests >= 4 ? ['pumpa'] : [])];
@@ -73,6 +76,7 @@
       if (b.seed === 'solros') p += '<g>' + Array.from({ length: 10 }, (_, k) => `<ellipse cx="50" cy="18" rx="5" ry="10" fill="#F7C72C" transform="rotate(${k * 36} 50 30)"/>`).join('') + '<circle cx="50" cy="30" r="8" fill="#6B4423"/></g>';
       else if (b.seed === 'tulpan') p += `<path d="M38 34c0-12 6-16 12-16s12 4 12 16c-4 4-20 4-24 0z" fill="${c}"/><path d="M44 22l6 8 6-8" fill="none" stroke="#fff" stroke-width="1.5" opacity=".6"/>`;
       else if (b.seed === 'pumpa') p += '<ellipse cx="50" cy="62" rx="22" ry="14" fill="#F28C28"/><path d="M40 52v20M60 52v20M50 48v28" stroke="#D86E12" stroke-width="2"/><rect x="47" y="42" width="6" height="8" rx="2" fill="#6B4423"/>';
+      else if (b.seed === 'banan') p = '<path d="M50 72V26" stroke="#8E6C4A" stroke-width="6" stroke-linecap="round"/><path d="M50 28C36 14 18 18 10 28 26 24 38 26 50 32zM50 28C64 14 82 18 90 28 74 24 62 26 50 32zM50 30C44 16 50 6 56 4 54 14 54 22 50 32z" fill="#5FAE48"/><path d="M52 34c6 2 10 8 10 16-2-6-6-10-10-12zM48 34c-6 2-10 8-10 16 2-6 6-10 10-12zM50 36c4 4 4 12 2 18-1-6-2-12-2-18z" fill="#F7D33C" stroke="#C9A227" stroke-width="1"/>';
       else if (b.seed === 'jordgubbe') p += `<path d="M38 40c-4 6 0 14 6 12 4-2 4-10-6-12zM62 40c4 6 0 14-6 12-4-2-4-10 6-12z" fill="${c}"/><circle cx="50" cy="30" r="5" fill="#fff"/><circle cx="50" cy="30" r="2" fill="#F7C72C"/>`;
       else p += `<path d="M44 64c0-10 2-18 6-20 4 2 6 10 6 20z" fill="${c}"/>`;
     }
@@ -107,7 +111,7 @@
   const renderQuest = () => {
     const g = readG(), next = QUEST.find((q) => !g.quest.includes(q.id));
     if (!next) {
-      g.met = true; g.boxes = [{ seed: null, water: 0, last: '' }]; g.seeds = { radisa: 1, morot: 1, tulpan: 1 }; saveG(g);
+      g.met = true; g.boxes = [{ seed: null, water: 0, last: '' }]; ['radisa', 'morot', 'tulpan'].forEach((k) => { g.seeds[k] = (+g.seeds[k] || 0) + 1; }); saveG(g);
       SFX('catch');
       const text = `Tack, ${ME.name}! Nu har jag allt. Här får du en egen odlingslåda och tre frön: en rädisa, en morot och en tulpan. Kom och vattna varje dag, så växer de!`;
       view.innerHTML = `${bar()}<section class="panel tg-box"><h1>Tack för hjälpen!</h1>${talk(text)}<div class="tg-found">${QUEST.map((q) => `<span>${ITEMS_ART[q.id]}</span>`).join('')}</div><button type="button" class="btn yellow big" id="tgStart">Till min låda</button></section>`;
@@ -166,6 +170,7 @@
     const text = msg || [
       helped.length ? `${[...new Set(helped.map((h) => h.from))].join(' och ')} har vattnat åt dig. Så snällt!` : '',
       gift ? `Hej ${ME.name}! I dag får du ett frö av mig: ${PLANTS[gift][0].toLowerCase()}.` : `Hej igen, ${ME.name}!`,
+      g.seeds.banan > 0 && !g.kinds.includes('banan') && !g.boxes.some((b) => b.seed === 'banan') ? 'Oj, ett bananfrö! Det växer bara i mitt varma växthus, och det tar fem dagar. Visste du att Professor Carl älskar bananer?' : '',
       anyReady ? 'Något är färdigt! Tryck på det för att skörda.' : needWater ? 'Plantorna är törstiga. Tryck på Vattna.' : empty ? 'Du har en tom låda. Tryck på plustecknet och så ett frö.' : 'Nu får plantorna växa i natt. Kom tillbaka i morgon!',
       visit && !visit.done ? `Titta, en ${BY_ID.get(visit.id).name} har kommit på besök!` : ''
     ].filter(Boolean).join(' ');
@@ -242,7 +247,7 @@
     const g = readG(), b = g.boxes[i];
     if (!b || !ready(b)) return;
     const id = b.seed, [nm, days, sort, , furn] = PLANTS[id];
-    const n = id === 'pumpa' ? 1 : sort === 'blomma' ? 3 : 3;
+    const n = id === 'pumpa' ? 1 : id === 'banan' ? 2 : 3;
     g.basket[id] = (+g.basket[id] || 0) + n;
     g.seeds[id] = (+g.seeds[id] || 0) + 1; // ett frö tillbaka, så man kan odla igen
     g.harvests += 1;
@@ -254,6 +259,7 @@
     const extra = [];
     if (furn && PR.buy(furn)) extra.push(`Du kan ställa ${PR.ITEM[furn].name.toLowerCase()} i Mitt hus.`);
     if (g.harvests === 1 && PR.buy('r-tradgardshatt')) extra.push('Och här är en trädgårdshatt, så att du ser ut som en riktig odlare!');
+    if (id === 'banan') extra.push('Ta med en banan till Professor Carl. Tryck på lampan i äventyret!');
     if (g.harvests === 1) extra.push('Du får en låda till.');
     else if (g.harvests === 5 || g.harvests === 10) extra.push('Du har odlat så fint att du får en låda till!');
     SFX('catch');
@@ -337,7 +343,11 @@
     renderGarden();
   };
 
+  // Bananer: fröet kommer från äventyret, bananerna går till Professor Carl.
+  const addSeed = (id) => { const g = readG(); g.seeds[id] = (+g.seeds[id] || 0) + 1; saveG(g); };
+  const bananas = () => +readG().basket.banan || 0;
+  const takeBanana = () => { const g = readG(); if (!(g.basket.banan > 0)) return 0; g.basket.banan -= 1; g.carl += 1; saveG(g); return g.carl; };
   const houseGreeted = () => { const g = readG(); g.lmHouse = true; saveG(g); };
-  window.Tradgard = { render, met: () => readG().met, useVeggie, veggies, houseGreeting, houseGreeted, lillemor, read: readG, PLANTS, VISITORS, LILLEMOR };
+  window.Tradgard = { render, met: () => readG().met, useVeggie, veggies, houseGreeting, houseGreeted, addSeed, bananas, takeBanana, lillemor, read: readG, PLANTS, VISITORS, LILLEMOR };
   if (location.hash === '#tradgard') render();
 })();

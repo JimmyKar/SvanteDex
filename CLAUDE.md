@@ -11,7 +11,7 @@ En ny version av koden får aldrig göra att gamla sparningar slutar fungera.
 1. **Byt aldrig namn på en sparnyckel och ta aldrig bort någon.** Nycklarna är:
    - `svantedex-profiles` – listan med tränare (namn, utseende, läsnivå)
    - `svantedex-p<id>-seen`, `-fav`, `-memory` – SvanteDex för varje tränare
-   - `svantedex-p<id>-adventure` – äventyret (har fältet `v`, just nu `v: 2`; fältet `deep` och området `djupet` hör till Mörka djupet; fältet `extra` hör till sidostigar och hyddor)
+   - `svantedex-p<id>-adventure` – äventyret (har fältet `v`, just nu `v: 2`; fältet `deep` och området `djupet` hör till Mörka djupet; fältet `extra` hör till sidostigar och hyddor; `extra.palm.done` är Mankey i palmen och `extra.fish.bottle` är flaskposten)
    - `svantedex-p<id>-stories` – lästa sagor (lista med saga-id:n, standard `[]`)
    - `svantedex-p<id>-chapters` – kapitelboken (`{ resa: { n: lästa kapitel, day: dag för senaste } }`, ett nytt kapitel per dag)
    - `svantedex-p<id>-house` – Mitt hus (möbler, tapet, golv, Pokémon som bor där och deras glädje, `sets` för klara möbelset, `candy` för dagens godis, `built` och `rooms` för utbyggda rum, `dinner`, `seekDay` och `chest`; standard är en säng och en matta)
@@ -20,7 +20,7 @@ En ny version av koden får aldrig göra att gamla sparningar slutar fungera.
    - `svantedex-p<id>-matte` – Sifferjakten (`best`: rekord i Räkneracet, sekunder)
    - `svantedex-p<id>-syskon` – Tillsammans (`offer` för byte eller `null`, `inbox` med brev/mynt/saker/bytesbesked, `sent`, `recv`; standard tomt)
    - `svantedex-p<id>-jul` – julen (`{ <årtal>: { eve: julklappen öppnad, got: { coins, item, pk }, days: datum för öppnade mellandagsklappar } }`; årtalet är julaftonens år, standard `{}`)
-   - `svantedex-p<id>-tradgard` – Lillemors trädgård (`met`, `quest`, `seeds`, `boxes: [{ seed, water, last }]`, `basket`, `harvests`, `kinds`, `visit`, `joined`, `lmHouse`, `helped`, `gave`, `helps`, `dinners`; standard `{}`). Syskonet kan skriva `boxes` och `helped` när hen vattnar.
+   - `svantedex-p<id>-tradgard` – Lillemors trädgård (`met`, `quest`, `seeds`, `boxes: [{ seed, water, last }]`, `basket`, `harvests`, `kinds`, `visit`, `joined`, `lmHouse`, `helped`, `gave`, `helps`, `dinners`, `carl` = bananer till Professor Carl; standard `{}`). Äventyret lägger till bananfrön via `Tradgard.addSeed`. Syskonet kan skriva `boxes` och `helped` när hen vattnar.
    - `svantedex-p<id>-album` – klistermärkesalbumet (`got`: märkes-id → dag, `seen`: inklistrade märken, `pages`: fulla sidor som gett mynt; standard `{}`). Byt aldrig ett märkes-id.
    - `svantedex-uppdrag` – veckans gemensamma uppdrag för hela iPaden (`week`, `kind`, `target`, `base` per tränare, `claimed`)
    - `svantedex-sound` – ljudeffekter på eller av för hela iPaden (`'on'`/`'off'`, standard på)

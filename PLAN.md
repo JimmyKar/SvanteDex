@@ -3,7 +3,7 @@
 Allt nedan ska byggas. Bygg ett steg i taget. Varje steg är litet nog för en kort arbetsstund.
 Läs CLAUDE.md först. Följ reglerna där, särskilt om sparade framsteg.
 
-## Status: Plan 1–16 och Plan 17 steg 1–3 och 5–7 är klara. Nästa: Slöjdboden (Plan 17 steg 4) när det är dags. Nästa steg är inte bestämt än. Se "Idéer för nästa steg" i README.md.
+## Status: Plan 1–16, Plan 17 steg 1–3 och 5–7 och Plan 18–20 är klara. Nästa: Slöjdboden (Plan 17 steg 4) när det är dags. Nästa steg är inte bestämt än. Se "Idéer för nästa steg" i README.md.
 
 Börja här: läs CLAUDE.md och README.md. Planerna nedan beskriver vad som har byggts och var koden finns.
 
@@ -344,3 +344,12 @@ Svante tyckte att Räkna Pokémon var enformigt och lite för lätt. Det ska for
 ## Plan 19 ✅ KLART: Moster Signes utseende
 - Moster Signe är lång och smal och har långt, rakt, ljust hår ända ner till rumpan. Ny hårstil `rakt` och ny inställning `tall: true` i `PR.avatar` (`tranare.js`). `SIGNE_LOOK` i `aventyr-sidostigar.js`.
 - Lillemor använder också `tall: true` i stället för CSS-skalning. `APP` v50.
+
+## Plan 20 ✅ KLART: bananer till Professor Carl
+- Bananfröet hittar man på två sätt:
+  - **Mankey i palmen** på Stranden (`palm` i `AREAS`, `visitPalm` i `aventyr-sidostigar.js`, knappen `#palmStop` i kartan). En räkneuppgift efter räknesteget (`palmQuestion`), sparas i `extra.palm.done`.
+  - **Flaskpost** i fisket (`aventyr-fiske.js`): en gång, 30 % chans per napp när man har fiskat minst 3, sparas i `extra.fish.bottle`. Brevet är från Kapten Kokos.
+- **Bananplantan** `banan` i `PLANTS` (5 vattendagar, ger 2 bananer), ritad som ett bananträd. Lillemors första uppdrag lägger nu till frön i stället för att skriva över dem.
+- **Carl** (`aventyr-carl.js`): med en banan i korgen frågar Carl efter den när man trycker på lampan. Första bananen ger ett valfritt pris, `r-labbrock` (nytt tröjmönster `labbrock`) eller `r-bananhatt` (ny huvudbonad `banan`). Andra bananen ger det andra priset, och sedan ger varje banan 3 stjärnbollar. `bananaHint` tipsar om fröet.
+- **Albumet:** Trädgården har två nya märken, `g-bananfro` och `g-carl`.
+- `APP` v51. Test i Chrome: Mankey (fel och sedan rätt svar), bananfrö före första mötet med Lillemor, skörd, tre bananer till Carl, flaskpost, klistermärken och klicktestet i äventyret. Inga fel.

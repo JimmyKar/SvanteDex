@@ -80,6 +80,8 @@
     { id: 'strand', name: 'Stranden', base: 6, layout: LAYOUT_A, mirror: true, bg: '#F6E7B8', deco: '#BFE3F5', road: '#FFF6DC',
       wildLabel: 'Vatten', wildColor: '#3D8BEA', wildIcon: 'drop',
       wild: [[129, 30], [72, 25], [98, 25], [118, 22], [60, 20], [54, 15], [116, 15], [120, 12], [90, 12], [79, 9], [86, 9], [7, 2], [131, 2], [144, 1], [102, 5], [114, 3]],
+      // Mankey i palmen (visitPalm i aventyr-sidostigar.js) ger ett bananfrö till Lillemors trädgård.
+      palm: { from: 1, x: 4, y: 36 },
       sides: [{ id: 'fabbe', type: 'fish', from: 3, x: 82, y: 36 },
         { id: 'strand-slott', type: 'dig', from: 9, x: 6, y: 90, dig: { look: 'fabbe', who: 'Fiskar-Fabbe', thing: 'skatten', title: 'Gräv i sandslottet', choices: [[98, 'Krabby'], [120, 'Staryu']], foundTitle: 'Du hittade ett stort skal!', foundText: 'Två Pokémon gömmer sig i sanden. Vilken vill du ha?', after: 'Den kryper glatt fram ur sanden.', lvl: 12, label: 'Sandslottet', doneLabel: 'Slottet klart', hello: 'Hej {namn}! Jag byggde ett sandslott, och nu prasslar det därinne. Vill du gräva och se vad som gömmer sig?', done: 'Snyggt grävt, {namn}! Sandslottet står kvar.' } },
         { id: 'strand-lapras', type: 'trail', boat: true, from: 7, x: 42, y: 88, prize: [131, 10], h1: 'Båttur med Kapten Sara', ask: 'Vart åker båten?', found: 'Vid ön simmar något stort …' }],

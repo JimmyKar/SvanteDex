@@ -4,7 +4,7 @@ En Pokédex med spel för Svante (6 år) och Selma (9 år) på iPad. Allt är p�
 
 **Appen:** https://jimmykar.github.io/SvanteDex/. Öppna den i Safari och välj Dela → Lägg till på hemskärmen.
 
-> **Senast uppdaterad:** 20 december 2026 (Moster Signes nya utseende). Den här filen hålls aktuell vid varje ändring, så att arbetet kan fortsätta i en ny session.
+> **Senast uppdaterad:** 20 december 2026 (bananer till Professor Carl). Den här filen hålls aktuell vid varje ändring, så att arbetet kan fortsätta i en ny session.
 
 ---
 
@@ -31,7 +31,7 @@ En Pokédex med spel för Svante (6 år) och Selma (9 år) på iPad. Allt är p�
 - **Mynt** fås i äventyret (utan tak) och i minispelen (högst 50 per dag).
 - **Sju byar** med kläder, frisyrer, hårfärger, möbler och en lyxsak var: Lövbyn, Strandbyn, Grottbyn, Eldbyn, Snöbyn, Molnbyn och Spökbyn.
 - I **garderoben** byter man kläder, frisyr och hårfärg, och väljer en följeslagare.
-- **Hemliga belöningar:** Mästarkeps, Pikachu-gul tröja, Skuggcape, Glödhatt, Fiskehatt, Stjärnmästarkeps, Mew-kronan och Tomteluvan (julklapp).
+- **Hemliga belöningar:** Mästarkeps, Pikachu-gul tröja, Skuggcape, Glödhatt, Fiskehatt, Stjärnmästarkeps, Mew-kronan, Tomteluvan (julklapp), Trädgårdshatten, Carls labbrock och Bananhatten.
 
 ### Äventyret
 - Man väljer **Bulbasaur, Charmander eller Squirtle** och går stigen genom **sju områden**: Skogen, Stranden, Grottan, Vulkanen, Snöberget, Himlaskogen och Spökskogen.
@@ -70,6 +70,12 @@ Lillemor är Morfar Anders fru. Hon älskar att odla och är duktig på slöjd. 
 - **Huset:** tulpaner, solrosor och pumpa blir möbler i Mitt hus. Grönsakerna i korgen gör middagen i Köket extra god, så att alla får två hjärtan. Lillemor hälsar på i huset en gång.
 - **Syskonen** kan vattna varandras plantor. Den andra får veta det nästa gång.
 - **Belöningar:** första skörden ger en Trädgårdshatt. Albumet har en sjunde sida, Trädgården, med 8 märken. Det finns en ny saga, "Lillemor och det lilla fröet".
+- **Bananer:** bananfröet hittar man på två sätt.
+  - **Mankey i palmen på Stranden:** en ny plats vid stigens början. Man räknar Mankeys bananer, med en uppgift som passar räknesteget, och får ett bananfrö.
+  - **Flaskpost:** när man har fiskat minst tre Pokémon kan man fiska upp en flaska med ett brev från Kapten Kokos och ett bananfrö. Det händer bara en gång.
+  - Bananen växer i Lillemors växthus. Den behöver vatten i 5 dagar och ger 2 bananer.
+  - **Ge Professor Carl en banan** genom att trycka på lampan på kartan. Den första bananen ger ett valfritt pris, **Carls labbrock** eller **Bananhatten**. Den andra bananen ger det andra priset, och därefter ger varje banan tre stjärnbollar.
+  - Carl tipsar om bananfröet under "Vad ska jag göra nu?" tills man har hittat det.
 - **Slöjdboden** står i trädgården men har en skylt med "Öppnar snart".
 
 ### Mitt hus
@@ -113,7 +119,7 @@ Knappen **Tillsammans** på startsidan syns när det finns minst två tränare. 
 - **Gissa vem?**, **Memory**, **Vem är störst?**, **Sant eller falskt?** och **Bokstavsjakt**.
 
 ### Klistermärkesalbumet
-- Finns under **Spel → Klistermärken**. Sju temasidor med åtta tomma rutor var, alltså 56 märken: Samla, Typer, Äventyr, Fiske, Läsa och räkna, Hemma och tillsammans och Trädgården.
+- Finns under **Spel → Klistermärken**. Sju temasidor, alltså 58 märken (Trädgården har 10, de andra 8): Samla, Typer, Äventyr, Fiske, Läsa och räkna, Hemma och tillsammans och Trädgården.
 - Märkena ges **automatiskt** för saker man gör, även sådant man gjorde innan albumet fanns. Exempel: 10 fångade Pokémon, 5 vatten-Pokémon, första märket, tio fiskar, fem lästa sagor, Räkneracet på en minut, ett nytt rum i huset, första brevet till syskonet och julklappen.
 - På startsidan visas en röd prick på Spel och ett meddelande när nya märken finns. Man trycker **Klistra in i albumet** och får 5 mynt per märke och 30 mynt för varje full sida.
 - Tomma rutor visar en skugga av Pokémon och ett frågetecken. Trycker man på en ruta läses det upp hur man får märket.

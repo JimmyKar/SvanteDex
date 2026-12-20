@@ -36,6 +36,7 @@
     ['gyarados', 'Fånga en Gyarados', 50, (f) => !!f.book[130]]
   ];
   const FISH = () => { const f = EX().fish = EX().fish || { n: 0 }; f.rod = f.rod || 'vanligt'; f.book = f.book || {}; f.places = f.places || []; f.claimed = f.claimed || []; return f; };
+  const BOTTLE = '<svg aria-hidden="true" width="110" height="110" viewBox="0 0 100 100"><rect x="40" y="8" width="20" height="14" rx="3" fill="#B5651D"/><path d="M38 22h24v10c10 6 16 16 16 28v26a8 8 0 0 1-8 8H30a8 8 0 0 1-8-8V60c0-12 6-22 16-28z" fill="#BFE3F5" stroke="#7FB6D6" stroke-width="3"/><rect x="34" y="50" width="32" height="30" rx="3" fill="#FFF6DB" transform="rotate(-8 50 65)"/><path d="M40 60h20M40 67h16M40 74h18" stroke="#8E6C4A" stroke-width="2" transform="rotate(-8 50 65)"/></svg>';
   const kgText = (kg) => String(kg).replace('.', ',');
   const fishDone = (id, kg, aid) => {
     const f = FISH(), nm = BY_ID.get(id).name;
@@ -104,6 +105,17 @@
       $('#splash', view).classList.add('go'); fl.classList.add('up'); hook.classList.remove('show');
       await wait(reduced() ? 200 : 1100);
       if (!alive()) return;
+      // Flaskpost med ett bananfrö: en gång, ibland, när man har fiskat lite.
+      const fz = FISH();
+      if (!fz.bottle && fz.n >= 3 && Math.random() < 0.3) {
+        fz.bottle = true; save();
+        if (window.Tradgard) window.Tradgard.addSeed('banan');
+        await modal({ title: 'En flaskpost!', fig: BOTTLE, big: true,
+          text: 'På kroken sitter en flaska med ett brev i. Det står: Hej du som hittar flaskan! Jag bor på en varm ö långt borta, där det växer bananer. Här är ett bananfrö till dig. Plantera det hos någon som har ett varmt växthus! Hälsningar, Kapten Kokos.',
+          buttons: [['ok', 'Ett bananfrö! Tack!', 'yellow']] });
+        if (alive()) renderFish();
+        return;
+      }
       const p = BY_ID.get(hooked.id), kg = Math.max(0.1, Math.round(p.w * (0.7 + Math.random() * 0.7) * 10) / 10);
       const w = hooked; w.done = () => { w.note = fishDone(w.id, kg, aid); };
       renderWild(w);

@@ -11,7 +11,7 @@
     SLED, visitCollect, visitRace, STAR, visitTrail, visitLotta, SAFARI, SAFARI_PRICE, AREA, TRAINER_LOOK,
     state, save, resetState, area, prog, unlocked, isNight, ICON, isFight, caughtCount, doorOpen, DOOR,
     startMewtwo, deepInfo, stopStyle, labelOf, pill, stats, modal, renderWild, startBattle, renderTeam,
-    CARL_LOOK, Carl, whereIs
+    CARL_LOOK, Carl, whereIs, PALM, visitPalm
   } = AV;
 
   const stopsOf = (a) => {
@@ -200,6 +200,9 @@
     const gd = a.garden && pos >= a.garden.from ? a.garden : null;
     const gardenBtn = gd ? `<svg class="side-road" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M${STOPS[gd.from].x} ${STOPS[gd.from].y}L${gd.x} ${gd.y}" fill="none" stroke="${a.road}" stroke-width="12" stroke-dasharray="2 14" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>
       <a class="stop side-hut" href="#tradgard" id="gardenStop" style="left:${mx(gd.x)}%;top:${my(gd.y)}%" aria-label="Lillemors trädgård"><span class="dotbig" style="background:#E8679E">${FLOWER}</span><span class="stop-label">Lillemors trädgård</span></a>` : '';
+    const pm = a.palm && pos >= a.palm.from ? a.palm : null;
+    const palmBtn = pm ? `<svg class="side-road" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M${STOPS[pm.from].x} ${STOPS[pm.from].y}L${pm.x} ${pm.y}" fill="none" stroke="${a.road}" stroke-width="12" stroke-dasharray="2 14" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>
+      <button type="button" class="stop side-hut" id="palmStop" style="left:${mx(pm.x)}%;top:${my(pm.y)}%" aria-label="Palmen med Mankey"><span class="dotbig" style="background:#E8A33D">${PALM}</span><span class="stop-label">${EX().palm && EX().palm.done ? 'Mankey sover' : 'Palmen'}</span></button>` : '';
     const berries = q.started && !q.done ? (a.berries || []).filter(([i]) => !(q.got || []).includes(i)).map(([i, x, y]) =>
       `<button type="button" class="berry${snowy ? ' snowball' : ''}" data-b="${i}" style="left:${mx(x)}%;top:${my(y)}%" aria-label="${snowy ? 'Snöboll' : 'Bär'}"><span></span><span></span><span></span></button>`).join('') : '';
     view.innerHTML = `
@@ -226,7 +229,7 @@
               <span class="stop-label">${label}</span>
             </button>`;
         }).join('')}
-        ${sides}${gardenBtn}${berries}${doorBtn}${glitterBtn}
+        ${sides}${gardenBtn}${palmBtn}${berries}${doorBtn}${glitterBtn}
         <span class="me" style="left:${mx(cur.x)}%;top:${my(cur.y)}%"><span class="me-name">${esc(ME.name)}</span><span class="me-row">${PR.avatar(ME.look, 44)}${ME.look.companion ? `<img class="me-pet" src="${img(ME.look.companion)}" alt="">` : ''}</span></span>
       </div>
       <div class="adv-foot">
@@ -241,6 +244,7 @@
     $('#tipBtn', view).addEventListener('click', () => Carl.open({ where: 'map' }));
     if ($('#dailyBtn', view)) $('#dailyBtn', view).addEventListener('click', startDaily);
     if ($('#doorBtn', view)) $('#doorBtn', view).addEventListener('click', startMewtwo);
+    if ($('#palmStop', view)) $('#palmStop', view).addEventListener('click', visitPalm);
     if ($('#glitterBtn', view)) $('#glitterBtn', view).addEventListener('click', async () => {
       EX().glitter = { day, done: [...gl.done, a.id] }; save();
       const rare = a.wild.filter(([, w]) => w >= 2 && w <= 12), [id, w] = rare[Math.floor(Math.random() * rare.length)];

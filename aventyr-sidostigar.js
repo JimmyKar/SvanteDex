@@ -488,8 +488,49 @@
     'Vulkanledaren Saga': { skin: '#E3B08B', hairStyle: 'langt', hair: '#C8553D', head: 'krona', headColor: '#E5B53A', shirt: '#E8483B', shirtPattern: 'flammor', pants: '#2B2B2B', back: '#C0392B', backType: 'cape' }
   };
 
+  // ---------- Mankey i palmen på Stranden: ger ett bananfrö (state.extra.palm = { done }) ----------
+  const PALM = '<svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24"><path d="M12 22V10" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><path d="M12 10C9 5 4 5 2 8c4-1 7 0 10 2zM12 10c3-5 8-5 10-2-4-1-7 0-10 2zM12 10c-1-5 1-8 3-9-1 3-1 6-3 9z" fill="#fff"/><path d="M13 12c2 1 3 3 3 5-1-2-2-3-3-4z" fill="#F7D33C"/></svg>';
+  const BANANA = '<svg aria-hidden="true" width="44" height="44" viewBox="0 0 24 24"><path d="M4 7c0 8 6 13 15 12 1 0 1-1 0-1-7 0-11-5-12-11 0-1-3-1-3 0z" fill="#F7D33C" stroke="#C9A227" stroke-width="1"/><path d="M4 7l-1-2" stroke="#6B4423" stroke-width="2" stroke-linecap="round"/></svg>';
+  const palmQuestion = () => {
+    const s = PR.step('math'), r = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+    let text, ans, spread = 1, html = '';
+    if (s === 0) { ans = r(2, 6); text = 'Hur många bananer har Mankey i palmen?'; html = `<div class="palm-bananas">${BANANA.repeat(ans)}</div>`; }
+    else if (s === 1) { const n = r(5, 10), k = r(1, n - 2); ans = n - k; text = `Mankey har ${n} bananer. Den äter upp ${k}. Hur många bananer är kvar?`; }
+    else if (s === 2) { const k = r(2, 5), per = pick([2, 5, 10]); ans = k * per; spread = per; text = `Mankey har ${k} klasar med ${per} bananer i varje. Hur många bananer är det?`; }
+    else if (s === 3) { const n = r(20, 60), k = r(11, 19); ans = n + k; spread = 10; text = `Mankey har ${n} bananer och hittar ${k} till. Hur många bananer har Mankey nu?`; }
+    else if (s === 4) { const k = r(3, 9), per = r(3, 9); ans = k * per; spread = per; text = `Mankey har ${k} klasar med ${per} bananer i varje. Hur många bananer är det?`; }
+    else { const fr = r(3, 8), per = r(4, 9); ans = per; text = `Mankey har ${fr * per} bananer och delar lika med ${fr} vänner. Hur många får varje vän?`; }
+    const set = new Set([ans]);
+    for (const d of shuffle([1, -1, 2, -2, spread, -spread, 3])) { if (set.size >= (s === 0 ? 3 : 4)) break; if (ans + d > 0) set.add(ans + d); }
+    return { text, ans, html, opts: shuffle([...set]) };
+  };
+  const pick = (a) => a[Math.floor(Math.random() * a.length)];
+  const visitPalm = async () => {
+    const P = EX().palm = EX().palm || {};
+    if (P.done) {
+      await modal({ title: 'Mankey i palmen', pic: 56, text: 'Mankey sover gott i palmen med en banan i famnen. Bananfröet har du redan fått. Har du planterat det hos Lillemor?' });
+      return;
+    }
+    const go = await modal({ title: 'En busig Mankey!', pic: 56, text: 'Plopp! Ett bananskal landar framför dig. Uppe i palmen sitter en Mankey och skrattar. Den vill att du räknar dess bananer.', buttons: [['go', 'Okej, jag räknar!', 'yellow'], ['x', 'Inte nu']] });
+    if (go !== 'go') return;
+    const Q = palmQuestion();
+    let first = true;
+    for (;;) {
+      const a = await modal({ title: 'Mankeys bananer', pic: 56, text: Q.text, html: Q.html, buttons: Q.opts.map((o) => [`n${o}`, String(o), 'carl-opt']) });
+      const ok = a === `n${Q.ans}`;
+      if (first) PR.skillResult('math', ok);
+      first = false;
+      if (ok) break;
+      await modal({ title: 'Hi hi hi!', pic: 56, text: 'Mankey skrattar och kastar ett bananskal till. Räkna en gång till!', buttons: [['ok', 'Jag försöker igen', 'yellow']] });
+    }
+    P.done = true; save();
+    if (window.Tradgard) window.Tradgard.addSeed('banan');
+    await modal({ title: 'Ett bananfrö!', pic: 56, text: 'Rätt! Mankey blir så glad att den släpper ner ett bananfrö till dig. Ta med det till Lillemors trädgård i Skogen, så kan du odla bananer.', buttons: [['ok', 'Tack, Mankey!', 'yellow']] });
+    renderMap();
+  };
+
   Object.assign(AV, {
-    EX, HUT, PAWS, CRYSTAL, BALLOON, NEST, visitNest, LANTERN, HOUSE, visitHouse, BOAT, ZZZ, visitSleeper,
+    PALM, visitPalm, EX, HUT, PAWS, CRYSTAL, BALLOON, NEST, visitNest, LANTERN, HOUSE, visitHouse, BOAT, ZZZ, visitSleeper,
     FABBE_LOOK, PICK, visitDig, STEAM, visitSpring, FLAMEHUT, visitQuiz, ANDERS_LOOK, todayStr, dailyOpen,
     startDaily, IGLOO, SLED, visitCollect, visitRace, STAR, visitTrail, visitLotta, TRAINER_LOOK
   });

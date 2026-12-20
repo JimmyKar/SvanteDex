@@ -6,7 +6,7 @@
   const {
     ME, PR, BY_ID, TYPES, img, tint, esc, stopSpeaking, shuffle, view, SUPER, effect, movesFor, EVOLVE, maxHp,
     name, AREAS, allBadges, DEEP, EX, FISH_POOLS, FISH_PLACE, NIGHT_FISH, dailyOpen, SAFARI, state, area,
-    prog, isNight, NIGHT, isFight, isBig, caughtCount, doorOpen, modal, TYPE_ROWS
+    prog, isNight, NIGHT, isFight, isBig, caughtCount, doorOpen, modal, TYPE_ROWS, save
   } = AV;
   // Finns i en fil som läses in senare. Anropas först när allt är inläst.
   const fwd = (n) => (...x) => AV[n](...x);
@@ -95,10 +95,48 @@
     return tipAttack(me, foe).text;
   };
 
+  // ---------- Bananer till Carl ----------
+  // Första bananen: välj Carls labbrock eller Bananhatten. Andra bananen: det andra priset. Sedan: tre stjärnbollar.
+  const PRIZES = [['r-labbrock', 'Carls labbrock'], ['r-bananhatt', 'Bananhatten']];
+  const giveBanana = async (fig) => {
+    const n = window.Tradgard.takeBanana();
+    if (!n) return;
+    const left = PRIZES.filter(([id]) => !PR.owns(id));
+    if (left.length === 2) {
+      const prev = (id) => PR.avatar(Object.assign({}, ME.look, PR.ITEM[id].set), 90);
+      const k = await modal({ title: 'Tack, tack, TACK!', fig, cls: 'carl', big: true,
+        text: 'Mums! Det här är den godaste bananen jag har ätit. Du får välja ett pris av mig. Vad vill du ha?',
+        html: `<div class="carl-prizes">${PRIZES.map(([id, nm]) => `<div>${prev(id)}<b>${nm}</b></div>`).join('')}</div>`,
+        buttons: PRIZES.map(([id, nm]) => [id, nm, 'yellow']) });
+      PR.buy(k);
+      await modal({ title: 'Professor Carl', fig, cls: 'carl', text: `${PR.ITEM[k].name} är din! Du hittar den i garderoben. Om du ger mig en banan till får du det andra priset också.`, buttons: [['ok', 'Tack, Carl!', 'yellow']] });
+    } else if (left.length === 1) {
+      PR.buy(left[0][0]);
+      await modal({ title: 'Professor Carl', fig, cls: 'carl', text: `En banan till! Då får du ${left[0][1].toLowerCase()} också. Nu ser du ut precis som en riktig bananprofessor!`, buttons: [['ok', 'Tack, Carl!', 'yellow']] });
+    } else {
+      state.balls += 3; save();
+      await modal({ title: 'Professor Carl', fig, cls: 'carl', text: 'Mmm, ännu en banan! Här får du tre stjärnbollar av mig. Tack!', buttons: [['ok', 'Tack, Carl!', 'yellow']] });
+    }
+  };
+  // Tips om bananer innan man har hittat ett bananfrö
+  const bananaHint = () => {
+    const found = (EX().palm && EX().palm.done) || (EX().fish && EX().fish.bottle) || (window.Tradgard && (window.Tradgard.read().seeds.banan > 0 || window.Tradgard.read().kinds.includes('banan')));
+    if (found || !state.badges.length) return '';
+    return ' Förresten, jag drömmer om bananer! Det sägs att en busig Mankey på Stranden har bananfrön. Och ibland flyter det flaskpost i vattnet där man fiskar.';
+  };
+
   const Carl = {
     open: async (ctx) => {
       stopSpeaking();
       const fig = PR.avatar(CARL_LOOK, 110);
+      // En banan i korgen från Lillemors trädgård? Carl älskar bananer.
+      if (ctx.where === 'map' && window.Tradgard && window.Tradgard.bananas() > 0) {
+        const before = window.Tradgard.read().carl;
+        const g = await modal({ title: 'Professor Carl', fig, cls: 'carl',
+          text: before ? 'Mmm, har du en banan till? Bananer är det bästa jag vet!' : `Vänta lite, ${ME.name} … är det en BANAN i din korg? Det är min absoluta favorit!`,
+          buttons: [['give', 'Ge Carl en banan', 'yellow'], ['no', 'Inte nu']] });
+        if (g === 'give') return giveBanana(fig);
+      }
       const opts = [];
       if (ctx.where === 'map') {
         opts.push(['now', 'Vad ska jag göra nu?']);
@@ -114,7 +152,7 @@
         buttons: [...opts.map(([k, l]) => [k, esc(l), 'carl-opt']), ['x', 'Tack, Carl!']] });
       if (ans === 'x') return;
       let out = { text: '' };
-      if (ans === 'now') out.text = tipNow();
+      if (ans === 'now') out.text = tipNow() + bananaHint();
       if (ans === 'here') out = tipHere();
       if (ans === 'types') out = tipTypes();
       if (ans === 'bnow') out.text = tipBattleNow(ctx.me, ctx.foe);

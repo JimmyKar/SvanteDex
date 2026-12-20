@@ -53,7 +53,7 @@
   const avatar = (look, w = 120) => {
     const L = Object.assign({ skin: SKIN[1], hairStyle: 'kort', hair: HAIR[1], head: 'keps', headColor: '#E8483B', shirt: SHIRT[0], pants: PANTS[0] }, look || {});
     // Hår: hairBack ritas bakom ansiktet, hairFront framför. Mössor och kepsar ritas sist, ovanpå.
-    const hat = ['keps', 'mossa', 'hjalm', 'solhatt', 'tomte'].includes(L.head);
+    const hat = ['keps', 'mossa', 'hjalm', 'solhatt', 'tomte', 'banan'].includes(L.head);
     const tie = '#E8483B';
     const fringe = `<path d="M32 50c0-18 12-28 28-28s28 10 28 28c-6-8-16-12-28-12s-22 4-28 12z" fill="${L.hair}"/>`;
     let hairBack = '', hairFront = fringe;
@@ -107,6 +107,7 @@
     else if (L.head === 'solhatt') head = `<ellipse cx="60" cy="40" rx="44" ry="9" fill="${L.headColor}"/><path d="M38 40c0-14 9-22 22-22s22 8 22 22z" fill="${L.headColor}"/><rect x="38" y="34" width="44" height="5" fill="#E8483B"/>`;
     else if (L.head === 'hjalm') head = `<path d="M30 46c0-18 13-28 30-28s30 10 30 28z" fill="${L.headColor}"/><rect x="28" y="42" width="64" height="7" rx="3" fill="${L.headColor}"/><circle cx="60" cy="30" r="7" fill="#FFF3A0" stroke="#1D2342" stroke-width="2"/>`;
     else if (L.head === 'tomte') head = `<path d="M31 45C31 27 43 17 59 17C72 17 86 24 95 38L89 42C86 37 83 34 80 33C84 37 87 41 88 45Z" fill="${L.headColor}"/><rect x="29" y="40" width="62" height="9" rx="4.5" fill="#fff"/><circle cx="93" cy="41" r="6" fill="#fff"/>`;
+    else if (L.head === 'banan') head = `<path d="M28 42C30 22 48 12 68 14c13 1 24 9 28 21-6-5-14-8-24-8-18 0-32 6-44 15z" fill="${L.headColor}" stroke="#C9A227" stroke-width="2"/><path d="M40 30c10-6 22-9 36-8" stroke="#C9A227" stroke-width="1.5" fill="none" opacity=".7"/><path d="M96 35l5-7" stroke="#6B4423" stroke-width="4" stroke-linecap="round"/><path d="M28 42l-4 3" stroke="#6B4423" stroke-width="4" stroke-linecap="round"/>`;
     else if (L.head === 'krona') head = `<path d="M36 42L40 18l10 12 10-16 10 16 10-12 4 24z" fill="${L.headColor}" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><circle cx="60" cy="34" r="4" fill="#E8679E"/><circle cx="46" cy="36" r="3" fill="#3D8BEA"/><circle cx="74" cy="36" r="3" fill="#5FAE48"/>`;
     else if (L.head === 'harband') head = `<path d="M35 42Q60 18 85 42" fill="none" stroke="${L.headColor}" stroke-width="7" stroke-linecap="round"/><circle cx="81" cy="33" r="5" fill="${L.headColor}"/><circle cx="88" cy="30" r="4" fill="${L.headColor}"/>`;
     const pattern = L.shirtPattern === 'rand' ? '<rect x="35" y="88" width="50" height="5" fill="#fff" opacity=".75"/><rect x="35" y="100" width="50" height="5" fill="#fff" opacity=".75"/><rect x="36" y="112" width="48" height="5" fill="#fff" opacity=".75"/>'
@@ -115,6 +116,7 @@
       : L.shirtPattern === 'flammor' ? '<path d="M36 122c2-10 6-14 8-20 2 6 4 9 6 4 2 6 5 10 6 2 3 7 5 12 6 4 3 6 5 10 6 4 3 5 4 10 6 6v6H36z" fill="#FFC93C"/>'
       : L.shirtPattern === 'blixt' ? '<path d="M63 84l-10 16h8l-4 16 12-19h-8l4-13z" fill="#1D2342"/>'
       : L.shirtPattern === 'regnbage' ? '<rect x="35" y="86" width="50" height="6" fill="#E8483B"/><rect x="35" y="92" width="50" height="6" fill="#FF8C42"/><rect x="35" y="98" width="50" height="6" fill="#F7D02C"/><rect x="35" y="104" width="50" height="6" fill="#5FAE48"/><rect x="35" y="110" width="50" height="6" fill="#3D8BEA"/><rect x="36" y="116" width="48" height="5" fill="#7B4FD6"/>'
+      : L.shirtPattern === 'labbrock' ? '<path d="M52 79l8 14 8-14" fill="none" stroke="#B9C1D9" stroke-width="2.5" stroke-linejoin="round"/><path d="M60 93v30" stroke="#B9C1D9" stroke-width="2"/><circle cx="64" cy="102" r="1.8" fill="#B9C1D9"/><circle cx="64" cy="112" r="1.8" fill="#B9C1D9"/><rect x="68" y="96" width="12" height="10" rx="2" fill="none" stroke="#B9C1D9" stroke-width="2"/><rect x="71" y="90" width="3" height="10" rx="1" fill="#3D8BEA"/>'
       : L.shirtPattern === 'stjarna' ? '<path d="M60 86l4 8.2 9 1.3-6.5 6.3 1.5 9L60 106.6l-8 4.2 1.5-9-6.5-6.3 9-1.3z" fill="#FFC93C"/>'
       : '<circle cx="60" cy="98" r="7" fill="#fff" opacity=".9"/>';
     const legs = L.pantsStyle === 'shorts'
@@ -388,7 +390,9 @@
     { id: 'r-tradgardshatt', name: 'Trädgårdshatt', slot: 'head', price: 0, reward: 'Skörda något i Lillemors trädgård', set: { head: 'solhatt', headColor: '#9BC53D' } },
     { id: 'g-tulpaner', name: 'Tulpaner i vas', slot: 'hem', price: 0, reward: 'Odla tulpaner hos Lillemor', set: {} },
     { id: 'g-solros', name: 'Solrosor', slot: 'hem', price: 0, reward: 'Odla solrosor hos Lillemor', set: {} },
-    { id: 'g-pumpa', name: 'Stor pumpa', slot: 'hem', price: 0, reward: 'Odla en pumpa hos Lillemor', set: {} }
+    { id: 'g-pumpa', name: 'Stor pumpa', slot: 'hem', price: 0, reward: 'Odla en pumpa hos Lillemor', set: {} },
+    { id: 'r-labbrock', name: 'Carls labbrock', slot: 'shirt', price: 0, reward: 'Ge Professor Carl en banan', set: { shirt: '#FFFFFF', shirtPattern: 'labbrock' } },
+    { id: 'r-bananhatt', name: 'Bananhatt', slot: 'head', price: 0, reward: 'Ge Professor Carl en banan', set: { head: 'banan', headColor: '#F7D33C' } }
   ];
   const ITEM = Object.fromEntries(ITEMS.map((i) => [i.id, i]));
   const FREE = ITEMS.filter((i) => i.price === 0 && !i.reward).map((i) => i.id);

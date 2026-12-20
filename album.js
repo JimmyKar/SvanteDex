@@ -41,7 +41,8 @@
       sent: +sy.sent || 0, recv: +sy.recv || 0,
       mission: arr(mis.claimed).map(String).includes(MYID),
       jul: Object.values(jul).some((y) => obj(y).eve),
-      tg: (() => { const t = obj(rd(PR.key('tradgard'), {})); return { met: !!t.met, harvests: +t.harvests || 0, kinds: arr(t.kinds), joined: +t.joined || 0, dinners: +t.dinners || 0, helps: +t.helps || 0 }; })()
+      tg: (() => { const t = obj(rd(PR.key('tradgard'), {})); return { met: !!t.met, harvests: +t.harvests || 0, kinds: arr(t.kinds), joined: +t.joined || 0, dinners: +t.dinners || 0, helps: +t.helps || 0, carl: +t.carl || 0, bananSeed: +obj(t.seeds).banan > 0 || arr(t.kinds).includes('banan') }; })(),
+      bananFound: !!(obj(ex.palm).done || fish.bottle)
     };
   };
 
@@ -115,7 +116,9 @@
       ['g-alla', 'Allt växer', 'Skörda alla sex sorterna.', 114, (c) => c.tg.kinds.length >= 6],
       ['g-besok', 'Trädgårdsvän', 'Låt en Pokémon som är på besök följa med dig.', 12, (c) => c.tg.joined >= 1],
       ['g-middag', 'Hemodlat', 'Ät middag med grönsaker i Köket.', 69, (c) => c.tg.dinners >= 1],
-      ['g-hjalp', 'Hjälpsam', 'Vattna plantorna åt ditt syskon.', 7, (c) => c.tg.helps >= 1]
+      ['g-hjalp', 'Hjälpsam', 'Vattna plantorna åt ditt syskon.', 7, (c) => c.tg.helps >= 1],
+      ['g-bananfro', 'Bananfröet', 'Hitta ett bananfrö. Fråga Professor Carl om tips!', 56, (c) => c.bananFound || c.tg.bananSeed],
+      ['g-carl', 'Carls favorit', 'Odla en banan och ge den till Professor Carl.', 103, (c) => c.tg.carl >= 1]
     ] }
   ];
   const ALL = PAGES.flatMap((p) => p.stickers.map((s) => ({ id: s[0], name: s[1], how: s[2], pk: s[3], test: s[4], page: p })));

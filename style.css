@@ -653,3 +653,8 @@ svg { flex: none; }
 .mt-peek.hidden img { opacity: 0; }
 .mt-peek.hidden .mt-group { background: repeating-linear-gradient(45deg, #EEF1F8 0 10px, #E2E7F3 10px 20px); border-radius: 12px; }
 @media (max-width: 600px) { .mt-ten { grid-template-columns: repeat(5, 40px); } .mt-ten span { width: 40px; height: 40px; } .mt-ten svg { width: 30px; height: 30px; } }
+
+/* ---------- Bananer: Mankey i palmen och Carls priser (aventyr-sidostigar.js, aventyr-carl.js) ---------- */
+.palm-bananas { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 6px 0 10px; }
+.carl-prizes { display: flex; justify-content: center; gap: 24px; margin: 6px 0 10px; }
+.carl-prizes > div { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 18px; }
