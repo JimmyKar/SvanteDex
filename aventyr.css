@@ -380,3 +380,22 @@
 .ru-glow .ru-tile b { color: #FFE27A; }
 .ru-boulder { position: absolute; transform: translate(-50%, -50%); width: 70px; height: 56px; border-radius: 48% 52% 40% 44%; background: radial-gradient(circle at 35% 30%, #A39A8A, #6E6557); box-shadow: inset -6px -8px 0 rgba(0,0,0,.18), 0 4px 0 rgba(0,0,0,.15); z-index: 2; pointer-events: none; }
 @media (prefers-reduced-motion: reduce) { .ru-wrong { animation: none; } }
+/* Lyktstaden (aventyr-lyktstaden.js) */
+.ly-lantern { position: absolute; width: 22px; height: 28px; border-radius: 50%; background: var(--c); box-shadow: 0 0 14px 4px color-mix(in srgb, var(--c) 55%, transparent); transform: translate(-50%, -50%); animation: lySway 3s ease-in-out infinite; pointer-events: none; }
+.ly-lantern::before { content: ''; position: absolute; left: 50%; top: -8px; width: 2px; height: 8px; background: #3B2A1E; }
+@keyframes lySway { 0%, 100% { transform: translate(-50%, -50%) rotate(-5deg); } 50% { transform: translate(-50%, -50%) rotate(5deg); } }
+.ly-box { text-align: center; margin-top: 12px; }
+.ly-box h1 { margin: 4px 0 8px; }
+.ly-grid { display: grid; grid-template-columns: repeat(3, 110px); justify-content: center; gap: 18px; margin: 18px 0; }
+.ly-btn { width: 110px; height: 130px; border: 0; background: none; padding: 0; cursor: pointer; position: relative; }
+.ly-btn span { position: absolute; inset: 14px 10px 6px; border-radius: 50%; background: color-mix(in srgb, var(--c) 45%, #3B3550); box-shadow: inset 0 -8px 0 rgba(0,0,0,.2); transition: background .15s, box-shadow .15s; }
+.ly-btn::before { content: ''; position: absolute; left: 50%; top: 0; width: 3px; height: 16px; background: #3B2A1E; }
+.ly-btn.on span { background: var(--c); box-shadow: 0 0 30px 12px color-mix(in srgb, var(--c) 70%, transparent), inset 0 0 0 6px #FFE9A8; }
+.ly-night .ly-row { position: absolute; left: 10%; right: 10%; top: 18%; display: flex; justify-content: space-between; }
+.ly-night .ly-row i { width: 46px; height: 58px; border-radius: 50%; background: var(--c); box-shadow: 0 0 26px 8px color-mix(in srgb, var(--c) 60%, transparent); transition: background .3s, box-shadow .3s; }
+.ly-night.dark .ly-row i { background: #2A2350; box-shadow: none; }
+.ly-box-pkg { width: 90px; height: 74px; margin: 4px auto; border-radius: 8px; background: linear-gradient(90deg, transparent 42%, #E8483B 42% 58%, transparent 58%), linear-gradient(transparent 40%, #E8483B 40% 56%, transparent 56%), #C9A86A; box-shadow: 0 4px 0 rgba(0,0,0,.15); }
+.mo-sail.mo-land { background: linear-gradient(#F5B67A 0 58%, #8E6C4A 58%); }
+.mo-land .mo-sea { background: repeating-linear-gradient(90deg, #3B2A1E 0 8px, transparent 8px 26px); height: 10px; top: 60%; }
+.mo-land .mo-boat { background: #3D5A8A; border-radius: 16px; }
+@media (prefers-reduced-motion: reduce) { .ly-lantern { animation: none; } }

@@ -219,7 +219,17 @@
       // Jättestenen (stopp 2 till 3) och Unown-platserna sköts av aventyr-ruinerna.js
       sides: [{ id: 'ruin-unown', type: 'mo', kind: 'unown', from: 3, x: 15, y: 30, label: 'Unown-väggen' },
         { id: 'ruin-kammare', type: 'mo', kind: 'kammare', from: 6, x: 50, y: 62, label: 'Kammaren' }] },
-    { id: 'lykt', land: 'morgon', soon: true, name: 'Lyktstaden', base: 20, badge: 'Lyktmärket', bg: '#F7E1C8', wildColor: '#E8613B', wildIcon: 'flame' },
+    { id: 'lykt', land: 'morgon', name: 'Lyktstaden', base: 20, layout: LAYOUT_A, mirror: false, bg: '#F7E1C8', deco: '#F2C9A0', road: '#FFF6DC', sky: '#F5B67A',
+      wildLabel: 'Gränd', wildColor: '#E8613B', wildIcon: 'flame',
+      wild: [[37, 22], [58, 22], [77, 18], [218, 18], [54, 15], [118, 14], [231, 12], [234, 10], [192, 10], [190, 9], [126, 4], [235, 3]],
+      night: [[228, 20], [198, 12], [200, 10], [164, 10]],
+      trainers: [['Lykttändaren Minh', [[37, 21], [218, 22], [58, 23]]], ['Marknadsflickan Lan', [[183, 21], [192, 22], [231, 23]]]],
+      leader: ['Lyktledaren Linh', [[58, 24], [218, 25], [228, 25], [126, 26], [59, 28]]], badge: 'Lyktmärket',
+      // Platserna sköts av aventyr-lyktstaden.js
+      sides: [{ id: 'lykt-tag', type: 'mo', kind: 'tag', from: 0, x: 4, y: 44, label: 'Stationen' },
+        { id: 'lykt-marknad', type: 'mo', kind: 'marknad', from: 2, x: 30, y: 96, label: 'Flytande marknaden' },
+        { id: 'lykt-lotte', type: 'mo', kind: 'lotte', from: 3, x: 22, y: 30, label: 'Lotte Mart' },
+        { id: 'lykt-lyktor', type: 'mo', kind: 'lyktor', from: 6, x: 68, y: 12, label: 'Lyktfesten' }] },
     { id: 'klock', land: 'morgon', soon: true, name: 'Klocktornet', base: 25, badge: 'Klockmärket', bg: '#E5DDF0', wildColor: '#735797', wildIcon: 'ghost' },
     { id: 'virvel', land: 'morgon', soon: true, name: 'Virvelöarna', base: 30, badge: 'Vågmärket', bg: '#D6EEF7', wildColor: '#3D8BEA', wildIcon: 'drop' },
     { id: 'is', land: 'morgon', soon: true, name: 'Isgrottan', base: 36, badge: 'Ismärket', bg: '#E6F3F8', wildColor: '#7ACFCB', wildIcon: 'snow' },

@@ -113,6 +113,7 @@
     let head = '';
     if (L.head === 'keps') head = `<path d="M32 44c0-16 12-24 28-24s28 8 28 24z" fill="${L.headColor}"/><path d="M60 40h42c0 6-6 8-14 8H60z" fill="${L.headColor}"/>${emblem}`;
     else if (L.head === 'mossa') head = `<path d="M32 46c0-18 12-28 28-28s28 10 28 28z" fill="${L.headColor}"/><rect x="30" y="40" width="60" height="9" rx="4" fill="#fff" opacity=".85"/><circle cx="60" cy="16" r="7" fill="#fff"/>`;
+    else if (L.head === 'nonla') head = `<path d="M12 46L60 6l48 40z" fill="${L.headColor}" stroke="#B08A3E" stroke-width="2" stroke-linejoin="round"/><path d="M28 33h64M42 21h36" stroke="#B08A3E" stroke-width="2"/>`;
     else if (L.head === 'solhatt') head = `<ellipse cx="60" cy="40" rx="44" ry="9" fill="${L.headColor}"/><path d="M38 40c0-14 9-22 22-22s22 8 22 22z" fill="${L.headColor}"/><rect x="38" y="34" width="44" height="5" fill="#E8483B"/>`;
     else if (L.head === 'hjalm') head = `<path d="M30 46c0-18 13-28 30-28s30 10 30 28z" fill="${L.headColor}"/><rect x="28" y="42" width="64" height="7" rx="3" fill="${L.headColor}"/><circle cx="60" cy="30" r="7" fill="#FFF3A0" stroke="#1D2342" stroke-width="2"/>`;
     else if (L.head === 'tomte') head = `<path d="M31 45C31 27 43 17 59 17C72 17 86 24 95 38L89 42C86 37 83 34 80 33C84 37 87 41 88 45Z" fill="${L.headColor}"/><rect x="29" y="40" width="62" height="9" rx="4.5" fill="#fff"/><circle cx="93" cy="41" r="6" fill="#fff"/>`;
@@ -408,7 +409,13 @@
     { id: 'r-drakhuva', name: 'Drakhuva', slot: 'head', price: 0, reward: 'Vinn Drakmärket', set: { head: 'drake', headColor: '#5BB8A0' } },
     { id: 'r-drakvingar', name: 'Drakvingar', slot: 'back', price: 0, reward: 'Låt tre legendariska fåglar följa med dig', set: { back: '#5BB8A0', backType: 'vingar' } },
     { id: 'r-mastarmantel', name: 'Mästarmantel', slot: 'back', price: 0, reward: 'Bli Mästare på Mästarön', set: { back: '#C9A227', backType: 'cape' } },
-    { id: 'm-mastarpokal', name: 'Mästarpokal', slot: 'hem', price: 0, reward: 'Bli Mästare på Mästarön', set: {} }
+    { id: 'm-mastarpokal', name: 'Mästarpokal', slot: 'hem', price: 0, reward: 'Bli Mästare på Mästarön', set: {} },
+    // Akt 2: Lotte Mart och marknaden i Lyktstaden (village 'lykt' syns inte i byarna i Kanto)
+    { id: 'h-nonla', name: 'Konisk stråhatt', slot: 'head', price: 60, village: 'lykt', set: { head: 'nonla', headColor: '#E9C46A' } },
+    { id: 's-siden-rod', name: 'Röd sidenskjorta', slot: 'shirt', price: 50, village: 'lykt', set: { shirt: '#C0392B', shirtPattern: null } },
+    { id: 's-siden-gul', name: 'Gul sidenskjorta', slot: 'shirt', price: 50, village: 'lykt', set: { shirt: '#F2C318', shirtPattern: null } },
+    { id: 'm-lykta', name: 'Röd lykta', slot: 'hem', price: 40, village: 'lykt', set: {} },
+    { id: 'm-lyktslinga', name: 'Lyktslinga', slot: 'hem', price: 60, village: 'lykt', set: {} }
   ];
   const ITEM = Object.fromEntries(ITEMS.map((i) => [i.id, i]));
   const FREE = ITEMS.filter((i) => i.price === 0 && !i.reward).map((i) => i.id);

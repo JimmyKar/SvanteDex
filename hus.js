@@ -58,6 +58,9 @@
   const svgOf = (id) => `<svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMax meet" aria-hidden="true">${furn(id)[1]}</svg>`;
   // Nya möbler (julpynt, leksaker och trädgård)
   Object.assign(F, {
+    // Lyktstaden (akt 2)
+    'm-lykta': [12, '<path d="M50 4v8" stroke="#3B2A1E" stroke-width="3"/><rect x="40" y="11" width="20" height="6" rx="2" fill="#C9A227"/><ellipse cx="50" cy="42" rx="24" ry="27" fill="#E8483B"/><path d="M34 28q16 14 32 0M28 42h44M34 56q16-14 32 0" stroke="#B0322A" stroke-width="2" fill="none"/><ellipse cx="50" cy="42" rx="11" ry="17" fill="#FFB347" opacity=".6"/><rect x="40" y="67" width="20" height="6" rx="2" fill="#C9A227"/><path d="M45 73v16M50 73v19M55 73v16" stroke="#F2C318" stroke-width="2.5"/>'],
+    'm-lyktslinga': [24, '<path d="M2 12q48 34 96 0" stroke="#3B2A1E" stroke-width="2" fill="none"/>' + [[14, 22, '#E8483B'], [32, 29, '#F2C318'], [50, 31, '#3D8BEA'], [68, 29, '#E8483B'], [86, 22, '#F2C318']].map(([x, y, c]) => `<ellipse cx="${x}" cy="${y + 8}" rx="7" ry="9" fill="${c}"/><ellipse cx="${x}" cy="${y + 8}" rx="3" ry="5" fill="#FFE9A8" opacity=".7"/>`).join('')],
     // Mästarpokalen (aventyr-mastar.js)
     'm-mastarpokal': [10, '<path d="M30 14h40v18c0 16-10 26-20 26S30 48 30 32z" fill="#F7C72C" stroke="#C9A227" stroke-width="3"/><path d="M30 20H18c0 14 6 20 14 20M70 20h12c0 14-6 20-14 20" fill="none" stroke="#C9A227" stroke-width="4"/><rect x="44" y="58" width="12" height="16" fill="#C9A227"/><rect x="30" y="74" width="40" height="12" rx="3" fill="#6B4423"/><path d="M50 22l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z" fill="#fff"/>'],
     // Från Lillemors trädgård (tradgard.js)

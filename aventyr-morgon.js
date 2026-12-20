@@ -28,13 +28,13 @@
   const both = (h = 110) => `<div class="mo-pair">${PR.avatar(LOTTA_LOOK, h)}${PR.avatar(STEFAN_LOOK, h)}</div>`;
 
   // ---------- Båten ----------
-  const sail = async () => {
+  const sail = async (txt = 'Båten åker över havet …', icon = AV.SHIP || '', land = false) => {
     stopSpeaking();
     const o = document.createElement('div');
-    o.className = 'mo-sail';
-    o.innerHTML = `<span class="mo-sea"></span><span class="mo-boat">${AV.SHIP || ''}</span><span class="mo-sail-txt display">Båten åker över havet …</span>`;
+    o.className = 'mo-sail' + (land ? ' mo-land' : '');
+    o.innerHTML = `<span class="mo-sea"></span><span class="mo-boat">${icon}</span><span class="mo-sail-txt display">${txt}</span>`;
     document.body.appendChild(o);
-    speak('Båten åker över havet.');
+    speak(txt.replace(' …', '.'));
     await AV.wait(AV.reduced() ? 200 : 2200);
     o.classList.add('out');
     setTimeout(() => o.remove(), 600);
@@ -269,7 +269,9 @@
       <span class="stop-label">${esc(sd.label)}</span></button>`;
   // Andra filer (till exempel aventyr-ruinerna.js) lägger till sina platser i SIDES, ICONS och COLOR.
   const SIDES = {};
-  const visitMo = (sd) => SIDES[sd.kind](sd);
+  // DELIVER: funktioner som körs först när man trycker på en plats (till exempel Tobias paket). Returnerar true för att stoppa.
+  const DELIVER = [];
+  const visitMo = async (sd) => { for (const f of DELIVER) if (await f(sd)) return; SIDES[sd.kind](sd); };
   // Platser som bara syns ibland: SHOW[kind] = () => true/false
   const SHOW = {};
   const moShow = (sd) => !SHOW[sd.kind] || SHOW[sd.kind](sd);
@@ -670,7 +672,7 @@
   };
 
   Object.assign(SIDES, { willys: visitWillys, skola: visitSkola, fyren: visitFyren, gast: visitGast, fritids: visitFritids, loppis: visitLoppis, tavling: visitTavling, helgedom: visitHelgedom });
-  Object.assign(AV, { MO, MO_SIDES: SIDES, MO_SHOW: SHOW, MO_EXTRA: EXTRA, MO_BLOCK: BLOCK, MO_ARRIVE: ARRIVE, MO_WIN: WIN, MO_ICONS: ICONS, MO_COLOR: COLOR, MO_QUESTS: QUESTS,
+  Object.assign(AV, { moTravel: sail, MO_DELIVER: DELIVER, MO, MO_SIDES: SIDES, MO_SHOW: SHOW, MO_EXTRA: EXTRA, MO_BLOCK: BLOCK, MO_ARRIVE: ARRIVE, MO_WIN: WIN, MO_ICONS: ICONS, MO_COLOR: COLOR, MO_QUESTS: QUESTS,
     moShow, moExtra, moBlocked, moBlock, helpers, helperWith, helperIs, helperImgs, renderHelpers, rnd,
     morgonArrive: arrive, goMorgon, goHome, renderMorgonStart: renderStart, renderMorgonWorld: renderWorld, renderKarta, kartaBtn, kantoCard, morgonLeaderWin: leaderWin, morgonHint,
     moStop, visitMo, questBtn, renderQuests });

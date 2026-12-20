@@ -441,7 +441,7 @@ Ordning (ett steg i taget):
 5. **Gamla Pokémon som hjälpare** ✅: efter Vindmärket väljer man upp till tre Pokémon från Kanto (kopior, Kanto ändras inte). De syns bredvid tränaren, ger en present varje dag och hjälper i sidospår (`helperWith(typer)`, `helperIs(id:n)`): fyren, jättestenen. Byt hos Lotta och Stefan.
 6. **Bärskogen** ✅: vilda och kvälls-Pokémon, lysande ögon i buskarna, Kapten Dimma första gången, fritids (ägg som värms tre dagar och kläcks till en av åtta bebisar, kurragömma), Loppis (tre saker per dag till halva priset, `PR.buyAt`), insektstävlingen (tis, tor, lör), Den gamla stenen (Celebi, stängd), Tim och Lisa, Skogsledaren Ivar och kartbit 2. Rättat: Mörker syns inte längre som svar i fångstfrågorna för den som inte är Mästare.
 7. **Ruinerna** ✅: jättestenen (Macke, två räknefrågor eller en stark hjälpare), Unown-väggen (tre ord om dagen efter läsnivå, bokstäverna samlas, AKTA NATTEN), kammaren (12 bokstäver: målningen av nattväktaren och Larvitar), Elsa, Oskar och Stenledaren Greta (kartbit 3). Ny fil `aventyr-ruinerna.js`; `aventyr-morgon.js` har krokar för nya områden.
-8. **Lyktstaden** ⏳ med marknaden, lyktmönstret och tåget.
+8. **Lyktstaden** ✅: lyktor på kartan, flytande marknaden (stekt ris, drakfruktsjuice), Lotte Mart (tre våningar; nya saker `h-nonla`, `s-siden-rod`, `s-siden-gul`, `m-lykta`, `m-lyktslinga` och huvudbonaden `nonla`), lyktfesten (lyktorna släcks, Sam i text, lyktmönstret; sedan en gång om dagen, dubbelt på lördagar), stationen med Tobias (tåget till områden man har varit i, tidtabellen med klockfrågor, Tobias paket), Minh, Lan och Lyktledaren Linh (kartbit 4). Ny fil `aventyr-lyktstaden.js`, ny krok `MO_DELIVER` och `moTravel`.
 9. **Klocktornet och vändningen** ⏳.
 10. **Virvelöarna** ⏳ med flyget och strömmarna.
 11. **Isgrottan** ⏳ med Topi, isglidet och Sams vändning.
@@ -612,7 +612,7 @@ Utrustning sparas som vanliga saker i `owned` (nya sak-id:n i `ITEMS`).
 - Nya sidor i albumet och nya sagor (till exempel om nattväktaren). Kapitelboken fortsätter.
 - Professor Carl ger tips per brev, och båten går hem till de gamla områdena.
 
-**Väntar på utseende** (föräldern beskriver dem senare, tills dess tillfälligt utseende): fröken Anna, fröken Sara, Abbe, Per-Arne, Store starke Macke. Ruth, Nathanael och Sam är inte med än, de läggs in när utseendet är bestämt.
+**Väntar på utseende** (föräldern beskriver dem senare, tills dess tillfälligt utseende): fröken Anna, fröken Sara, Abbe, Per-Arne, Store starke Macke, Tobias. Judith och Siw nämns bara i text, och Sam har bara visat sig i text utan figur. Ruth, Nathanael och Sam är inte med än, de läggs in när utseendet är bestämt.
 
 Inte bestämt än:
 - Hur gänget ser ut. Ledaren heter **Kapten Dimma**, en sömnig typ i nattmössa som gäspar hela tiden.
