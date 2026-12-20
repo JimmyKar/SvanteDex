@@ -3,7 +3,7 @@
 Allt nedan ska byggas. Bygg ett steg i taget. Varje steg är litet nog för en kort arbetsstund.
 Läs CLAUDE.md först. Följ reglerna där, särskilt om sparade framsteg.
 
-## Status: Plan 1–16, Plan 17 steg 1–3 och 5–7 och Plan 18–20 är klara. Plan 21, Drakfjället, och Plan 22, Mästarön (slutet på akt 1), är klara. Nästa stora steg: planera akt 2 (nya Pokémon). Nästa: Slöjdboden (Plan 17 steg 4) när det är dags. Nästa steg är inte bestämt än. Se "Idéer för nästa steg" i README.md.
+## Status: Plan 1–16, Plan 17 steg 1–3 och 5–7 och Plan 18–20 är klara. Plan 21, Drakfjället, och Plan 22, Mästarön (slutet på akt 1), är klara. Nu: planerar Plan 23, akt 2 – Morgonlandet. Nästa: Slöjdboden (Plan 17 steg 4) när det är dags. Nästa steg är inte bestämt än. Se "Idéer för nästa steg" i README.md.
 
 Börja här: läs CLAUDE.md och README.md. Planerna nedan beskriver vad som har byggts och var koden finns.
 
@@ -415,4 +415,32 @@ Mästarön öppnas när man har alla åtta märken. Kapten Sara kör barnet dit 
 6. **Firandet och slutet på akt 1** ✅: alla från spelet gratulerar. Professor Carl visar en karta över ett land långt borta med skuggor av nya Pokémon. Sedan står det "Slut på akt 1. Fortsättning följer!", och man kan fortsätta spela som vanligt.
 7. **Test och avslut** ✅: testat med gammal sparning, hela turneringen, förlust, Mästarhallen, belöningar och albumet.
 
-**Akt 2** (planeras efter Mästarön): nästa omgång Pokémon. Mycket i appen utgår i dag från exakt 151, till exempel SvanteDex, "Alla 151", Mew, albumet och `data.js`.
+# Plan 23: Akt 2 – Morgonlandet (planeras)
+
+Bestämt:
+- **Pokémon:** nästa generation, nr 152–251.
+- **Öppnas** när man har blivit Mästare (`extra.master.champ > 0`).
+- **Resan:** Kapten Sara kör båten från Mästarön. Farmor Lotta och Farfar Stefan, som har rest mycket, möter upp och är guider.
+- **Laget:** nystart med en ny start-Pokémon (Chikorita, Cyndaquil eller Totodile). De gamla Pokémon stannar hemma, och båten går fram och tillbaka. De gamla får följa med senare, till exempel efter det första märket.
+- **Ägg:** babyformer kläcks ur ägg (Pichu, Cleffa, Igglybuff, Togepi, Tyrogue, Smoochum, Elekid, Magby), ungefär som drakägget.
+- **Sparning:** inget gammalt får ändras eller försvinna. Morgonlandet får eget lag, egen låda och egna områden som nya fält med standardvärden. Om formatet måste ändras höjs `v` och gamla sparningar flyttas över.
+- "Alla 151", Mew-kronan och albummärkena för Kanto behåller sin betydelse.
+
+Ordning (ett steg i taget):
+1. **Koden klarar fler än 151** ⏳: byt ut de ungefär 30 ställena med siffran 151 mot något som räknar rätt, utan att något syns för barnen.
+2. **Fakta för 152–251** ⏳ i `data.js`, i fyra omgångar om 25 (lättläst svenska, Läs högt).
+3. **Sparning för Morgonlandet** ⏳: eget lag, egen låda och egna områden. Testa med gamla sparningar.
+4. **Resan och start-Pokémon** ⏳: Sara, Lotta och Stefan, välj start-Pokémon.
+5. **Första området och första ledaren** ⏳.
+6. **Gamla Pokémon får följa med** ⏳ efter första märket.
+7. **Fler områden och ledare** ⏳.
+8. **Äggen med babyformer** ⏳.
+9. **Legendarer** ⏳: Raikou, Entei, Suicune, Lugia, Ho-Oh och Celebi (hemlig, som Mew).
+10. **SvanteDex, album, sagor och spel** ⏳ med de nya Pokémon.
+11. **Slutet på akt 2** ⏳.
+
+Inte bestämt än:
+- Hur många områden och vad de heter.
+- Vilka ledarna är.
+- Om de nya Pokémon syns i SvanteDex redan innan man blir Mästare.
+- Senare kanske: utveckling av vänskap (Crobat, Espeon, Umbreon) och av byte med syskonet (Steelix, Scizor, Kingdra).

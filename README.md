@@ -4,7 +4,7 @@ En Pokédex med spel för Svante (6 år) och Selma (9 år) på iPad. Allt är p�
 
 **Appen:** https://jimmykar.github.io/SvanteDex/. Öppna den i Safari och välj Dela → Lägg till på hemskärmen.
 
-> **Senast uppdaterad:** 20 december 2026 (Mästarön och slutet på akt 1). Den här filen hålls aktuell vid varje ändring, så att arbetet kan fortsätta i en ny session.
+> **Senast uppdaterad:** 20 december 2026 (Mästarön och slutet på akt 1; plan för akt 2). Den här filen hålls aktuell vid varje ändring, så att arbetet kan fortsätta i en ny session.
 
 ---
 
@@ -220,7 +220,7 @@ Knappen **Tillsammans** på startsidan syns när det finns minst två tränare. 
 - "Syskonet har den!" i Pokédexen.
 - Läsrapport på föräldrarsidan.
 - Fler ägg som kläcks (drakägget på Drakfjället finns redan).
-- **Akt 2:** nästa omgång Pokémon (152–251). Det kräver planering, eftersom mycket i appen utgår från exakt 151.
+- **Akt 2 – Morgonlandet:** nästa omgång Pokémon (152–251) i ett nytt land. Planen finns i PLAN.md (Plan 23).
 - Fler klistermärken (till exempel för minispelen, som inte sparar något än).
 - Högtider som påsk, sommar och halloween.
 - Generation 2 (Pokémon 152–251) med nya områden.
