@@ -3,7 +3,7 @@
 Allt nedan ska byggas. Bygg ett steg i taget. Varje steg är litet nog för en kort arbetsstund.
 Läs CLAUDE.md först. Följ reglerna där, särskilt om sparade framsteg.
 
-## Status: Plan 1–12 är klara (senast Plan 12, större hus). Nästa steg är inte bestämt än. Se "Idéer för nästa steg" i README.md.
+## Status: Plan 1–12 är klara, och äventyret är uppdelat i sex filer (Plan 13). Nästa steg är inte bestämt än. Se "Idéer för nästa steg" i README.md.
 
 Börja här: läs CLAUDE.md och README.md. Planerna nedan beskriver vad som har byggts och var koden finns.
 
@@ -292,3 +292,9 @@ A1 → A2 → C1 → C2 → C3 → B1 → B2 → B3 → C4.
 
 ## Underhåll 20 december 2026 ✅ KLART
 - PLAN.md rättad: början visade gamla steg för Pikachu-spåret, och namnlistan sa att Nanna, Signe, Hedda, Ville och Alicia saknade roller. Ingen kod ändrad, `APP` höjd till v43.
+
+## Plan 13 ✅ KLART: dela upp aventyr.js
+- `aventyr.js` (157 kB) är uppdelad i sex filer: `aventyr.js` (grunden), `aventyr-sidostigar.js`, `aventyr-fiske.js`, `aventyr-carl.js`, `aventyr-strid.js` och `aventyr-karta.js`. Koden är densamma, bara flyttad. Inga sparnycklar eller format ändrade.
+- Filerna delar på saker via `window.AventyrInre` (se README). `state = fresh()` byttes mot `resetState()`, som tömmer samma objekt.
+- Nya filer i `index.html` och `SHELL` i `sw.js`, `APP` v44.
+- Test i Chrome: gammal sparning i v1-format (flyttas till v2 som förut), en stor v2-sparning i alla områden och en tom start. Varje klickbar sak på kartan gav exakt samma sida och samma sparade data som den gamla koden. Välj första Pokémon, Börja om och byten via `Aventyr.edit` gav samma resultat. Inga nya fel.

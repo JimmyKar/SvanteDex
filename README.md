@@ -4,7 +4,7 @@ En Pokédex med spel för Svante (6 år) och Selma (9 år) på iPad. Allt är p�
 
 **Appen:** https://jimmykar.github.io/SvanteDex/. Öppna den i Safari och välj Dela → Lägg till på hemskärmen.
 
-> **Senast uppdaterad:** 20 december 2026. Den här filen hålls aktuell vid varje ändring, så att arbetet kan fortsätta i en ny session.
+> **Senast uppdaterad:** 20 december 2026 (äventyret uppdelat i sex filer). Den här filen hålls aktuell vid varje ändring, så att arbetet kan fortsätta i en ny session.
 
 ---
 
@@ -112,7 +112,12 @@ Knappen **Tillsammans** på startsidan syns när det finns minst två tränare. 
 | `data.js` | Fakta och svenska texter för 151 Pokémon |
 | `tranare.js` | Tränare, figurer, kläder, mynt, föräldrarsida och motorn för anpassad svårighet |
 | `app.js` | Uppslagsverket, minispelen och navigeringen |
-| `aventyr.js` | Äventyret, alla områden och sidostigar, fiske och Professor Carl |
+| `aventyr.js` | Äventyrets grund: attacker, utveckling, områden, sparat läge, ikoner och rutan som frågar saker |
+| `aventyr-sidostigar.js` | Sidostigar, hyddor, spår, Dagens spår och motståndarnas utseende |
+| `aventyr-fiske.js` | Fisket, fiskespelet och fiskeboken |
+| `aventyr-carl.js` | Professor Carl och Var finns den? |
+| `aventyr-strid.js` | Läs- och mattefrågor, vilda Pokémon, strider och laget |
+| `aventyr-karta.js` | Välj första Pokémon, områden, kartan och stigen, Safariparken, Mörka djupet och `window.Aventyr` |
 | `byn.js` | Byarnas affärer och garderoben |
 | `hus.js` | Mitt hus |
 | `berattelser.js` | Sagor och kapitelboken |
@@ -122,6 +127,8 @@ Knappen **Tillsammans** på startsidan syns när det finns minst två tränare. 
 | `sw.js` | Offline och uppdateringar (höj `APP` vid varje ändring) |
 | `CLAUDE.md` | Regler för den som bygger vidare |
 | `PLAN.md` | Allt som har byggts och idéer för nästa steg |
+
+**Så hänger äventyrets filer ihop:** de sex `aventyr`-filerna läses in i ordningen ovan (se `index.html`). Var och en är en egen funktion som hämtar det den behöver från `window.AventyrInre` och lägger dit det som andra filer använder (`Object.assign(AV, {...})` sist i filen). Funktioner som finns i en fil längre fram hämtas med `fwd('namn')`. Det sparade läget (`state`) är ett och samma objekt i alla filer. Därför byts det aldrig ut: `resetState()` tömmer det i stället.
 
 ---
 
@@ -134,7 +141,6 @@ Knappen **Tillsammans** på startsidan syns när det finns minst två tränare. 
 - Pokémon-ägg som kläcks, medaljer och klistermärkesalbum.
 - Högtider som påsk, sommar och halloween.
 - Generation 2 (Pokémon 152–251) med nya områden.
-- Dela upp `aventyr.js` i mindre filer, eftersom den har blivit stor.
 
 ---
 
