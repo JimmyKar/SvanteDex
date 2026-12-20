@@ -434,8 +434,9 @@ Ordning (ett steg i taget):
    - Omgång 2 ✅: 182–205 (Bellossom till Forretress). Typen **Mörker** (`dark`) är tillagd: `TYPES` i `app.js` och `MOVE`/`SUPER` i `aventyr.js` (Mörkerbett; superbra mot Psykisk och Spöke; Kamp, Insekt och Fe är superbra mot Mörker). Ingen Kanto-strid ändras. Typknapparna i SvanteDex och sant-falskt-spelet visar bara typer som finns bland de Pokémon man kan se, och Carl nämner Mörker bara för Mästare.
    - Omgång 3 ✅: 206–229 (Dunsparce till Houndoom; Houndoom kom med så att Houndours utvecklingskedja blir hel).
    - Omgång 4 ✅: 230–251 (Kingdra till Celebi). Nu finns alla 251 i `data.js`.
-3. **Sparning för Morgonlandet** ⏳: eget lag, egen låda, egna områden och uppdragsboken. Testa med gamla sparningar.
-4. **Resan, start-Pokémon och Färjestad** ⏳: Sara, Lotta och Stefan, kartan, Vera och första märket. Uppdragsboken och dag/natt byggs här, så att senare områden bara lägger till saker.
+3. **Sparning för Morgonlandet** ✅: egen nyckel `svantedex-p<id>-morgon` med eget lag, egen låda och egna områden. `goLand()` byter land i samma `state`. `Aventyr.edit` skriver alltid i Kanto. Testat: Kanto-sparningen rörs inte, omladdning behåller landet, och gamla sparningar fungerar. (Uppdragsboken flyttas till ett eget steg.)
+4. **Resan, start-Pokémon och Färjestad** ✅ (grunden): kortet Morgonlandet under Områden för Mästare, båten dit och hem, välkomsten med Lotta och Stefan, Chikorita/Cyndaquil/Totodile, kartan med åtta bitar, Färjestad (vilda, kvälls-Pokémon, Mia, Kalle, Vindledaren Vera), Vindmärket och första kartbiten, den läskiga fyrscenen och varm choklad. Utvecklingar för nya Pokémon (bara nya id:n i `EVOLVE`). De andra sju områdena syns som "Vägen byggs".
+   - 4b ⏳: sidospåren i Färjestad (skolan med fröken Anna och fröken Sara, fyren, hamnen), Willys och fiskeboden, Dagens resmål och uppdragsboken.
 5. **Gamla Pokémon som hjälpare** ⏳ (se "De gamla Pokémon").
 6. **Bärskogen** ⏳ med fritids, äggen och insektstävlingen.
 7. **Ruinerna** ⏳ med Unown-orden och Macke.

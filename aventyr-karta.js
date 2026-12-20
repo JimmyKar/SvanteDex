@@ -12,7 +12,7 @@
     state, save, resetState, area, prog, unlocked, isNight, ICON, isFight, caughtCount, doorOpen, DOOR,
     startMewtwo, deepInfo, stopStyle, labelOf, pill, stats, modal, renderWild, startBattle, renderTeam,
     CARL_LOOK, Carl, whereIs, PALM, visitPalm, spotHtml, visitPiece, renderPuzzle, puzzleBtn, MAIN, puzzleDone,
-    secretOpen, OLOF_LOOK, DRAKBO, visitEgg, eggLabel, DRAK_DECO, SKY, visitSky, skyLabel, MASTER
+    secretOpen, OLOF_LOOK, DRAKBO, visitEgg, eggLabel, DRAK_DECO, SKY, visitSky, skyLabel, MASTER, KEY, inMorgon, landAreas
   } = AV;
 
   const stopsOf = (a) => {
@@ -84,6 +84,7 @@
 
   // ---------- Områden ----------
   const renderWorld = () => {
+    if (inMorgon()) return AV.renderMorgonWorld();
     stopSpeaking();
     view.innerHTML = `
       <div class="bar"><button type="button" class="btn" id="toMap">${I.back}Stigen</button>${stats()}</div>
@@ -111,7 +112,9 @@
         <span class="display">Mästarön</span>
         <span class="area-sub">Turneringen · Nivå 52–62</span>
         <span class="area-badge">${AV.isChamp() ? `${ICON.crown('#C9A227', 22)} Du är Mästaren!` : 'Fyra vakter och Mästaren'}</span>
-      </button>` : ''}`;
+      </button>` : ''}
+      ${AV.kantoCard()}`;
+    if ($('#morgonBtn', view)) $('#morgonBtn', view).addEventListener('click', () => AV.goMorgon());
     $('#toMap', view).addEventListener('click', renderMap);
     $('#safariBtn', view).addEventListener('click', enterSafari);
     if ($('#masterBtn', view)) $('#masterBtn', view).addEventListener('click', () => AV.goMaster());
@@ -139,13 +142,14 @@
     const blocking = (i) => isFight(STOPS[i].kind) && !P.beaten.includes(i);
     const d = STOPS.map((s, i) => `${i ? 'L' : 'M'}${s.x} ${s.y}`).join(' ');
     const mx = (x) => (4 + x * 0.92).toFixed(1), my = (y) => (7 + y * 0.86).toFixed(1);
-    const idx = AREAS.indexOf(a), nextArea = AREAS[idx + 1];
+    const LA = landAreas(), idx = LA.indexOf(a), nextArea = idx >= 0 ? LA[idx + 1] : null;
     let btnLabel = 'Gå vidare!', btnOff = false, hint = '';
     if (blocking(pos)) { btnLabel = `Kämpa mot ${cur.who}!`; hint = `${cur.who} vill kämpa!`; }
     else if (a.safari && pos === STOPS.length - 1) { btnLabel = 'Gå ut'; hint = 'Här tar parken slut. Tryck på savannen du har gått förbi för att leta mer.'; }
     else if (a.deep && pos === STOPS.length - 1) { btnLabel = 'Klättra upp!'; hint = doorOpen() ? 'Där är stegen upp. Men vad är det för dörr som lyser?' : 'Där är stegen upp till Grottan!'; }
     else if (pos === STOPS.length - 1) {
       if (nextArea && unlocked(nextArea)) { btnLabel = `Till ${nextArea.name}`; hint = `Du har klarat ${a.name}!`; }
+      else if (a.land && nextArea && nextArea.soon && P.beaten.includes(pos)) { btnLabel = 'Vägen byggs'; btnOff = true; hint = `Du har klarat ${a.name}! Bron till ${nextArea.name} lagas just nu. Den blir klar snart.`; }
       else if (a.master) { btnLabel = AV.isChamp() ? 'Du är Mästaren!' : 'Mästaren väntar'; btnOff = true; hint = AV.isChamp() ? 'Du kan göra turneringen igen. Gå tillbaka till Center och börja om.' : ''; }
       else if (a.secret) { btnLabel = 'Alla områden klara!'; btnOff = true; hint = 'Du har alla åtta märken. Du är en riktig drakmästare!'; }
       else { btnLabel = 'Alla områden klara!'; btnOff = true; hint = puzzleDone() ? `Du har alla ${allBadges()} märken. Du är en riktig Pokémon-mästare!` : `Du har alla ${allBadges()} märken. Men något hemligt väntar … Har du hittat alla pusselbitar?`; }
@@ -228,7 +232,7 @@
         <a class="btn" href="#spel">${I.back}Spel</a>
         <div class="adv-foot-btns">${dailyOpen(a) ? `<button type="button" class="btn daily-btn" id="dailyBtn">${PR.face(ANDERS_LOOK, 30)}Dagens spår</button>` : ''}<button type="button" class="btn tipbtn" id="tipBtn">${ICON.bulb}Tips</button>${stats()}</div>
       </div>
-      <div class="adv-head"><h1>${a.name}${isNight() && !a.deep ? ' <span class="night-chip">Kväll</span>' : ''}</h1>${a.safari ? `<div class="adv-foot-btns">${pill(`${ICON.ball(24)}<span>${(state.safari || {}).balls || 0} safaribollar</span>`)}<button type="button" class="btn" id="safariOut">Gå ut</button></div>` : a.deep ? '<span>Kämpa dig ut!</span>' : `<div class="adv-foot-btns">${puzzleBtn()}<a class="btn" href="#byn">${SD.coinIcon(24)}Byn</a><button type="button" class="btn" id="worldBtn">${ICON.world}Områden</button></div>`}</div>
+      <div class="adv-head"><h1>${a.name}${isNight() && !a.deep ? ' <span class="night-chip">Kväll</span>' : ''}</h1>${a.safari ? `<div class="adv-foot-btns">${pill(`${ICON.ball(24)}<span>${(state.safari || {}).balls || 0} safaribollar</span>`)}<button type="button" class="btn" id="safariOut">Gå ut</button></div>` : a.deep ? '<span>Kämpa dig ut!</span>' : `<div class="adv-foot-btns">${inMorgon() ? AV.kartaBtn() : puzzleBtn()}<a class="btn" href="#byn">${SD.coinIcon(24)}Byn</a><button type="button" class="btn" id="worldBtn">${ICON.world}Områden</button></div>`}</div>
       <div class="adv-map${a.deep ? ' deep-map' : ''}${isNight() && !a.deep ? ' night-map' : ''}" style="background:${a.bg}">
         ${deco}${holeBtn}
         <svg class="road" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
@@ -264,6 +268,7 @@
     if ($('#doorBtn', view)) $('#doorBtn', view).addEventListener('click', startMewtwo);
     if ($('#palmStop', view)) $('#palmStop', view).addEventListener('click', visitPalm);
     if ($('#puzzleBtn', view)) $('#puzzleBtn', view).addEventListener('click', renderPuzzle);
+    if ($('#kartaBtn', view)) $('#kartaBtn', view).addEventListener('click', () => AV.renderKarta());
     view.querySelectorAll('[data-piece]').forEach((b) => b.addEventListener('click', () => visitPiece(b.dataset.piece)));
     if (a.id === 'drak' && !(EX().drak && EX().drak.met)) {
       EX().drak = Object.assign(EX().drak || {}, { met: true }); save();
@@ -312,7 +317,7 @@
       if (a.id === 'grotta' && !deepInfo().seen && P.pos >= DEEP_AT) { fallDown(); return; }
       arrive(P.pos);
     });
-    if (caughtCount() >= 151 && !EX().all151) setTimeout(party151, 300);
+    if (!inMorgon() && caughtCount() >= 151 && !EX().all151) setTimeout(party151, 300);
     view.querySelectorAll('.stop[data-i]').forEach((b) => b.addEventListener('click', () => {
       const i = +b.dataset.i, s = STOPS[i];
       if (s.kind === 'grass' && i <= P.pos) { renderWild(); return; }
@@ -412,10 +417,20 @@
     stopsOf, rarity, evolveCheck, renderStart, renderMap, leaveSafari, leaveDeep
   });
   window.Aventyr = {
-    render: () => { if (!state.team.length) renderStart(); else renderMap(); },
+    render: () => { if (!state.team.length) { if (inMorgon()) AV.renderMorgonStart(); else renderStart(); } else renderMap(); },
     whereIs,
     // Används av syskon.js för byten: ändra sparat läge för tränaren som spelar nu.
-    edit: (fn) => { const r = fn(state, { make, maxHp }); save(); return r; },
+    // I Morgonlandet ändras Kanto-sparningen direkt, så att julklappar, byten och trädgården hamnar i Kanto som förut.
+    edit: (fn) => {
+      if (!inMorgon()) { const r = fn(state, { make, maxHp }); save(); return r; }
+      let k = null;
+      try { k = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { k = null; }
+      if (!k || k.v !== 2) return undefined;
+      const mk = (id, lvl) => { const m = { uid: k.uid++, id, lvl, xp: 0, hp: 0 }; m.hp = maxHp(m); return m; };
+      const r = fn(k, { make: mk, maxHp });
+      try { localStorage.setItem(KEY, JSON.stringify(k)); } catch (e) {}
+      return r;
+    },
     maxHp
   };
   // Om appen öppnades direkt på äventyret hann app.js visa sidan innan den här filen laddades.

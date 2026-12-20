@@ -4,7 +4,7 @@ En Pokédex med spel för Svante (6 år) och Selma (9 år) på iPad. Allt är p�
 
 **Appen:** https://jimmykar.github.io/SvanteDex/. Öppna den i Safari och välj Dela → Lägg till på hemskärmen.
 
-> **Senast uppdaterad:** 20 december 2026 (akt 2: fakta för alla Pokémon 152–251 klar). Den här filen hålls aktuell vid varje ändring, så att arbetet kan fortsätta i en ny session.
+> **Senast uppdaterad:** 20 december 2026 (akt 2 har börjat: båten till Morgonlandet, ny start-Pokémon och Färjestad). Den här filen hålls aktuell vid varje ändring, så att arbetet kan fortsätta i en ny session.
 
 ---
 
@@ -89,6 +89,16 @@ En Pokédex med spel för Svante (6 år) och Selma (9 år) på iPad. Allt är p�
   - Första gången firar alla från spelet, och sedan visar Professor Carl en karta med skuggor av nya Pokémon: **"Slut på akt 1. Fortsättning följer!"**
   - Turneringen går att göra om. Mästarhallen kan visa slutet igen.
 - **Professor Carl** ger tips via lampknappen.
+
+### Akt 2: Morgonlandet (byggs nu, se PLAN.md Plan 23)
+- **Öppnas** för den som är Mästare: kortet **Morgonlandet** finns under Områden. Kapten Sara kör båten dit och hem igen.
+- **Eget äventyr:** man börjar om med Chikorita, Cyndaquil eller Totodile. Lag, låda, bollar, drycker, märken och områden sparas för sig (`svantedex-p<id>-morgon`), så att allt i Kanto ligger kvar orört. Mynt, kläder och SvanteDex är gemensamma.
+- **Välkomsten:** Farmor Lotta och Farfar Stefan tar emot i Färjestad, visar sin sönderrivna karta (åtta bitar) och berättar att Morgonklockan har tystnat.
+- **Färjestad** (område 1, nivå 3–9): nya vilda Pokémon (och andra på kvällen), Seglaren Mia, Fiskarpojken Kalle och **Vindledaren Vera** som ger Vindmärket och den första kartbiten.
+- **Kartan** (knappen på stigen) visar vilka kartbitar man har.
+- **Efter Vera:** en kort läskig scen när fyren slocknar och någon med gula ögon står på klipporna. Sedan varm choklad med Lotta och Stefan.
+- De sju andra områdena syns i listan men byggs senare ("Vägen byggs, kommer snart").
+- Julklappar, byten och trädgården lägger alltid saker i Kanto, även om man är i Morgonlandet.
 
 ### Lillemors trädgård
 Lillemor är Morfar Anders fru. Hon älskar att odla och är duktig på slöjd. Hon är lång och smal, har runda glasögon och grått hår ner mot axlarna.
@@ -194,6 +204,7 @@ Knappen **Tillsammans** på startsidan syns när det finns minst två tränare. 
 | `aventyr-pussel.js` | Det hemliga pusslet: bitarna, gåtorna, pusselramen och bilden av Drakfjället |
 | `aventyr-drak.js` | Platser på Drakfjället: Drakboet med drakägget, kartans berg och topparna ovanför molnen med de tre fåglarna |
 | `aventyr-mastar.js` | Mästarön: båten, turneringen, Mästarhallen, firandet och slutet på akt 1 |
+| `aventyr-morgon.js` | Akt 2: båten till och från Morgonlandet, start-Pokémon, Lotta och Stefans karta, områdeslistan och ledarvinster där |
 | `aventyr-karta.js` | Välj första Pokémon, områden, kartan och stigen, Safariparken, Mörka djupet och `window.Aventyr` |
 | `byn.js` | Byarnas affärer och garderoben |
 | `hus.js` | Mitt hus |
@@ -208,7 +219,9 @@ Knappen **Tillsammans** på startsidan syns när det finns minst två tränare. 
 | `CLAUDE.md` | Regler för den som bygger vidare |
 | `PLAN.md` | Allt som har byggts och idéer för nästa steg |
 
-**Så hänger äventyrets filer ihop:** de nio `aventyr`-filerna läses in i ordningen i `index.html` (`aventyr.js`, `-sidostigar`, `-fiske`, `-carl`, `-strid`, `-pussel`, `-drak`, `-mastar`, `-karta`) (se `index.html`). Var och en är en egen funktion som hämtar det den behöver från `window.AventyrInre` och lägger dit det som andra filer använder (`Object.assign(AV, {...})` sist i filen). Funktioner som finns i en fil längre fram hämtas med `fwd('namn')`. Det sparade läget (`state`) är ett och samma objekt i alla filer. Därför byts det aldrig ut: `resetState()` tömmer det i stället.
+**Så hänger äventyrets filer ihop:** de tio `aventyr`-filerna läses in i ordningen i `index.html` (`aventyr.js`, `-sidostigar`, `-fiske`, `-carl`, `-strid`, `-pussel`, `-drak`, `-mastar`, `-morgon`, `-karta`) (se `index.html`). Var och en är en egen funktion som hämtar det den behöver från `window.AventyrInre` och lägger dit det som andra filer använder (`Object.assign(AV, {...})` sist i filen). Funktioner som finns i en fil längre fram hämtas med `fwd('namn')`. Det sparade läget (`state`) är ett och samma objekt i alla filer. Därför byts det aldrig ut: `resetState()` tömmer det i stället.
+
+**Två länder:** `state` är antingen Kanto (`svantedex-p<id>-adventure`) eller Morgonlandet (`svantedex-p<id>-morgon`). `goLand()` i `aventyr.js` sparar det land man lämnar och lägger in det andra i samma `state`-objekt. `inMorgon()` och `landAreas()` säger vilket land som gäller. Morgonlandets områden ligger i `MORGON` (med `land: 'morgon'`, och `soon: true` för de som inte är byggda). `Aventyr.edit` ändrar alltid Kanto.
 
 ---
 

@@ -8,7 +8,7 @@
     view, toast, heightText, heightCmp, $, wait, reduced, pick, effect, movesFor, EVOLVE, maxHp, make,
     atkStat, defStat, name, xpNeed, healAll, AREAS, allBadges, ANDERS_LOOK, TRAINER_LOOK, state, save,
     resetState, area, prog, rollWild, ICON, isBig, doorOpen, startMewtwo, deepInfo, hpBar, pill, stats, modal,
-    Carl, MAIN, secretOpen, badgeTotal, unlocked, OLOF_LOOK, caughtCount
+    Carl, MAIN, secretOpen, badgeTotal, unlocked, OLOF_LOOK, caughtCount, inMorgon, landAreas
   } = AV;
   // Finns i en fil som läses in senare. Anropas först när allt är inläst.
   const fwd = (n) => (...x) => AV[n](...x);
@@ -407,6 +407,7 @@
       const rw = PR.checkRewards();
       if (rw.length) await modal({ title: 'En belöning!', text: `Du fick ${rw.join(' och ')}! Titta i garderoben i byn.`, fig: PR.avatar(PR.wear(ME.look, PR.ITEMS.find((it) => it.name === rw[0])), 130), big: true });
       if (cfg.kind === 'leader' && area().master) { await AV.championWin(cfg); return; }
+      if (cfg.kind === 'leader' && area().land) { await AV.morgonLeaderWin(cfg, coins); renderMap(); return; }
       if (cfg.kind === 'leader') {
         const nextArea = AREAS[AREAS.indexOf(area()) + 1];
         if (area().secret) {
@@ -464,11 +465,11 @@
       <div class="bar"><button type="button" class="btn" id="toMap">${I.back}Stigen</button>${stats()}</div>
       <div class="adv-head"><h1>Mitt lag</h1><span>${state.team.length} av 6</span></div>
       <div class="team-grid">${state.team.map((m, i) => card(m, 'team', i)).join('')}</div>
-      <div class="adv-head"><h2>Vilar i lådan</h2><span>Fångade: ${caughtCount()} av 151</span></div>
+      <div class="adv-head"><h2>Vilar i lådan</h2><span>${inMorgon() ? `Fångade här: ${new Set(state.caught).size}` : `Fångade: ${caughtCount()} av 151`}</span></div>
       ${state.box.length ? `<div class="team-grid">${state.box.map((m, i) => card(m, 'box', i)).join('')}</div>` : '<p class="hint" style="font-size:18px">Här hamnar Pokémon när laget är fullt.</p>'}
       <div class="adv-head"><h2>Märken</h2><span>${state.badges.length} av ${badgeTotal()}</span></div>
-      <div class="badges-row">${AREAS.map((a) => `<span class="badge-slot${state.badges.includes(a.id) ? ' got' : ''}">${ICON.crown(state.badges.includes(a.id) ? '#C9A227' : '#C5CBDD', 30)}<span>${a.badge}</span></span>`).join('')}</div>
-      <p style="text-align:center;margin-top:24px"><button type="button" class="btn" id="reset">Börja om äventyret</button></p>`;
+      <div class="badges-row">${landAreas().map((a) => `<span class="badge-slot${state.badges.includes(a.id) ? ' got' : ''}">${ICON.crown(state.badges.includes(a.id) ? '#C9A227' : '#C5CBDD', 30)}<span>${a.badge}</span></span>`).join('')}</div>
+      ${inMorgon() ? '' : '<p style="text-align:center;margin-top:24px"><button type="button" class="btn" id="reset">Börja om äventyret</button></p>'}`;
     $('#toMap', view).addEventListener('click', renderMap);
     view.querySelectorAll('[data-first]').forEach((b) => b.addEventListener('click', () => {
       const i = state.team.findIndex((m) => String(m.uid) === b.dataset.first);
@@ -494,7 +495,7 @@
       state.team.push(m); save(); renderTeam();
       if (tired) { const t = `${name(m)} har vilat och är pigg igen!`; toast(t); speak(t); }
     }));
-    $('#reset', view).addEventListener('click', async () => {
+    if ($('#reset', view)) $('#reset', view).addEventListener('click', async () => {
       const ans = await modal({ title: 'Vill du börja om?', text: 'Alla fångade Pokémon i äventyret försvinner. SvanteDex påverkas inte.', say: false,
         buttons: [['nej', 'Nej, fortsätt'], ['ja', 'Ja, börja om']] });
       if (ans !== 'ja') return;

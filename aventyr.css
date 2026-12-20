@@ -302,3 +302,39 @@
 .math-pics span { display: flex; gap: 4px; }
 .math-pics img { width: 46px; height: 46px; object-fit: contain; }
 .math-pics b { font-size: 30px; }
+
+/* ---------- Akt 2: Morgonlandet (aventyr-morgon.js) ---------- */
+.mo-pair { display: flex; justify-content: center; gap: 6px; }
+.mo-box { text-align: center; margin-top: 12px; }
+.mo-box h1 { margin: 4px 0 12px; }
+.mo-say { display: flex; gap: 12px; align-items: flex-start; text-align: left; max-width: 720px; margin: 14px auto 4px; }
+.mo-say .read-text { flex: 1; }
+.mo-karta { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; max-width: 520px; margin: 8px auto; padding: 10px; background: #E9D9B0; border-radius: 14px; box-shadow: inset 0 0 0 3px #C9A86A; }
+.mo-bit { aspect-ratio: 1.15; border-radius: 8px; border: 3px dashed #B39563; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: #8A7148; font-size: 15px; }
+.mo-bit.got { border: 3px solid #8A7148; color: #1D2342; transform: rotate(-1.5deg); box-shadow: 0 2px 0 rgba(0,0,0,.15); }
+.mo-bit.got:nth-child(even) { transform: rotate(1.5deg); }
+.mo-bit b { font-size: 14px; line-height: 1.1; text-align: center; }
+.mo-bit-ic { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; }
+.mo-bit-ic svg { width: 26px; height: 26px; }
+.mo-sail { position: fixed; inset: 0; z-index: 80; background: linear-gradient(#BFE3F5 0 55%, #3D8BEA 55%); display: grid; place-items: center; overflow: hidden; transition: opacity .6s; }
+.mo-sail.out { opacity: 0; }
+.mo-sea { position: absolute; left: -10%; right: -10%; top: 53%; height: 30px; background: radial-gradient(circle at 20px 0, transparent 18px, #3D8BEA 19px) 0 0 / 40px 30px repeat-x; animation: moWave 1.2s linear infinite; }
+.mo-boat { position: absolute; top: 40%; left: -20%; width: 120px; height: 120px; display: grid; place-items: center; background: #E8483B; border-radius: 50% 50% 40% 40%; animation: moBoat 2.2s ease-in-out forwards; }
+.mo-boat svg { width: 80px; height: 80px; }
+.mo-sail-txt { position: absolute; top: 14%; font-size: 40px; color: #1D2342; }
+@keyframes moBoat { from { left: -20%; transform: rotate(-4deg); } 50% { transform: rotate(4deg); } to { left: 110%; transform: rotate(-4deg); } }
+@keyframes moWave { to { background-position: 40px 0; } }
+.mo-night { position: fixed; inset: 0; z-index: 15; background: linear-gradient(#F5B67A, #8E6CB0); transition: background 1.2s, filter 1.2s; overflow: hidden; }
+.mo-night.dark { background: linear-gradient(#0E1030, #2A2350); }
+.mo-night.light { background: linear-gradient(#3A3470, #F5B67A); }
+.mo-tower { position: absolute; left: 14%; bottom: 0; width: 46px; height: 46%; background: repeating-linear-gradient(#FFFFFF 0 24px, #E8483B 24px 48px); border-radius: 10px 10px 0 0; }
+.mo-tower i { position: absolute; top: -26px; left: 50%; transform: translateX(-50%); width: 34px; height: 34px; border-radius: 50%; background: #FFE27A; box-shadow: 0 0 40px 18px rgba(255,226,122,.7); transition: all .4s; }
+.mo-night.dark .mo-tower i { background: #2A2350; box-shadow: none; }
+.mo-cliff { position: absolute; right: 0; bottom: 0; width: 46%; height: 30%; background: #1A1830; border-radius: 60% 0 0 0; }
+.mo-shadow { position: absolute; right: 18%; bottom: 29%; width: 54px; height: 120px; background: #08081A; border-radius: 27px 27px 6px 6px; opacity: 0; transition: opacity 1s .6s; display: flex; justify-content: center; gap: 8px; padding-top: 22px; box-sizing: border-box; }
+.mo-shadow i { width: 11px; height: 7px; border-radius: 50%; background: #FFE27A; box-shadow: 0 0 10px #FFE27A; }
+.mo-night.dark .mo-shadow { opacity: 1; }
+.mo-night.light .mo-shadow { opacity: 0; transition-delay: 0s; }
+.mo-dark-card { background: #1D2342; color: #fff; }
+.mo-dark-card h2 { color: #FFE27A; }
+@media (prefers-reduced-motion: reduce) { .mo-boat, .mo-sea { animation: none; } .mo-boat { left: 40%; } }

@@ -13,6 +13,11 @@
   const LV = () => PR.textLevel();
   const { BY_ID, TYPES, img, tint, esc, speak, stopSpeaking, I, wordsHtml, shuffle, markSeen, view, toast, heightText, heightCmp, $ } = SD;
   const KEY = PR.key('adventure');
+  // Akt 2: Morgonlandet sparas för sig i svantedex-p<id>-morgon (samma form som äventyret, plus land: 'morgon' och here).
+  // here = true betyder att tränaren är i Morgonlandet just nu. Kanto-sparningen i KEY rörs inte under tiden.
+  const MKEY = PR.key('morgon');
+  let LAND = 'kanto';
+  const inMorgon = () => LAND === 'morgon';
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
   const pick = (a) => a[Math.floor(Math.random() * a.length)];
@@ -49,6 +54,12 @@
 
   // ---------- Utveckling (nivåer anpassade för SvanteDex, snabbare än i spelen) ----------
   const EVOLVE = {"1":[[2,10]],"2":[[3,20]],"4":[[5,10]],"5":[[6,22]],"7":[[8,10]],"8":[[9,22]],"10":[[11,4]],"11":[[12,6]],"13":[[14,4]],"14":[[15,6]],"16":[[17,11]],"17":[[18,22]],"19":[[20,12]],"21":[[22,12]],"23":[[24,14]],"25":[[26,15]],"27":[[28,14]],"29":[[30,10]],"30":[[31,15]],"32":[[33,10]],"33":[[34,15]],"35":[[36,15]],"37":[[38,15]],"39":[[40,15]],"41":[[42,14]],"43":[[44,13]],"44":[[45,15]],"46":[[47,15]],"48":[[49,19]],"50":[[51,16]],"52":[[53,15]],"54":[[55,20]],"56":[[57,17]],"58":[[59,15]],"60":[[61,16]],"61":[[62,15]],"63":[[64,10]],"64":[[65,15]],"66":[[67,17]],"67":[[68,15]],"69":[[70,13]],"70":[[71,15]],"72":[[73,19]],"74":[[75,16]],"75":[[76,15]],"77":[[78,25]],"79":[[80,15]],"81":[[82,19]],"84":[[85,19]],"86":[[87,21]],"88":[[89,24]],"90":[[91,15]],"92":[[93,16]],"93":[[94,15]],"96":[[97,16]],"98":[[99,17]],"100":[[101,15]],"102":[[103,15]],"104":[[105,17]],"109":[[110,22]],"111":[[112,26]],"116":[[117,20]],"118":[[119,20]],"120":[[121,15]],"129":[[130,12]],"133":[[134,15],[135,15],[136,15]],"138":[[139,25]],"140":[[141,25]],"147":[[148,19]],"148":[[149,34]]};
+  // Akt 2 (Morgonlandet). Bara nya Pokémon läggs till, så att inget i Kanto ändras.
+  Object.assign(EVOLVE, {"152":[[153,10]],"153":[[154,22]],"155":[[156,10]],"156":[[157,22]],"158":[[159,10]],"159":[[160,22]],"161":[[162,12]],"163":[[164,14]],
+    "165":[[166,12]],"167":[[168,14]],"170":[[171,19]],"172":[[25,8]],"173":[[35,8]],"174":[[39,8]],"175":[[176,14]],"177":[[178,16]],"179":[[180,10]],"180":[[181,22]],
+    "183":[[184,14]],"187":[[188,10]],"188":[[189,17]],"191":[[192,14]],"194":[[195,14]],"204":[[205,20]],"209":[[210,16]],"216":[[217,22]],"218":[[219,24]],
+    "220":[[221,22]],"223":[[224,18]],"228":[[229,18]],"231":[[232,18]],"236":[[106,15],[107,15],[237,15]],"238":[[124,20]],"239":[[125,20]],"240":[[126,20]],
+    "246":[[247,22]],"247":[[248,38]]});
   // Nästa steg ska alltid komma minst fem nivåer efter det förra.
   for (const list of Object.values(EVOLVE)) for (const [to, lvl] of list) {
     if (EVOLVE[to]) EVOLVE[to] = EVOLVE[to].map(([t, l]) => [t, Math.max(l, lvl + 5)]);
@@ -174,7 +185,25 @@
       ['Spökledaren Luna', [[93, 54], [42, 54], [97, 55], [105, 55], [94, 56]]], ['Drakledaren Embla', [[142, 55], [130, 55], [148, 56], [149, 56]]]],
     leader: ['Farbror Danne', [[65, 58], [68, 59], [143, 59], [130, 60], [6, 60], [151, 62]]], badge: null,
     sides: [{ id: 'mastar-hall', type: 'hall', from: 0, x: 24, y: 30 }] };
-  const AREA = Object.fromEntries([...AREAS, DEEP, SAFARI, MASTER].map((a) => [a.id, a]));
+  // ---------- Akt 2: Morgonlandet (PLAN.md Plan 23) ----------
+  // Åtta områden. soon: true = byggs senare (syns men går inte att gå till än).
+  const MORGON = [
+    { id: 'farje', land: 'morgon', name: 'Färjestad', base: 3, layout: LAYOUT_A, mirror: false, bg: '#E3EEF5', deco: '#B9D6E8', road: '#FFF6DC', sky: '#BFE3F5',
+      wildLabel: 'Gräs', wildColor: '#4F9A8A', wildIcon: 'leaf',
+      wild: [[161, 30], [16, 25], [19, 25], [165, 18], [187, 14], [179, 10], [183, 8], [172, 3], [190, 4]],
+      night: [[163, 25], [167, 18], [170, 5]],
+      trainers: [['Seglaren Mia', [[161, 5], [16, 6]]], ['Fiskarpojken Kalle', [[129, 5], [183, 6], [170, 7]]]],
+      leader: ['Vindledaren Vera', [[16, 8], [163, 9], [17, 11]]], badge: 'Vindmärket' },
+    { id: 'bar', land: 'morgon', soon: true, name: 'Bärskogen', base: 9, badge: 'Skogsmärket', bg: '#D3EDC6', wildColor: '#5FAE48', wildIcon: 'leaf' },
+    { id: 'ruin', land: 'morgon', soon: true, name: 'Ruinerna', base: 15, badge: 'Stenmärket', bg: '#E8DFC9', wildColor: '#B6A136', wildIcon: 'rock' },
+    { id: 'lykt', land: 'morgon', soon: true, name: 'Lyktstaden', base: 20, badge: 'Lyktmärket', bg: '#F7E1C8', wildColor: '#E8613B', wildIcon: 'flame' },
+    { id: 'klock', land: 'morgon', soon: true, name: 'Klocktornet', base: 25, badge: 'Klockmärket', bg: '#E5DDF0', wildColor: '#735797', wildIcon: 'ghost' },
+    { id: 'virvel', land: 'morgon', soon: true, name: 'Virvelöarna', base: 30, badge: 'Vågmärket', bg: '#D6EEF7', wildColor: '#3D8BEA', wildIcon: 'drop' },
+    { id: 'is', land: 'morgon', soon: true, name: 'Isgrottan', base: 36, badge: 'Ismärket', bg: '#E6F3F8', wildColor: '#7ACFCB', wildIcon: 'snow' },
+    { id: 'stal', land: 'morgon', soon: true, name: 'Stålberget', base: 42, badge: 'Stålmärket', bg: '#E2E4EA', wildColor: '#9A9AB8', wildIcon: 'rock' }
+  ];
+  const AREA = Object.fromEntries([...AREAS, DEEP, SAFARI, MASTER, ...MORGON].map((a) => [a.id, a]));
+  const landAreas = () => inMorgon() ? MORGON : AREAS;
 
   // ---------- Sparat läge ----------
   const fresh = () => ({ v: 2, uid: 1, team: [], box: [], caught: [], balls: 5, potions: 1, badges: [], area: 'skog', areas: {} });
@@ -188,24 +217,49 @@
     state.v = 2;
   }
   if (!state || state.v !== 2) state = fresh();
-  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
-  // Börja om: töm samma objekt i stället för att byta det, så att alla äventyrsfiler ser samma läge.
-  const resetState = () => { for (const k of Object.keys(state)) delete state[k]; Object.assign(state, fresh()); };
+  const freshMorgon = () => ({ v: 2, land: 'morgon', here: true, uid: 1, team: [], box: [], caught: [], balls: 5, potions: 2, badges: [], area: 'farje', areas: {}, extra: {} });
+  const readMorgon = () => { try { const m = JSON.parse(localStorage.getItem(MKEY) || 'null'); return m && m.v === 2 && Array.isArray(m.team) ? m : null; } catch (e) { return null; } };
+  { const m = readMorgon(); if (m && m.here) { save0(); state = m; LAND = 'morgon'; } }
+  function save0() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+  const save = () => { try { localStorage.setItem(inMorgon() ? MKEY : KEY, JSON.stringify(state)); } catch (e) {} };
+  // Byt innehåll i samma objekt i stället för att byta objektet, så att alla äventyrsfiler ser samma läge.
+  const replaceState = (o) => { for (const k of Object.keys(state)) delete state[k]; Object.assign(state, o); };
+  // Börja om: töm samma objekt. Bara i Kanto (i Morgonlandet finns ingen knapp för att börja om).
+  const resetState = () => replaceState(inMorgon() ? freshMorgon() : fresh());
+  // Resa mellan Kanto och Morgonlandet. Det land man lämnar sparas först.
+  const goLand = (to) => {
+    if (to === LAND) return;
+    if (to === 'morgon') {
+      save();
+      const m = readMorgon() || freshMorgon();
+      m.here = true; LAND = 'morgon'; replaceState(m);
+    } else {
+      state.here = false; save();
+      let k = null;
+      try { k = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { k = null; }
+      LAND = 'kanto'; replaceState(k && k.v === 2 ? k : fresh());
+    }
+    save();
+  };
   save();
-  const area = () => AREA[state.area] || AREAS[0];
+  const area = () => { const a = AREA[state.area]; return a && !a.soon && !!a.land === inMorgon() ? a : landAreas()[0]; };
   const prog = () => (state.areas[state.area] = state.areas[state.area] || { pos: 0, beaten: [], opened: [] });
   // Drakfjället öppnas när pusslet är klart och alla sju vanliga märken är vunna.
   const puzzleDone = () => !!(state.extra && state.extra.puzzle && state.extra.puzzle.done);
   const secretOpen = () => puzzleDone() && MAIN.every((a) => state.badges.includes(a.id));
-  const badgeTotal = () => MAIN.length + (secretOpen() || state.badges.includes('drak') ? 1 : 0);
-  const unlocked = (a) => { if (a.secret) return secretOpen(); const i = AREAS.indexOf(a); return i === 0 || state.badges.includes(AREAS[i - 1].id); };
+  const badgeTotal = () => inMorgon() ? MORGON.length : MAIN.length + (secretOpen() || state.badges.includes('drak') ? 1 : 0);
+  const unlocked = (a) => {
+    if (a.land) { const i = MORGON.indexOf(a); return !a.soon && (i === 0 || state.badges.includes(MORGON[i - 1].id)); }
+    if (a.secret) return secretOpen(); const i = AREAS.indexOf(a); return i === 0 || state.badges.includes(AREAS[i - 1].id);
+  };
 
   // Kväll (18–06): fler Pokémon som gillar mörker (PLAN.md plan 3 steg 3)
   const isNight = () => { const h = new Date().getHours(); return h >= 18 || h < 6; };
   const NIGHT = [[41, 20], [92, 14], [43, 14], [48, 12], [35, 5], [39, 5]];
   const rollWild = (pool) => {
     const a0 = area();
-    const list = pool || (isNight() && !a0.deep && !a0.safari && a0.id !== 'spok' ? a0.wild.concat(NIGHT) : a0.wild), total = list.reduce((s, [, w]) => s + w, 0);
+    const list = pool || (a0.land ? (isNight() && a0.night ? a0.wild.concat(a0.night) : a0.wild)
+      : isNight() && !a0.deep && !a0.safari && a0.id !== 'spok' ? a0.wild.concat(NIGHT) : a0.wild), total = list.reduce((s, [, w]) => s + w, 0);
     let r = Math.random() * total, hit = list[0];
     for (const it of list) { r -= it[1]; if (r <= 0) { hit = it; break; } }
     const [id, w] = hit;
@@ -295,7 +349,7 @@
   const TYPE_ROWS = [['water', 'fire'], ['fire', 'grass'], ['grass', 'water'], ['electric', 'water'], ['flying', 'grass'], ['rock', 'fire'], ['ground', 'electric'], ['psychic', 'fighting'], ['ice', 'dragon']];
 
   Object.assign(AV, {
-    MASTER,
+    MASTER, MORGON, KEY, inMorgon, landAreas, goLand, readMorgon,
     MAIN, puzzleDone, secretOpen, badgeTotal,
     SD, ME, PR, fmt, LV, BY_ID, TYPES, img, tint, esc, speak, stopSpeaking, I, wordsHtml, shuffle, markSeen,
     view, toast, heightText, heightCmp, $, wait, reduced, pick, SUPER, effect, movesFor, EVOLVE, maxHp, make,

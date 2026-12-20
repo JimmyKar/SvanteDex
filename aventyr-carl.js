@@ -6,7 +6,7 @@
   const {
     ME, PR, BY_ID, TYPES, img, tint, esc, stopSpeaking, shuffle, view, SUPER, effect, movesFor, EVOLVE, maxHp,
     name, AREAS, allBadges, DEEP, EX, FISH_POOLS, FISH_PLACE, NIGHT_FISH, dailyOpen, SAFARI, state, area,
-    prog, isNight, NIGHT, isFight, isBig, caughtCount, doorOpen, modal, TYPE_ROWS, save, unlocked, puzzleDone
+    prog, isNight, NIGHT, isFight, isBig, caughtCount, doorOpen, modal, TYPE_ROWS, save, unlocked, puzzleDone, inMorgon, landAreas
   } = AV;
   // Finns i en fil som läses in senare. Anropas först när allt är inläst.
   const fwd = (n) => (...x) => AV[n](...x);
@@ -49,15 +49,16 @@
       }
     }
     if (!a.deep && pos === STOPS.length - 1 && P.beaten.includes(pos)) {
-      const next = AREAS[AREAS.indexOf(a) + 1];
-      lines.push(next && unlocked(next) ? `Du har klarat ${a.name}! Tryck på Till ${next.name} för att fortsätta.` : `Du har alla ${state.badges.includes('drak') ? 'åtta' : allBadges()} märken! Nu kan du försöka fånga alla 151. Du har ${state.caught.length}.`);
+      const LA = landAreas(), next = LA[LA.indexOf(a) + 1];
+      if (a.land) lines.push(next && unlocked(next) ? `Du har klarat ${a.name}! Tryck på Till ${next.name} för att fortsätta.` : next ? `Bron till ${next.name} lagas just nu. Fånga fler Pokémon här så länge!` : '');
+      else lines.push(next && unlocked(next) ? `Du har klarat ${a.name}! Tryck på Till ${next.name} för att fortsätta.` : `Du har alla ${state.badges.includes('drak') ? 'åtta' : allBadges()} märken! Nu kan du försöka fånga alla 151. Du har ${state.caught.length}.`);
     }
     const evo = state.team.map((m) => ({ m, l: (EVOLVE[m.id] || []).map(([, l]) => l)[0] })).filter((x) => x.l).sort((x, y) => (x.l - x.m.lvl) - (y.l - y.m.lvl))[0];
     if (evo && evo.l - evo.m.lvl <= 3) lines.push(`${name(evo.m)} utvecklas snart! Bara ${evo.l - evo.m.lvl} ${evo.l - evo.m.lvl === 1 ? 'nivå' : 'nivåer'} kvar.`);
     const w = PR.wallet();
     if (w.coins >= 20 && !w.owned.some((id) => !PR.ITEM[id] || PR.ITEM[id].price > 0)) lines.push(`Du har ${w.coins} mynt! Tryck på Byn och köp något nytt att ha på dig.`);
     if (sideLeft) lines.push('Titta vid sidan av stigen! Där finns en prickad väg till något spännande.');
-    if (isNight() && !a.deep) lines.push('Det är kväll! Nu är andra Pokémon ute, till exempel Zubat, Gastly och Clefairy.');
+    if (isNight() && !a.deep) lines.push(a.land ? 'Det är kväll! Nu är andra Pokémon ute, till exempel Hoothoot och Spinarak.' : 'Det är kväll! Nu är andra Pokémon ute, till exempel Zubat, Gastly och Clefairy.');
     if (dailyOpen(a)) lines.push(caughtCount() >= 145 && !state.caught.includes(151) ? 'Någon har sett en rosa Pokémon! Tryck på Dagens spår och följ Morfar Anders.' : 'Morfar Anders har gömt ett spår åt dig idag. Tryck på Dagens spår!');
     if (doorOpen() && (a.id === 'grotta' || a.deep)) lines.push('Det sägs att det finns en hemlig dörr långt nere i Mörka djupet. Där bor den starkaste Pokémon av alla.');
     if (!lines.length) lines.push(`Gå vidare på stigen! Du kan också trycka på ${a.wildLabel.toLowerCase()} som du har gått förbi för att fånga fler Pokémon.`);
@@ -152,7 +153,7 @@
         buttons: [...opts.map(([k, l]) => [k, esc(l), 'carl-opt']), ['x', 'Tack, Carl!']] });
       if (ans === 'x') return;
       let out = { text: '' };
-      if (ans === 'now') out.text = tipNow() + (AV.puzzleHint ? AV.puzzleHint() : '') + (AV.drakHint ? AV.drakHint() : '') + (AV.masterHint ? AV.masterHint() : '') + bananaHint();
+      if (ans === 'now') out.text = tipNow() + (inMorgon() ? AV.morgonHint() : (AV.puzzleHint ? AV.puzzleHint() : '') + (AV.drakHint ? AV.drakHint() : '') + (AV.masterHint ? AV.masterHint() : '') + bananaHint());
       if (ans === 'here') out = tipHere();
       if (ans === 'types') out = tipTypes();
       if (ans === 'bnow') out.text = tipBattleNow(ctx.me, ctx.foe);
@@ -212,7 +213,7 @@
     if ([1, 4, 7].includes(id)) add('Välj den som första Pokémon i äventyret');
     if (id === 150) add('Mörka djupet: Den hemliga dörren, när du har fem märken');
     if (id === 151) add('Morfars Dagens spår, när du har fångat 145 olika');
-    for (const [f, l] of Object.entries(EVOLVE)) for (const [t, lv] of l) if (t === id) add(`Utvecklas från ${BY_ID.get(+f).name} på nivå ${lv}`);
+    for (const [f, l] of Object.entries(EVOLVE)) if (+f <= 151) for (const [t, lv] of l) if (t === id) add(`Utvecklas från ${BY_ID.get(+f).name} på nivå ${lv}`);
     return out;
   };
 
