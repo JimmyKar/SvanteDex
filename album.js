@@ -27,11 +27,11 @@
     const jul = obj(rd(PR.key('jul'), {}));
     const B = window.Berattelser;
     return {
-      caught, n: caught.size,
+      caught, n: [...caught].filter((id) => id <= 151).length,
       type: (t) => [...caught].filter((id) => BY_ID.get(id).types.includes(t)).length,
       badges: arr(a.badges).length, deep, safari: !!a.safari,
       fish: { n: +fish.n || 0, places: arr(fish.places).length, kinds: Object.keys(obj(fish.book)).length, claimed: arr(fish.claimed).length },
-      seen: arr(rd(PR.key('seen'), [])).length,
+      seen: arr(rd(PR.key('seen'), [])).filter((x) => x >= 1 && x <= 151).length,
       stories: arr(rd(PR.key('stories'), [])).length,
       storyTotal: B && Array.isArray(B.STORIES) ? B.STORIES.filter((s) => !s.season).length : 99,
       chapters: +obj(obj(rd(PR.key('chapters'), {})).resa).n || 0,

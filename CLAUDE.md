@@ -58,5 +58,6 @@ README.md är det som används för att fortsätta i en ny session, så den mås
 - **Farbror Danne** är Mästaren på Mästarön: lång, kort brunt hår och svarta glasögon.
 - **Mästarön** (`MASTER` i `aventyr.js`, `master: true`) ligger inte i `AREAS` och ger inget märke, precis som Safariparken.
 - **Drakfjället** ligger sist i `AREAS` med `secret: true`. `MAIN` är de sju vanliga områdena. "Alla märken" (`allBadges`, Stjärnmästarkepsen, albumet, pusslet) betyder alltid de sju i `MAIN`. Använd `unlocked(a)`, `secretOpen()` och `badgeTotal()` i stället för att räkna med `AREAS.length`.
+- **Antal Pokémon:** skriv inte 151 i ny kod för det som visas i SvanteDex. Använd `PR.dexMax()`/`PR.dexList()` eller `SD.DEX`/`SD.DEXMAX`. De nya Pokémon (152–251, akt 2) syns bara för den som är Mästare. 151 betyder Kanto: "Alla 151", Mew-kronan och albummärkena räknar bara 1–151.
 - **Figurer:** `tall: true` i ett utseende gör figuren lång och smal. Det används för vuxna (Lillemor, Moster Signe).
 - **Texter** ska vara korta och lätta att läsa. Allt viktigt ska kunna läsas upp med Läs högt.

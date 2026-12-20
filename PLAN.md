@@ -427,7 +427,7 @@ Bestämt:
 - "Alla 151", Mew-kronan och albummärkena för Kanto behåller sin betydelse.
 
 Ordning (ett steg i taget):
-1. **Koden klarar fler än 151** ⏳: byt ut de ungefär 30 ställena med siffran 151 mot något som räknar rätt, utan att något syns för barnen.
+1. **Koden klarar fler än 151** ✅: `Profiles.dexMax()` och `dexList()` i `tranare.js` ger 151 för alla och alla Pokémon i `data.js` för den som är Mästare. SvanteDex, bildsparningen, bläddringen, spelen och tränarkortet använder dem. Kanto-saker ("Alla 151", Mew-kronan, lådan och albumet) räknar bara 1–151. Testat med gammal sparning och med en låtsas-Pokémon nr 152.
 2. **Fakta för 152–251** ⏳ i `data.js`, i fyra omgångar om 25 (lättläst svenska, Läs högt).
 3. **Sparning för Morgonlandet** ⏳: eget lag, egen låda och egna områden. Testa med gamla sparningar.
 4. **Resan och start-Pokémon** ⏳: Sara, Lotta och Stefan, välj start-Pokémon.
@@ -473,6 +473,6 @@ Ordning (ett steg i taget):
 - **Slutet:** Morgonklockan ringer igen, solen går upp och **Ho-Oh** kommer flygande. Den hela kartan visar vägen till en hemlig grotta under Virvelöarna där **Lugia** sover. Sedan kommer "Slut på akt 2".
 
 Inte bestämt än:
-- Vad gängets ledare heter och hur gänget ser ut.
+- Hur gänget ser ut. Ledaren heter **Kapten Dimma**, en sömnig typ i nattmössa som gäspar hela tiden.
 - Hur alla nya personer ser ut (frågas när de byggs).
 - Senare kanske: utveckling av vänskap (Crobat, Espeon, Umbreon) och av byte med syskonet (Steelix, Scizor, Kingdra).

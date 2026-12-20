@@ -303,10 +303,10 @@
       const prizes = PR.ITEMS.filter((it) => it.reward && !['hem', 'tapet', 'golv'].includes(it.slot) && own.includes(it.id));
       const badges = (adv.badges || []).length;
       return `<div class="hus-trophy">
-        <div class="hus-tr-badges">${Array.from({ length: 7 }, (_, k) => `<span class="${k < badges ? 'on' : ''}"></span>`).join('')}</div>
+        <div class="hus-tr-badges">${Array.from({ length: Math.max(7, badges) }, (_, k) => `<span class="${k < badges ? 'on' : ''}"></span>`).join('')}</div>
         <div class="hus-tr-row">
           ${rec ? `<span class="hus-tr-card"><img src="${img(rec.id)}" alt=""><b>Rekordfisk</b>${esc(BY_ID.get(rec.id).name)} ${String(rec.kg).replace('.', ',')} kg</span>` : ''}
-          <span class="hus-tr-card"><b>${(adv.caught || []).length}</b>av 151 fångade</span>
+          <span class="hus-tr-card"><b>${new Set((adv.caught || []).filter((x) => x >= 1 && x <= 151)).size}</b>av 151 fångade</span>
           <span class="hus-tr-card"><b>${prizes.length}</b>${prizes.length === 1 ? 'pris' : 'priser'}</span>
         </div></div>`;
     }

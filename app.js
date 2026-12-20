@@ -4,6 +4,8 @@
   const ME = PR.current();
   const K = (n) => PR.key(n);
   const LEVEL = ME ? ME.level : 'mellan';
+  // De Pokémon som syns i SvanteDex och spelen (Kanto, och de nya när man är Mästare)
+  const DEX = PR.dexList(), DEXMAX = PR.dexMax(), DEXN = DEX.length;
 
   // ---------- Grunddata ----------
   const TYPES = {
@@ -155,7 +157,7 @@
   const buildHome = () => {
     const chips = [['all', 'Alla', '#1D2342'], ['unseen', 'Inte sett än', '#FFC93C'], ...TYPE_ORDER.map((t) => [t, TYPES[t][0], TYPES[t][1]])]
       .map(([k, label, c]) => `<button type="button" class="chip${k === 'all' ? ' on' : ''}" data-type="${k}" aria-pressed="${k === 'all'}"><span class="dot" style="background:${c}"></span>${label}</button>`).join('');
-    const cards = POKEMON.map((p) => `
+    const cards = DEX.map((p) => `
       <a class="card" href="#p-${p.id}" data-id="${p.id}" aria-label="${esc(p.name)}">
         <div class="pic" style="background:${tint(p.types[0])}"><img src="${img(p.id)}" alt="" loading="lazy" decoding="async"></div>
         <span class="fav-mark" ${favs.has(p.id) ? '' : 'hidden'}>${I.heart(true, 20)}</span>
@@ -238,9 +240,9 @@
   const refreshFavMarks = () => home.querySelectorAll('.card').forEach((c) => { $('.fav-mark', c).hidden = !favs.has(+c.dataset.id); });
 
   function updateSeen() {
-    const n = seen.size;
-    $('#seenText', home).textContent = n === 0 ? '151 Pokémon att upptäcka' : n === 151 ? 'Du har sett alla 151!' : `Du har sett ${n} av 151`;
-    $('#seenBar', home).style.width = (n / 151 * 100) + '%';
+    const n = [...seen].filter((x) => x <= DEXMAX).length;
+    $('#seenText', home).textContent = n === 0 ? `${DEXN} Pokémon att upptäcka` : n >= DEXN ? `Du har sett alla ${DEXN}!` : `Du har sett ${n} av ${DEXN}`;
+    $('#seenBar', home).style.width = (Math.min(n, DEXN) / DEXN * 100) + '%';
   }
   const markSeen = (id) => {
     if (seen.has(id)) return;
@@ -258,12 +260,12 @@
       try {
         const c = await caches.open('svantedex-img-v1');
         const keys = await c.keys();
-        return new Set(keys.map((k) => +((k.url.match(/official-artwork\/(\d+)\.png$/) || [])[1])).filter((x) => x >= 1 && x <= 151));
+        return new Set(keys.map((k) => +((k.url.match(/official-artwork\/(\d+)\.png$/) || [])[1])).filter((x) => x >= 1 && x <= DEXMAX));
       } catch (e) { return new Set(); }
     };
     const show = (have) => {
-      if (have.size >= 151) { txt.textContent = 'Alla 151 bilder är sparade. SvanteDex fungerar utan internet!'; btn.hidden = true; }
-      else if (have.size > 0) txt.textContent = `${have.size} av 151 bilder är sparade. Spara resten så fungerar allt utan internet.`;
+      if (have.size >= DEXN) { txt.textContent = `Alla ${DEXN} bilder är sparade. SvanteDex fungerar utan internet!`; btn.hidden = true; }
+      else if (have.size > 0) txt.textContent = `${have.size} av ${DEXN} bilder är sparade. Spara resten så fungerar allt utan internet.`;
     };
     countSaved().then(show);
     btn.addEventListener('click', async () => {
@@ -271,21 +273,21 @@
       btn.disabled = true;
       await navigator.serviceWorker.ready;
       const have = await countSaved();
-      const todo = POKEMON.map((p) => p.id).filter((id) => !have.has(id));
+      const todo = DEX.map((p) => p.id).filter((id) => !have.has(id));
       let done = have.size, failed = 0;
       const worker = async () => {
         while (todo.length) {
           const id = todo.shift();
           try { const r = await fetch(img(id), { mode: 'cors' }); if (!r.ok) failed++; } catch (e) { failed++; }
           done++;
-          btn.textContent = `Sparar… ${Math.min(done, 151)} av 151`;
+          btn.textContent = `Sparar… ${Math.min(done, DEXN)} av ${DEXN}`;
         }
       };
       await Promise.all([worker(), worker(), worker(), worker()]);
       const now = await countSaved();
       btn.disabled = false; btn.textContent = 'Spara alla bilder';
       show(now);
-      if (now.size < 151) toast(failed ? 'Några bilder gick inte att spara. Försök igen.' : 'Nästan klart, tryck igen.');
+      if (now.size < DEXN) toast(failed ? 'Några bilder gick inte att spara. Försök igen.' : 'Nästan klart, tryck igen.');
       else toast('Klart! Alla bilder är sparade.');
     });
   }
@@ -303,7 +305,7 @@
 
   const renderDetail = (id) => {
     const p = BY_ID.get(id);
-    const prev = id === 1 ? 151 : id - 1, next = id === 151 ? 1 : id + 1;
+    const prev = id <= 1 ? DEXMAX : id - 1, next = id >= DEXMAX ? 1 : id + 1;
     const stats = [
       ['Snabbhet', p.spe],
       ['Styrka', Math.max(p.atk, p.spa)],
@@ -415,7 +417,7 @@
 
   // ---------- Gissa vem? ----------
   const quiz = { right: 0, streak: 0, current: null, nextId: null };
-  const randId = (not = []) => { let id; do { id = 1 + Math.floor(Math.random() * 151); } while (not.includes(id)); return id; };
+  const randId = (not = []) => { let id; do { id = 1 + Math.floor(Math.random() * DEXMAX); } while (not.includes(id)); return id; };
   const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const preload = (id) => { const im = new Image(); im.src = img(id); };
 
@@ -424,7 +426,7 @@
     return left.length ? left[Math.floor(Math.random() * left.length)] : randId(not);
   };
   const POOLS = {
-    alla: ['Alla', () => POKEMON.map((p) => p.id)],
+    alla: ['Alla', () => DEX.map((p) => p.id)],
     sett: ['Dem jag har sett', () => [...seen]],
     fav: ['Mina favoriter', () => [...favs]]
   };
@@ -861,7 +863,7 @@
 
   // ---------- Bokstavsjakt ----------
   const SPELL_LEVELS = { latt: ['Lätt', 'Korta namn, med hjälpbokstäver'], mellan: ['Mellan', 'Lite längre namn'], svar: ['Svår', 'Alla namn och extra bokstäver'] };
-  const spellNames = POKEMON.filter((p) => /^[A-Za-z]+$/.test(p.name));
+  const spellNames = DEX.filter((p) => /^[A-Za-z]+$/.test(p.name));
   const spellPool = {
     latt: spellNames.filter((p) => p.name.length <= 5).map((p) => p.id),
     mellan: spellNames.filter((p) => p.name.length >= 5 && p.name.length <= 7).map((p) => p.id),
@@ -971,7 +973,7 @@
   });
 
   // Hjälpfunktioner som äventyret (aventyr.js) använder
-  window.SD = { ME, LEVEL, PR, earn, coinIcon, POKEMON, BY_ID, TYPES, img, tint, esc, speak, stopSpeaking, I, wordsHtml, shuffle, randId, preload, markSeen, view, toast, heightText, heightCmp, fmt, $ };
+  window.SD = { ME, LEVEL, PR, earn, coinIcon, POKEMON, DEX, DEXMAX, BY_ID, TYPES, img, tint, esc, speak, stopSpeaking, I, wordsHtml, shuffle, randId, preload, markSeen, view, toast, heightText, heightCmp, fmt, $ };
 
   // ---------- Navigering ----------
   let onHome = true;
@@ -988,7 +990,7 @@
     detailKeys = null;
     const h = location.hash.replace('#', '');
     const m = h.match(/^p-(\d{1,3})$/);
-    if (m && BY_ID.has(+m[1])) {
+    if (m && BY_ID.has(+m[1]) && +m[1] <= DEXMAX) {
       if (['gissa', 'bokstav', 'sant', 'aventyr'].includes(lastRoute)) backTo = '#' + lastRoute;
       else if (!lastRoute.startsWith('p-')) backTo = '#';
       show(() => renderDetail(+m[1]), BY_ID.get(+m[1]).name);

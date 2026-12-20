@@ -24,6 +24,11 @@
   const key = (name) => `svantedex-p${activeId()}-${name}`;
   const keyFor = (id, name) => `svantedex-p${id}-${name}`;
   const readJSON = (k, fb) => { try { return JSON.parse(localStorage.getItem(k) || 'null') ?? fb; } catch (e) { return fb; } };
+  // Hur många Pokémon tränaren kan se i SvanteDex. Kanto (1–151) för alla. De nya (akt 2) syns först när man är Mästare.
+  const KANTO = 151;
+  const isChampion = (id) => { const adv = readJSON(keyFor(id, 'adventure'), null); return !!(adv && adv.extra && adv.extra.master && adv.extra.master.champ > 0); };
+  const dexMax = (id = activeId()) => id && isChampion(id) ? Math.max(KANTO, ...POKEMON.map((p) => p.id)) : KANTO;
+  const dexList = (id) => { const m = dexMax(id); return POKEMON.filter((p) => p.id <= m); };
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const say = (t) => { if (window.SD) window.SD.speak(t); };
   const genitive = (n) => /[sxz]$/i.test(n) ? n : n + 's';
@@ -479,8 +484,8 @@
     const adv = readJSON(keyFor(p.id, 'adventure'), null);
     const seen = readJSON(keyFor(p.id, 'seen'), []);
     const badges = adv && adv.badges ? adv.badges.length : 0;
-    const champ = adv && adv.extra && adv.extra.master && adv.extra.master.champ > 0;
-    return `${LEVELS[p.level][0]} · Sett ${seen.length} av 151 · ${badges} märken${champ ? ' · Mästare' : ''}`;
+    const champ = adv && adv.extra && adv.extra.master && adv.extra.master.champ > 0, max = dexMax(p.id);
+    return `${LEVELS[p.level][0]} · Sett ${seen.filter((x) => x <= max).length} av ${dexList(p.id).length} · ${badges} märken${champ ? ' · Mästare' : ''}`;
   };
   const renderPicker = (root) => {
     root.innerHTML = `
@@ -695,7 +700,7 @@
   };
 
   window.Profiles = {
-    activeId, current, key, avatar, face, genitive, chooseAgain, LEVELS, step, textLevel, skillResult, readSkill,
+    activeId, current, key, KANTO, dexMax, dexList, avatar, face, genitive, chooseAgain, LEVELS, step, textLevel, skillResult, readSkill,
     ITEMS, ITEM, isOn, wear, wallet, earn, spend, owns, buy, setLook, checkRewards, TOGGLE, DAILY_MINI,
     renderStart: (root) => { if (data.list.length) renderPicker(root); else renderCreate(root); }
   };
