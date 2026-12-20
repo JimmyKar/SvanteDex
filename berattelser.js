@@ -140,6 +140,16 @@
         [2, "Fröet blir en knopp!", "En morgon har fröet blivit en knopp! Bulbasaur blev Ivysaur.", "En morgon har fröet blivit en stor knopp. Bulbasaur har blivit en Ivysaur, och Lillemor stickar en grön halsduk som present."]
       ],
       questions: [["Vad behöver ett frö?", "Vatten och sol", "Snö och is", "Godis"], ["Vad blev Bulbasaur till slut?", "Ivysaur", "Oddish", "Pikachu"]] },
+    { id: "olof-agg", title: "Morbror Olof och drakägget", cover: 147,
+      pages: [
+        [149, "Morbror Olof bor på ett fjäll.", "Morbror Olof bor högt uppe på ett fjäll. Där bor drakar.", "Morbror Olof bor högt uppe på ett dimmigt fjäll. Där bor drakar som inte finns någon annanstans i världen."],
+        [149, "En drake flyger förbi.", "En dag flyger en stor Dragonite förbi. Den ser ledsen ut.", "En morgon flyger en stor Dragonite förbi hans stuga. Den ser orolig ut och flyger runt, runt."],
+        [147, "Det ligger ett ägg i boet.", "I ett bo ligger ett ägg. Det är kallt.", "Olof klättrar upp till ett bo. Där ligger ett blått, prickigt ägg. Det är alldeles kallt."],
+        [147, "Olof värmer ägget.", "Olof värmer ägget varje dag. Han sjunger för det.", "Varje dag lägger Olof sina varma händer runt ägget. Han sjunger tyst och berättar om fjället."],
+        [147, "Krack! Ägget spricker.", "På tredje dagen spricker ägget. En liten Dratini tittar ut!", "På tredje dagen hörs ett krack. En liten Dratini tittar ut och blinkar mot Olof."],
+        [149, "Dragonite blir glad.", "Dragonite landar och blir så glad. Nu är alla tillsammans.", "Dragonite landar mjukt bredvid boet. Den nosar på sin unge och sedan på Olof, som för att säga tack."]
+      ],
+      questions: [["Hur många dagar värmde Olof ägget?", "Tre", "En", "Tio"], ["Vem kläcktes ur ägget?", "Dratini", "Pikachu", "Magikarp"]] },
     { id: "morfar-boll", title: "Morfar Anders och den försvunna Pokébollen", cover: 52,
       pages: [
         [25, "Morfar har tappat en boll.", "Morfar Anders har tappat sin gamla Pokéboll.", "Morfar Anders har tappat sin allra första Pokéboll, den som han fick när han var liten."],

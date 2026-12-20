@@ -54,7 +54,7 @@
   const avatar = (look, w = 120) => {
     const L = Object.assign({ skin: SKIN[1], hairStyle: 'kort', hair: HAIR[1], head: 'keps', headColor: '#E8483B', shirt: SHIRT[0], pants: PANTS[0] }, look || {});
     // Hår: hairBack ritas bakom ansiktet, hairFront framför. Mössor och kepsar ritas sist, ovanpå.
-    const hat = ['keps', 'mossa', 'hjalm', 'solhatt', 'tomte', 'banan'].includes(L.head);
+    const hat = ['keps', 'mossa', 'hjalm', 'solhatt', 'tomte', 'banan', 'drake'].includes(L.head);
     const tie = '#E8483B';
     const fringe = `<path d="M32 50c0-18 12-28 28-28s28 10 28 28c-6-8-16-12-28-12s-22 4-28 12z" fill="${L.hair}"/>`;
     let hairBack = '', hairFront = fringe;
@@ -111,6 +111,7 @@
     else if (L.head === 'solhatt') head = `<ellipse cx="60" cy="40" rx="44" ry="9" fill="${L.headColor}"/><path d="M38 40c0-14 9-22 22-22s22 8 22 22z" fill="${L.headColor}"/><rect x="38" y="34" width="44" height="5" fill="#E8483B"/>`;
     else if (L.head === 'hjalm') head = `<path d="M30 46c0-18 13-28 30-28s30 10 30 28z" fill="${L.headColor}"/><rect x="28" y="42" width="64" height="7" rx="3" fill="${L.headColor}"/><circle cx="60" cy="30" r="7" fill="#FFF3A0" stroke="#1D2342" stroke-width="2"/>`;
     else if (L.head === 'tomte') head = `<path d="M31 45C31 27 43 17 59 17C72 17 86 24 95 38L89 42C86 37 83 34 80 33C84 37 87 41 88 45Z" fill="${L.headColor}"/><rect x="29" y="40" width="62" height="9" rx="4.5" fill="#fff"/><circle cx="93" cy="41" r="6" fill="#fff"/>`;
+    else if (L.head === 'drake') head = `<path d="M40 26l-8-14 14 9zM80 26l8-14-14 9z" fill="#FFF3C4" stroke="#C9A227" stroke-width="1.5"/><path d="M28 60C27 34 42 20 60 20s33 14 32 40c-5-15-16-23-32-23S33 45 28 60z" fill="${L.headColor}"/><path d="M48 21l4-7 4 6 4-7 4 7 4-6 4 7" fill="${L.headColor}" stroke="#fff" stroke-width="1.2" opacity=".9"/><circle cx="44" cy="34" r="2.2" fill="#fff" opacity=".7"/><circle cx="76" cy="34" r="2.2" fill="#fff" opacity=".7"/>`;
     else if (L.head === 'banan') head = `<path d="M28 42C30 22 48 12 68 14c13 1 24 9 28 21-6-5-14-8-24-8-18 0-32 6-44 15z" fill="${L.headColor}" stroke="#C9A227" stroke-width="2"/><path d="M40 30c10-6 22-9 36-8" stroke="#C9A227" stroke-width="1.5" fill="none" opacity=".7"/><path d="M96 35l5-7" stroke="#6B4423" stroke-width="4" stroke-linecap="round"/><path d="M28 42l-4 3" stroke="#6B4423" stroke-width="4" stroke-linecap="round"/>`;
     else if (L.head === 'krona') head = `<path d="M36 42L40 18l10 12 10-16 10 16 10-12 4 24z" fill="${L.headColor}" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><circle cx="60" cy="34" r="4" fill="#E8679E"/><circle cx="46" cy="36" r="3" fill="#3D8BEA"/><circle cx="74" cy="36" r="3" fill="#5FAE48"/>`;
     else if (L.head === 'harband') head = `<path d="M35 42Q60 18 85 42" fill="none" stroke="${L.headColor}" stroke-width="7" stroke-linecap="round"/><circle cx="81" cy="33" r="5" fill="${L.headColor}"/><circle cx="88" cy="30" r="4" fill="${L.headColor}"/>`;
@@ -398,7 +399,9 @@
     { id: 'g-solros', name: 'Solrosor', slot: 'hem', price: 0, reward: 'Odla solrosor hos Lillemor', set: {} },
     { id: 'g-pumpa', name: 'Stor pumpa', slot: 'hem', price: 0, reward: 'Odla en pumpa hos Lillemor', set: {} },
     { id: 'r-labbrock', name: 'Carls labbrock', slot: 'shirt', price: 0, reward: 'Ge Professor Carl en banan', set: { shirt: '#FFFFFF', shirtPattern: 'labbrock' } },
-    { id: 'r-bananhatt', name: 'Bananhatt', slot: 'head', price: 0, reward: 'Ge Professor Carl en banan', set: { head: 'banan', headColor: '#F7D33C' } }
+    { id: 'r-bananhatt', name: 'Bananhatt', slot: 'head', price: 0, reward: 'Ge Professor Carl en banan', set: { head: 'banan', headColor: '#F7D33C' } },
+    { id: 'r-drakhuva', name: 'Drakhuva', slot: 'head', price: 0, reward: 'Vinn Drakmärket', set: { head: 'drake', headColor: '#5BB8A0' } },
+    { id: 'r-drakvingar', name: 'Drakvingar', slot: 'back', price: 0, reward: 'Låt tre legendariska fåglar följa med dig', set: { back: '#5BB8A0', backType: 'vingar' } }
   ];
   const ITEM = Object.fromEntries(ITEMS.map((i) => [i.id, i]));
   const FREE = ITEMS.filter((i) => i.price === 0 && !i.reward).map((i) => i.id);
@@ -454,6 +457,9 @@
     if (adv.extra && adv.extra.all151) give('r-mewkrona');
     if (adv.extra && adv.extra.quest && adv.extra.quest.fabbe && adv.extra.quest.fabbe.hat) give('r-fiskehatt');
     if (adv.extra && adv.extra.trail && adv.extra.trail['vulkan-glod']) give('r-glodhatt');
+    if ((adv.badges || []).includes('drak')) give('r-drakhuva');
+    const pk = (adv.extra && adv.extra.peaks) || {};
+    if (pk.is && pk.ask && pk.eld) give('r-drakvingar');
     if (got.length) saveWallet(w);
     return got;
   };

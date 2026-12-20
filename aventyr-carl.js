@@ -50,7 +50,7 @@
     }
     if (!a.deep && pos === STOPS.length - 1 && P.beaten.includes(pos)) {
       const next = AREAS[AREAS.indexOf(a) + 1];
-      lines.push(next && unlocked(next) ? `Du har klarat ${a.name}! Tryck på Till ${next.name} för att fortsätta.` : `Du har alla ${allBadges()} märken! Nu kan du försöka fånga alla 151. Du har ${state.caught.length}.`);
+      lines.push(next && unlocked(next) ? `Du har klarat ${a.name}! Tryck på Till ${next.name} för att fortsätta.` : `Du har alla ${state.badges.includes('drak') ? 'åtta' : allBadges()} märken! Nu kan du försöka fånga alla 151. Du har ${state.caught.length}.`);
     }
     const evo = state.team.map((m) => ({ m, l: (EVOLVE[m.id] || []).map(([, l]) => l)[0] })).filter((x) => x.l).sort((x, y) => (x.l - x.m.lvl) - (y.l - y.m.lvl))[0];
     if (evo && evo.l - evo.m.lvl <= 3) lines.push(`${name(evo.m)} utvecklas snart! Bara ${evo.l - evo.m.lvl} ${evo.l - evo.m.lvl === 1 ? 'nivå' : 'nivåer'} kvar.`);
@@ -152,7 +152,7 @@
         buttons: [...opts.map(([k, l]) => [k, esc(l), 'carl-opt']), ['x', 'Tack, Carl!']] });
       if (ans === 'x') return;
       let out = { text: '' };
-      if (ans === 'now') out.text = tipNow() + (AV.puzzleHint ? AV.puzzleHint() : '') + bananaHint();
+      if (ans === 'now') out.text = tipNow() + (AV.puzzleHint ? AV.puzzleHint() : '') + (AV.drakHint ? AV.drakHint() : '') + bananaHint();
       if (ans === 'here') out = tipHere();
       if (ans === 'types') out = tipTypes();
       if (ans === 'bnow') out.text = tipBattleNow(ctx.me, ctx.foe);

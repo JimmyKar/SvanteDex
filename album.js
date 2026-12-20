@@ -42,7 +42,8 @@
       mission: arr(mis.claimed).map(String).includes(MYID),
       jul: Object.values(jul).some((y) => obj(y).eve),
       tg: (() => { const t = obj(rd(PR.key('tradgard'), {})); return { met: !!t.met, harvests: +t.harvests || 0, kinds: arr(t.kinds), joined: +t.joined || 0, dinners: +t.dinners || 0, helps: +t.helps || 0, carl: +t.carl || 0, bananSeed: +obj(t.seeds).banan > 0 || arr(t.kinds).includes('banan') }; })(),
-      bananFound: !!(obj(ex.palm).done || fish.bottle)
+      bananFound: !!(obj(ex.palm).done || fish.bottle),
+      pz: obj(ex.puzzle), drakMet: !!obj(ex.drak).met, egg: !!obj(ex.egg).hatched, amber: !!obj(ex.trail)['drak-klippa'], peaks: obj(ex.peaks), drakBadge: arr(a.badges).includes('drak')
     };
   };
 
@@ -119,8 +120,20 @@
       ['g-hjalp', 'Hjälpsam', 'Vattna plantorna åt ditt syskon.', 7, (c) => c.tg.helps >= 1],
       ['g-bananfro', 'Bananfröet', 'Hitta ett bananfrö. Fråga Professor Carl om tips!', 56, (c) => c.bananFound || c.tg.bananSeed],
       ['g-carl', 'Carls favorit', 'Odla en banan och ge den till Professor Carl.', 103, (c) => c.tg.carl >= 1]
+    ] },
+    // Drakfjället: sidan heter Hemligt tills pusslet är klart, så att namnet inte avslöjas.
+    { id: 'drak', name: 'Drakfjället', secretName: 'Hemligt', shape: 'star', color: '#5A6FB0', stickers: [
+      ['d-bit', 'Första biten', 'Hitta en pusselbit som glittrar.', 35, (c) => arr(c.pz.got).length >= 1],
+      ['d-pussel', 'Pusslet', 'Lägg hela det hemliga pusslet.', 137, (c) => !!c.pz.done],
+      ['d-olof', 'Morbror Olof', 'Träffa Morbror Olof.', 130, (c) => c.drakMet],
+      ['d-agg', 'Drakägget', 'Värm ett ägg tills det kläcks.', 147, (c) => c.egg],
+      ['d-fossil', 'Bärnstenen', 'Väck en urgammal Pokémon ur en bärnsten.', 142, (c) => c.amber],
+      ['d-embla', 'Åttonde märket', 'Vinn mot Drakledaren Embla.', 148, (c) => c.drakBadge],
+      ['d-faglar', 'Tre fåglar', 'Låt tre legendariska fåglar följa med dig.', 144, (c) => !!(c.peaks.is && c.peaks.ask && c.peaks.eld)],
+      ['d-dragonite', 'Dragonite', 'Få en Dragonite.', 149, (c) => c.caught.has(149)]
     ] }
   ];
+  const pageName = (p) => { if (!p.secretName) return p.name; const a = obj(rd(PR.key('adventure'), {})); return obj(obj(a.extra).puzzle).done ? p.name : p.secretName; };
   const ALL = PAGES.flatMap((p) => p.stickers.map((s) => ({ id: s[0], name: s[1], how: s[2], pk: s[3], test: s[4], page: p })));
   const BYID = Object.fromEntries(ALL.map((s) => [s.id, s]));
 
@@ -214,10 +227,10 @@
     const full = cnt(P) === P.stickers.length;
     const sel = selId ? BYID[selId] : null;
     const text = sel ? (al.got[sel.id] ? `${sel.name}. ${sel.how} Det har du klarat!` : `${sel.name}. ${sel.how}`)
-      : full ? `${P.name}. Sidan är full. Bra jobbat, ${ME.name}!` : `${P.name}. Du har ${cnt(P)} av ${P.stickers.length} klistermärken på den här sidan. Tryck på en ruta för att se hur du får märket.`;
+      : full ? `${pageName(P)}. Sidan är full. Bra jobbat, ${ME.name}!` : `${pageName(P)}. Du har ${cnt(P)} av ${P.stickers.length} klistermärken på den här sidan. Tryck på en ruta för att se hur du får märket.`;
     view.innerHTML = `<div class="bar"><a class="btn" href="#spel">${I.back}Spel</a><span class="alb-count">${total()} av ${ALL.length}</span></div>
       <h1 class="alb-title">${esc(PR.genitive(ME.name))} klistermärken</h1>
-      <div class="alb-tabs" role="tablist">${PAGES.map((p, i) => `<button type="button" class="chip${i === pageNo ? ' on' : ''}" role="tab" aria-selected="${i === pageNo}" data-pg="${i}"><span class="dot" style="background:${p.color}"></span>${esc(p.name)} <small>${cnt(p)}/${p.stickers.length}</small></button>`).join('')}</div>
+      <div class="alb-tabs" role="tablist">${PAGES.map((p, i) => `<button type="button" class="chip${i === pageNo ? ' on' : ''}" role="tab" aria-selected="${i === pageNo}" data-pg="${i}"><span class="dot" style="background:${p.color}"></span>${esc(pageName(p))} <small>${cnt(p)}/${p.stickers.length}</small></button>`).join('')}</div>
       <section class="alb-page${full ? ' full' : ''}" style="--pc:${P.color}">
         <div class="alb-grid">${P.stickers.map(([id]) => { const s = BYID[id], got = !!al.got[id]; return `<button type="button" class="alb-slot${sel && sel.id === id ? ' sel' : ''}" data-st="${id}" aria-label="${esc(s.name)}${got ? '' : ', saknas'}">${sticker(s, got)}<span class="alb-name">${got ? esc(s.name) : '?'}</span></button>`; }).join('')}</div>
         ${full ? '<p class="alb-full">Sidan är full!</p>' : ''}

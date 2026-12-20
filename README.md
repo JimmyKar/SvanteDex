@@ -4,7 +4,7 @@ En Pokédex med spel för Svante (6 år) och Selma (9 år) på iPad. Allt är p�
 
 **Appen:** https://jimmykar.github.io/SvanteDex/. Öppna den i Safari och välj Dela → Lägg till på hemskärmen.
 
-> **Senast uppdaterad:** 20 december 2026 (Drakfjället: ovanför molnen med Articuno, Zapdos och Moltres). Den här filen hålls aktuell vid varje ändring, så att arbetet kan fortsätta i en ny session.
+> **Senast uppdaterad:** 20 december 2026 (Drakfjället klart: album, drakkläder, saga och tips). Den här filen hålls aktuell vid varje ändring, så att arbetet kan fortsätta i en ny session.
 
 ---
 
@@ -31,7 +31,7 @@ En Pokédex med spel för Svante (6 år) och Selma (9 år) på iPad. Allt är p�
 - **Mynt** fås i äventyret (utan tak) och i minispelen (högst 50 per dag).
 - **Sju byar** med kläder, frisyrer, hårfärger, möbler och en lyxsak var: Lövbyn, Strandbyn, Grottbyn, Eldbyn, Snöbyn, Molnbyn och Spökbyn.
 - I **garderoben** byter man kläder, frisyr och hårfärg, och väljer en följeslagare.
-- **Hemliga belöningar:** Mästarkeps, Pikachu-gul tröja, Skuggcape, Glödhatt, Fiskehatt, Stjärnmästarkeps, Mew-kronan, Tomteluvan (julklapp), Trädgårdshatten, Carls labbrock och Bananhatten.
+- **Hemliga belöningar:** Mästarkeps, Pikachu-gul tröja, Skuggcape, Glödhatt, Fiskehatt, Stjärnmästarkeps, Mew-kronan, Tomteluvan (julklapp), Trädgårdshatten, Carls labbrock, Bananhatten, Drakhuvan och Drakvingarna.
 
 ### Äventyret
 - Man väljer **Bulbasaur, Charmander eller Squirtle** och går stigen genom **sju områden**: Skogen, Stranden, Grottan, Vulkanen, Snöberget, Himlaskogen och Spökskogen.
@@ -76,6 +76,10 @@ En Pokédex med spel för Svante (6 år) och Selma (9 år) på iPad. Allt är p�
     - **Åsktoppen** med Zapdos: räkna blixtar efter räknesteget.
     - **Eldtoppen** med Moltres: vilken typ är stark mot vad?
   - **Articuno, Zapdos och Moltres** finns nu bara här och är borta från Stranden, Snöberget, Himlaskogen och Vulkanen.
+  - **Belöningar:** **Drakhuvan** för Drakmärket och **Drakvingarna** när alla tre fåglarna har följt med.
+  - **Albumet** har en åttonde sida med 8 märken. Den heter "Hemligt" tills pusslet är klart och sedan "Drakfjället".
+  - Det finns en saga, "Morbror Olof och drakägget".
+  - Carl påminner om att värma drakägget och om att flyga upp till Molnen.
 - **Professor Carl** ger tips via lampknappen.
 
 ### Lillemors trädgård
@@ -131,7 +135,7 @@ Knappen **Tillsammans** på startsidan syns när det finns minst två tränare. 
 - **Byt Pokémon:** den ena lägger upp en Pokémon och har kvar den tills bytet är klart. Nästa gång syskonet spelar väljer hen vad hen ger tillbaka, eller säger nej tack. Kadabra, Machoke, Graveler och Haunter utvecklas när de byts.
 
 ### Spel och läsning
-- **Sagor:** femton sagor med text på flera nivåer och två frågor efteråt. Några handlar om familjen (Morfar Anders, Farmor Lotta) och en julsaga visas bara i december.
+- **Sagor:** sexton sagor med text på flera nivåer och två frågor efteråt. Några handlar om familjen (Morfar Anders, Farmor Lotta) och en julsaga visas bara i december.
 - **Kapitelboken** "Svantes/Selmas stora resa": fem kapitel där barnets tränare är huvudperson. Ett nytt kapitel öppnas varje dag.
 - **Sifferjakten** (räknespel):
   - Pokémon-butiken: räkna ihop och ge tillbaka växel.
@@ -140,7 +144,7 @@ Knappen **Tillsammans** på startsidan syns när det finns minst två tränare. 
 - **Gissa vem?**, **Memory**, **Vem är störst?**, **Sant eller falskt?** och **Bokstavsjakt**.
 
 ### Klistermärkesalbumet
-- Finns under **Spel → Klistermärken**. Sju temasidor, alltså 58 märken (Trädgården har 10, de andra 8): Samla, Typer, Äventyr, Fiske, Läsa och räkna, Hemma och tillsammans och Trädgården.
+- Finns under **Spel → Klistermärken**. Åtta temasidor, alltså 66 märken (Trädgården har 10, de andra 8). Den åttonde sidan heter "Hemligt" tills det hemliga pusslet är klart: Samla, Typer, Äventyr, Fiske, Läsa och räkna, Hemma och tillsammans och Trädgården.
 - Märkena ges **automatiskt** för saker man gör, även sådant man gjorde innan albumet fanns. Exempel: 10 fångade Pokémon, 5 vatten-Pokémon, första märket, tio fiskar, fem lästa sagor, Räkneracet på en minut, ett nytt rum i huset, första brevet till syskonet och julklappen.
 - På startsidan visas en röd prick på Spel och ett meddelande när nya märken finns. Man trycker **Klistra in i albumet** och får 5 mynt per märke och 30 mynt för varje full sida.
 - Tomma rutor visar en skugga av Pokémon och ett frågetecken. Trycker man på en ruta läses det upp hur man får märket.
@@ -206,7 +210,8 @@ Knappen **Tillsammans** på startsidan syns när det finns minst två tränare. 
 - Skattjakt där den ena gömmer en skatt och skriver en ledtråd.
 - "Syskonet har den!" i Pokédexen.
 - Läsrapport på föräldrarsidan.
-- Pokémon-ägg som kläcks.
+- Fler ägg som kläcks (drakägget på Drakfjället finns redan).
+- **Mästarön:** alla ledare med starkare lag och en final mot Mästaren (sparat till senare).
 - Fler klistermärken (till exempel för minispelen, som inte sparar något än).
 - Högtider som påsk, sommar och halloween.
 - Generation 2 (Pokémon 152–251) med nya områden.

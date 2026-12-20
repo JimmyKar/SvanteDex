@@ -131,8 +131,10 @@
     (toTeam ? state.team : state.box).push(m);
     if (!state.caught.includes(id)) state.caught.push(id);
     P[k] = true; save(); markSeen(id);
+    const rw = PR.checkRewards();
     if (window.Sfx) window.Sfx.play('catch');
     await modal({ title: `${bird} följer med dig!`, pic: id, big: true, text: `Du klarade alla tre! ${bird} breder ut sina vingar och landar bredvid dig. ${toTeam ? 'Den är nu med i ditt lag.' : 'Laget är fullt, så den vilar i lådan.'}`, buttons: [['ok', 'Hurra!', 'yellow']] });
+    if (rw.length) await modal({ title: 'En belöning!', fig: PR.avatar(PR.wear(ME.look, PR.ITEMS.find((it) => it.name === rw[0])), 130), big: true, text: `Morbror Olof ger dig ${rw.join(' och ')}! Nu kan du flyga som en drake. Titta i garderoben i byn.` });
     renderSky();
   };
   const renderSky = () => {
@@ -165,5 +167,15 @@
   };
   const skyLabel = () => { const P = EX().peaks || {}; const n = ['is', 'ask', 'eld'].filter((k) => P[k]).length; return n ? `Molnen ${n}/3` : 'Molnen'; };
 
-  Object.assign(AV, { DRAKBO, visitEgg, eggLabel, DRAK_DECO, SKY, visitSky, skyLabel, PEAK_LIST });
+  // Carls tips om Drakfjället
+  const drakHint = () => {
+    if (!state.badges.includes('drak') && state.area !== 'drak') return '';
+    const e = EX().egg || {}, P = EX().peaks || {};
+    if (e.taken && !e.hatched && !(e.warm || []).includes(todayStr())) return ' Glöm inte att värma drakägget i Drakboet i dag!';
+    if (state.badges.includes('drak') && !(P.is && P.ask && P.eld)) return ' Har du flugit upp ovanför molnen? Tryck på Molnen högst upp på Drakfjället.';
+    if (!e.taken && state.area === 'drak') return ' Morbror Olof säger att det finns ett drakbo på Drakfjället. Har du hittat det?';
+    return '';
+  };
+
+  Object.assign(AV, { drakHint, DRAKBO, visitEgg, eggLabel, DRAK_DECO, SKY, visitSky, skyLabel, PEAK_LIST });
 })();
