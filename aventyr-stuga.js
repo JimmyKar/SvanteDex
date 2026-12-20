@@ -7,12 +7,12 @@
   const owned = id => PR.owns(id);
   const title = id => PR.ITEM[id].name;
   const furniture = ['m-lykta', 'm-lyktslinga', 's-matta', 's-vila', 's-tag', 's-kikare'];
-  const builds = ['s-veranda', 's-loft'];
+  const builds = ['s-veranda', 's-loft', 's-tank', 's-odla'];
   const beds = () => 2 + Number(owned('s-veranda')) + Number(owned('s-loft'));
   const load = () => {
     const s = JSON.parse(localStorage.getItem(key) || '{}');
     if (!s || typeof s !== 'object' || Array.isArray(s)) throw Error();
-    return { guests: [], hidden: [], ...s };
+    return { guests: [], hidden: [], stage: 0, watered: '', fruit: 0, ...s };
   };
   const save = s => {
     try { localStorage.setItem(key, JSON.stringify(s)); return true; }
@@ -59,6 +59,28 @@
     </svg>`;
   };
 
+  const tank = (fish, page) => `<div class="stuga-hav">
+    ${fish.slice(6*page, 6*page+6).map((id,i) =>
+      button('fish:'+id, `<svg aria-hidden="true" viewBox="0 0 100 62">
+        <g fill="${['#ffbc65','#b9ee98','#ff9592','#f5da79','#b7befc','#83ebdf'][i]}" stroke="#16436a" stroke-width="3" stroke-linejoin="round">
+          <path d="M70 32l22-20q-6 17 0 39zM31 22l15-16 13 15"/>
+          <ellipse cx="43" cy="32" rx="31" ry="19"/><circle cx="27" cy="29" r="3" fill="#16436a"/>
+          <path d="M40 17q14 15 0 30m11-27q12 12 0 24" fill="none" stroke="white" stroke-width="5"/>
+        </g><circle cx="8" cy="15" r="5" stroke="white" stroke-width="2" fill="none"/>
+      </svg>${esc(BY_ID.get(id).name)}`)).join('') || '<strong>Inga fiskar än</strong>'}
+    </div>`;
+  const garden = stage => `<svg class="stuga-vy" role="img" aria-label="Drakfrukt, steg ${stage} av 3" viewBox="0 0 660 260">
+    <rect width="660" height="260" fill="#a3e1eb"/><circle cx="565" cy="66" r="39" fill="#fff7b3"/>
+    <path d="M0 170Q165 80 319 156Q520 80 660 126V260H0" fill="#408578"/>
+    <path d="M0 189Q110 140 284 185Q530 122 660 178V260H0" fill="#8acc78"/>
+    <path d="M80 171h500l-17 67H97z" fill="#bc6841"/><rect x="72" y="166" width="516" height="24" rx="7" fill="#f1ad67"/>
+    ${[165,330,495].map((x,i)=>`<g transform="translate(${x} 165)">
+      <ellipse rx="68" ry="13" fill="#794132"/>
+      ${stage ? `<g transform="scale(${stage===1 ? .48 : 1})"><path d="M0 0v-106M0-48Q-47-98-58-42M0-76Q42-126 50-71" stroke="#136351" stroke-width="25" stroke-linecap="round" fill="none"/>
+      <path d="M-4-5v-102M-4-50Q-47-99-59-47M-3-78Q39-127 48-74" stroke="#81cd5a" stroke-width="9" stroke-linecap="round" fill="none"/>
+      ${stage>1 ? `<g transform="translate(${i===1 ? 50 : -58} ${i===1 ? -60 : -31})"><ellipse rx="23" ry="27" fill="${stage===3 ? '#e93578' : '#fff3b4'}"/><path d="M-21 8l-9-20 17 11M23 9l8-21-18 11M0 9l-8-15 8 4 8-4" fill="#a0df54"/></g>` : ''}</g>` : ''}
+    </g>`).join('')}</svg>`;
+
   const button = (action, label, on = false) => `<button class="btn${on ? ' yellow' : ''}" data-stuga="${action}">${label}</button>`;
   const tabs = { home: 'Hemma', guests: 'Bjud in', shop: 'Bygg', decor: 'Möblera' };
   const render = (tab = 'home', page = 0) => {
@@ -75,7 +97,18 @@
       return button('toggle:'+id, title(id)+(s.hidden.includes(id) ? ' · Visa' : ' · Ta bort'), !s.hidden.includes(id));
     }).join('');
     let text, content;
-    if (tab === 'guests') {
+    const fish = state.extra?.fish?.book || {};
+    const ids = Object.keys(fish).map(Number).filter(id => BY_ID.has(id) && fish[id]?.c);
+    const ready = s.watered !== AV.todayStr();
+    if (tab === 's-tank') {
+      text = ids.length ? `Du har ${ids.length} sorters fisk. Tryck på en fisk så får du höra vad den väger.` : 'Fiska i hamnen! Fångar du en fisk får den simma här.';
+      content = (page ? button('page:'+(page-1), 'Förra') : '') + (6*page+6 < ids.length ? button('page:'+(page+1), 'Nästa') : '');
+    } else if (tab === 's-odla') {
+      text = ['Sätt ett frö i jorden. Du får frön här.', 'En liten planta! '+(ready ? 'Vattna den.' : 'Vattna i morgon.'), 'Nu blommar det! '+(ready ? 'Vattna igen.' : 'Vattna igen i morgon.'), 'Tre drakfrukter är mogna!'][s.stage];
+      text += ' I korgen har du '+s.fruit+'.';
+      content = (s.stage===0 ? button('plant','Så ett frö',true) : s.stage===3 ? button('harvest','Plocka',true) : ready ? button('water','Vattna',true) : '') +
+        (s.fruit ? visitors.map(id=>button('feed:'+id,'Bjud '+name(id))).join('') || 'Tryck på Bjud in för att dela frukt.' : '');
+    } else if (tab === 'guests') {
       const pages = Math.max(1, Math.ceil(all.length/12));
       text = `Här bor ${visitors.length} av ${beds()}. Välj en vän. Laget ändras inte.`;
       content = all.slice(page*12, page*12+12).map(id => button('guest:'+id, name(id), visitors.includes(id))).join('') +
@@ -90,9 +123,14 @@
       text = visitors.length ? 'Tryck på en vän för att mysa tillsammans.' : 'Din egen stuga i Färjestad! Tryck på Bjud in för att få sällskap.';
       content = residents || 'Här finns plats för '+beds()+' vänner.';
     }
+    if (tab==='home') {
+      const extras = ['s-tank','s-odla'].filter(owned);
+      if (extras.length) content += '<div class="stuga-rad">'+items(extras)+'</div>';
+      else text += ' Tryck på Bygg för att få ett akvarium eller en trädgård.';
+    }
     view.innerHTML = `<div class="bar">${button('back', I.back+'Stigen')}<strong>${SD.coinIcon(24)} ${PR.wallet().coins} mynt</strong></div>
       <section class="stuga"><div class="stuga-rad"><h1>Stugan</h1>${button('read', I.speaker+'Läs högt')}</div>
-      ${room(s)}
+      ${tab === 's-tank' ? tank(ids,page) : tab === 's-odla' ? garden(s.stage) : room(s)}
       <div class="stuga-rad">${Object.entries(tabs).map(([id,label]) => button(id,label,id===tab)).join('')}</div>
       <p>${esc(text)}</p><div class="stuga-rad stuga-val">${content}</div></section>`;
     const root = view.querySelector('.stuga');
@@ -100,7 +138,7 @@
       if (!root.isConnected) return;
       const [act, id] = b.dataset.stuga.split(':');
       if (act === 'back') return AV.renderMap();
-      if (act === 'read') return speak(text+' '+root.querySelector('.stuga-val').innerText);
+      if (act === 'read') return speak('Hemma. Bjud in. Bygg. Möblera. '+text+' '+(root.querySelector('.stuga-hav')?.innerText || '')+' '+root.querySelector('.stuga-val').innerText);
       if (act in tabs) return render(act);
       if (act === 'page') return render(tab,+id);
       if (act === 'buy') {
@@ -109,10 +147,32 @@
         const answer = await modal({ title: title(id), text: `Vill du köpa för ${price} mynt?`, buttons: [['no','Nej'], ['yes','Köp','yellow']] });
         if (answer !== 'yes' || !root.isConnected) return;
         if (!PR.buy(id) || !owned(id)) return modal({ title: 'Oj!', text: 'Det gick inte att köpa.' });
-        render(tab);
+        render(['s-tank','s-odla'].includes(id) ? id : tab);
         speak(title(id)+' är din!');
         return;
       }
+      if (act === 'fish') {
+        const f = fish[id];
+        return modal({ title: BY_ID.get(+id).name, text: `Du har fångat ${f.c}. Den största vägde ${String(f.best).replace('.',',')} kilo!` });
+      }
+      if (act === 'plant' && !s.stage) s.stage = 1;
+      if (act === 'water' && [1,2].includes(s.stage) && s.watered !== AV.todayStr()) {
+        s.stage++;
+        s.watered = AV.todayStr();
+      }
+      if (act === 'harvest' && s.stage===3) {
+        s.stage = 0;
+        s.fruit += 3;
+      }
+      if (act === 'feed' && s.fruit && visitors.includes(+id)) {
+        s.fruit--;
+        if (save(s)) {
+          render(tab);
+          modal({ title: BY_ID.get(+id).name, text: 'Ni delar på en drakfrukt. Nu har ni rosa tungor båda två!' });
+        }
+        return;
+      }
+      if (act === 'visit' && ['s-tank','s-odla'].includes(id)) return render(id);
       if (act === 'visit') return modal({ title: title(id), text: id === 's-loft' ? 'Du klättrar upp. Här hörs regnet mot taket.' : 'Du sitter på verandan och ser båtarna gå förbi.' });
       if (act === 'toggle') s.hidden = s.hidden.includes(id) ? s.hidden.filter(k=>k!==id) : [...s.hidden,id];
       if (act === 'guest') {
@@ -128,6 +188,7 @@
       }
       if (save(s)) {
         render(act==='guest' ? 'home' : tab, page);
+        if (['plant','water','harvest'].includes(act)) speak(view.querySelector('.stuga p').textContent);
         if (act==='guest' && s.guests.includes(+id)) speak('Välkommen hem, '+BY_ID.get(+id).name+'!');
       }
     });

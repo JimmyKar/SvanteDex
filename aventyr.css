@@ -521,3 +521,11 @@
   .stuga-tag { animation: stuga-tur 7s ease-in-out infinite alternate; }
   @keyframes stuga-tur { to { transform:translateX(380px); } }
 }
+.stuga-hav { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(195px,100%),1fr)); gap:12px; padding:20px; margin:14px auto; max-width:840px; background:linear-gradient(#46cbd2,#176881 88%,#efcc91 89%); border:8px solid #26546b; border-radius:24px; }
+.stuga-hav .btn,.stuga-hav strong { flex-direction:column; min-height:120px; background:#16436a; color:white; box-shadow:none; display:flex; align-items:center; justify-content:center; }
+.stuga-hav svg { width:100px; }
+@media (prefers-reduced-motion:no-preference) {
+  .stuga-hav svg { animation:stuga-sim 3s ease-in-out infinite alternate; }
+  .stuga-hav button:nth-child(even) svg { animation-delay:-2s; }
+  @keyframes stuga-sim { from { transform:translate(-15px,4px); } to { transform:translate(15px,-4px); } }
+}

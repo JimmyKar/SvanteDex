@@ -436,6 +436,8 @@
     // Stugan. Köpet och mynten sparas tillsammans i plånboken.
     { id: 's-veranda', name: 'Veranda', slot: 'stuga', price: 80 },
     { id: 's-loft', name: 'Loft', slot: 'stuga', price: 120 },
+    { id: 's-tank', name: 'Akvarium', slot: 'stuga', price: 65 },
+    { id: 's-odla', name: 'Trädgård', slot: 'stuga', price: 50 },
     { id: 's-matta', name: 'Rismatta', slot: 'stuga', price: 20 },
     { id: 's-vila', name: 'Hängmatta', slot: 'stuga', price: 35 },
     { id: 's-tag', name: 'Tågbana', slot: 'stuga', price: 55 },

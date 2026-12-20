@@ -16,7 +16,7 @@ En ny version av koden får aldrig göra att gamla sparningar slutar fungera.
    - `svantedex-p<id>-stories` – lästa sagor (lista med saga-id:n, standard `[]`)
    - `svantedex-p<id>-chapters` – kapitelböckerna (`{ resa: { n: lästa kapitel, day: dag för senaste }, morgon: { n, day } }`, ett nytt kapitel per dag; `morgon` är boken om Morgonlandet och kapitlen kräver att man har kommit så långt). Spara alltid med `saveCh(c, bok)` så att de andra böckerna finns kvar.
    - `svantedex-p<id>-house` – Mitt hus (möbler, tapet, golv, Pokémon som bor där och deras glädje, `sets` för klara möbelset, `candy` för dagens godis, `built` och `rooms` för utbyggda rum, `dinner`, `seekDay` och `chest`; standard är en säng och en matta)
-   - `svantedex-p<id>-stuga` – Stugan i Färjestad (`guests` och `hidden`, båda standard `[]`). Byggen och köp ligger i plånboken. Ändra aldrig Mitt hus när Stugan möbleras.
+   - `svantedex-p<id>-stuga` – Stugan i Färjestad (`guests` och `hidden`, båda standard `[]`, samt `stage` och `fruit` 0, `watered` tom sträng). Byggen och köp ligger i plånboken. Ändra aldrig Mitt hus när Stugan möbleras.
    - `svantedex-p<id>-wallet` – mynt och köpta saker (`owned` är en lista med sak-id:n)
    - `svantedex-p<id>-skill` – läs- och mattesteg som anpassar sig (`read` 0–4, `math` 0–5, `hist`, `lock` från föräldrarsidan). Startar från tränarens läsnivå om nyckeln saknas.
    - `svantedex-p<id>-matte` – Sifferjakten (`best`: rekord i Räkneracet, sekunder)
