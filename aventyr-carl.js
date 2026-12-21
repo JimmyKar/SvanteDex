@@ -218,6 +218,9 @@
         if (hit) add(`Morgonlandet: ${a.name}${tag(hit[1])}`);
         if (nh) add(`Morgonlandet: ${a.name} på kvällen${tag(nh[1])}`);
       }
+      const nb = AV.NATTBORG, nbW = nb.wild.find(([x]) => x === id);
+      if (nbW) add(`Morgonlandet: ${nb.name}${tag(nbW[1])}`);
+      for (const [ids, where] of AV.MO_CATCH || []) if (ids.includes(id)) add(`Morgonlandet: ${where}`);
       if ([152, 155, 158].includes(id)) add('Välj den som första Pokémon i Morgonlandet');
       for (const [f, l] of Object.entries(EVOLVE)) if (+f > 151) for (const [t, lv] of l) if (t === id) add(`Utvecklas från ${BY_ID.get(+f).name} på nivå ${lv}`);
     }

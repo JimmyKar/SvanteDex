@@ -194,6 +194,7 @@
   });
   Object.assign(MO_COLOR, { unown: '#4C5A6E', kammare: '#120E1F' });
   Object.assign(MO_SIDES, { unown: visitUnown, kammare: visitKammare });
+  AV.MO_CATCH.push([[246], 'Ruinerna: kammaren (tolv Unown-bokstäver)']);
   MO_QUESTS.push(() => {
     const e = MO();
     if (!e.beats['arrive-ruin']) return [];

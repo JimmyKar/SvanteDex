@@ -199,6 +199,7 @@
   });
   Object.assign(MO_COLOR, { verkstad: '#E9A23B', vaxlar: '#3D5A8A', gruva: '#5A4632' });
   Object.assign(MO_SIDES, { verkstad: visitVerkstad, vaxlar: visitVaxlar, gruva: visitGruva });
+  AV.MO_CATCH.push([[95, 208], 'Stålberget: gruvan']);
   MO_QUESTS.push(() => {
     const e = MO();
     if (!e.beats['arrive-stal']) return [];

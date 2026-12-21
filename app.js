@@ -5,7 +5,15 @@
   const K = (n) => PR.key(n);
   const LEVEL = ME ? ME.level : 'mellan';
   // De Pokémon som syns i SvanteDex och spelen (Kanto, och de nya när man är Mästare)
-  const DEX = PR.dexList(), DEXMAX = PR.dexMax(), DEXN = DEX.length;
+  // Hur många Pokémon som syns. Uppdateras vid varje sidbyte, så att den som just blev Mästare ser de nya direkt.
+  let DEX = PR.dexList(), DEXMAX = PR.dexMax(), DEXN = DEX.length;
+  // Startsidans kort byggs en gång, så när antalet ändras laddas sidan om (allt är redan sparat). Returnerar true då.
+  const refreshDex = () => {
+    if (PR.dexMax() === DEXMAX) return false;
+    DEX = PR.dexList(); DEXMAX = PR.dexMax(); DEXN = DEX.length;
+    if (window.SD) { window.SD.DEX = DEX; window.SD.DEXMAX = DEXMAX; }
+    location.reload(); return true;
+  };
 
   // ---------- Grunddata ----------
   const TYPES = {
@@ -989,6 +997,7 @@
     document.title = title ? `${title} – SvanteDex` : 'SvanteDex';
   };
   const route = () => {
+    if (refreshDex()) return;
     stopSpeaking();
     detailKeys = null;
     const h = location.hash.replace('#', '');

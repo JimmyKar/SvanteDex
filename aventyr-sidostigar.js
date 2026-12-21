@@ -357,7 +357,7 @@
     const R = Object.assign({ title: 'Pulkarace med Hedda', key: 'hedda', look: 'hedda', verb: 'åkte' }, sd.race || {});
     stopSpeaking();
     const ROUNDS = 5, start = Date.now();
-    const pool = SD.DEX.map((p) => p.id).filter((id) => LV() === 'latt' ? BY_ID.get(id).name.length <= 6 : true);
+    const pool = PR.dexList().map((p) => p.id).filter((id) => LV() === 'latt' ? BY_ID.get(id).name.length <= 6 : true);
     let k = 0, busy = false;
     const draw = () => {
       const pick = shuffle(pool.slice()).slice(0, LV() === 'latt' ? 2 : 3), target = pick[0], opts = shuffle(pick.slice());

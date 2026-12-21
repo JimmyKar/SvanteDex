@@ -4,7 +4,7 @@ En Pokédex med spel för Svante (6 år) och Selma (9 år) på iPad. Allt är p�
 
 **Appen:** https://jimmykar.github.io/SvanteDex/. Öppna den i Safari och välj Dela → Lägg till på hemskärmen.
 
-> **Senast uppdaterad:** 21 december 2026 (v89: Fortsätt berättelsen efter avbrott i Morgonlandet och sparskydd för oläsbara sparningar). Den här filen hålls aktuell vid varje ändring, så att arbetet kan fortsätta i en ny session.
+> **Senast uppdaterad:** 21 december 2026 (v90: alla 251 går att fånga, fler ägg på fritids, Raikou, Entei och Suicune efter slutet, och SvanteDex visar de nya direkt när man blir Mästare). Den här filen hålls aktuell vid varje ändring, så att arbetet kan fortsätta i en ny session.
 
 ---
 
@@ -49,7 +49,7 @@ En Pokédex med spel för Svante (6 år) och Selma (9 år) på iPad. Allt är p�
 - **Varje dag:** glittrande gräs med en ovanlig Pokémon och Morfar Anders Dagens spår.
 - **Kvälls-Pokémon** efter klockan 18.
 - **Alla 151 går att fånga.** Den som har alla får en fest och Mew-kronan.
-- **Alla 251.** När du har fångat alla i Kanto och Morgonlandet blir det fest på kartan. Du får Celebi-kransen i garderoben. **Känt fel** – utdelningen fungerar med en komplett testsparning men alla 251 går ännu inte att fånga från en ny sparning.
+- **Alla 251.** När du har fångat alla i Kanto och Morgonlandet blir det fest på kartan. Du får Celebi-kransen i garderoben. Alla 251 går att fånga med en enda tränare, vilken startpokémon man än väljer (testat med ett skript som räknar alla vägar). Professor Carls tips visar var varje Pokémon finns.
 - **Göra Pokémon pigga igen:**
   - **Center** på stigen: där blir hela laget pigga, och man får minst tre stjärnbollar. Efteråt kan man trycka på Center (Vila här) igen när man vill.
   - **Dryck:** ge den under **Laget** eller i en strid, både mot tränare och vilda Pokémon.
@@ -109,7 +109,7 @@ En Pokédex med spel för Svante (6 år) och Selma (9 år) på iPad. Allt är p�
 - **Efter Vera:** en kort läskig scen när fyren slocknar och någon med gula ögon står på klipporna. Sedan varm choklad med Lotta och Stefan.
 - **Bärskogen** (område 2, nivå 9–15): insekter och gräs-Pokémon, på kvällen även Gastly och Murkrow. Lysande ögon blinkar i buskarna.
   - **Kapten Dimma** visar sig första gången: en sömnig figur i nattmössa och pyjamas som har plockat alla bär.
-  - **Fritids:** Abbe och Per-Arne ger ett Pokémon-ägg. Man värmer det en gång om dagen, och efter tre dagar kläcks en bebis (Pichu, Cleffa, Igglybuff, Togepi, Tyrogue, Smoochum, Elekid eller Magby, alla olika). Man kan också leka kurragömma en gång om dagen (10 mynt).
+  - **Fritids:** Abbe och Per-Arne ger ett Pokémon-ägg. Man värmer det en gång om dagen, och efter tre dagar kläcks en bebis (Pichu, Cleffa, Igglybuff, Togepi, Tyrogue, Smoochum, Elekid eller Magby, alla olika). När alla bebisar är kläckta finns ägg med de startpokémon man inte valde, och sedan kan man få fler ägg om man vill (till exempel en ny Tyrogue för en annan utveckling). Man kan också leka kurragömma en gång om dagen (10 mynt).
   - **Loppis:** tre begagnade saker varje dag (två kläder eller frisyrer och en möbel) till halva priset.
   - **Insektstävlingen** (tisdag, torsdag och lördag): fånga en insekt. Ovanliga och starka ger fler poäng. Man tävlar mot Tim och Lisa om mynt och stjärnbollar.
   - **Den gamla stenen:** Celebis helgedom. Efter slutet på akt 2 lyser den, och Celebi kan fångas.
@@ -129,7 +129,7 @@ En Pokédex med spel för Svante (6 år) och Selma (9 år) på iPad. Allt är p�
 - **Klocktornet** (område 5, nivå 25–31): spöken och psykiska Pokémon i trapporna, Murkrow på kvällen. Morgonklockan högst upp är tyst.
   - **Tornets topp (vändningen):** innan man når ledaren hinner man ifatt Kapten Dimma, som är livrädd. Allt blir mörkt och **Nattskuggan** visar sig för första gången (svart kappa, huva, bara gula ögon). Han tar klockkläppen och den senaste kartbiten. Kapten Dimma ångrar sig och lovar att hjälpa till. Sedan tröstar Lotta och Stefan.
   - Den stulna kartbiten syns på kartan som "Stulen!" (`extra.karta.stolen`), men räknas fortfarande.
-  - **Brända tornet:** Raikou, Entei och Suicune vaknar och springer iväg ut i landet (de blir sedda i SvanteDex).
+  - **Brända tornet:** Raikou, Entei och Suicune vaknar och springer iväg ut i landet (de blir sedda i SvanteDex). Efter slutet på akt 2 kommer de hem till tornet, en i taget. Man får ett försök om dagen (nivå 50).
   - **Urverket:** tre frågor om dagen där man läser en klocka med visare (hela timmar, halv och kvart efter nivå).
   - **Klockspelet:** fyra klockor spelar en melodi som man spelar efter, en gång om dagen.
   - **Klockledaren Holger** ger Klockmärket och kartbit fem.
@@ -256,6 +256,7 @@ Knappen **Tillsammans** på startsidan syns när det finns minst två tränare. 
 - Gör en **säkerhetskopia** på föräldrarsidan ibland.
 - Uppdateringar kommer när appen startas om: svep bort den och öppna den igen.
 - **Sparskydd i äventyret:** om sparningen för Kanto eller Morgonlandet finns men inte går att läsa (trasig text, okänd version eller lagringen svarar inte) skrivs den aldrig över. Äventyret visar då "Äventyret vilar" med en ruta för vuxna där texten kan kopieras. I Morgonlandet finns knappen "Åk hem till Kanto". Om en sparning misslyckas (till exempel full lagring) visas ett meddelande en gång. Töm inte Safari för att lösa ett spelfel.
+- **Nya Pokémon i det vilda (v90):** Wooper i Färjestad, Sudowoodo och Bellossom i Bärskogen, Shuckle och Espeon i Ruinerna, Snubbull och Blissey i Lyktstaden, Wobbuffet, Porygon2 och Crobat (kväll) i Klocktornet, Politoed och Slowking på Virvelöarna, Scizor på Stålberget.
 - **Fortsätt berättelsen:** om iPaden stängs mitt i en viktig scen i Morgonlandet (efter en ledarvinst, Sam, kartan som blir hel, slutstriden, klockan, soluppgången eller festen) blir den gula knappen på kartan "Fortsätt berättelsen". Scenen visas igen, och belöningen i slutet ges exakt en gång.
 
 ---

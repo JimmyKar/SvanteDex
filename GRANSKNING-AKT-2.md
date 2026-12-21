@@ -46,6 +46,8 @@ Berör särskilt `aventyr-morgon.js` (leaderWin), `aventyr-isgrottan.js` (MO_TRA
 
 ### Celebi-kransen går inte att nå i ett vanligt nytt spel
 
+> **Åtgärdat i v90.** Alla 100 nya arter går att nå från varje startval, och alla har ett tips hos Professor Carl. Övergången till Mästare och skolans läsuppgift är också rättade.
+
 **Kodgenomgång och beräkning på spelets tabeller.** Kransen accepterar 251 unika nummer för samma tränare i de två länderna tillsammans. Mitt tidigare test med 250 och 251 visade att utdelningen fungerar när numren redan finns. Det visade inte att de kan samlas in.
 
 Jag räknade generöst med alla tre startvalen, dag och kväll, borgen, fisket, äggen, insekterna, dykningen, gruvan, kammaren, slutets tre fångster och upprepade utvecklingar. **18 av de 100 nya arterna saknar ändå en väg in i samlingen** i de källor jag hittade. Motståndarlag, sedda bilder, sagor och märken ger inga fångster.

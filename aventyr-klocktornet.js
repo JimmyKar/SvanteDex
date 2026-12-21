@@ -7,7 +7,7 @@
 (() => {
   const AV = window.AventyrInre;
   if (!AV) return; // ingen spelare vald än
-  const { ME, PR, esc, speak, stopSpeaking, I, view, $, state, save, modal, TRAINER_LOOK, LOTTA_LOOK, STEFAN_LOOK, stats,
+  const { ME, PR, BY_ID, esc, speak, stopSpeaking, I, view, $, state, save, modal, TRAINER_LOOK, LOTTA_LOOK, STEFAN_LOOK, stats,
     MO, MO_SIDES, MO_EXTRA, MO_BLOCK, MO_ARRIVE, MO_WIN, MO_ICONS, MO_COLOR, MO_QUESTS, rnd } = AV;
   // Finns i en fil som läses in senare. Anropas först när allt är inläst.
   const fwd = (n) => (...x) => AV[n](...x);
@@ -81,7 +81,21 @@
   // ---------- Brända tornet: tre legendariska Pokémon springer iväg ----------
   const visitBrand = async () => {
     const e = MO();
-    if (e.beats.brand) { await modal({ title: 'Brända tornet', text: 'Det luktar fortfarande rök här. Raikou, Entei och Suicune springer någonstans i Morgonlandet. Kanske ser du dem igen en dag.' }); return; }
+    if (e.beats.brand) {
+      // Efter slutet kommer Raikou, Entei och Suicune tillbaka hit. Ett försök om dagen (extra.hund = dagen).
+      const left = [243, 244, 245].filter((id) => !state.caught.includes(id));
+      if (e.beats.slut && left.length) {
+        if (e.hund === AV.todayStr()) { await modal({ title: 'Brända tornet', text: 'Spåren är borta för i dag. Kom tillbaka i morgon, så kanske de är här igen!' }); return; }
+        const id = left[0], nm = BY_ID.get(id).name;
+        const ans = await modal({ title: 'Spår i askan!', pic: id, text: `Nu när morgonen är tillbaka har ${nm} kommit hem till tornet. Den står alldeles stilla och tittar på dig. Vill du försöka fånga den?`, buttons: [['nej', 'Inte nu'], ['ja', 'Ja!', 'yellow']] });
+        if (ans !== 'ja') return;
+        e.hund = AV.todayStr(); save();
+        AV.renderWild({ id, w: 1, lvl: 50, chance: 0.7, label: 'Legendarisk' });
+        return;
+      }
+      await modal({ title: 'Brända tornet', text: e.beats.slut ? 'Raikou, Entei och Suicune vilar i tornet. De känner igen dig!' : 'Det luktar fortfarande rök här. Raikou, Entei och Suicune springer någonstans i Morgonlandet. När morgonen kommer tillbaka kanske de kommer hem hit.' });
+      return;
+    }
     const ans = await modal({ title: 'Brända tornet', text: 'Bredvid Klocktornet står ett gammalt torn som brann ner för länge sedan. Golvet knarrar. Vill du gå in?', buttons: [['nej', 'Nej'], ['ja', 'Ja, försiktigt', 'yellow']] });
     if (ans !== 'ja') return;
     await modal({ title: 'Något rör sig i källaren!', html: `<div class="kt-beasts">${[243, 244, 245].map((id) => `<img src="${AV.img(id)}" alt="">`).join('')}</div>`,
@@ -224,12 +238,14 @@
   });
   Object.assign(MO_COLOR, { brand: '#8E4A2E', urverk: '#735797', klockspel: '#C9A227' });
   Object.assign(MO_SIDES, { brand: visitBrand, urverk: visitUrverk, klockspel: visitSpel });
+  AV.MO_CATCH.push([[243, 244, 245], 'Klocktornet: Brända tornet, efter slutet på akt 2'], [[250], 'Klocktornet: högst upp, efter slutet på akt 2']);
   MO_QUESTS.push(() => {
     const e = MO();
     if (!e.beats['arrive-klock']) return [];
     const out = [];
     out.push([!!e.beats.toppen, 'Tornets topp', e.beats.toppen ? 'Nattskuggan tog klockkläppen och en kartbit. Vi måste få tillbaka dem!' : 'Klättra upp till toppen av Klocktornet.']);
-    out.push([!!e.beats.brand, 'Brända tornet', e.beats.brand ? 'Raikou, Entei och Suicune springer någonstans i landet.' : 'Något sover i Brända tornet.']);
+    const dogs = [243, 244, 245].filter((id) => state.caught.includes(id)).length;
+    out.push([!!e.beats.brand && (!e.beats.slut || dogs === 3), 'Brända tornet', !e.beats.brand ? 'Något sover i Brända tornet.' : !e.beats.slut ? 'Raikou, Entei och Suicune springer någonstans i landet.' : dogs === 3 ? 'Du har fångat Raikou, Entei och Suicune!' : `Raikou, Entei och Suicune har kommit hem till Brända tornet. Du har fångat ${dogs} av 3.`]);
     out.push([e.urverk === today(), 'Urverket', e.urverk === today() ? 'Klar för i dag!' : 'Hjälp Holger att läsa klockorna.']);
     out.push([SP().day === today(), 'Klockspelet', SP().day === today() ? 'Klar för i dag!' : 'Spela melodin på klockspelet.']);
     return out;

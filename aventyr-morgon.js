@@ -340,8 +340,8 @@
     return { q, right: String(r), choices: opts(r, near).map(String), kind: 'math' };
   };
   const readQ = () => {
-    const lvl = PR.textLevel(), ids = AV.SD.DEX.filter((p) => p.id > 151 && p.id !== 201).map((p) => p.id);
-    const id = ids[rnd(ids.length)], p = BY_ID.get(id);
+    const lvl = PR.textLevel(), ids = PR.dexList().filter((p) => p.id > 151 && p.id !== 201 && p.text).map((p) => p.id);
+    const id = ids.length ? ids[rnd(ids.length)] : 152, p = BY_ID.get(id);
     const sent = (p.text.match(/[^.!?]+[.!?]+/g) || [p.text]).map((x) => x.trim());
     const text = sent.slice(0, lvl === 'latt' ? 1 : lvl === 'mellan' ? 2 : 3).join(' ').split(p.name).join('???');
     const others = new Set([id]);
@@ -449,6 +449,15 @@
     'Bärplockaren Lisa': { skin: '#B97C55', hairStyle: 'tvatofsar', hair: '#2B2B2B', head: null, shirt: '#E8679E', pants: '#3D5A8A' }
   });
   const BABIES = [172, 173, 174, 175, 236, 238, 239, 240];
+  const START_IDS = [152, 155, 158];
+  // Var nya Pokémon går att få utanför det vilda gräset. Används av Carls ledtrådar (whereIs i aventyr-carl.js).
+  // Varje fil kan lägga till: CATCH.push([[id, ...], 'Plats: hur']).
+  const CATCH = [
+    [BABIES, 'Bärskogen: ägg på fritids'],
+    [START_IDS, 'Bärskogen: ägg på fritids, när alla bebisar har kläckts'],
+    [[165, 167, 10, 13, 11, 14, 204, 193, 123, 214, 127, 12, 15], 'Bärskogen: insektstävlingen'],
+    [[251], 'Bärskogen: den gamla stenen, efter slutet på akt 2']
+  ];
 
   // Första gången i ett område
   const arrive = async (a) => {
@@ -470,16 +479,26 @@
 
   // Fritids: Abbe och Per-Arne passar Pokémon-ägg
   const agg = () => { const g = MO().agg = MO().agg || {}; g.warm = Array.isArray(g.warm) ? g.warm : []; g.hatched = Array.isArray(g.hatched) ? g.hatched : []; return g; };
+  // Vilka ägg som finns: först bebisarna, sedan de startfamiljer man inte har, sedan valfri bebis igen.
+  const eggPool = () => {
+    const g = agg(), babies = BABIES.filter((id) => !g.hatched.includes(id));
+    if (babies.length) return babies;
+    const starters = START_IDS.filter((id) => ![id, id + 1, id + 2].some((x) => state.caught.includes(x)));
+    return starters.length ? starters : BABIES;
+  };
+  const eggsDone = () => BABIES.every((id) => agg().hatched.includes(id)) && START_IDS.every((id) => [id, id + 1, id + 2].some((x) => state.caught.includes(x)));
   const visitFritids = async () => {
     const fig = `<div class="mo-pair">${PR.avatar(ABBE, 110)}${PR.avatar(PERARNE, 110)}</div>`, g = agg();
-    const left = BABIES.filter((id) => !g.hatched.includes(id));
     const ans = await modal({ title: 'Fritids', html: fig,
       text: `Hej ${ME.name}! Vi är Abbe och Per-Arne. Här på fritids passar vi Pokémon-ägg och leker. Vad vill du göra?`,
       buttons: [['nej', 'Hejdå'], ['lek', 'Leka', 'yellow'], ['agg', g.has ? 'Värma ägget' : 'Få ett ägg', 'yellow']] });
     if (ans === 'lek') return playHide();
     if (ans !== 'agg') return;
     if (!g.has) {
-      if (!left.length) { await modal({ title: 'Abbe', html: fig, text: 'Du har kläckt alla våra ägg! Vilken fin samling bebisar du har.' }); return; }
+      if (eggsDone()) {
+        const more = await modal({ title: 'Abbe', html: fig, text: 'Du har kläckt alla sorters ägg! Vilken fin samling. Vill du ha ett ägg till ändå?', buttons: [['nej', 'Nej tack'], ['ja', 'Ja!', 'yellow']] });
+        if (more !== 'ja') return;
+      }
       if (g.lastHatch === today()) { await modal({ title: 'Per-Arne', html: fig, text: 'Ett ägg kläcktes ju nyss! Kom tillbaka i morgon, så har vi ett nytt ägg åt dig.' }); return; }
       g.has = true; g.warm = []; save();
       await modal({ title: 'Ett Pokémon-ägg!', html: `<div class="mo-egg"></div>`, big: true, text: 'Abbe ger dig ett prickigt ägg. Något rör sig där inne! Värm det här på fritids en gång om dagen. Efter tre dagar kläcks det.' });
@@ -487,7 +506,7 @@
     if (g.warm.includes(today())) { await modal({ title: 'Ägget', html: `<div class="mo-egg"></div>`, text: `Du har redan värmt ägget i dag. Det har fått värme ${g.warm.length} av 3 dagar. Kom tillbaka i morgon!` }); renderMap(); return; }
     g.warm.push(today()); save();
     if (g.warm.length < 3) { await modal({ title: 'Du värmer ägget', html: `<div class="mo-egg wiggle"></div>`, text: `Mysigt och varmt! Ägget har fått värme ${g.warm.length} av 3 dagar.${g.warm.length === 2 ? ' Det knakar lite. I morgon kanske det kläcks!' : ''}` }); renderMap(); return; }
-    const pool = BABIES.filter((id) => !g.hatched.includes(id)), id = pool[rnd(pool.length)];
+    const pool = eggPool(), id = pool[rnd(pool.length)];
     await modal({ title: 'Knack, knack …', html: `<div class="mo-egg wiggle crack"></div>`, text: 'Ägget skakar och spricker!', buttons: [['ok', 'Titta!', 'yellow']] });
     g.has = false; g.warm = []; g.hatched.push(id); g.lastHatch = today();
     const m = make(id, 5), toTeam = state.team.length < 6;
@@ -495,7 +514,7 @@
     if (!state.caught.includes(id)) state.caught.push(id);
     save(); markSeen(id);
     if (window.Sfx) window.Sfx.play('catch');
-    await modal({ title: `Det blev en ${BY_ID.get(id).name}!`, pic: id, big: true, text: `En liten bebis-Pokémon! ${toTeam ? 'Den följer med i ditt lag.' : 'Laget är fullt, så den vilar i lådan.'} Abbe och Per-Arne har fler ägg. Kom tillbaka i morgon!`, buttons: [['ok', 'Hej lilla vän!', 'yellow']] });
+    await modal({ title: `Det blev en ${BY_ID.get(id).name}!`, pic: id, big: true, text: `${START_IDS.includes(id) ? 'En liten startpokémon från Morgonlandet!' : 'En liten bebis-Pokémon!'} ${toTeam ? 'Den följer med i ditt lag.' : 'Laget är fullt, så den vilar i lådan.'} Abbe och Per-Arne har fler ägg. Kom tillbaka i morgon!`, buttons: [['ok', 'Hej lilla vän!', 'yellow']] });
     renderMap();
   };
   // Kurragömma: en gång om dagen
@@ -669,7 +688,10 @@
     out.push([d.day === today() && d.done, 'Dagens uppdrag', d.day === today() ? (d.done ? 'Klart för i dag!' : `Fånga en ${BY_ID.get(d.id).name} och visa Lotta och Stefan.`) : 'Gå till Lotta och Stefan i Färjestad.']);
     if (MO().beats['arrive-bar']) {
       const g = agg();
-      out.push([g.has && g.warm.includes(today()), 'Ägget på fritids', g.has ? `Värm ägget en gång om dagen (${g.warm.length} av 3).` : `Hämta ett ägg hos Abbe och Per-Arne. Du har kläckt ${g.hatched.length} av ${BABIES.length}.`]);
+      const kinds = BABIES.filter((id) => g.hatched.includes(id)).length;
+      out.push([g.has ? g.warm.includes(today()) : eggsDone(), 'Ägget på fritids', g.has ? `Värm ägget en gång om dagen (${g.warm.length} av 3).`
+        : eggsDone() ? 'Alla sorters ägg är kläckta! Du kan få fler ägg om du vill.'
+        : kinds < BABIES.length ? `Hämta ett ägg hos Abbe och Per-Arne. Du har kläckt ${kinds} av ${BABIES.length} bebisar.` : 'Abbe och Per-Arne har ägg med nya startpokémon åt dig!']);
       if (contestDay()) out.push([tav().day === today() && !!tav().score, 'Insektstävlingen', 'I dag är det tävling i Bärskogen!']);
     }
     if (MO().beats.helpers) out.push([helpers().length > 0, 'Hjälpare', helpers().length ? `${helpers().map((x) => BY_ID.get(x.id).name).join(', ')} hjälper dig. Byt hos Lotta och Stefan.` : 'Välj gamla Pokémon som hjälpare hos Lotta och Stefan i Färjestad.']);
@@ -692,6 +714,7 @@
     $('#moRead', view).addEventListener('click', () => speak(text));
   };
 
+  Object.assign(AV, { MO_CATCH: CATCH });
   Object.assign(SIDES, { willys: visitWillys, skola: visitSkola, fyren: visitFyren, gast: visitGast, fritids: visitFritids, loppis: visitLoppis, tavling: visitTavling, helgedom: visitHelgedom });
   Object.assign(AV, { SAM_LOOK: SAM, MO_TRAINER: TRAINER, DIMMA_LOOK: DIMMA, moTravel: sail, MO_DELIVER: DELIVER, MO, MO_SIDES: SIDES, MO_SHOW: SHOW, MO_EXTRA: EXTRA, MO_BLOCK: BLOCK, MO_ARRIVE: ARRIVE, MO_WIN: WIN, MO_ICONS: ICONS, MO_COLOR: COLOR, MO_QUESTS: QUESTS,
     moShow, moExtra, moBlocked, moBlock, helpers, helperWith, helperIs, helperImgs, renderHelpers, rnd,

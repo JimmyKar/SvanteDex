@@ -180,6 +180,7 @@
   });
   Object.assign(MO_COLOR, { flyg: '#3D8BEA', strom: '#2EC4B6', dyk: '#1D6FA3', lugia: '#120E1F' });
   Object.assign(MO_SIDES, { flyg: visitFlyg, strom: visitStrom, dyk: visitDyk, lugia: visitLugia });
+  AV.MO_CATCH.push([DIVE_MONS.map(([id]) => id), 'Virvelöarna: dykplatsen'], [[249], 'Virvelöarna: Virvelgrottan, efter slutet på akt 2']);
   MO_QUESTS.push(() => {
     const e = MO();
     if (!e.beats['arrive-virvel']) return [];
