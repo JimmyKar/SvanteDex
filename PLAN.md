@@ -320,9 +320,15 @@ A1 → A2 → C1 → C2 → C3 → B1 → B2 → B3 → C4.
 
 ## Plan 16 ✅ KLART: göra Pokémon pigga
 Barnen tyckte att det var konstigt att hela Pokémon. Orsaker: knappen Vila flyttade Pokémon till lådan, men där blev de aldrig piggare. Drycker gick bara att ge i strider mot tränare.
-- `aventyr-strid.js`: knappen **Dryck** på trötta Pokémon under Laget (samma mängd som i strid). Dryck finns nu också i strider mot vilda Pokémon. **Ta med** från lådan gör Pokémon helt pigg (den har vilat), och lådan visar texten "Vilar, blir pigg när du tar med den". Märken visar `av ${AREAS.length}` i stället för `av 4`.
+- `aventyr-strid.js`: knappen **Dryck** på trötta Pokémon under Laget (samma mängd som i strid). Dryck finns nu också i strider mot vilda Pokémon. I v47 blev Pokémon helt pigga direkt vid **Ta med**. Det ändrades i v95. Märken visar `av ${AREAS.length}` i stället för `av 4`.
 - `aventyr-karta.js` och `aventyr-carl.js`: tipset om trötta Pokémon säger "ge dem en dryck" när inget Center är passerat.
 - Inget sparformat ändrat. `APP` v47. Testat i Chrome: dryck på kartan, vila och ta med, Center, dryck i vild strid, inga fel.
+
+### ✅ V95 – vila i lådan över tid
+
+- [x] Samma regler för alla tränare i båda länderna. Efter fem minuter eller fem avslutade strider i landet är vilan klar. Tid och strider räknas parallellt. Center och drycker fungerar som förut.
+- [x] Visa livet och hur mycket som återstår med Läs högt. Räkna efter omstart och vid tidigt uttag, även om ett syskonbyte flyttar upp en Pokémon från lådan.
+- [x] Provat i Chromium med äldre sparningar, simulerad tid, vinst, förlust, flykt, landbyte, två tränare, syskonbyte, Center, dryck och uppdatering från v94 till v95 med offlinestart.
 
 # Plan 17: Lillemors trädgård
 

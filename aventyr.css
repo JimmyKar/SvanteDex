@@ -115,6 +115,8 @@
 .tm-info { flex: 1; min-width: 140px; display: flex; flex-direction: column; gap: 4px; }
 .tm-info b { font-size: 24px; }
 .tm-info > span { font-weight: 800; color: var(--muted); font-size: 15px; }
+.tm-rest { display: grid; gap: 4px; font-variant-numeric: tabular-nums; }
+.tm-rest > span:last-child { color: #315488; white-space: pre-line; }
 .tm-btns { display: flex; gap: 8px; }
 .tm-btns .btn { min-height: 48px; font-size: 16px; padding: 0 14px; }
 @media (max-width: 899px) {

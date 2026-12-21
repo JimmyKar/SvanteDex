@@ -274,7 +274,7 @@
   const doTrade = (fromId, giveUid) => {
     const fs = readSy(fromId), o = fs.offer, from = profOf(fromId);
     const fa = advOf(fromId);
-    if (!o || !fa || !window.Aventyr || !window.Aventyr.edit) { mode = 'main'; return render(); }
+    if (!o || !fa || !window.Aventyr || !window.Aventyr.edit || !window.Aventyr.finishRest) { mode = 'main'; return render(); }
     // Hitta syskonets Pokémon (den kan ha utvecklats sedan den lades upp)
     let got = null;
     for (const list of [fa.team, fa.box || []]) { const i = list.findIndex((m) => m.uid === o.uid); if (i >= 0) { got = list.splice(i, 1)[0]; break; } }
@@ -290,7 +290,7 @@
     // Syskonet får min Pokémon
     const toThem = { uid: fa.uid || 1, id: evoMine || mine.id, lvl: mine.lvl, xp: mine.xp || 0, hp: 0 };
     fa.uid = (fa.uid || 1) + 1; toThem.hp = maxHp(toThem);
-    if (!fa.team.length) fa.team.push((fa.box || []).shift());
+    if (!fa.team.length && fa.box?.length) fa.team.push(window.Aventyr.finishRest(fa.box.shift()));
     fa.team = fa.team.filter(Boolean);
     (fa.team.length < 6 ? fa.team : (fa.box = fa.box || [])).push(toThem);
     fa.caught = Array.isArray(fa.caught) ? fa.caught : [];
@@ -305,7 +305,7 @@
     let newId = evoGot || got.id;
     window.Aventyr.edit((st, h) => {
       const m = h.make(newId, got.lvl); m.xp = got.xp || 0;
-      if (!st.team.length) st.team.push(st.box.shift());
+      if (!st.team.length && st.box.length) st.team.push(window.Aventyr.finishRest(st.box.shift()));
       st.team = st.team.filter(Boolean);
       (st.team.length < 6 ? st.team : st.box).push(m);
       [got.id, newId].forEach((id) => { if (!st.caught.includes(id)) st.caught.push(id); });

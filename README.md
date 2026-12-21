@@ -4,7 +4,7 @@ En Pokédex med spel för Svante (6 år) och Selma (9 år) på iPad. Allt är p�
 
 **Appen:** https://jimmykar.github.io/SvanteDex/. Öppna den i Safari och välj Dela → Lägg till på hemskärmen.
 
-> **Senast uppdaterad den 21 december 2026** (v94). [Ny granskning av akt 2](GRANSKNING-AKT-2-V93.md) efter ändringarna i v89–v93. Spelregler och sparformat är oförändrade i v94.
+> **Senast uppdaterad den 21 december 2026** (v95). Pokémon i lådan får nu tillbaka liv under fem minuter eller fem strider.
 
 ---
 
@@ -53,7 +53,9 @@ En Pokédex med spel för Svante (6 år) och Selma (9 år) på iPad. Allt är p�
 - **Göra Pokémon pigga igen:**
   - **Center** på stigen: där blir hela laget pigga, och man får minst tre stjärnbollar. Efteråt kan man trycka på Center (Vila här) igen när man vill.
   - **Dryck:** ge den under **Laget** eller i en strid, både mot tränare och vilda Pokémon.
-  - **Vila i lådan:** tryck Vila under Laget. När man tar med Pokémon igen är den helt pigg.
+  - **Vila i lådan** ger tillbaka lite liv i taget. Tryck på **Vila** under Laget. Efter fem minuter eller fem avslutade strider i samma land är din Pokémon helt pigg. Det som går fortast gäller. Vinster och förluster räknas. Att springa iväg räknas inte.
+  - Klockan går även när appen är stängd. Lådan visar liv, tid och strider kvar. Tryck på högtalaren för att höra hur det går. Du kan välja **Ta med** tidigare om det finns plats i laget. Då får din Pokémon behålla det liv den hunnit få.
+  - Samma regler gäller alla tränare i Kanto och Morgonlandet. Pokémon som redan låg i lådan före v95 är helt utvilade.
   - **Varma källan** i Vulkanen gör hela laget piggt.
   - Om alla i laget blir trötta går man två steg tillbaka och alla blir pigga.
 - **Det hemliga pusslet** (öppnar Drakfjället, som byggs nu): 9 pusselbitar.
@@ -279,7 +281,7 @@ Knappen **Tillsammans** på startsidan syns när det finns minst två tränare. 
 | `aventyr-sidostigar.js` | Sidostigar, hyddor, spår, Dagens spår och motståndarnas utseende |
 | `aventyr-fiske.js` | Fisket, fiskespelet och fiskeboken |
 | `aventyr-carl.js` | Professor Carl och Var finns den? |
-| `aventyr-strid.js` | Läs- och mattefrågor, vilda Pokémon, strider och laget |
+| `aventyr-strid.js` | Läs- och mattefrågor, vilda Pokémon, strider, laget och vila i lådan |
 | `aventyr-pussel.js` | Det hemliga pusslet: bitarna, gåtorna, pusselramen och bilden av Drakfjället |
 | `aventyr-drak.js` | Platser på Drakfjället: Drakboet med drakägget, kartans berg och topparna ovanför molnen med de tre fåglarna |
 | `aventyr-mastar.js` | Mästarön: båten, turneringen, Mästarhallen, firandet och slutet på akt 1 |

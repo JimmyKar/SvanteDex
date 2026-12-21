@@ -497,7 +497,7 @@
       try { localStorage.setItem(KEY, JSON.stringify(k)); } catch (e) {}
       return r;
     },
-    maxHp
+    maxHp, finishRest: AV.finishRest
   };
   // Om appen öppnades direkt på äventyret hann app.js visa sidan innan den här filen laddades.
   if (location.hash === '#aventyr') window.Aventyr.render();

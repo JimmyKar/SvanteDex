@@ -368,6 +368,7 @@
       if (await enemyTurn()) { ready(); lock(false); }
     };
     const win = async () => {
+      countRestBattle();
       if (wildFight) {
         save();
         await modal({ title: 'Bra kämpat!', text: `${name(foes[0])} sprang iväg. Ditt lag blev starkare av träningen.` });
@@ -436,6 +437,7 @@
       renderMap();
     };
     const lose = async () => {
+      countRestBattle();
       if (area().master && await AV.masterLose(cfg)) return;
       if (cfg.onLose) { healAll(); save(); await cfg.onLose(); return; }
       const P = prog();
@@ -450,17 +452,70 @@
     setTimeout(() => { if ($('#msg', view)) { ready(); lock(false); } }, reduced() ? 300 : 1500);
   };
 
+  // ---------- Vila i lådan ----------
+  // m.hp är livet vid vilans början. Tid och avslutade strider är två parallella vägar.
+  // Räkna på nytt vid visning och uttag, även efter en natt med appen stängd.
+  const REST_MS = 5 * 60 * 1000, REST_BATTLES = 5;
+  const restStatus = (m) => {
+    const max = maxHp(m), r = m.rest;
+    // Före v95 fick alla i lådan fullt liv vid uttag. Behåll det för gamla sparningar.
+    if (!r || !Number.isFinite(r.since) || m.hp >= max) return { hp: max, left: 0 };
+    const elapsed = Math.max(0, Date.now() - r.since);
+    const battles = Math.max(0, r.battles || 0);
+    const progress = Math.max(elapsed / REST_MS, battles / REST_BATTLES);
+    if (progress >= 1) return { hp: max, left: 0 };
+    return { hp: m.hp + Math.floor((max - m.hp) * progress),
+      left: Math.ceil((REST_MS - elapsed) / 1000), fights: REST_BATTLES - battles };
+  };
+  const finishRest = (m) => {
+    m.hp = restStatus(m).hp;
+    delete m.rest;
+    return m;
+  };
+  const countRestBattle = () => {
+    // win och lose sparar redan landet, även vid returstrider och på Mästarön.
+    for (const m of state.box) {
+      if (!m.rest) continue;
+      m.rest.battles = (m.rest.battles || 0) + 1;
+      if (!restStatus(m).left) finishRest(m);
+    }
+  };
+  const restText = ({ left, fights }, aloud = false) => {
+    if (!left) return 'Helt pigg!';
+    const min = Math.floor(left / 60), sec = left % 60;
+    const time = [];
+    if (min) time.push(aloud ? (min === 1 ? 'en minut' : min + ' minuter') : min + ' min');
+    if (sec) time.push(aloud ? (sec === 1 ? 'en sekund' : sec + ' sekunder') : sec + ' s');
+    const when = time.join(aloud ? ' och ' : ' ');
+    const battles = fights === 1 ? 'en strid' : fights + ' strider';
+    return `Pigg om ${when}${aloud ? ' ' : '\n'}eller ${battles}.`;
+  };
+  const readRest = (m) => {
+    const s = restStatus(m);
+    speak(`${name(m)} har ${s.hp} av ${maxHp(m)} liv. ${restText(s, true)}`);
+  };
+  // Uppdatera bara liv och text. Behåll fokus på knapparna och skriv inget till lagringen.
+  const showRest = (el, m) => {
+    if (!el.isConnected) return;
+    const s = restStatus(m);
+    el.innerHTML = `${hpBar({ ...m, hp: s.hp })}<span>${s.hp} av ${maxHp(m)} liv</span><span></span>`;
+    el.lastElementChild.textContent = restText(s);
+    if (s.left) setTimeout(() => showRest(el, m), 1000);
+  };
+
   // ---------- Laget ----------
   const card = (m, where, i) => `
     <div class="tm${where === 'team' && i === 0 ? ' lead' : ''}">
       <span class="tm-pic" style="background:${tint(BY_ID.get(m.id).types[0], 30)}"><img src="${img(m.id)}" alt=""></span>
       <span class="tm-info"><b class="display">${esc(name(m))}</b>
-        <span>Nivå ${m.lvl}${where === 'team' && i === 0 ? ' · Först i striden' : ''}${m.hp <= 0 ? ' · Trött' : ''}${where === 'box' && m.hp < maxHp(m) ? ' · Vilar, blir pigg när du tar med den' : ''}</span>${hpBar(m)}
+        <span>Nivå ${m.lvl}${where === 'team' && i === 0 ? ' · Först i striden' : ''}${where === 'team' && m.hp <= 0 ? ' · Trött' : ''}</span>
+        ${where === 'team' ? hpBar(m) : '<span class="tm-rest"></span>'}
         ${EVOLVE[m.id] ? `<span class="tm-evo">Utvecklas på nivå ${Math.min(...EVOLVE[m.id].map(([, l]) => l))}</span>` : ''}</span>
       <span class="tm-btns">
         ${where === 'team' && m.hp < maxHp(m) && state.potions > 0 ? `<button type="button" class="btn" data-drink="${m.uid}">${ICON.potion(22)} Dryck</button>` : ''}
         ${where === 'team' && i > 0 ? `<button type="button" class="btn" data-first="${m.uid}">Först</button>` : ''}
         ${where === 'team' && state.team.length > 1 ? `<button type="button" class="btn" data-rest="${m.uid}">Vila</button>` : ''}
+        ${where === 'box' && m.rest ? `<button type="button" class="btn round" data-read-rest aria-label="Läs högt om ${esc(name(m))}">${I.speaker}</button>` : ''}
         ${where === 'box' ? `<button type="button" class="btn" data-join="${m.uid}" ${state.team.length >= 6 ? 'disabled' : ''}>Ta med</button>` : ''}
       </span>
     </div>`;
@@ -476,13 +531,23 @@
       <div class="badges-row">${landAreas().map((a) => `<span class="badge-slot${state.badges.includes(a.id) ? ' got' : ''}">${ICON.crown(state.badges.includes(a.id) ? '#C9A227' : '#C5CBDD', 30)}<span>${a.badge}</span></span>`).join('')}</div>
       ${inMorgon() ? '' : '<p style="text-align:center;margin-top:24px"><button type="button" class="btn" id="reset">Börja om äventyret</button></p>'}`;
     $('#toMap', view).addEventListener('click', renderMap);
+    view.querySelectorAll('.tm-rest').forEach((el, i) => {
+      const m = state.box[i];
+      showRest(el, m);
+      const read = el.closest('.tm').querySelector('[data-read-rest]');
+      if (read) read.addEventListener('click', () => readRest(m));
+    });
     view.querySelectorAll('[data-first]').forEach((b) => b.addEventListener('click', () => {
       const i = state.team.findIndex((m) => String(m.uid) === b.dataset.first);
       state.team.unshift(...state.team.splice(i, 1)); save(); renderTeam();
     }));
     view.querySelectorAll('[data-rest]').forEach((b) => b.addEventListener('click', () => {
       const i = state.team.findIndex((m) => String(m.uid) === b.dataset.rest);
-      state.box.push(...state.team.splice(i, 1)); save(); renderTeam();
+      if (i < 0 || state.team.length < 2) return;
+      const m = state.team.splice(i, 1)[0];
+      if (m.hp < maxHp(m)) m.rest = { since: Date.now(), battles: 0 };
+      state.box.push(m); save(); renderTeam();
+      if (m.rest) readRest(m);
     }));
     view.querySelectorAll('[data-drink]').forEach((b) => b.addEventListener('click', () => {
       const m = state.team.find((x) => String(x.uid) === b.dataset.drink);
@@ -495,10 +560,13 @@
     view.querySelectorAll('[data-join]').forEach((b) => b.addEventListener('click', () => {
       if (state.team.length >= 6) return;
       const i = state.box.findIndex((m) => String(m.uid) === b.dataset.join);
+      if (i < 0) return;
       const m = state.box.splice(i, 1)[0], tired = m.hp < maxHp(m);
-      m.hp = maxHp(m); // den har vilat i lådan
-      state.team.push(m); save(); renderTeam();
-      if (tired) { const t = `${name(m)} har vilat och är pigg igen!`; toast(t); speak(t); }
+      state.team.push(finishRest(m)); save(); renderTeam();
+      if (tired) {
+        const t = m.hp === maxHp(m) ? `${name(m)} är helt pigg igen!` : `${name(m)} har ${m.hp} av ${maxHp(m)} liv.`;
+        toast(t); speak(t);
+      }
     }));
     if ($('#reset', view)) $('#reset', view).addEventListener('click', async () => {
       const ans = await modal({ title: 'Vill du börja om?', text: 'Alla fångade Pokémon i äventyret försvinner. SvanteDex påverkas inte.', say: false,
@@ -509,6 +577,6 @@
   };
 
   Object.assign(AV, {
-    renderWild, startBattle, renderTeam
+    renderWild, startBattle, renderTeam, finishRest
   });
 })();
