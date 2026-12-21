@@ -130,30 +130,32 @@
     const flash = async (i, ms = 520) => { if (!alive()) return; btns[i].classList.add('on'); if (window.Sfx) window.Sfx.play('coin'); await AV.wait(AV.reduced() ? 250 : ms); btns[i].classList.remove('on'); await AV.wait(160); };
     const show = async () => {
       busy = true; pos = 0;
+      btns.forEach((b) => b.classList.remove('ly-hint'));
       if (!alive()) return;
       $('#lyRound', view).textContent = `Omgång ${r + 1} av ${rounds.length}`;
       msg('Titta noga!');
       await AV.wait(700);
       for (const i of seq) await flash(i);
-      busy = false; msg('Nu du! Tryck på lyktorna i samma ordning.');
+      busy = false; hintNext(); msg('Nu du! Tryck på lyktorna i samma ordning.');
     };
     const hintNext = () => { btns.forEach((b) => b.classList.remove('ly-hint')); if (roundMiss >= 2 && alive() && seq[pos] !== undefined) btns[seq[pos]].classList.add('ly-hint'); };
-    $('#lyAgain', view).addEventListener('click', () => { if (!busy) show(); });
+    $('#lyAgain', view).addEventListener('click', () => { if (!busy) show(); }); // börjar om följden från första lyktan
     const start = () => { roundMiss = 0; seq = Array.from({ length: rounds[r] }, () => rnd(COLORS.length)); if (window.Aventyr) window.Aventyr.lyseq = seq; show(); }; // lyseq används av testerna
     $('#lyBack', view).addEventListener('click', () => { resolve(false); renderMap(); });
     btns.forEach((b) => b.addEventListener('click', async () => {
       if (busy) return;
       const i = +b.dataset.i;
-      busy = true; await flash(i, 260); busy = false;
+      busy = true; await flash(i, 260);
       if (i !== seq[pos]) {
         misses++; roundMiss++;
         msg(roundMiss >= 2 ? 'Nästan! Vi tittar igen, och sedan lyser nästa lykta lite grann.' : 'Hoppsan! Titta en gång till.');
-        await AV.wait(900); await show(); hintNext(); return;
+        await AV.wait(900); await show(); return; // show låser upp och visar ledtråden igen
       }
+      busy = false;
       pos++; hintNext();
       if (pos === seq.length) {
-        r++;
-        if (r === rounds.length) { busy = true; resolve(true); return; }
+        busy = true; r++;
+        if (r === rounds.length) { resolve(true); return; }
         msg('Rätt! Nu blir det en lykta till.'); await AV.wait(900); start();
       }
     }));

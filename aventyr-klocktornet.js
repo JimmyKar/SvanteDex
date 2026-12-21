@@ -87,6 +87,8 @@
       if (e.beats.slut && left.length) {
         if (e.hund === AV.todayStr()) { await modal({ title: 'Brända tornet', text: 'Spåren är borta för i dag. Kom tillbaka i morgon, så kanske de är här igen!' }); return; }
         const id = left[0], nm = BY_ID.get(id).name;
+        // Inga bollar: dagens försök sparas till senare (det räknas först när man kan kasta).
+        if (state.balls < 1) { await modal({ title: 'Spår i askan!', pic: id, text: `${nm} har kommit hem till tornet! Men du har inga stjärnbollar. Gå till ett Pokémon-center, där får du alltid minst tre. Kom sedan tillbaka, ${nm} väntar.` }); return; }
         const ans = await modal({ title: 'Spår i askan!', pic: id, text: `Nu när morgonen är tillbaka har ${nm} kommit hem till tornet. Den står alldeles stilla och tittar på dig. Vill du försöka fånga den?`, buttons: [['nej', 'Inte nu'], ['ja', 'Ja!', 'yellow']] });
         if (ans !== 'ja') return;
         e.hund = AV.todayStr(); save();

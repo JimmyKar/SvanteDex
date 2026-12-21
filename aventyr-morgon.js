@@ -329,18 +329,20 @@
   // Skolan: dagens läxa (fröken Anna = läsning, fröken Sara = räkning, varannan dag)
   const PK = [161, 163, 165, 179, 183, 187, 152, 155, 158];
   const rnd = (n) => Math.floor(Math.random() * n);
-  const opts = (right, near) => { const set = new Set([right]); while (set.size < 3) { const v = right + (rnd(2) ? 1 : -1) * (1 + rnd(near)); if (v >= 0) set.add(v); } return AV.shuffle([...set]); };
+  // Felalternativen håller sig inom stegets gräns (max), precis som rätt svar.
+  const opts = (right, near, max = Infinity) => { const set = new Set([right]); for (let k = 0; set.size < 3 && k < 200; k++) { const v = right + (rnd(2) ? 1 : -1) * (1 + rnd(near)); if (v >= 0 && v <= max) set.add(v); } for (let v = 0; set.size < 3; v++) set.add(v); return AV.shuffle([...set]); };
   const mathQ = () => {
     const s = PR.step('math'), a = BY_ID.get(PK[rnd(PK.length)]).name, b = BY_ID.get(PK[rnd(PK.length)]).name;
-    let q, r, near = 3;
-    if (s <= 0) { const x = 1 + rnd(5), y = 1 + rnd(4); q = `Det finns ${x} ${a} och ${y} ${b}. Hur många är det tillsammans?`; r = x + y; }
+    let q, r, near = 3, max = Infinity;
+    if (s <= 0) { const x = 1 + rnd(5), y = 1 + rnd(4); q = `Det finns ${x} ${a} och ${y} ${b}. Hur många är det tillsammans?`; r = x + y; max = 10; }
     // Steg 1 är plus och minus till 10 (som på föräldrarsidan): alla tal och svar högst 10.
-    else if (s === 1) { if (rnd(2)) { const x = 4 + rnd(7), y = 1 + rnd(x - 1); q = `${x} ${a} leker i hamnen. ${y} går hem. Hur många är kvar?`; r = x - y; } else { const x = 2 + rnd(7), y = 1 + rnd(10 - x); q = `${x} ${a} och ${y} ${b} väntar på båten. Hur många är de?`; r = x + y; } }
-    else if (s === 2) { const x = 10 + rnd(30), y = 2 + rnd(9); q = rnd(2) ? `Willys har ${x} drakfrukter. De säljer ${y}. Hur många finns kvar?` : `Det kommer ${x} båtar och sedan ${y} till. Hur många båtar?`; r = q.includes('säljer') ? x - y : x + y; }
-    else if (s === 3) { const x = 20 + rnd(60), y = 10 + rnd(30); q = `Vera har flugit ${x} meter. Hon flyger ${y} meter till. Hur långt har hon flugit?`; r = x + y; near = 10; }
+    else if (s === 1) { if (rnd(2)) { const x = 4 + rnd(7), y = 1 + rnd(x - 1); q = `${x} ${a} leker i hamnen. ${y} går hem. Hur många är kvar?`; r = x - y; } else { const x = 2 + rnd(7), y = 1 + rnd(10 - x); q = `${x} ${a} och ${y} ${b} väntar på båten. Hur många är de?`; r = x + y; } max = 10; }
+    // Steg 2 är till 20 och steg 3 till 100 (MATH_NAMES i tranare.js): alla tal, svar och felalternativ inom gränsen.
+    else if (s === 2) { if (rnd(2)) { const x = 11 + rnd(10), y = 2 + rnd(Math.min(8, x - 2)); q = `Willys har ${x} drakfrukter. De säljer ${y}. Hur många finns kvar?`; r = x - y; } else { const x = 10 + rnd(8), y = 2 + rnd(19 - x); q = `Det kommer ${x} båtar och sedan ${y} till. Hur många båtar?`; r = x + y; } max = 20; }
+    else if (s === 3) { const x = 20 + rnd(50), y = 10 + rnd(Math.min(30, 91 - x)); q = `Vera har flugit ${x} meter. Hon flyger ${y} meter till. Hur långt har hon flugit?`; r = x + y; near = 10; max = 100; }
     else if (s === 4) { const x = [2, 5, 10][rnd(3)], y = 2 + rnd(8); q = `${y} ${a} har ${x} bär var. Hur många bär är det?`; r = x * y; near = 4; }
     else { const x = 3 + rnd(7), y = 3 + rnd(7); if (rnd(2)) { q = `${x} båtar har ${y} Pokémon i varje. Hur många Pokémon?`; r = x * y; } else { q = `${x * y} drakfrukter delas lika mellan ${x} ${a}. Hur många får var och en?`; r = y; } near = 4; }
-    return { q, right: String(r), choices: opts(r, near).map(String), kind: 'math' };
+    return { q, right: String(r), choices: opts(r, near, max).map(String), kind: 'math' };
   };
   const readQ = () => {
     const lvl = PR.textLevel(), ids = PR.dexList().filter((p) => p.id > 151 && p.id !== 201 && p.text).map((p) => p.id);

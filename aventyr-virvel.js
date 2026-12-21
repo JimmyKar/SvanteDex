@@ -85,6 +85,7 @@
     GOAL = rnd(2) ? 0 : 2;
     let grid;
     do { grid = [0, 1, 2].map(() => Array.from({ length: cols }, () => DIRS[rnd(3)])); } while (run(grid, cols).ok);
+    let running = false, left = false;
     const draw = (boat) => {
       view.innerHTML = `<div class="bar"><button type="button" class="btn" id="stBack">${I.back}Stigen</button>${stats()}</div>
         <section class="panel vv-box"><h1>Strömmarna</h1>
@@ -94,19 +95,24 @@
           </div>
           <button type="button" class="btn yellow big" id="stGo">Kör båten!</button>
         </section>`;
-      $('#stBack', view).addEventListener('click', () => { resolve(false); renderMap(); });
+      $('#stBack', view).addEventListener('click', () => { left = true; resolve(false); renderMap(); });
       view.querySelectorAll('.vv-cell').forEach((b) => b.addEventListener('click', () => {
+        if (running) return;
         const r = +b.dataset.r, c = +b.dataset.c;
         grid[r][c] = DIRS[(DIRS.indexOf(grid[r][c]) + 1) % 3]; draw();
       }));
       $('#stGo', view).addEventListener('click', async () => {
+        if (running) return;
+        running = true;
         const res = run(grid, cols);
         draw(res.path);
         await AV.wait(AV.reduced() ? 100 : 700);
+        if (left) return;
         if (res.ok) { resolve(true); return; }
         const why = res.crash ? 'Krasch! Båten åkte in i klipporna vid kanten.' : res.loop ? 'Båten snurrar runt, runt i en virvel!' : 'Båten kom fram, men till fel ställe. Ön ligger där den gröna flaggan är.';
         await modal({ title: 'Oj!', text: `${why} Vänd pilarna och försök igen.`, buttons: [['ok', 'Okej', 'yellow']] });
-        draw();
+        running = false;
+        if (!left) draw();
       });
     };
     if (window.Aventyr) window.Aventyr.strom = { grid, cols, goal: () => GOAL }; // används av testerna
@@ -122,8 +128,10 @@
   const playVag = () => new Promise((resolve) => {
     stopSpeaking();
     const cols = 3, grid = VAG_START();
-    let miss = 0, help = false;
+    let miss = 0, help = false, running = false, left = false;
     GOAL = 0;
+    // Hjälpen börjar alltid om från startläget, så att den blinkande rutan alltid leder i mål.
+    const restart = () => { const s = VAG_START(); s.forEach((row, r) => { grid[r] = row; }); };
     const say = 'Tryck på en ruta för att vända pilen. Båten börjar vid flaggan och ska fram till ön. Det räcker att vända en pil!';
     const draw = (boat) => {
       view.innerHTML = `<div class="bar"><button type="button" class="btn" id="vgBack">${I.back}Stigen</button>${stats()}</div>
@@ -131,29 +139,35 @@
           <p class="lead">${esc(say)}</p>
           <div class="vv-sea" style="--cols:${cols}">
             ${[0, 1, 2].map((r) => `<span class="vv-edge left">${r === 1 ? '<i class="vv-start"></i>' : ''}</span>${grid[r].map((d, c) => {
-              const key = help && r === VAG_KEY[0] && c === VAG_KEY[1], chest = !MO().beats.vagskatt && r === VAG_SKATT[0] && c === VAG_SKATT[1];
+              const key = help && r === VAG_KEY[0] && c === VAG_KEY[1] && d !== 'u', chest = !MO().beats.vagskatt && r === VAG_SKATT[0] && c === VAG_SKATT[1];
               return `<button type="button" class="vv-cell${boat && boat.some(([br, bc]) => br === r && bc === c) ? ' trail' : ''}${key ? ' vv-hint' : ''}" data-r="${r}" data-c="${c}" aria-label="${chest ? 'Pil vid skattkistan' : key ? 'Pil, tryck här' : 'Pil'}"><svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="${ARROW[d]}"/></svg>${chest ? '<i class="vv-chest"></i>' : ''}</button>`;
             }).join('')}<span class="vv-edge right">${r === GOAL ? '<i class="vv-island"></i>' : ''}</span>`).join('')}
           </div>
           <div class="vv-btns"><button type="button" class="btn" id="vgHear">Hör igen</button>${miss >= 1 && !help ? '<button type="button" class="btn" id="vgHelp">Visa mig</button>' : ''}<button type="button" class="btn yellow big" id="vgGo">Kör båten!</button></div>
         </section>`;
-      $('#vgBack', view).addEventListener('click', () => { resolve(null); renderMap(); });
+      $('#vgBack', view).addEventListener('click', () => { left = true; resolve(null); renderMap(); });
       $('#vgHear', view).addEventListener('click', () => speak(say));
-      if ($('#vgHelp', view)) $('#vgHelp', view).addEventListener('click', () => { help = true; draw(); speak('Tryck på rutan som blinkar. Då pekar pilen uppåt.'); });
+      if ($('#vgHelp', view)) $('#vgHelp', view).addEventListener('click', () => { if (running) return; help = true; restart(); draw(); speak('Vi börjar om från början. Tryck på rutan som blinkar, så pekar pilen uppåt. Sedan kör du båten.'); });
       view.querySelectorAll('.vv-cell').forEach((b) => b.addEventListener('click', () => {
+        if (running) return;
         const r = +b.dataset.r, c = +b.dataset.c;
         grid[r][c] = DIRS[(DIRS.indexOf(grid[r][c]) + 1) % 3]; draw();
       }));
       $('#vgGo', view).addEventListener('click', async () => {
+        if (running) return; // en tur i taget
+        running = true;
         const res = run(grid, cols);
         draw(res.path);
         await AV.wait(AV.reduced() ? 100 : 700);
+        if (left) return; // barnet har gått tillbaka till stigen under turen
         if (res.ok) { resolve({ skatt: res.path.some(([r, c]) => r === VAG_SKATT[0] && c === VAG_SKATT[1]) }); return; }
         miss += 1;
-        if (miss >= 2) help = true; // efter två missar visas rätt ruta direkt
+        const autoHelp = miss >= 2 && !help;
+        if (miss >= 2) { help = true; restart(); } // efter två missar: börja om och visa rätt ruta
         const why = res.crash ? 'Krasch! Båten åkte in i klipporna vid kanten.' : res.loop ? 'Båten snurrar runt i en virvel!' : 'Båten kom fram, men till fel ställe.';
-        await modal({ title: 'Oj!', text: `${why} ${help ? 'Titta på rutan som blinkar.' : 'Vänd en pil och försök igen.'}`, buttons: [['ok', 'Okej', 'yellow']] });
-        draw();
+        await modal({ title: 'Oj!', text: `${why} ${help ? `${autoHelp ? 'Vi börjar om från början. ' : ''}Vänd rutan som blinkar, så pekar pilen uppåt.` : 'Vänd en pil och försök igen.'}`, buttons: [['ok', 'Okej', 'yellow']] });
+        running = false;
+        if (!left) draw();
       });
     };
     if (window.Aventyr) window.Aventyr.strom = { grid, cols, goal: () => GOAL }; // används av testerna

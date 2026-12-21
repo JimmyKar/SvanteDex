@@ -30,14 +30,14 @@
       view.innerHTML = `<div class="bar"><button type="button" class="btn" id="hvBack">${I.back}Stigen</button>${stats()}</div>
         <section class="panel hv-box"><h1>Bärspåret</h1>
           <p class="lead">${esc(say)}</p>
-          <div class="hv-forest">${spots.map((s, i) => s.got ? '' : `<button type="button" class="hv-spot ${s.berry ? 'berry' : 'flower'}${help && s.berry ? ' hv-glow' : ''}" data-i="${i}" style="left:${s.x}%;top:${s.y}%" aria-label="${s.berry ? 'Bär' : 'Blomma'}"><span></span></button>`).join('')}
+          <div class="hv-forest">${spots.map((s, i) => s.got ? '' : `<button type="button" class="hv-spot ${s.berry ? 'hv-berry' : 'hv-flower'}${help && s.berry ? ' hv-glow' : ''}" data-i="${i}" style="left:${s.x}%;top:${s.y}%" aria-label="${s.berry ? 'Bär' : 'Blomma'}"><span></span></button>`).join('')}
             <span class="hv-leaf" style="left:20%;top:20%"></span><span class="hv-leaf" style="left:55%;top:60%"></span><span class="hv-leaf" style="left:78%;top:25%"></span></div>
           <p class="hint">${found} av ${n} bär</p>
           <div class="vv-btns"><button type="button" class="btn" id="hvHear">Hör igen</button>${help ? '' : '<button type="button" class="btn" id="hvHelp">Visa mig</button>'}</div>
         </section>`;
       $('#hvBack', view).addEventListener('click', () => { resolve(false); renderMap(); });
       $('#hvHear', view).addEventListener('click', () => speak(say));
-      if ($('#hvHelp', view)) $('#hvHelp', view).addEventListener('click', () => { help = true; draw(); speak('Titta på bären som lyser!'); });
+      if ($('#hvHelp', view)) $('#hvHelp', view).addEventListener('click', () => { help = true; draw(); speak('Titta på bären med en gul ring!'); });
       view.querySelectorAll('.hv-spot').forEach((b) => b.addEventListener('click', () => {
         const s = spots[+b.dataset.i];
         if (!s.berry) { AV.toast('Det där är en blomma, inte ett bär!'); return; }

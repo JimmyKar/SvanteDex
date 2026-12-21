@@ -74,6 +74,8 @@ Jag lät en enda skrivning misslyckas vid soluppgången och lät övriga fungera
 
 ## 3. När barnet behöver hjälp
 
+> **Åtgärdat i v99.** Alla fem raderna i tabellen nedan. Skolans räknesteg i del 5 också.
+
 Här är det viktigare att prova en felvänd pil eller ett omtag än att spela perfekt. Den som trycker på hjälp måste kunna lita på den.
 
 | Plats | Så fick jag fram felet | Förslag och nytt prov |
