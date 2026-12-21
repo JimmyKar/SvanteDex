@@ -445,6 +445,7 @@
       healAll();
       save();
       await modal({ title: 'Alla i laget är trötta.', text: 'Ni går tillbaka två steg och vilar. Sedan får du försöka igen!', buttons: [['ok', 'Okej', 'yellow']] });
+      if (cfg.kind === 'leader' && AV.inMorgon() && AV.leaderLoss) await AV.leaderLoss(area()); // tips efter två förluster (aventyr-huvudvag.js)
       renderMap();
     };
     draw(wildFight ? `${name(me)} vill kämpa mot ${name(foes[0])}!` : cfg.kind === 'mewtwo' ? 'Mewtwo svävar fram ur mörkret!' : `${cfg.who} skickar ut ${name(foes[0])}!`);

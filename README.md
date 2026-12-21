@@ -4,7 +4,7 @@ En Pokédex med spel för Svante (6 år) och Selma (9 år) på iPad. Allt är p�
 
 **Appen:** https://jimmykar.github.io/SvanteDex/. Öppna den i Safari och välj Dela → Lägg till på hemskärmen.
 
-> **Senast uppdaterad den 21 december 2026** (v98). Skydd för plånboken och möjlighet att fortsätta en avbruten slutbelöning i Morgonlandet.
+> **Senast uppdaterad den 21 december 2026** (v100). Den gula knappen säger vad uppgiften på stigen är, och Uppdragsboken visar och läser upp ett nästa steg i taget. Ledarna ger tips efter två förluster. Lilla båten på Virvelöarna ligger kvar för en tur till skatten, och den som har kläckt alla bebisar får önska sig ett ägg.
 
 ---
 
@@ -107,7 +107,11 @@ En Pokédex med spel för Svante (6 år) och Selma (9 år) på iPad. Allt är p�
   - **Lotta och Stefan:** Dagens uppdrag, att fånga en viss Pokémon som är lätt att hitta. Ger 20 mynt och 3 stjärnbollar. Det räknas även om man hinner utveckla den fångade Pokémon innan man kommer tillbaka.
   - **Hamnen:** fiske med havets Pokémon (Remoraid, Chinchou, Qwilfish, Corsola, Mantine …). Fiskeboken i Morgonlandet är egen: den visar bara Morgonlandets tre fiskeplatser (med fiskar som bara nappar på kvällen), rekord och fisketävling från Morgonlandet, och utmaningen gäller alla tre platserna.
   - **Fyren:** efter den läskiga kvällen är fyren släckt. Fyrvaktaren Gösta behöver en Pokémon av typen Elektrisk (till exempel Mareep) för att tända den igen.
-- **Uppdragsboken** (knappen Uppdrag) visar dagens läxa, dagens uppdrag, ägget, insektstävlingen (på tävlingsdagar), fyren och kartan. Siffran på knappen visar hur många som är kvar.
+- **Uppdragsboken** (knappen Uppdrag) visar först ett gult kort med **Nästa steg** (`nextGoal()` i `aventyr-morgon.js`: momentet på stigen, berättelsen som väntar, ledaren, kartbitarna eller Nattborgen) som läses upp automatiskt. Under "Fler saker att göra" finns dagens läxa, dagens uppdrag, ägget, insektstävlingen (på tävlingsdagar), fyren, kartan och resten, öppna först. Siffran på knappen visar hur många som är kvar.
+- **Den gula knappen** säger vad momentet på stigen är (`label` i `MO_BLOCK`, till exempel "Hitta bären"), och texten under kartan (`hint`) berättar vad som har hänt. Carl säger samma sak först i sina tips.
+- **Ledartips:** efter två förluster mot samma ledare i Morgonlandet ger ledaren ett konkret tips om vilken typ som hjälper (Vera: Mareep i gräset och Blixt). Räknas i `extra.forlust`.
+- **Lilla båten** på Virvelöarna ligger kvar vid bryggan tills skattkistan är tagen, så man kan styra en gång till längs den nedre raden.
+- **Önska ett ägg:** när alla åtta bebisar har kläckts en gång frågar Per-Arne vilken bebis nästa ägg ska bli (eller "Överraska mig"). Sparas i `extra.agg.want` tills ägget kläcks.
 - **Efter Vera:** en kort läskig scen när fyren slocknar och någon med gula ögon står på klipporna. Sedan varm choklad med Lotta och Stefan.
 - **Bärskogen** (område 2, nivå 9–15): insekter och gräs-Pokémon, på kvällen även Gastly och Murkrow. Lysande ögon blinkar i buskarna.
   - **Bärspåret** (på stigen, stopp 5): Kapten Dimma har tappat bär. Barnet hittar och trycker på alla bären (5–7 efter läsnivån; på mellan och svår finns blommor som inte är bär). ”Visa mig” ska få bären att lysa, men markeringen syns inte i Chromium. Spåret leder till Dimmas gömma i en stubbe med 2 drycker.

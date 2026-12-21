@@ -26,6 +26,8 @@
   const tipNow = () => {
     const a = area(), STOPS = stopsOf(a), P = prog(), pos = P.pos;
     const lines = [];
+    // Ett moment på stigen i Morgonlandet kommer först, med samma ord som på knappen.
+    if (a.land && AV.moBlocked && AV.moBlocked(a, pos)) { const b = AV.MO_BLOCK[a.id]; lines.push(`${b.hint || ''} Tryck på ${b.label || 'den gula knappen'}!`.trim()); }
     const tired = state.team.filter((m) => m.hp <= maxHp(m) * 0.3).length;
     const centerPassed = STOPS.some((st, i) => st.kind === 'center' && i <= pos);
     if (state.caught.length <= 1) lines.push(`Gå till ${a.wildLabel.toLowerCase()} och fånga din första Pokémon! Läs frågan noga och svara rätt, så får du kasta en stjärnboll.`);

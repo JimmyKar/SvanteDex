@@ -64,7 +64,7 @@
   // ---------- Dörren som öppnas med ett ord ----------
   const DOOR_AT = 9;
   MO_BLOCK.natt = {
-    at: DOOR_AT,
+    at: DOOR_AT, label: 'Hjälp Sam öppna dörren', hint: 'En stor svart dörr spärrar vägen.',
     done: () => !!B().dorr,
     run: async () => {
       const lv = PR.textLevel();

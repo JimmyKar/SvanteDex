@@ -167,7 +167,7 @@ Kurvan gynnar den som låter en enda vän göra nästan allt. Att den vännen li
 
 1. **Skydda återläsning och gamla flikar.** Börja med kopian. Gör sedan testet med kistan till ett återkommande prov. Kontrollera också läsfel vid landbyte, plånboken och avbrott mellan finalens skrivningar.
 2. **Gör hjälpen pålitlig.** Rätta bären, lyktorna och båten var för sig. Kontrollera varje moment genom att först göra fel, be om hjälp och sedan följa rådet exakt. Skydda dagens försök i tornet.
-3. **Gör nästa steg begripligt.** Säg vilket hinder som faktiskt väntar, läs ett uppdrag åt gången och håll skolans nivågränser. Låt Vera ge en lokal ledtråd efter upprepade förluster.
+3. *(Åtgärdat i v100, liksom skatten och äggvalet i punkt 4.)* **Gör nästa steg begripligt.** Säg vilket hinder som faktiskt väntar, läs ett uppdrag åt gången och håll skolans nivågränser. Låt Vera ge en lokal ledtråd efter upprepade förluster.
 4. **Ge barnen en anledning att återvända.** Börja med skatten och ett äggval. Därefter skulle jag låta fyren synas från Stugan, använda ett tecken från Ruinerna i borgen och låta en ton från Klocktornet återkomma vid slutet. Gör allt detta frivilligt för gamla sparningar.
 
 ### Ett kort prov med barnen

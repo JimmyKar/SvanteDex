@@ -507,13 +507,21 @@
         if (more !== 'ja') return;
       }
       if (g.lastHatch === today()) { await modal({ title: 'Per-Arne', html: fig, text: 'Ett ägg kläcktes ju nyss! Kom tillbaka i morgon, så har vi ett nytt ägg åt dig.' }); return; }
+      // När alla bebisar har kläckts en gång får barnet önska vilken bebis ägget ska bli (extra.agg.want, standard null).
+      g.want = null;
+      if (BABIES.every((id) => g.hatched.includes(id))) {
+        const wish = await modal({ title: 'Per-Arne', html: fig, text: 'Du har kläckt alla våra bebisar en gång. Nu får du önska! Vilken bebis vill du att ägget ska bli?',
+          buttons: [['slump', 'Överraska mig'], ...BABIES.map((id) => [String(id), BY_ID.get(id).name, 'yellow'])] });
+        if (BABIES.includes(+wish)) g.want = +wish;
+      }
       g.has = true; g.warm = []; save();
       await modal({ title: 'Ett Pokémon-ägg!', html: `<div class="mo-egg"></div>`, big: true, text: 'Abbe ger dig ett prickigt ägg. Något rör sig där inne! Värm det här på fritids en gång om dagen. Efter tre dagar kläcks det.' });
     }
     if (g.warm.includes(today())) { await modal({ title: 'Ägget', html: `<div class="mo-egg"></div>`, text: `Du har redan värmt ägget i dag. Det har fått värme ${g.warm.length} av 3 dagar. Kom tillbaka i morgon!` }); renderMap(); return; }
     g.warm.push(today()); save();
     if (g.warm.length < 3) { await modal({ title: 'Du värmer ägget', html: `<div class="mo-egg wiggle"></div>`, text: `Mysigt och varmt! Ägget har fått värme ${g.warm.length} av 3 dagar.${g.warm.length === 2 ? ' Det knakar lite. I morgon kanske det kläcks!' : ''}` }); renderMap(); return; }
-    const pool = eggPool(), id = pool[rnd(pool.length)];
+    const pool = eggPool(), id = BABIES.includes(g.want) ? g.want : pool[rnd(pool.length)];
+    g.want = null;
     await modal({ title: 'Knack, knack …', html: `<div class="mo-egg wiggle crack"></div>`, text: 'Ägget skakar och spricker!', buttons: [['ok', 'Titta!', 'yellow']] });
     g.has = false; g.warm = []; g.hatched.push(id); g.lastHatch = today();
     const m = make(id, 5), toTeam = state.team.length < 6;
@@ -708,17 +716,37 @@
     return out;
   };
   const questBtn = () => { const left = quests().filter(([ok]) => !ok).length; return `<button type="button" class="btn" id="questBtn">${ICONS.bok}Uppdrag${left ? ` <span class="mo-count">${left}</span>` : ''}</button>`; };
+  // Nästa steg i berättelsen: en enda sak, med samma ord som på kartan. null när akt 2 är klar.
+  const nextGoal = () => {
+    const p = AV.storyPending ? AV.storyPending() : null;
+    if (p) return ['Fortsätt berättelsen', AV.storyHint];
+    const a = AV.area(), P = AV.prog();
+    if (a.land && moBlocked(a, P.pos)) { const b = BLOCK[a.id]; return [b.label || a.name, `${a.name}: ${b.hint || ''}`]; }
+    const todo = MORGON.find((x) => !state.badges.includes(x.id));
+    if (todo) return [todo.name, todo === a ? `Följ stigen i ${todo.name} och vinn mot ${todo.leader[0]}.` : `Res till ${todo.name}. Där väntar ${todo.leader[0]}.`];
+    if (!MO().beats.kartahel) return ['Kartan', AV.morgonEndHint ? AV.morgonEndHint() : 'Hitta alla kartbitar.'];
+    if (!MO().beats.slut) return ['Nattborgen', 'Kapten Sara kör dig till Nattborgen. Nattskuggan väntar där. Sam och Kapten Dimma hjälper dig.'];
+    return null;
+  };
   const renderQuests = () => {
     stopSpeaking();
-    const list = quests();
-    const text = list.filter(([ok]) => !ok).map(([, t, d]) => `${t}: ${d}`).join(' ') || 'Allt är klart för i dag!';
+    const list = quests(), goal = nextGoal();
+    const open = list.filter(([ok]) => !ok), done = list.filter(([ok]) => ok);
+    const goalText = goal ? `${goal[0]}. ${goal[1]}` : 'Du har räddat morgonen! Berättelsen i Morgonlandet är klar.';
+    const moreText = open.map(([, t, d]) => `${t}: ${d}`).join(' ') || 'Allt är klart för i dag!';
+    const li = ([ok, t, d]) => `<li class="${ok ? 'ok' : ''}"><span class="mo-q-mark">${ok ? ICON.check : ''}</span><span><b>${esc(t)}</b><br>${esc(d)}</span></li>`;
     view.innerHTML = `<div class="bar"><button type="button" class="btn" id="moBack">${I.back}Stigen</button>${stats()}</div>
       <section class="panel mo-box"><h1>Uppdragsboken</h1>
-        <ul class="mo-quests">${list.map(([ok, t, d]) => `<li class="${ok ? 'ok' : ''}"><span class="mo-q-mark">${ok ? ICON.check : ''}</span><span><b>${esc(t)}</b><br>${esc(d)}</span></li>`).join('')}</ul>
-        <div class="mo-say"><p class="read-text">Fler uppdrag kommer när du reser vidare i Morgonlandet.</p><button type="button" class="btn round" id="moRead" aria-label="Läs upp">${I.speaker}</button></div>
+        <div class="mo-next${goal ? '' : ' done'}"><div><span class="mo-next-tag">${goal ? 'Nästa steg' : 'Klart!'}</span><b>${esc(goal ? goal[0] : 'Morgonen är räddad')}</b><p class="read-text">${esc(goal ? goal[1] : 'Berättelsen i Morgonlandet är klar. Nu kan du samla, fiska och utforska i lugn och ro.')}</p></div>
+          <button type="button" class="btn round" id="moReadGoal" aria-label="Läs upp nästa steg">${I.speaker}</button></div>
+        <h2 class="mo-more">Fler saker att göra <button type="button" class="btn round" id="moRead" aria-label="Läs upp fler saker">${I.speaker}</button></h2>
+        <ul class="mo-quests">${open.map(li).join('')}${done.map(li).join('')}</ul>
+        <p class="hint">Fler uppdrag kommer när du reser vidare i Morgonlandet.</p>
       </section>`;
     $('#moBack', view).addEventListener('click', renderMap);
-    $('#moRead', view).addEventListener('click', () => speak(text));
+    $('#moReadGoal', view).addEventListener('click', () => speak(goalText));
+    $('#moRead', view).addEventListener('click', () => speak(moreText));
+    speak(goalText);
   };
 
   Object.assign(AV, { MO_CATCH: CATCH });
@@ -726,5 +754,5 @@
   Object.assign(AV, { SAM_LOOK: SAM, MO_TRAINER: TRAINER, DIMMA_LOOK: DIMMA, moTravel: sail, MO_DELIVER: DELIVER, MO, MO_SIDES: SIDES, MO_SHOW: SHOW, MO_EXTRA: EXTRA, MO_BLOCK: BLOCK, MO_ARRIVE: ARRIVE, MO_WIN: WIN, MO_ICONS: ICONS, MO_COLOR: COLOR, MO_QUESTS: QUESTS,
     moShow, moExtra, moBlocked, moBlock, helpers, helperWith, helperIs, helperImgs, renderHelpers, rnd,
     morgonArrive: arrive, goMorgon, goHome, renderMorgonStart: renderStart, renderMorgonWorld: renderWorld, renderKarta, kartaBtn, kantoCard, morgonLeaderWin: leaderWin, morgonLeaderStory: leaderStory, morgonHint,
-    moStop, visitMo, questBtn, renderQuests });
+    moStop, visitMo, questBtn, renderQuests, nextGoal });
 })();

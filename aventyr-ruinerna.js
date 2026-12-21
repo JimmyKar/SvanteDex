@@ -41,7 +41,7 @@
   };
   const STRONG = [68, 67, 143, 76, 95, 208, 112, 248, 214, 217];
   MO_BLOCK.ruin = {
-    at: BOULDER_AT,
+    at: BOULDER_AT, label: 'Flytta stenen', hint: 'En jättesten spärrar stigen.',
     done: () => !!MO().beats.macke,
     run: async () => {
       const fig = PR.avatar(MACKE, 130);

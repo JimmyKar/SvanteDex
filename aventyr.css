@@ -566,3 +566,13 @@
 .ly-btn.ly-hint span { box-shadow: 0 0 0 5px #FFE27A; }
 .is-dir.is-hint { box-shadow: 0 0 0 5px #FFE27A; background: #FFF5C8; }
 .nb-word.nb-point { outline: 4px solid #FFE27A; border-radius: 14px; }
+
+/* Uppdragsboken: nästa steg först (aventyr-morgon.js, renderQuests) */
+.mo-next { display: flex; align-items: center; gap: 14px; text-align: left; background: #FFF4CC; border: 3px solid #F5B400; border-radius: 20px; padding: 14px 16px; margin: 6px 0 16px; }
+.mo-next > div { flex: 1; }
+.mo-next b { display: block; font-size: 24px; line-height: 1.2; }
+.mo-next p.read-text { margin: 4px 0 0; font-size: 18px; font-weight: 600; line-height: 1.35; }
+.mo-next.done { background: #E3F6DA; border-color: #5FAE48; }
+.mo-next-tag { display: inline-block; font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; color: #8A5B00; }
+.mo-next.done .mo-next-tag { color: #2F6E22; }
+.mo-more { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 18px; margin: 8px 0; }

@@ -5,7 +5,8 @@
 // - Lyktstaden (stopp 3): Lyktbron. Tänd lyktorna på bron i rätt ordning (lyktmönstret i aventyr-lyktstaden.js).
 // - Isgrottan (stopp 5): Isbron. Glid över isen till flaggan med Topis lånade skridskor (isglidet i aventyr-isgrottan.js).
 // (Virvelöarna har Överfarten i aventyr-virvel.js.)
-// Sparas i Morgonlandets state.extra.beats: barspar, lyktbro, isbro (klara). Inget annat ändras.
+// - Ledartips: efter två förluster mot samma ledare ger ledaren ett konkret tips om vilken Pokémon som hjälper.
+// Sparas i Morgonlandets state.extra.beats: barspar, lyktbro, isbro (klara), och extra.forlust = { <område-id>: antal förluster } (standard tomt).
 // Den som redan har gått förbi stoppet märker ingenting (MO_BLOCK gäller bara just det stoppet).
 // Del av äventyret. Delar på saker med de andra aventyr-filerna via window.AventyrInre (se aventyr.js).
 (() => {
@@ -52,7 +53,7 @@
     speak(say);
   });
   MO_BLOCK.bar = {
-    at: 5,
+    at: 5, label: 'Hitta bären', hint: 'Någon har tappat bär på stigen.',
     done: () => !!B().barspar,
     run: async () => {
       const ans = await modal({ title: 'Små röda prickar', text: 'På stigen ligger små röda bär, ett här och ett där. Någon har tappat dem! Kanske leder de någonstans?', buttons: [['nej', 'Inte nu'], ['ja', 'Följ bären!', 'yellow']] });
@@ -67,7 +68,7 @@
 
   // ---------- Lyktstaden: Lyktbron ----------
   MO_BLOCK.lykt = {
-    at: 3,
+    at: 3, label: 'Tänd bron', hint: 'Bron över kanalen är mörk.',
     done: () => !!B().lyktbro,
     run: async () => {
       const ans = await modal({ title: 'Den mörka bron', text: 'En bro går över kanalen, men den är alldeles mörk. Lyktorna på bron måste tändas i rätt ordning, annars är det för mörkt att gå över. Titta noga när de blinkar!', buttons: [['nej', 'Inte nu'], ['ja', 'Jag provar!', 'yellow']] });
@@ -81,11 +82,31 @@
     }
   };
 
+  // ---------- Ledartips efter två förluster ----------
+  const TIPS = {
+    farje: 'Leta efter Mareep i gräset här i Färjestad. Prova Blixt! Elektriska Pokémon är bra mot mina flygande vänner.',
+    bar: 'Mina insekter och gräs-Pokémon tål inte eld eller flygande Pokémon. Ta med en sådan och träna i gräset först!',
+    ruin: 'Vatten och gräs är bra mot mina sten-Pokémon. Träna en sådan Pokémon i gräset först.',
+    lykt: 'Vatten släcker eld! Fiska fram en vatten-Pokémon vid bryggan, eller ta med en som du redan har.',
+    klock: 'Kamp-Pokémon är starka mot mina vanliga Pokémon. Träna lite i gräset och vila på Center innan.',
+    virvel: 'Blixt och gräs är bra mot vatten. Mareep och Chikorita är fina val!',
+    is: 'Eld, sten och stål smälter min is. Ta med en eld-Pokémon!',
+    stal: 'Eld och mark biter på stål. Prova en eld-Pokémon!'
+  };
+  AV.leaderLoss = async (a) => {
+    if (!TIPS[a.id]) return;
+    const f = MO().forlust = MO().forlust && typeof MO().forlust === 'object' ? MO().forlust : {};
+    f[a.id] = (+f[a.id] || 0) + 1; save();
+    if (f[a.id] < 2) return;
+    const who = a.leader[0], look = AV.TRAINER_LOOK[who];
+    await modal({ title: `${who} ger dig ett tips`, fig: look ? PR.avatar(look, 120) : '', text: `Bra kämpat, ${ME.name}! ${TIPS[a.id]} Glöm inte att vila på Center.`, buttons: [['ok', 'Tack!', 'yellow']] });
+  };
+
   // ---------- Isgrottan: Isbron ----------
   // En fast, kort bana (minst tre drag). Topi lånar ut skridskor, så man behöver inte köpa några.
   const ISBRO = { N: 5, rocks: new Set([2, 3, 10, 19]), start: [4, 0], goal: [1, 3], min: 3 };
   MO_BLOCK.is = {
-    at: 5,
+    at: 5, label: 'Glid över isen', hint: 'Stigen går över en frusen sjö.',
     done: () => !!B().isbro,
     run: async () => {
       const ans = await modal({ title: 'En frusen sjö', text: `Stigen går över en blank, frusen sjö. Topi kommer springande: "Låna mina gamla skridskor, ${ME.name}! På isen glider man tills man stöter i en sten. Stanna på flaggan!"`, buttons: [['nej', 'Inte nu'], ['ja', 'Ta på skridskorna', 'yellow']] });

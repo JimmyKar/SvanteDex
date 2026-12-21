@@ -48,7 +48,7 @@
   MO_EXTRA.stal = (a, STOPS, mx, my) => MO().beats.ljus ? `<span class="sb-glow" style="left:${mx(STOPS[0].x)}%;top:${my(STOPS[0].y)}%" aria-hidden="true"></span>`
     : `<span class="sb-dark" aria-hidden="true"></span>`;
   MO_BLOCK.stal = {
-    at: 0,
+    at: 0, label: 'Tänd ett ljus', hint: 'Det är beckmörkt här.',
     done: () => !!MO().beats.ljus,
     run: async () => {
       const l = lightSource();

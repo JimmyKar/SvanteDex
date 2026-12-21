@@ -7,7 +7,7 @@
   const AV = window.AventyrInre;
   if (!AV) return; // ingen spelare vald än
   const { ME, PR, BY_ID, esc, speak, stopSpeaking, I, view, $, state, save, prog, make, modal, TRAINER_LOOK, LOTTA_LOOK, STEFAN_LOOK, stats,
-    MORGON, unlocked, MO, MO_SIDES, MO_ARRIVE, MO_WIN, MO_BLOCK, MO_ICONS, MO_COLOR, MO_QUESTS, rnd } = AV;
+    MORGON, unlocked, MO, MO_SIDES, MO_SHOW, MO_ARRIVE, MO_WIN, MO_BLOCK, MO_ICONS, MO_COLOR, MO_QUESTS, rnd } = AV;
   // Finns i en fil som läses in senare. Anropas först när allt är inläst.
   const fwd = (n) => (...x) => AV[n](...x);
   const renderMap = fwd('renderMap');
@@ -175,7 +175,7 @@
     speak(say);
   });
   MO_BLOCK.virvel = {
-    at: VAG_AT,
+    at: VAG_AT, label: 'Styr båten', hint: 'Stigen tar slut vid vattnet.',
     done: () => !!MO().beats.vag,
     run: async () => {
       const e = MO();
@@ -188,10 +188,33 @@
       if (skatt) { e.beats.vagskatt = true; state.balls += 2; }
       save();
       const coins = skatt ? AV.SD.earn(20, 'adv') : 0;
-      await modal({ title: 'Framme!', text: skatt ? `Båten tog den långa vägen och hittade en skattkista! Du får ${coins} mynt och 2 stjärnbollar. Nu kan du gå vidare på ön.` : 'Båten kom fram till nästa ö! Nu kan du gå vidare. Psst: längs nedre raden fanns en skattkista. Strömmarna vid sidan av stigen är lika kluriga.' });
+      await modal({ title: 'Framme!', text: skatt ? `Båten tog den långa vägen och hittade en skattkista! Du får ${coins} mynt och 2 stjärnbollar. Nu kan du gå vidare på ön.` : 'Båten kom fram till nästa ö! Nu kan du gå vidare. Psst: längs nedre raden fanns en skattkista. Lilla båten ligger kvar vid bryggan om du vill leta efter den.' });
       renderMap();
     }
   };
+
+  // Lilla båten ligger kvar vid bryggan: en frivillig tur till skattkistan (syns tills kistan är tagen).
+  // Även den som gick förbi ön före Överfarten fanns kan ta den.
+  MO_SHOW.vagbat = () => !MO().beats.vagskatt;
+  MO_SIDES.vagbat = async () => {
+    const e = MO();
+    const ans = await modal({ title: 'Lilla båten', text: 'Den lilla båten ligger kvar vid bryggan. Någon säger att en skattkista har flutit iland längs den nedre raden. Vill du leta?', buttons: [['nej', 'Inte nu'], ['ja', 'Ja!', 'yellow']] });
+    if (ans !== 'ja') return;
+    const res = await playVag();
+    if (!res) return;
+    e.beats.vag = true;
+    if (res.skatt && !e.beats.vagskatt) {
+      e.beats.vagskatt = true; state.balls += 2; save();
+      const coins = AV.SD.earn(20, 'adv');
+      await modal({ title: 'Skattkistan!', text: `Båten tog den långa vägen och hittade kistan! Du får ${coins} mynt och 2 stjärnbollar.` });
+    } else {
+      save();
+      await modal({ title: 'Framme!', text: 'Båten kom fram, men kistan låg längs den nedre raden. Vill du försöka igen någon gång?' });
+    }
+    renderMap();
+  };
+  Object.assign(MO_ICONS, { vagbat: '<svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15h18l-3 5H6z"/><path d="M12 15V4l6 9h-6"/></svg>' });
+  Object.assign(MO_COLOR, { vagbat: '#C8873A' });
 
   const visitStrom = async () => {
     const s = ST(), e = MO();

@@ -43,7 +43,7 @@
   // ---------- Tornets topp: vändningen ----------
   const TOP_AT = 10;
   MO_BLOCK.klock = {
-    at: TOP_AT,
+    at: TOP_AT, label: 'Smyg uppför trappan', hint: 'Någon gäspar högst upp i tornet …',
     done: () => !!MO().beats.toppen,
     run: async () => {
       const e = MO(), dimma = PR.avatar(AV.DIMMA_LOOK, 120);

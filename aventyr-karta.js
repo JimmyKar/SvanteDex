@@ -178,6 +178,9 @@
       hint = { grass: `Nästa: ${a.wildLabel.toLowerCase()}. Kanske en vild Pokémon?`, chest: 'Nästa: en skattkista!', trainer: 'Nästa: en tränare vill kämpa!', center: 'Nästa: Pokémon-center. Där blir alla pigga.', leader: a.leader ? `Nästa: ${a.leader[0]}!` : '', boss: 'Nästa: utgången! Men någon står och vaktar den …' }[nxt];
       if (a.deep && pos === 0) hint = 'Det är mörkt här nere! Följ stigen till utgången.';
     }
+    // Morgonlandet: ett moment på stigen väntar. Knappen säger vad man ska göra (läses upp), inte vad som kommer efter.
+    const blk = a.land && !blocking(pos) && AV.moBlocked(a, pos) ? AV.MO_BLOCK[a.id] : null;
+    if (blk) { btnLabel = blk.label || 'Vad är det där?'; hint = blk.hint || ''; }
     // Morgonlandet: en scen avbröts mitt i (aventyr-fortsatt.js). Då fortsätter den gula knappen berättelsen.
     const story = a.land && AV.storyPending ? AV.storyPending() : null;
     if (story) { btnLabel = 'Fortsätt berättelsen'; btnOff = false; hint = AV.storyHint; }
