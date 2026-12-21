@@ -529,3 +529,9 @@
   .stuga-hav button:nth-child(even) svg { animation-delay:-2s; }
   @keyframes stuga-sim { from { transform:translate(-15px,4px); } to { transform:translate(15px,-4px); } }
 }
+
+/* Sparningen går inte att läsa (aventyr-karta.js, renderLocked) */
+.adv-locked { text-align: center; }
+.adv-locked details { text-align: left; margin-top: 18px; }
+.adv-locked summary { cursor: pointer; font-weight: 700; min-height: 44px; display: flex; align-items: center; }
+.adv-locked-raw { width: 100%; font: 12px/1.4 ui-monospace, monospace; margin: 8px 0; }

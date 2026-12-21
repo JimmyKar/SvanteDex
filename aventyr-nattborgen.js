@@ -95,6 +95,7 @@
       text: `Under huvan finns en gammal man med vitt skägg. Det är nattväktaren från målningen i Ruinerna! "Förlåt", säger han tyst. "För hundra år sedan vaktade jag natten och tände lyktorna. Men jag var alltid ensam i mörkret. Till slut glömde jag hur fin morgonen är."` });
     await modal({ title: 'Nattväktaren', fig: PR.avatar(NATTVAKT, 130), html: '<div class="nb-clapper"></div>',
       text: `Han ger dig klockkläppen. "Här. Ring i Morgonklockan, ${ME.name}. Jag vill se solen igen."`, buttons: [['ok', 'Till Klocktornet!', 'yellow']] });
+    B().vakt = true; save(); // nattväktaren har visat sig och gett tillbaka kläppen
     await AV.moTravel('Båten skyndar till Klocktornet …');
     state.area = 'klock'; prog(); save();
     renderBell();
@@ -147,11 +148,18 @@
       text: 'Ur solljuset kommer en enorm fågel med fjädrar i alla regnbågens färger. Det är Ho-Oh! Den flyger ett varv runt Klocktornet och tittar på dig. Sedan landar den högst upp i tornet.' });
     await modal({ title: 'Nattväktaren', fig: PR.avatar(NATTVAKT, 130),
       text: 'Nattväktaren har tårar i ögonen. "Så vackert. Jag hade glömt." Från och med i kväll tänder han lyktorna i Lyktstaden igen, varje kväll. Dag och natt behövs båda.' });
+    giveRewards();
+    renderParty();
+  };
+  // Belöningen ges exakt en gång. Allt här sker utan paus, så det sparas tillsammans.
+  // beats.lon = belöningen är given. Äldre sparningar utan fältet: manteln visar att den är given.
+  const rewardsGiven = () => B().lon === true || (!!B().slut && PR.owns('r-morgonmantel'));
+  const giveRewards = () => {
+    if (rewardsGiven()) return;
     joinHelpers(true);
     if (PR.buyAt) PR.buyAt('r-morgonmantel', 0);
-    const coins = AV.SD.earn(300, 'adv');
-    state.balls += 10; save();
-    renderParty(coins);
+    AV.SD.earn(300, 'adv');
+    state.balls += 10; B().lon = true; save();
   };
 
   // ---------- Festen och slutet på akt 2 ----------
@@ -161,9 +169,9 @@
       .map((n) => [n.split(' ')[1], TRAINER_LOOK[n]])
   ].filter(([, l]) => l);
   const confetti = () => AV.reduced() ? '' : `<div class="ms-confetti" aria-hidden="true">${Array.from({ length: 30 }, (_, i) => `<span style="left:${(i * 31) % 100}%;background:${['#E8483B', '#FFE27A', '#3D8BEA', '#5FAE48', '#E8679E'][i % 5]};animation-delay:${(i % 10) * 0.3}s"></span>`).join('')}</div>`;
-  const renderParty = (coins) => {
+  const renderParty = () => {
     stopSpeaking();
-    const text = `Hurra för ${ME.name}! Alla i Morgonlandet har kommit för att fira. Farfar Stefan säger: Du har räddat morgonen. Du får ${coins} mynt, 10 stjärnbollar och Morgonsolens mantel.`;
+    const text = `Hurra för ${ME.name}! Alla i Morgonlandet har kommit för att fira. Farfar Stefan säger: Du har räddat morgonen. Du får 300 mynt, 10 stjärnbollar och Morgonsolens mantel.`;
     view.innerHTML = `${confetti()}<div class="bar"><span></span><span></span></div>
       <section class="panel ms-box nb-party"><h1>Morgonen är räddad!</h1>
         <div class="ms-hero">${PR.avatar(Object.assign({}, ME.look, { back: '#F5B67A', backType: 'cape' }), 150)}</div>
@@ -177,6 +185,7 @@
   };
   const renderEnd = () => {
     stopSpeaking();
+    if (!B().fest) { B().fest = true; save(); } // festen och slutet har visats
     const text = `Morgonklockan ringer varje morgon igen. Men något har vaknat i landet: Ho-Oh sitter högst upp i Klocktornet, Lugia sjunger i Virvelgrottan, och vid den gamla stenen i Bärskogen syns ett grönt sken. Och nu får dina gamla Pokémon från Kanto kämpa här också, ${ME.name}!`;
     view.innerHTML = `<div class="bar"><span></span><span></span></div>
       <section class="panel ms-box"><h1>Slut på akt 2</h1>
@@ -209,6 +218,27 @@
     return added;
   };
   AV.joinHelpers = () => joinHelpers(true);
+
+  // ---------- Fortsätt finalen efter ett avbrott (används av aventyr-fortsatt.js) ----------
+  // 'final' = slutstriden är vunnen men klockan har inte ringt, 'lon' = belöningen saknas, 'fest' = festen har inte visats.
+  const finalWon = () => {
+    const p = state.areas && state.areas[NATTBORG.id], li = AV.stopsOf(NATTBORG).findIndex((s) => s.kind === 'leader');
+    return !!(p && Array.isArray(p.beaten) && p.beaten.includes(li));
+  };
+  AV.finaleStep = () => {
+    if (finalWon() && !B().morgon) return 'final';
+    if (B().slut && !rewardsGiven()) return 'lon';
+    if (B().lon === true && !B().fest) return 'fest';
+    return null;
+  };
+  AV.finaleResume = async () => {
+    const s = AV.finaleStep();
+    if (s === 'final') {
+      if (!B().vakt) { await MO_WIN.natt(); return; }
+      state.area = 'klock'; prog(); save(); renderBell(); // kläppen är redan tillbaka: ring i klockan
+    } else if (s === 'lon') await sunrise();
+    else if (s === 'fest') renderParty();
+  };
 
   // ---------- Efteråt: Ho-Oh, Lugia och Celebi ----------
   const LEG = {

@@ -4,7 +4,7 @@ En Pokédex med spel för Svante (6 år) och Selma (9 år) på iPad. Allt är p�
 
 **Appen:** https://jimmykar.github.io/SvanteDex/. Öppna den i Safari och välj Dela → Lägg till på hemskärmen.
 
-> **Senast uppdaterad:** 20 december 2026 (Stugan och granskning av akt 2, v88). Den här filen hålls aktuell vid varje ändring, så att arbetet kan fortsätta i en ny session.
+> **Senast uppdaterad:** 21 december 2026 (v89: Fortsätt berättelsen efter avbrott i Morgonlandet och sparskydd för oläsbara sparningar). Den här filen hålls aktuell vid varje ändring, så att arbetet kan fortsätta i en ny session.
 
 ---
 
@@ -255,6 +255,8 @@ Knappen **Tillsammans** på startsidan syns när det finns minst två tränare. 
 - **Ta inte bort ikonen från hemskärmen**, eftersom det kan radera det sparade.
 - Gör en **säkerhetskopia** på föräldrarsidan ibland.
 - Uppdateringar kommer när appen startas om: svep bort den och öppna den igen.
+- **Sparskydd i äventyret:** om sparningen för Kanto eller Morgonlandet finns men inte går att läsa (trasig text, okänd version eller lagringen svarar inte) skrivs den aldrig över. Äventyret visar då "Äventyret vilar" med en ruta för vuxna där texten kan kopieras. I Morgonlandet finns knappen "Åk hem till Kanto". Om en sparning misslyckas (till exempel full lagring) visas ett meddelande en gång. Töm inte Safari för att lösa ett spelfel.
+- **Fortsätt berättelsen:** om iPaden stängs mitt i en viktig scen i Morgonlandet (efter en ledarvinst, Sam, kartan som blir hel, slutstriden, klockan, soluppgången eller festen) blir den gula knappen på kartan "Fortsätt berättelsen". Scenen visas igen, och belöningen i slutet ges exakt en gång.
 
 ---
 
@@ -282,6 +284,7 @@ Knappen **Tillsammans** på startsidan syns när det finns minst två tränare. 
 | `aventyr-isgrottan.js` | Akt 2: Isgrottan (Topis bastu och utmaning, bastuboden, isglidet, Sams vändning, Tove) |
 | `aventyr-stalberget.js` | Akt 2: Stålberget (den långa natten, mörkret och ljuset, Verkstaden, tågväxlarna, Gruvan, Rune och den hela kartan) |
 | `aventyr-lyktstaden.js` | Akt 2: Lyktstaden (marknaden, Lotte Mart, lyktfesten, stationen med tåget, tidtabellen och paketen, Linh) |
+| `aventyr-fortsatt.js` | Fortsätt berättelsen i Morgonlandet efter ett avbrott: tittar på sparat läge och visar scenen som saknas |
 | `aventyr-efter.js` | Akt 2: Professor Carls brev, kusinerna i Färjestad, Morfar Anders och Lillemor på lyktfesten, ledarna som kämpar igen och cykelbanan |
 | `aventyr-nattborgen.js` | Akt 2: Nattborgen, dörren, slutstriden, Morgonklockan, festen, slutet och Ho-Oh, Lugia och Celebi efteråt |
 | `aventyr-stuga.js` | Stugan, boende, inredning, akvarium och odling. Egen nyckel `svantedex-p<id>-stuga`, köp i plånboken. |
@@ -300,7 +303,7 @@ Knappen **Tillsammans** på startsidan syns när det finns minst två tränare. 
 | `GRANSKNING-AKT-2.md` | Tester och förbättringsförslag för Morgonlandet |
 | `PLAN.md` | Allt som har byggts och idéer för nästa steg |
 
-**Så hänger äventyrets filer ihop:** de nitton `aventyr`-filerna läses in i ordningen i `index.html` (`aventyr.js`, `-sidostigar`, `-fiske`, `-carl`, `-strid`, `-pussel`, `-drak`, `-mastar`, `-morgon`, `-ruinerna`, `-lyktstaden`, `-klocktornet`, `-virvel`, `-isgrottan`, `-stalberget`, `-nattborgen`, `-efter`, `-stuga`, `-karta`). Nya områden i Morgonlandet kan läggas i egna filer efter `-morgon` och fylla i krokarna där (se `index.html`). Var och en är en egen funktion som hämtar det den behöver från `window.AventyrInre` och lägger dit det som andra filer använder (`Object.assign(AV, {...})` sist i filen). Funktioner som finns i en fil längre fram hämtas med `fwd('namn')`. Det sparade läget (`state`) är ett och samma objekt i alla filer. Därför byts det aldrig ut: `resetState()` tömmer det i stället.
+**Så hänger äventyrets filer ihop:** de tjugo `aventyr`-filerna läses in i ordningen i `index.html` (`aventyr.js`, `-sidostigar`, `-fiske`, `-carl`, `-strid`, `-pussel`, `-drak`, `-mastar`, `-morgon`, `-ruinerna`, `-lyktstaden`, `-klocktornet`, `-virvel`, `-isgrottan`, `-stalberget`, `-nattborgen`, `-efter`, `-fortsatt`, `-stuga`, `-karta`). Nya områden i Morgonlandet kan läggas i egna filer efter `-morgon` och fylla i krokarna där (se `index.html`). Var och en är en egen funktion som hämtar det den behöver från `window.AventyrInre` och lägger dit det som andra filer använder (`Object.assign(AV, {...})` sist i filen). Funktioner som finns i en fil längre fram hämtas med `fwd('namn')`. Det sparade läget (`state`) är ett och samma objekt i alla filer. Därför byts det aldrig ut: `resetState()` tömmer det i stället.
 
 **Två länder:** `state` är antingen Kanto (`svantedex-p<id>-adventure`) eller Morgonlandet (`svantedex-p<id>-morgon`). `goLand()` i `aventyr.js` sparar det land man lämnar och lägger in det andra i samma `state`-objekt. `inMorgon()` och `landAreas()` säger vilket land som gäller. Morgonlandets områden ligger i `MORGON` (med `land: 'morgon'`, och `soon: true` för de som inte är byggda). `Aventyr.edit` ändrar alltid Kanto.
 

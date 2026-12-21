@@ -174,12 +174,19 @@
     e.beats.rune = true; save();
     await modal({ title: 'Stålledaren Rune', fig: PR.avatar(RUNE, 120),
       text: `Du är starkare än stål, ${ME.name}! Du har vunnit alla åtta märken i Morgonlandet.` });
-    if (e.karta.got.length >= MORGON.length && !e.karta.stolen && !e.beats.kartahel) {
+    await kartaHel();
+  };
+  // Kartan blir hel: när alla bitar finns och ingen är stulen. Kollas oberoende av om Rune redan har pratat,
+  // så att den också kan visas när berättelsen fortsätter efter ett avbrott (aventyr-fortsatt.js).
+  const kartaHelReady = () => { const e = MO(); return e.karta.got.length >= MORGON.length && !e.karta.stolen && !e.beats.kartahel; };
+  const kartaHel = async () => {
+    const e = MO();
+    if (kartaHelReady()) {
       e.beats.kartahel = true; save();
       await modal({ title: 'Kartan är hel!', big: true, html: `<div class="sb-map"></div>`,
         text: 'Du lägger den sista biten på plats. Kartan börjar lysa svagt. Mitt i havet, där det alltid är natt, syns en borg som ingen har sett förut: Nattborgen!' });
       await modal({ title: 'Farmor Lotta och Farfar Stefan', html: both(),
-        text: `Där gömmer sig Nattskuggan, ${ME.name}. Där finns klockkläppen. Sam, Kapten Dimma och alla vi andra hjälper dig. Men först måste vägen dit byggas …` });
+        text: `Där gömmer sig Nattskuggan, ${ME.name}. Där finns klockkläppen. Sam, Kapten Dimma och alla vi andra hjälper dig. Kapten Sara kan köra dig dit med båten. Gå till slutet av stigen när du är redo.` });
     }
   };
   // Vad som händer i slutet av stigen efter alla märken: se aventyr-nattborgen.js (morgonEndLabel, morgonEndHint, morgonEndReady, morgonEndGo)
@@ -201,4 +208,6 @@
     out.push([e.gruva === today(), 'Gruvan', e.gruva === today() ? 'Du har grävt i dag.' : 'Gräv i gruvan på Stålberget.']);
     return out;
   });
+
+  Object.assign(AV, { kartaHel, kartaHelReady });
 })();

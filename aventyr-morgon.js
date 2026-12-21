@@ -69,6 +69,7 @@
   // ---------- Välkommen och start-Pokémon ----------
   const STARTERS = [[152, 'Lugn och snäll. Har ett blad som doftar gott.'], [155, 'Blyg men modig. Har eld på ryggen.'], [158, 'Glad och busig. Biter i allt den ser.']];
   const renderStart = async () => {
+    if (AV.locked()) { AV.renderMap(); return; } // visar rutan för en låst sparning
     stopSpeaking();
     const e = MO();
     if (!e.intro) {
@@ -196,6 +197,22 @@
     await modal({ title: `Du fick ${cfg.badge}!`, big: true, fig: PR.avatar(TRAINER_LOOK[cfg.who] || {}, 120),
       text: `Du vann mot ${cfg.who} och fick 4 stjärnbollar och ${coins} mynt.${firstTime ? ` ${cfg.who.split(' ').pop()} ger dig också en kartbit!` : ''}`, buttons: [['ok', 'Hurra!', 'yellow']] });
     if (firstTime) await modal({ title: 'En kartbit!', html: kartaHtml(), text: `Nu har du ${e.karta.got.length} av ${MORGON.length} bitar. Tryck på Kartan för att titta på den.` });
+    await leaderStory(a);
+    const next = MORGON[MORGON.indexOf(a) + 1];
+    if (next && next.soon) await modal({ title: `Vägen till ${next.name}`, text: `Bron till ${next.name} lagas just nu. Den blir klar snart! Under tiden kan du fånga fler Pokémon här.` });
+    else if (next) {
+      const ans = await modal({ title: `Nu kan du gå till ${next.name}!`, buttons: [['stay', 'Stanna här'], ['go', `Till ${next.name}`, 'yellow']] });
+      if (ans === 'go') { state.area = next.id; prog(); save(); }
+    }
+    // Efter första märket: de gamla Pokémon får följa med som hjälpare (öppnar en egen skärm)
+    if (!e.beats.helpers && kantoMons().length) { await helpersIntro(); return 'keep'; }
+    e.beats.helpers = true; save();
+  };
+
+  // Det som händer efter en ledarvinst (utom kartbiten). Varje del visas bara en gång (beats), så den kan köras igen
+  // när berättelsen ska fortsätta efter ett avbrott (aventyr-fortsatt.js).
+  const leaderStory = async (a) => {
+    const e = MO();
     if (a.id === 'farje' && !e.beats.fyren) {
       e.beats.fyren = true; save();
       await nightScene();
@@ -206,15 +223,6 @@
       await modal({ title: 'Skogsledaren Ivar', fig: PR.avatar(IVAR, 120),
         text: `Kapten Dimma? Han är inte farlig, ${ME.name}. Han vill bara sova länge. Men i går natt såg jag honom prata med någon i en lång svart kappa … Någon med gula ögon. Var försiktig.` });
     }
-    const next = MORGON[MORGON.indexOf(a) + 1];
-    if (next && next.soon) await modal({ title: `Vägen till ${next.name}`, text: `Bron till ${next.name} lagas just nu. Den blir klar snart! Under tiden kan du fånga fler Pokémon här.` });
-    else if (next) {
-      const ans = await modal({ title: `Nu kan du gå till ${next.name}!`, buttons: [['stay', 'Stanna här'], ['go', `Till ${next.name}`, 'yellow']] });
-      if (ans === 'go') { state.area = next.id; prog(); save(); }
-    }
-    // Efter första märket: de gamla Pokémon får följa med som hjälpare (öppnar en egen skärm)
-    if (!e.beats.helpers && kantoMons().length) { await helpersIntro(); return 'keep'; }
-    e.beats.helpers = true; save();
   };
 
   // Läskigt men tryggt: en kort scen, sedan något tryggt.
@@ -687,6 +695,6 @@
   Object.assign(SIDES, { willys: visitWillys, skola: visitSkola, fyren: visitFyren, gast: visitGast, fritids: visitFritids, loppis: visitLoppis, tavling: visitTavling, helgedom: visitHelgedom });
   Object.assign(AV, { SAM_LOOK: SAM, MO_TRAINER: TRAINER, DIMMA_LOOK: DIMMA, moTravel: sail, MO_DELIVER: DELIVER, MO, MO_SIDES: SIDES, MO_SHOW: SHOW, MO_EXTRA: EXTRA, MO_BLOCK: BLOCK, MO_ARRIVE: ARRIVE, MO_WIN: WIN, MO_ICONS: ICONS, MO_COLOR: COLOR, MO_QUESTS: QUESTS,
     moShow, moExtra, moBlocked, moBlock, helpers, helperWith, helperIs, helperImgs, renderHelpers, rnd,
-    morgonArrive: arrive, goMorgon, goHome, renderMorgonStart: renderStart, renderMorgonWorld: renderWorld, renderKarta, kartaBtn, kantoCard, morgonLeaderWin: leaderWin, morgonHint,
+    morgonArrive: arrive, goMorgon, goHome, renderMorgonStart: renderStart, renderMorgonWorld: renderWorld, renderKarta, kartaBtn, kantoCard, morgonLeaderWin: leaderWin, morgonLeaderStory: leaderStory, morgonHint,
     moStop, visitMo, questBtn, renderQuests });
 })();

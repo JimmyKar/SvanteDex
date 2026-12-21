@@ -461,7 +461,7 @@ Ordning (ett steg i taget):
 
    - ✅ v88. Samma rismatta i båda husen. Gamla köp gäller. Kuddar med initialer, tydligare uppläsning och test av offlineköp i Chromium.
 19. ✅ **[Granskning av akt 2](GRANSKNING-AKT-2.md)** utförd. Följande är fortfarande öppet, i rekommenderad ordning.
-   - [ ] Återuppta avbrutna scener vid Sam, ledarna och finalen utan förlorade eller dubbla belöningar. Skydda oläsbara sparningar.
+   - [x] Återuppta avbrutna scener vid Sam, ledarna och finalen utan förlorade eller dubbla belöningar. Skydda oläsbara sparningar. ✅ v89: `aventyr-fortsatt.js` ("Fortsätt berättelsen" på kartan för saknad kartbit, ledarens scen, Sam, hel karta, slutstriden, klockan, soluppgången och festen), `beats.vakt`/`lon`/`fest` i finalen, Runes text pekar mot båten. `LOCKED` i `aventyr.js`: trasig eller okänd sparning skrivs aldrig över, rutan "Äventyret vilar" med kopiering, meddelande vid skrivfel. Testat i Chromium med alla fem avbrotten från granskningen, en gammal färdig sparning, trasig Kanto, Kanto v3, trasig Morgon och Morgon med trasig Kanto, och de gamla testsparningarna.
    - [ ] Gör alla 251 nåbara från varje startval. Rätta ledtrådar och övergången från Mästarön till läxan.
    - [ ] Rätta tidtabellen, fiskeboken, erfarenheten, ordlistorna och uppdragsboken.
    - [ ] Prova ett kort vägval i Virvelöarna. Testa med barnen innan fler områden får liknande moment.

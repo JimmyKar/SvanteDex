@@ -52,6 +52,7 @@
   // ---------- Välj första Pokémon ----------
   const STARTERS = [[1, 'Lugn och snäll. Ett frö växer på ryggen.'], [4, 'Modig och het. Har en eld på svansen.'], [7, 'Glad och snabb. Gömmer sig i sitt skal.']];
   const renderStart = () => {
+    if (AV.locked()) { renderLocked(); return; }
     view.innerHTML = `
       <div class="bar"><a class="btn" href="#spel">${I.back}Tillbaka</a></div>
       <div class="quiz">
@@ -153,6 +154,7 @@
       buttons: [['ok', 'Hurra!', 'yellow']] });
   };
   const renderMap = () => {
+    if (AV.locked()) { renderLocked(); return; }
     stopSpeaking();
     const a = area(), STOPS = stopsOf(a), P = prog();
     const pos = P.pos, cur = STOPS[pos];
@@ -176,6 +178,9 @@
       hint = { grass: `Nästa: ${a.wildLabel.toLowerCase()}. Kanske en vild Pokémon?`, chest: 'Nästa: en skattkista!', trainer: 'Nästa: en tränare vill kämpa!', center: 'Nästa: Pokémon-center. Där blir alla pigga.', leader: a.leader ? `Nästa: ${a.leader[0]}!` : '', boss: 'Nästa: utgången! Men någon står och vaktar den …' }[nxt];
       if (a.deep && pos === 0) hint = 'Det är mörkt här nere! Följ stigen till utgången.';
     }
+    // Morgonlandet: en scen avbröts mitt i (aventyr-fortsatt.js). Då fortsätter den gula knappen berättelsen.
+    const story = a.land && AV.storyPending ? AV.storyPending() : null;
+    if (story) { btnLabel = 'Fortsätt berättelsen'; btnOff = false; hint = AV.storyHint; }
     const canSearch = STOPS.some((s, i) => s.kind === 'grass' && i <= pos);
     const deco = [[3, 6, 9], [22, 20, 6], [56, 62, 7], [70, 8, 8], [44, 72, 5], [94, 70, 9]].map(([x, y, w]) => `<span class="tree" style="left:${a.mirror ? 100 - x - w : x}%;top:${y}%;width:${w}%;background:${a.deco}"></span>`).join('')
       + (a.id === 'drak' ? DRAK_DECO : '')
@@ -332,6 +337,7 @@
       if (ans === 'ja') enterDeep(false);
     });
     $('#go', view).addEventListener('click', () => {
+      if (story) { AV.storyResume(story); return; }
       if (blocking(P.pos)) { startBattle(stopBattle(P.pos)); return; }
       if (a.deep && P.pos >= STOPS.length - 1) { leaveDeep(); return; }
       if (a.safari && P.pos >= STOPS.length - 1) { leaveSafari(); return; }
@@ -453,12 +459,35 @@
   Object.assign(AV, {
     stopsOf, rarity, evolveCheck, renderStart, renderMap, leaveSafari, leaveDeep
   });
+  // Sparningen för landet finns men går inte att läsa. Inget skrivs över. En vuxen kan kopiera texten.
+  const renderLocked = () => {
+    AV.stopSpeaking();
+    const key = inMorgon() ? AV.MKEY : AV.KEY, raw = AV.rawOf(key);
+    const text = 'Äventyret går inte att öppna just nu. Inget har tagits bort. Be en vuxen om hjälp.';
+    view.innerHTML = `<div class="bar"><a class="btn" href="#spel">${I.back}Spel</a><span></span></div>
+      <section class="panel adv-locked"><h1>Äventyret vilar</h1>
+        <p class="read-text">${esc(text)}</p>
+        ${inMorgon() && !AV.LOCKED.kanto ? '<button type="button" class="btn yellow big" id="lockHome">Åk hem till Kanto</button>' : ''}
+        <details><summary>För vuxna</summary>
+          <p class="small">Sparningen <code>${esc(key)}</code> finns men kunde inte läsas (trasig text, okänd version eller lagringen svarar inte). Appen har inte ändrat den. Kopiera texten nedan och spara den någonstans innan något annat görs. Töm inte Safari.</p>
+          <textarea readonly rows="6" class="adv-locked-raw">${esc(raw == null ? '' : String(raw))}</textarea>
+          <button type="button" class="btn" id="lockCopy">Kopiera texten</button>
+        </details>
+      </section>`;
+    AV.speak(text);
+    if ($('#lockHome', view)) $('#lockHome', view).addEventListener('click', () => { AV.goLand('kanto'); window.Aventyr.render(); });
+    $('#lockCopy', view).addEventListener('click', async () => {
+      const ta = $('.adv-locked-raw', view);
+      try { await navigator.clipboard.writeText(ta.value); AV.toast('Kopierat!'); } catch (e) { ta.select(); try { document.execCommand('copy'); AV.toast('Kopierat!'); } catch (e2) { AV.toast('Markera texten och kopiera den.'); } }
+    });
+  };
   window.Aventyr = {
-    render: () => { if (!state.team.length) { if (inMorgon()) AV.renderMorgonStart(); else renderStart(); } else renderMap(); },
+    render: () => { if (AV.locked()) renderLocked(); else if (!state.team.length) { if (inMorgon()) AV.renderMorgonStart(); else renderStart(); } else renderMap(); },
     whereIs,
     // Används av syskon.js för byten: ändra sparat läge för tränaren som spelar nu.
     // I Morgonlandet ändras Kanto-sparningen direkt, så att julklappar, byten och trädgården hamnar i Kanto som förut.
     edit: (fn) => {
+      if (AV.LOCKED.kanto) return undefined; // Kanto går inte att läsa: ändra ingenting
       if (!inMorgon()) { const r = fn(state, { make, maxHp }); save(); return r; }
       let k = null;
       try { k = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { k = null; }

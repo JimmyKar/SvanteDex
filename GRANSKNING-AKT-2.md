@@ -26,6 +26,8 @@ Samtidigt går det att rädda morgonen utan att styra en enda båt, få ett ägg
 
 ### Avbrott mellan en vinst och nästa scen
 
+> **Åtgärdat i v89.** Den gula knappen blir "Fortsätt berättelsen" när något saknas (se `aventyr-fortsatt.js`). Alla fem fallen i tabellen är testade. Sparskyddet under "Sparsäkerhet och offline" är också åtgärdat för äventyret (`LOCKED` i `aventyr.js`).
+
 **Återskapat i Chromium.** I `aventyr-strid.js` sparas en besegrad motståndare före flera dialoger och före vissa följdhändelser. Uppstarten i `aventyr-karta.js` visar stigen igen. Spelaren har då redan vunnit, så den kod som normalt fortsätter berättelsen körs inte igen.
 
 | Ladda om vid | Utfall efter omladdning | Vad som behöver hända |
