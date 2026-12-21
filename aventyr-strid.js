@@ -238,6 +238,9 @@
     let me = state.team.find((m) => m.hp > 0);
     if (!me) { healAll(); me = state.team[0]; }
     let busy = false;
+    // Alla som har varit ute i striden. Den som har blivit trött får ändå en fjärdedel av erfarenheten (v102),
+    // så att den som står först i laget inte fastnar på låg nivå.
+    const took = new Set(), toldRest = new Set();
 
     const side = (m, who) => `
       <div class="fighter ${who}">
@@ -248,6 +251,7 @@
       </div>`;
     const draw = (msg) => {
       const foe = foes[fi];
+      took.add(me);
       view.innerHTML = `
         <div class="bar">
           <span class="adv-pill">${ICON.person('#1D2342', 24)}${esc(cfg.who)}${wildFight ? '' : ` · ${foes.filter((f) => f.hp > 0).length} kvar`}</span>
@@ -313,13 +317,16 @@
       const happy = window.Hus && !AV.inMorgon() ? window.Hus.happyUids() : [];
       const msgs = [];
       for (const m of state.team) {
-        if (m.hp <= 0) continue;
-        m.xp += Math.round((m === me ? gain : Math.ceil(gain / 2)) * (happy.includes(m.uid) ? 1.25 : 1));
+        const tired = m.hp <= 0;
+        if (tired && !took.has(m)) continue;
+        const share = tired ? Math.ceil(gain / 4) : m === me ? gain : Math.ceil(gain / 2);
+        m.xp += Math.round(share * (happy.includes(m.uid) ? 1.25 : 1));
+        if (tired && !toldRest.has(m)) { toldRest.add(m); msgs.push(`${name(m)} vilar, men lärde sig ändå lite!`); }
         while (m.xp >= xpNeed(m)) {
           m.xp -= xpNeed(m);
           const before = maxHp(m);
           m.lvl++;
-          m.hp = Math.min(maxHp(m), m.hp + (maxHp(m) - before) + 3);
+          if (!tired) m.hp = Math.min(maxHp(m), m.hp + (maxHp(m) - before) + 3); // den trötta förblir trött
           msgs.push(`${name(m)} blev starkare! Nivå ${m.lvl}!`);
         }
       }

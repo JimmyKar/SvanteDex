@@ -144,7 +144,7 @@ Tre av ledartipsen från v100 stämde inte med spelets typtabell:
 
 ## 7. Förslag i ordning
 
-1. **Ge en fjärdedel av erfarenheten till den som föll.** Det är den största vinsten och den minsta ändringen: några rader i `gainXp`, plus en text.
+1. *(Gjort i v102.)* **Ge en fjärdedel av erfarenheten till den som föll.** Det är den största vinsten och den minsta ändringen: några rader i `gainXp`, plus en text.
 2. **Låt en vild förlust ske på samma ställe.** Barnet ska inte flyttas bakåt för att det tränade.
 3. **Lägg till ett tips från Sam vid Nattborgen** efter två förluster.
 4. **Mjuka upp Mästarön:**

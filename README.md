@@ -4,7 +4,7 @@ En Pokédex med spel för Svante (6 år) och Selma (9 år) på iPad. Allt är p�
 
 **Appen:** https://jimmykar.github.io/SvanteDex/. Öppna den i Safari och välj Dela → Lägg till på hemskärmen.
 
-> **Senast uppdaterad den 21 december 2026** (v101). Ny granskning av spelmekanik, upplevelse och svårighet i hela spelet ([GRANSKNING-SPEL-V100.md](GRANSKNING-SPEL-V100.md)). Ledartipsen från Holger, Tove och Linh pekar nu på rätt typer.
+> **Senast uppdaterad den 21 december 2026** (v102). En Pokémon som har varit med i striden men blivit trött får nu en fjärdedel av erfarenheten, så startvännen som står först i laget inte fastnar på låg nivå. Den förblir trött tills den vilar, även om den går upp i nivå eller utvecklas.
 
 ---
 
@@ -50,6 +50,7 @@ En Pokédex med spel för Svante (6 år) och Selma (9 år) på iPad. Allt är p�
 - **Kvälls-Pokémon** efter klockan 18.
 - **Alla 151 går att fånga.** Den som har alla får en fest och Mew-kronan.
 - **Alla 251.** När du har fångat alla i Kanto och Morgonlandet blir det fest på kartan. Du får Celebi-kransen i garderoben. Alla 251 går att fånga med en enda tränare, vilken startpokémon man än väljer (testat med ett skript som räknar alla vägar). Professor Carls tips visar var varje Pokémon finns.
+- **Erfarenhet i strid:** den som fäller motståndaren får full erfarenhet och de andra pigga i laget hälften. Den som har varit ute i striden men blivit trött får en fjärdedel ("vilar, men lärde sig ändå lite!"). Den förblir trött tills den vilar, även om den går upp i nivå eller utvecklas.
 - **Göra Pokémon pigga igen:**
   - **Center** på stigen: där blir hela laget pigga, och man får minst tre stjärnbollar. Efteråt kan man trycka på Center (Vila här) igen när man vill.
   - **Dryck:** ge den under **Laget** eller i en strid, både mot tränare och vilda Pokémon.
@@ -332,7 +333,7 @@ Kör `python3 tests/kopia.py` med Playwright och Chromium. Testet använder en l
 
 ## Granskning av akt 2
 
-[Granskningen av spelmekaniken i v100](GRANSKNING-SPEL-V100.md) visar att den som står först i laget och blir trött inte får erfarenhet, så startvännen fastnar på låg nivå. Den visar också att Isgrottan och Mästarön är de brantaste topparna. [Den nya granskningen av v93](GRANSKNING-AKT-2-V93.md) följer upp [den första genomgången](GRANSKNING-AKT-2.md). Alla fem testade avbrott gick att fortsätta från. Skolans läsläxa, fiskeboken och de nya vägarna till 251 fungerade i testerna. Återläsning av kopior fick skydd i v96. V97 skyddar äventyret i äldre flikar och vid läsfel under resan. V98 skyddar plånboken och slutbelöningen. Kvar är bland annat hjälpen på stigen, försöket i Brända tornet och skolans matteintervall. Se [Plan 23](PLAN.md) för uppföljning.
+[Granskningen av spelmekaniken i v100](GRANSKNING-SPEL-V100.md) visade att den som står först i laget och blir trött inte fick erfarenhet, så startvännen fastnade på låg nivå (åtgärdat i v102). Den visar också att Isgrottan och Mästarön är de brantaste topparna. [Den nya granskningen av v93](GRANSKNING-AKT-2-V93.md) följer upp [den första genomgången](GRANSKNING-AKT-2.md). Alla fem testade avbrott gick att fortsätta från. Skolans läsläxa, fiskeboken och de nya vägarna till 251 fungerade i testerna. Återläsning av kopior fick skydd i v96. V97 skyddar äventyret i äldre flikar och vid läsfel under resan. V98 skyddar plånboken och slutbelöningen. Kvar är bland annat hjälpen på stigen, försöket i Brända tornet och skolans matteintervall. Se [Plan 23](PLAN.md) för uppföljning.
 
 ## Idéer för nästa steg
 - **Slöjdboden hos Lillemor förblir stängd tills föräldern ger klartecken.** Idén är att väva, fläta, sticka och tälja. Det man gör blir möbler, och stickade halsdukar kan sättas på Pokémon.

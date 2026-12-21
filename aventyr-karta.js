@@ -42,7 +42,7 @@
       }
       const before = maxHp(m);
       m.id = to;
-      m.hp = Math.min(maxHp(m), m.hp + (maxHp(m) - before));
+      if (m.hp > 0) m.hp = Math.min(maxHp(m), m.hp + (maxHp(m) - before)); // en trött Pokémon förblir trött tills den vilar
       if (!state.caught.includes(to)) state.caught.push(to);
       markSeen(to); save();
       await modal({ title: `${fromName} blev ${BY_ID.get(to).name}!`, text: 'Grattis! Den är starkare nu.', pic: to, big: true, buttons: [['ok', 'Hurra!', 'yellow']] });
