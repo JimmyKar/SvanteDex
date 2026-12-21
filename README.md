@@ -4,7 +4,7 @@ En Pokédex med spel för Svante (6 år) och Selma (9 år) på iPad. Allt är p�
 
 **Appen:** https://jimmykar.github.io/SvanteDex/. Öppna den i Safari och välj Dela → Lägg till på hemskärmen.
 
-> **Senast uppdaterad den 21 december 2026** (v103). Mästarön har en taktikruta före varje vakt och en Mästardryck efter varje vakt, med samma nivåer som förut. En förlust mot en vild Pokémon flyttar inte barnet bakåt. Sam ger ett tips i Nattborgen. Laget-knappen visar trötta Pokémon. Isgrottan och Nattborgen har egna stigar.
+> **Senast uppdaterad den 21 december 2026** (v104). Lådan under Laget kan sorteras: I ordning, Nyast, Starkast, Nummer och Typ. Sorteringen ändrar bara visningen, inte hur lådan sparas.
 
 ---
 
@@ -59,6 +59,7 @@ En Pokédex med spel för Svante (6 år) och Selma (9 år) på iPad. Allt är p�
   - Samma regler gäller alla tränare i Kanto och Morgonlandet. Pokémon som redan låg i lådan före v95 är helt utvilade.
   - **Varma källan** i Vulkanen gör hela laget piggt.
   - Om alla i laget blir trötta mot en tränare eller ledare går man två steg tillbaka och alla blir pigga. Mot en vild Pokémon vilar laget på samma ställe, så att det inte straffas att träna.
+  - **Lådan** under Laget kan sorteras med knapparna I ordning (som de kom dit), Nyast, Starkast, Nummer och Typ. Valet gäller tills sidan laddas om och ändrar inte sparningen.
   - **Trötta Pokémon** syns som "zzz" och ett antal på Laget-knappen. När den första i laget är trött säger en röd rad på kartan att man kan vila på Center, ge en dryck eller sätta en pigg Pokémon först.
 - **Det hemliga pusslet** (öppnar Drakfjället, som byggs nu): 9 pusselbitar.
   - När ett områdes ledare är besegrad glittrar en bit nära en speciell plats: Trädkojan i Skogen, Sandslottet på Stranden, Kristallspåret i Grottan, Varma källan i Vulkanen, Igloon på Snöberget, Fågelholken i Himlaskogen och Hemsökta huset i Spökskogen.

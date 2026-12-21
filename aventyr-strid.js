@@ -518,7 +518,7 @@
     <div class="tm${where === 'team' && i === 0 ? ' lead' : ''}">
       <span class="tm-pic" style="background:${tint(BY_ID.get(m.id).types[0], 30)}"><img src="${img(m.id)}" alt=""></span>
       <span class="tm-info"><b class="display">${esc(name(m))}</b>
-        <span>Nivå ${m.lvl}${where === 'team' && i === 0 ? ' · Först i striden' : ''}${where === 'team' && m.hp <= 0 ? ' · Trött' : ''}</span>
+        <span>Nivå ${m.lvl}${where === 'box' && boxSort === 'typ' ? ` · ${TYPES[BY_ID.get(m.id).types[0]][0]}` : ''}${where === 'team' && i === 0 ? ' · Först i striden' : ''}${where === 'team' && m.hp <= 0 ? ' · Trött' : ''}</span>
         ${where === 'team' ? hpBar(m) : '<span class="tm-rest"></span>'}
         ${EVOLVE[m.id] ? `<span class="tm-evo">Utvecklas på nivå ${Math.min(...EVOLVE[m.id].map(([, l]) => l))}</span>` : ''}</span>
       <span class="tm-btns">
@@ -529,20 +529,38 @@
         ${where === 'box' ? `<button type="button" class="btn" data-join="${m.uid}" ${state.team.length >= 6 ? 'disabled' : ''}>Ta med</button>` : ''}
       </span>
     </div>`;
+  // Sortering av lådan (v104): ändrar bara visningen, inte state.box. Minns valet tills sidan laddas om.
+  const BOX_SORTS = [['old', 'I ordning'], ['new', 'Nyast'], ['lvl', 'Starkast'], ['num', 'Nummer'], ['typ', 'Typ']];
+  let boxSort = 'old';
+  const sortedBox = () => {
+    const l = state.box.slice(), T = Object.keys(TYPES);
+    const typ = (m) => T.indexOf(BY_ID.get(m.id).types[0]);
+    if (boxSort === 'new') l.reverse();
+    else if (boxSort === 'lvl') l.sort((a, b) => b.lvl - a.lvl || a.id - b.id);
+    else if (boxSort === 'num') l.sort((a, b) => a.id - b.id || b.lvl - a.lvl);
+    else if (boxSort === 'typ') l.sort((a, b) => typ(a) - typ(b) || a.id - b.id);
+    return l;
+  };
   const renderTeam = () => {
     stopSpeaking();
+    const boxView = sortedBox();
     view.innerHTML = `
       <div class="bar"><button type="button" class="btn" id="toMap">${I.back}Stigen</button>${stats()}</div>
       <div class="adv-head"><h1>Mitt lag</h1><span>${state.team.length} av 6</span></div>
       <div class="team-grid">${state.team.map((m, i) => card(m, 'team', i)).join('')}</div>
       <div class="adv-head"><h2>Vilar i lådan</h2><span>${inMorgon() ? `Fångade här: ${new Set(state.caught).size}` : `Fångade: ${caughtCount()} av 151`}</span></div>
-      ${state.box.length ? `<div class="team-grid">${state.box.map((m, i) => card(m, 'box', i)).join('')}</div>` : '<p class="hint" style="font-size:18px">Här hamnar Pokémon när laget är fullt.</p>'}
+      ${state.box.length > 1 ? `<div class="box-sort" role="group" aria-label="Sortera lådan">${BOX_SORTS.map(([k, l]) => `<button type="button" class="btn${boxSort === k ? ' yellow' : ''}" data-sort="${k}" aria-pressed="${boxSort === k}">${l}</button>`).join('')}</div>` : ''}
+      ${state.box.length ? `<div class="team-grid">${boxView.map((m, i) => card(m, 'box', i)).join('')}</div>` : '<p class="hint" style="font-size:18px">Här hamnar Pokémon när laget är fullt.</p>'}
       <div class="adv-head"><h2>Märken</h2><span>${state.badges.length} av ${badgeTotal()}</span></div>
       <div class="badges-row">${landAreas().map((a) => `<span class="badge-slot${state.badges.includes(a.id) ? ' got' : ''}">${ICON.crown(state.badges.includes(a.id) ? '#C9A227' : '#C5CBDD', 30)}<span>${a.badge}</span></span>`).join('')}</div>
       ${inMorgon() ? '' : '<p style="text-align:center;margin-top:24px"><button type="button" class="btn" id="reset">Börja om äventyret</button></p>'}`;
     $('#toMap', view).addEventListener('click', renderMap);
+    view.querySelectorAll('[data-sort]').forEach((b) => b.addEventListener('click', () => {
+      boxSort = b.dataset.sort; renderTeam();
+      speak(`Lådan: ${BOX_SORTS.find(([k]) => k === boxSort)[1]}`);
+    }));
     view.querySelectorAll('.tm-rest').forEach((el, i) => {
-      const m = state.box[i];
+      const m = boxView[i];
       showRest(el, m);
       const read = el.closest('.tm').querySelector('[data-read-rest]');
       if (read) read.addEventListener('click', () => readRest(m));

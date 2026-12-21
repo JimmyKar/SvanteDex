@@ -490,6 +490,7 @@ Ordning (ett steg i taget):
    - [x] Mjuka upp Mästarön utan att sänka nivåerna. ✅ v103: taktikruta före varje vakt (`masterPlan`) och en Mästardryck efter varje vakt (`masterBreak`). Simulerat: 6–11 omstarter i mitten i stället för 21–35. Halva livet tillbaka gav nästan ingen skillnad, eftersom de trötta förblev trötta. Mät barnens försök innan något mer ändras.
    - [x] Visa trötta Pokémon tydligare och föreslå Center när den första i laget är trött. ✅ v103
    - [x] Egen ritning för stigen i Isgrottan och Nattborgen. ✅ v103: `LAYOUT_IS` och `LAYOUT_BORG` i `aventyr.js`; sidoplatserna i Isgrottan flyttade.
+22. ✅ **Sortera lådan (v104):** knappar för I ordning, Nyast, Starkast, Nummer och Typ under Laget. Bara visningen ändras (`sortedBox` i `aventyr-strid.js`), `state.box` sparas i samma ordning som förut.
 
 Varje steg är ett eget bygge med test och push. Akt 2 är stor, minst lika stor som akt 1, och tar många omgångar.
 

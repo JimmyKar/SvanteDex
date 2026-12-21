@@ -587,3 +587,7 @@
 .ms-foes img { width: 48px; height: 48px; image-rendering: pixelated; }
 .ms-foes b { font-size: 14px; }
 .ms-foes small { font-size: 12px; line-height: 1.2; text-align: center; }
+
+/* Sortera lådan (aventyr-strid.js, renderTeam, v104) */
+.box-sort { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
+.box-sort .btn { padding: 8px 14px; font-size: 16px; }
