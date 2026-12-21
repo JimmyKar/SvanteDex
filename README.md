@@ -4,7 +4,7 @@ En Pokédex med spel för Svante (6 år) och Selma (9 år) på iPad. Allt är p�
 
 **Appen:** https://jimmykar.github.io/SvanteDex/. Öppna den i Safari och välj Dela → Lägg till på hemskärmen.
 
-> **Senast uppdaterad den 21 december 2026** (v95). Pokémon i lådan får nu tillbaka liv under fem minuter eller fem strider.
+> **Senast uppdaterad den 21 december 2026** (v96). Säkerhetskopior kontrolleras före import. Ett avbrutet byte kan återställas när spelet startar.
 
 ---
 
@@ -259,10 +259,12 @@ Knappen **Tillsammans** på startsidan syns när det finns minst två tränare. 
 ## Viktigt om sparade data
 - Allt barnen samlar sparas **bara på iPaden** (`localStorage`), inte på GitHub. Alla sparnycklar finns i CLAUDE.md.
 - **Ta inte bort ikonen från hemskärmen**, eftersom det kan radera det sparade.
-- Gör en **säkerhetskopia** på föräldrarsidan ibland.
+- Gör en **säkerhetskopia** på föräldrarsidan ibland. Behåll tidigare filer också.
+- **Läs in kopia** ersätter alla tränare på iPaden efter att en vuxen bekräftat. Stäng först andra flikar med spelet. Kontrollera namnen och varningen om något som finns på iPaden saknas i filen. Äldre kopior utan Morgonlandet går att läsa in.
+- Spelet kontrollerar filen och provar att både den och en tillfällig kopia av originalen får plats. Om bytet avbryts återställs originalen vid nästa start. Om det misslyckas vilar spelet. Kontrollera ledigt utrymme och tryck på **Försök igen**. Rensa inte Safari.
 - Uppdateringar kommer när appen startas om: svep bort den och öppna den igen.
 - Vid trasig JSON eller okänd version i äventyret kan spelet visa ”Äventyret vilar” vid start. En vuxen kan kopiera texten. Töm aldrig Safari för att lösa ett spelfel.
-- **Ha samma tränare öppen på ett ställe åt gången.** En gammal flik kan skriva över nyare framsteg. Behåll tidigare säkerhetskopior. Läs bara in en betrodd kopia när det verkligen behövs. Om lagringen blir full under importen kan den gamla sparningen redan vara raderad. Se [sparriskerna och testfallen](GRANSKNING-AKT-2-V93.md#2-sparsäkerhet).
+- **Ha samma tränare öppen på ett ställe åt gången.** En gammal flik kan skriva över nyare framsteg. Se [sparriskerna och testfallen](GRANSKNING-AKT-2-V93.md#2-sparsäkerhet).
 - **Nya Pokémon i det vilda (v90):** Wooper i Färjestad, Sudowoodo och Bellossom i Bärskogen, Shuckle och Espeon i Ruinerna, Snubbull och Blissey i Lyktstaden, Wobbuffet, Porygon2 och Crobat (kväll) i Klocktornet, Politoed och Slowking på Virvelöarna, Scizor på Stålberget.
 - **Fortsätt berättelsen:** om iPaden stängs mitt i en viktig scen i Morgonlandet (efter en ledarvinst, Sam, kartan som blir hel, slutstriden, klockan, soluppgången eller festen) blir den gula knappen på kartan "Fortsätt berättelsen". Scenen visas igen, och belöningen i slutet ges exakt en gång.
 
@@ -275,7 +277,7 @@ Knappen **Tillsammans** på startsidan syns när det finns minst två tränare. 
 | `index.html` | Sidan som laddar allt |
 | `style.css`, `aventyr.css` | Utseende |
 | `data.js` | Fakta och svenska texter för Pokémon 1–251. Nr 152 och uppåt (akt 2) syns bara för den som är Mästare. Siffror från PokéAPI:s tabeller på GitHub. |
-| `tranare.js` | Tränare, figurer, kläder, mynt, föräldrarsida motorn för anpassad svårighet och hur många Pokémon som syns i SvanteDex (`dexMax`) |
+| `tranare.js` | Tränare, figurer, kläder, mynt, föräldrarsida, säkerhetskopior, motorn för anpassad svårighet och hur många Pokémon som syns i SvanteDex (`dexMax`) |
 | `app.js` | Uppslagsverket, minispelen och navigeringen |
 | `aventyr.js` | Äventyrets grund: attacker, utveckling, områden, sparat läge, ikoner och rutan som frågar saker |
 | `aventyr-sidostigar.js` | Sidostigar, hyddor, spår, Dagens spår och motståndarnas utseende |
@@ -318,9 +320,13 @@ Knappen **Tillsammans** på startsidan syns när det finns minst två tränare. 
 
 ---
 
+## Test av säkerhetskopior
+
+Kör `python3 tests/kopia.py` med Playwright och Chromium. Testet använder en lokal provsida och påhittade tränare. Det provar bland annat full lagring, avbrott och återställning av en äldre kopia.
+
 ## Granskning av akt 2
 
-[Den nya granskningen av v93](GRANSKNING-AKT-2-V93.md) följer upp [den första genomgången](GRANSKNING-AKT-2.md). Alla fem testade avbrott gick att fortsätta från. Skolans läsläxa, fiskeboken och de nya vägarna till 251 fungerade i testerna. Återläsning av kopior, samtidiga flikar och skrivfel behöver säkras först. Sedan kommer hjälpen på stigen, försöket i Brända tornet och skolans matteintervall. Se [Plan 23](PLAN.md) för uppföljning.
+[Den nya granskningen av v93](GRANSKNING-AKT-2-V93.md) följer upp [den första genomgången](GRANSKNING-AKT-2.md). Alla fem testade avbrott gick att fortsätta från. Skolans läsläxa, fiskeboken och de nya vägarna till 251 fungerade i testerna. Återläsning av kopior fick skydd i v96. Näst på tur är samtidiga flikar och skrivfel. Sedan kommer hjälpen på stigen, försöket i Brända tornet och skolans matteintervall. Se [Plan 23](PLAN.md) för uppföljning.
 
 ## Idéer för nästa steg
 - **Slöjdboden hos Lillemor förblir stängd tills föräldern ger klartecken.** Idén är att väva, fläta, sticka och tälja. Det man gör blir möbler, och stickade halsdukar kan sättas på Pokémon.

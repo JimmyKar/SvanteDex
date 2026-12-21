@@ -7,6 +7,118 @@
   const PARENT_HASH = '6d9b6590bd702fbb0f81e874be0a7e5ebdfae326d3e88e7711bd200dd9543a74';
   const MAX = 6;
 
+  // ---------- Säkerhetskopior ----------
+  // Tillfällig ångerkopia utanför svantedex-* så att den aldrig följer med en export.
+  const IMPORT_KEY = 'SvanteDex:import-v1';
+  const saveKey = (key) => key.startsWith('svantedex-');
+  const object = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
+  const rawMap = (v) => object(v) && Object.entries(v).every(([k, s]) => saveKey(k) && typeof s === 'string');
+  const snapshot = () => {
+    const values = {};
+    for (const k of Object.keys(localStorage).filter(saveKey)) {
+      const value = localStorage.getItem(k);
+      if (value === null) throw Error('Sparningen ändrades');
+      values[k] = value;
+    }
+    return values;
+  };
+  const matches = (expected) => {
+    const actual = snapshot();
+    return Object.keys(actual).length === Object.keys(expected).length &&
+      Object.keys(expected).every((key) => actual[key] === expected[key]);
+  };
+
+  // Återställ råtexten, även okända fält och äldre format. Frigör plats före större skrivningar.
+  // Om även detta avbryts ligger originalet kvar till nästa start.
+  const recoverImport = () => {
+    const raw = localStorage.getItem(IMPORT_KEY);
+    if (raw === null) return;
+    const { before, added } = JSON.parse(raw);
+    if (!rawMap(before) || !Array.isArray(added) || !added.every((k) => typeof k === 'string' && saveKey(k) && !(k in before))) {
+      throw Error('Kan inte läsa ångerkopian');
+    }
+    for (const k of added) localStorage.removeItem(k);
+    const current = snapshot();
+    const diff = (k) => before[k].length - (current[k]?.length || 0);
+    for (const k of Object.keys(before).sort((a, b) => diff(a) - diff(b))) {
+      if (current[k] !== before[k]) localStorage.setItem(k, before[k]);
+    }
+    if (!matches(before)) throw Error('Kunde inte återställa allt');
+    localStorage.removeItem(IMPORT_KEY);
+  };
+
+  // Kör innan profiler, plånböcker och äventyr läses. Starta aldrig spelet på en halv import.
+  const pauseForRecovery = () => {
+    document.body.innerHTML = `<main class="wrap"><section class="panel">
+      <h1>Spelet vilar</h1><p>Det gick inte att läsa allt som är sparat. Be en vuxen om hjälp.</p>
+      <p>Kontrollera att det finns plats på iPaden. Rensa inte Safari.</p>
+      <button type="button" class="btn yellow" id="retryLoad">Försök igen</button></section></main>`;
+    document.getElementById('retryLoad').onclick = () => location.reload();
+  };
+  try { recoverImport(); } catch { pauseForRecovery(); return; }
+
+  const validAdventure = (s, morning) => {
+    const ints = (a) => Array.isArray(a) && a.every(Number.isSafeInteger);
+    const validStop = (p) => object(p) && Number.isInteger(p.pos) && p.pos >= 0 && ints(p.beaten) && ints(p.opened);
+    const validMon = (m) => object(m) && Number.isSafeInteger(m.uid) && Number.isInteger(m.id) &&
+      m.id > 0 && m.id <= POKEMON.length && Number.isInteger(m.lvl) && m.lvl > 0 && Number.isFinite(m.hp) && Number.isFinite(m.xp);
+    if (!object(s) || !Number.isSafeInteger(s.uid) || !Array.isArray(s.team) || !Array.isArray(s.box) ||
+        !s.team.every(validMon) || !s.box.every(validMon) || !ints(s.caught) || !Array.isArray(s.badges) ||
+        !Number.isFinite(s.balls) || !Number.isFinite(s.potions)) return false;
+    if (s.v === 1 && !morning) return validStop(s);
+    return s.v === 2 && typeof s.area === 'string' && s.area.length > 0 && object(s.areas) &&
+      Object.values(s.areas).every(validStop) && (s.extra === undefined || object(s.extra));
+  };
+
+  // Kontrollera kända format utan att bygga om innehållet. Tidiga kopior har inget Morgonland.
+  const checkBackup = (file) => {
+    if (file?.app !== 'svantedex' || file.v !== 1 || !rawMap(file.data)) throw Error();
+    const profiles = JSON.parse(file.data[LIST_KEY]);
+    const list = profiles?.list;
+    if (!Array.isArray(list) || !list.length || !Number.isSafeInteger(profiles.seq) ||
+        !list.every((p) => object(p) && typeof p.id === 'string' && /^[1-9][0-9]*$/.test(p.id) &&
+          Number(p.id) <= profiles.seq && typeof p.name === 'string' && p.name.trim() && object(p.look)) ||
+        new Set(list.map((p) => p.id)).size !== list.length) throw Error();
+    for (const [k, raw] of Object.entries(file.data)) {
+      if (k === LIST_KEY) continue;
+      if (k === 'svantedex-sound') {
+        if (raw !== 'on' && raw !== 'off') throw Error();
+        continue;
+      }
+      const entry = /^svantedex-p([0-9]+)-(.+)$/.exec(k);
+      if (entry && !list.some((p) => p.id === entry[1])) throw Error();
+      const kind = entry ? entry[2] : k.slice('svantedex-'.length);
+      const v = JSON.parse(raw);
+      if (kind === 'adventure' || kind === 'morgon') {
+        if (!validAdventure(v, kind === 'morgon')) throw Error();
+      } else if (kind === 'wallet') {
+        if (!object(v) || !Number.isFinite(v.coins) || !Array.isArray(v.owned) || !v.owned.every((id) => typeof id === 'string')) throw Error();
+      } else if (['seen', 'fav', 'stories'].includes(kind)) {
+        if (!Array.isArray(v)) throw Error();
+      } else if (v === null || (['skill', 'house', 'stuga', 'album', 'memory', 'chapters', 'matte', 'syskon', 'jul', 'tradgard', 'uppdrag'].includes(kind) && !object(v))) throw Error();
+    }
+    return list.map((p) => p.name).join(', ');
+  };
+
+  const importBackup = (next, before) => {
+    if (localStorage.getItem(IMPORT_KEY) !== null || !matches(before)) throw Error('Sparningen ändrades');
+    const added = Object.keys(next).filter((k) => !(k in before));
+    const journal = JSON.stringify({ before, added });
+    // Prova att både original och inkommande data ryms innan någon spelnyckel ändras.
+    // Släpp sedan det reserverade utrymmet men behåll originalen tills allt är verifierat.
+    localStorage.setItem(IMPORT_KEY, JSON.stringify({ before, added, next }));
+    localStorage.setItem(IMPORT_KEY, journal);
+    if (localStorage.getItem(IMPORT_KEY) !== journal) throw Error('Ångerkopian saknas');
+    for (const [key, value] of Object.entries(next)) {
+      if (before[key] !== value) localStorage.setItem(key, value);
+    }
+    for (const key of Object.keys(before)) {
+      if (!(key in next)) localStorage.removeItem(key);
+    }
+    if (!matches(next)) throw Error('Kopian stämmer inte');
+    localStorage.removeItem(IMPORT_KEY);
+  };
+
   const load = () => { try { return JSON.parse(localStorage.getItem(LIST_KEY) || 'null') || { seq: 0, list: [] }; } catch (e) { return { seq: 0, list: [] }; } };
   const store = (d) => { try { localStorage.setItem(LIST_KEY, JSON.stringify(d)); } catch (e) {} };
   let data = load();
@@ -684,6 +796,57 @@
     });
     root.querySelector('#pw').focus();
   };
+  const bindBackup = (root) => {
+    const msg = root.querySelector('#bmsg');
+    root.querySelector('#exp').addEventListener('click', async () => {
+      let all;
+      try { all = snapshot(); } catch { msg.textContent = 'Kunde inte läsa alla sparningar. Försök igen.'; return; }
+      const d = new Date();
+      const fname = `svantedex-kopia-${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}.json`;
+      const blob = new Blob([JSON.stringify({ app: 'svantedex', v: 1, saved: d.toISOString(), data: all })], { type: 'application/json' });
+      const file = new File([blob], fname, { type: 'application/json' });
+      try {
+        if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: 'SvanteDex kopia' }); msg.textContent = 'Kopian är klar. Välj Spara i Filer.'; return; }
+      } catch (e) { if (e && e.name === 'AbortError') return; }
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob); a.download = fname; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+      msg.textContent = `Kopian sparades som ${fname}.`;
+    });
+    let selection = 0;
+    root.querySelector('#imp').addEventListener('change', async (e) => {
+      const id = ++selection, f = e.target.files[0];
+      e.target.value = '';
+      msg.textContent = '';
+      if (!f) return;
+      let file, names, before;
+      try {
+        file = JSON.parse(await f.text());
+        names = checkBackup(file);
+      } catch {
+        if (id === selection) msg.textContent = 'Kopian är tom, skadad eller från en annan version. Inget har ändrats.';
+        return;
+      }
+      if (id !== selection || !msg.isConnected) return;
+      try { before = snapshot(); } catch { msg.textContent = 'Kunde inte läsa det som finns på iPaden. Inget har ändrats.'; return; }
+      const missing = Object.keys(before).filter((k) => !(k in file.data)).length;
+      msg.innerHTML = `I kopian finns ${esc(names)}. Den ersätter allt i SvanteDex på den här iPaden.
+        ${missing ? 'Kopian saknar delar som finns här nu. De försvinner vid bytet.' : ''}
+        Stäng spelet i andra flikar först.
+        <button type="button" class="btn danger" id="impYes">Ja, läs in kopian</button>
+        <button type="button" class="btn" id="impNo">Avbryt</button>`;
+      root.querySelector('#impNo').onclick = () => { msg.textContent = 'Inget har ändrats.'; };
+      root.querySelector('#impYes').onclick = () => {
+        try { importBackup(file.data, before); } catch {
+          try { recoverImport(); } catch { location.reload(); return; }
+          msg.textContent = 'Kopian kunde inte läsas in. Dina gamla sparningar är kvar. Kontrollera ledigt utrymme och försök igen.';
+          return;
+        }
+        sess.set(null); location.hash = ''; location.reload();
+      };
+    });
+  };
+
   const renderParent = (root) => {
     root.innerHTML = `
       <div class="bar"><button type="button" class="btn" id="back">Klar</button></div>
@@ -708,37 +871,7 @@
       </div>
       <p class="feedback" id="bmsg" aria-live="polite"></p>`;
     root.querySelector('#back').addEventListener('click', () => renderPicker(root));
-    const msg = root.querySelector('#bmsg');
-    root.querySelector('#exp').addEventListener('click', async () => {
-      const all = {};
-      Object.keys(localStorage).filter((k) => k.startsWith('svantedex-')).forEach((k) => { all[k] = localStorage.getItem(k); });
-      const d = new Date();
-      const fname = `svantedex-kopia-${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}.json`;
-      const blob = new Blob([JSON.stringify({ app: 'svantedex', v: 1, saved: d.toISOString(), data: all })], { type: 'application/json' });
-      const file = new File([blob], fname, { type: 'application/json' });
-      try {
-        if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: 'SvanteDex kopia' }); msg.textContent = 'Kopian är klar. Välj Spara i Filer.'; return; }
-      } catch (e) { if (e && e.name === 'AbortError') return; }
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob); a.download = fname; document.body.appendChild(a); a.click(); a.remove();
-      setTimeout(() => URL.revokeObjectURL(a.href), 4000);
-      msg.textContent = `Kopian sparades som ${fname}.`;
-    });
-    root.querySelector('#imp').addEventListener('change', async (e) => {
-      const f = e.target.files && e.target.files[0];
-      if (!f) return;
-      let parsed = null;
-      try { parsed = JSON.parse(await f.text()); } catch (err) { parsed = null; }
-      if (!parsed || parsed.app !== 'svantedex' || !parsed.data) { msg.textContent = 'Det där är ingen SvanteDex-kopia.'; return; }
-      const prof = (() => { try { return JSON.parse(parsed.data['svantedex-profiles'] || 'null'); } catch (err) { return null; } })();
-      const names = prof && prof.list ? prof.list.map((p) => p.name).join(', ') : 'inga tränare';
-      msg.innerHTML = `Kopian innehåller: ${esc(names)}. Allt som finns nu ersätts. <button type="button" class="btn danger" id="impYes">Ja, läs in kopian</button>`;
-      root.querySelector('#impYes').addEventListener('click', () => {
-        Object.keys(localStorage).filter((k) => k.startsWith('svantedex-')).forEach((k) => localStorage.removeItem(k));
-        Object.entries(parsed.data).forEach(([k, v]) => { if (k.startsWith('svantedex-') && typeof v === 'string') localStorage.setItem(k, v); });
-        sess.set(null); location.hash = ''; location.reload();
-      });
-    });
+    bindBackup(root);
     root.querySelectorAll('.parent-row').forEach((row) => {
       const id = row.dataset.id, p = data.list.find((x) => x.id === id);
       row.querySelector('[data-save]').addEventListener('click', () => {

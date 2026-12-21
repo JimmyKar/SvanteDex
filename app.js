@@ -1,4 +1,5 @@
-{
+// Vänta om en avbruten import inte gick att återställa.
+if (window.Profiles) {
   // ---------- Spelare ----------
   const PR = window.Profiles;
   const ME = PR.current();
