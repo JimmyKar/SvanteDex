@@ -111,7 +111,7 @@
       ${state.badges.includes('drak') ? `<button type="button" class="area safari-card" id="masterBtn" style="background:${MASTER.bg}">
         <span class="area-icon" style="background:#C9A227">${AV.SHIP}</span>
         <span class="display">Mästarön</span>
-        <span class="area-sub">Turneringen · Nivå 52–62</span>
+        <span class="area-sub">${AV.masterReady && !AV.masterReady() ? `Fånga ${AV.MASTER_NEED} Pokémon först · du har ${caughtCount()}` : 'Turneringen · Nivå 52–62'}</span>
         <span class="area-badge">${AV.isChamp() ? `${ICON.crown('#C9A227', 22)} Du är Mästaren!` : 'Fyra vakter och Mästaren'}</span>
       </button>` : ''}
       ${AV.kantoCard()}`;

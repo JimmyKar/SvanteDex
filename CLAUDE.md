@@ -68,7 +68,7 @@ README.md är det som används för att fortsätta i en ny session, så den mås
 - **Morbror Olof** bor på Drakfjället och hjälper barnen där. Han har kort brunt hår (nästan inget) och mustasch.
 - **Drakledaren Embla** är ledare på Drakfjället (åttonde märket).
 - **Farbror Danne** är Mästaren på Mästarön: lång, kort brunt hår och svarta glasögon.
-- **Mästarön** (`MASTER` i `aventyr.js`, `master: true`) ligger inte i `AREAS` och ger inget märke, precis som Safariparken. Nivåerna i turneringen ska vara utmanande och sänks inte. Taktikrutan före varje vakt (`masterPlan`) och Mästardrycken efter varje vakt (`masterBreak`) finns i `aventyr-mastar.js`.
+- **Mästarön** (`MASTER` i `aventyr.js`, `master: true`) ligger inte i `AREAS` och ger inget märke, precis som Safariparken. Nivåerna i turneringen ska vara utmanande och sänks inte. Taktikrutan före varje vakt (`masterPlan`) och Mästardrycken efter varje vakt (`masterBreak`) finns i `aventyr-mastar.js`. Båten kräver 120 fångade (`NEED_CAUGHT`, `masterReady`), men den som redan har varit där stängs aldrig ute.
 - **Drakfjället** ligger sist i `AREAS` med `secret: true`. `MAIN` är de sju vanliga områdena. "Alla märken" (`allBadges`, Stjärnmästarkepsen, albumet, pusslet) betyder alltid de sju i `MAIN`. Använd `unlocked(a)`, `secretOpen()` och `badgeTotal()` i stället för att räkna med `AREAS.length`.
 - **Två länder i äventyret:** `state` är Kanto eller Morgonlandet. Byt bara land med `goLand()`. Använd `inMorgon()` och `landAreas()` i stället för `AREAS` när något ska fungera i båda länderna. Andra filer (album, hus, tränarkortet, julen, syskon, trädgården) läser och ändrar bara Kanto; `Aventyr.edit` skriver alltid i Kanto.
 - **Vindledaren Vera** är första ledaren i Morgonlandet (Färjestad, Vindmärket).

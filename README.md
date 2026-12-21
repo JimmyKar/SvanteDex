@@ -4,7 +4,7 @@ En Pokédex med spel för Svante (6 år) och Selma (9 år) på iPad. Allt är p�
 
 **Appen:** https://jimmykar.github.io/SvanteDex/. Öppna den i Safari och välj Dela → Lägg till på hemskärmen.
 
-> **Senast uppdaterad den 21 december 2026** (v107). SvanteDex visar vilka Pokémon man har fångat i äventyret: en röd-vit boll på kortet, filtren Fångade och Inte fångat än, och antalet fångade under rubriken.
+> **Senast uppdaterad den 21 december 2026** (v108). Båten till Mästarön går först när man har fångat minst 120 av de 151 Pokémon. Den som redan har varit på ön stängs inte ute.
 
 ---
 
@@ -89,7 +89,7 @@ En Pokédex med spel för Svante (6 år) och Selma (9 år) på iPad. Allt är p�
   - **Albumet** har en åttonde sida med 8 märken. Den heter "Hemligt" tills pusslet är klart och sedan "Drakfjället".
   - Det finns en saga, "Morbror Olof och drakägget".
   - Carl påminner om att värma drakägget och om att flyga upp till Molnen.
-- **Mästarön** (slutet på akt 1): öppnas med alla åtta märken. Kortet finns under Områden.
+- **Mästarön** (slutet på akt 1): öppnas med alla åtta märken och minst **120 fångade** av de 151 (v108, `NEED_CAUGHT` i `aventyr-mastar.js`). Kortet under Områden visar hur många som fattas, och Kapten Sara och Carl säger det också. Den som redan har varit på ön (`extra.master.visited`) eller är Mästare stängs aldrig ute.
   - Första gången kör **Kapten Sara** dit med båten.
   - **Träningsstranden** har vilda Pokémon från nivå 47. Sedan kommer ett Center.
   - **Turneringen** består av fyra Mästarvakter i rad: Saga, Alicia, Luna och Embla med nya lag på nivå 52–56. Sist kommer **Mästaren Farbror Danne** (lång, kort brunt hår och svarta glasögon) med Alakazam, Machamp, Snorlax, Gyarados, Charizard och Mew på nivå 58–62.

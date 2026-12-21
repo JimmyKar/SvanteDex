@@ -16,10 +16,19 @@
   const FIRST_FIGHT = MASTER.kinds.indexOf('trainer'), CENTER = MASTER.kinds.indexOf('center');
   const DANNE = 'Farbror Danne';
   const open = () => state.badges.includes('drak');
+  // Båten går först när man har fångat minst 120 av de 151 (v108). Den som redan har varit på ön stängs aldrig ute.
+  const NEED_CAUGHT = 120;
+  const caughtOk = () => { const m = MX(); return AV.caughtCount() >= NEED_CAUGHT || !!m.visited || (m.champ || 0) > 0 || state.area === MASTER.id; };
 
   // Från Områden: Kapten Sara kör båten
   const goMaster = async () => {
     if (!open()) { await modal({ title: 'Mästarön', text: 'Båten till Mästarön går när du har alla åtta märken. Det sista märket finns på ett hemligt ställe …' }); return; }
+    if (!caughtOk()) {
+      const n = AV.caughtCount();
+      await modal({ title: 'Kapten Sara', fig: PR.avatar(SARA_LOOK, 120), big: true,
+        text: `Hej ${ME.name}! Vad fint att du har alla åtta märken! Men innan vi åker till Mästarön vill jag se att du har fångat minst ${NEED_CAUGHT} Pokémon. Då har du många att välja bland i turneringen. Du har fångat ${n}. Fånga ${NEED_CAUGHT - n} till, så kör vi!` });
+      return;
+    }
     const m = MX();
     if (!m.visited) {
       const a = await modal({ title: 'Kapten Sara', fig: PR.avatar(SARA_LOOK, 120), big: true,
@@ -137,6 +146,7 @@
   const masterHint = () => {
     if (!open()) return '';
     const m = MX();
+    if (!caughtOk()) return ` Kapten Sara kör båten till Mästarön när du har fångat ${NEED_CAUGHT} Pokémon. Du har ${AV.caughtCount()}. Fråga mig var de saknade finns!`;
     if (!m.visited) return ' Du har alla åtta märken! Kapten Sara väntar med båten. Tryck på Områden och välj Mästarön.';
     if (!m.champ && state.area === MASTER.id) return ' Träna ditt lag på Träningsstranden tills dina Pokémon är på nivå 55 eller mer. Glöm inte att vila på Center innan turneringen!';
     return '';
@@ -183,5 +193,5 @@
     }
   };
 
-  Object.assign(AV, { goMaster, masterWin, masterLose, championWin, visitHall, masterHint, isChamp, HALL, SHIP, MX, masterPlan, masterBreak });
+  Object.assign(AV, { goMaster, masterWin, masterLose, championWin, visitHall, masterHint, isChamp, HALL, SHIP, MX, masterPlan, masterBreak, masterReady: caughtOk, MASTER_NEED: NEED_CAUGHT });
 })();
