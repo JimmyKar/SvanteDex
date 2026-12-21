@@ -4,7 +4,7 @@ En Pokédex med spel för Svante (6 år) och Selma (9 år) på iPad. Allt är p�
 
 **Appen:** https://jimmykar.github.io/SvanteDex/. Öppna den i Safari och välj Dela → Lägg till på hemskärmen.
 
-> **Senast uppdaterad den 21 december 2026** (v105). Erfarenhetstrappan är brantare från nivå 30, och mycket svagare motståndare ger mindre erfarenhet. På Mästarön blir de som orkade helt pigga mellan vakterna, och barnet får två Mästardrycker. Inga Pokémon tappar nivåer.
+> **Senast uppdaterad den 21 december 2026** (v106). Professor Carl tipsar nu om alla pusselbitar som saknas, även Lillemors bit (efter första skörden) och biten i Mörka djupet.
 
 ---
 
@@ -65,6 +65,7 @@ En Pokédex med spel för Svante (6 år) och Selma (9 år) på iPad. Allt är p�
 - **Det hemliga pusslet** (öppnar Drakfjället, som byggs nu): 9 pusselbitar.
   - När ett områdes ledare är besegrad glittrar en bit nära en speciell plats: Trädkojan i Skogen, Sandslottet på Stranden, Kristallspåret i Grottan, Varma källan i Vulkanen, Igloon på Snöberget, Fågelholken i Himlaskogen och Hemsökta huset i Spökskogen.
   - En bit finns i Grottan när man har tagit sig ut ur Mörka djupet, och en hos Lillemor efter första skörden.
+  - Professor Carls tips (`puzzleHint`) säger var en glittrande bit finns. Om ingen glittrar än berättar han hur man får fram nästa: skörda hos Lillemor, ta sig ut ur Mörka djupet eller besegra ledaren i området.
   - Man tar en bit genom att lösa en gåta som passar läsnivån. Carl tipsar om var nästa bit finns.
   - Knappen **Pusslet** på kartan öppnar pusselramen. Där trycker man på en bit och sedan på rutan med samma bild.
   - När alla bitar ligger på plats visas bilden och namnet **Drakfjället**. Området öppnas när alla sju märken också är klara.

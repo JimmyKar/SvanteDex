@@ -159,11 +159,22 @@
   // Knappen på kartan
   const puzzleBtn = () => { const p = PZ(); if (!p.got.length) return ''; return `<button type="button" class="btn" id="puzzleBtn">${PUZZLE_ICON}${p.placed.length === PIECES.length ? 'Drakfjället' : `Pusslet ${p.got.length}/${PIECES.length}`}</button>`; };
   // Carls tips: en bit som går att hitta nu
+  // Säger något även om bitarna som inte glittrar än (v106): Lillemors trädgård, Mörka djupet och områden utan märke.
   const puzzleHint = () => {
     const p = PIECES.find((x) => x[1] && !has(x[0]) && x[7]());
-    if (!p) return '';
-    const a = AREAS.find((x) => x.id === p[1]);
-    return ` Psst! Jag har hört att något glittrar i ${a ? a.name : 'Grottan'}, vid ${p[4].toLowerCase()}.`;
+    if (p) {
+      const a = AREAS.find((x) => x.id === p[1]);
+      return ` Psst! Jag har hört att något glittrar i ${a ? a.name : 'Grottan'}, vid ${p[4].toLowerCase()}.`;
+    }
+    if (!PZ().got.length) return '';
+    if (!has('tradgard')) {
+      return BY.tradgard[7]() ? ' Psst! Något glittrar bland blommorna hos Lillemor. Gå till hennes trädgård i Skogen!'
+        : ' Psst! Lillemor har en pusselbit i sin trädgård i Skogen. Plantera ett frö hos henne, vattna och skörda. Då hittar du biten!';
+    }
+    if (!has('djupet')) return ' Psst! En pusselbit väntar där marken rasade i Grottan. Gå till Grottan, fall ner i Mörka djupet och ta dig hela vägen ut. Då glittrar biten!';
+    const q = PIECES.find((x) => x[1] && !has(x[0]));
+    if (q) { const a = AREAS.find((x) => x.id === q[1]); return ` Psst! Besegra ledaren i ${a ? a.name : 'området'}, så glittrar en pusselbit där.`; }
+    return '';
   };
 
   // Lillemors trädgård (tradgard.js) använder det här för sin bit.
