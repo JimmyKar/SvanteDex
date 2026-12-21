@@ -70,14 +70,22 @@
       const lv = PR.textLevel();
       const clue = lv === 'latt' ? 'Det som kommer när solen går upp. Det börjar på M.' : lv === 'mellan' ? 'Det Nattskuggan inte vill att det ska bli. Det kommer när solen går upp.' : 'Motsatsen till natt, när dagen börjar.';
       const words = AV.shuffle(['MORGON', 'NATTEN', 'SKUGGA']);
+      // Hjälpen kostar inget: Sam visar bokstäverna, och efter två missar pekar han på rätt ord.
+      // Bara första svaret räknas för läsnivån. Man kan alltid gå tillbaka och komma igen.
+      let first = true, misses = 0, letters = lv !== 'svar';
       for (;;) {
+        const point = misses >= 2 ? words.indexOf('MORGON') : -1;
         const ans = await modal({ title: 'En stor svart dörr', cls: 'mo-dark-card',
-          html: `<p class="nb-clue">${esc(clue)}</p>${words.map((w, i) => `<div class="nb-word"><b>Ord ${i + 1}</b>${AV.unownTiles ? AV.unownTiles(w, lv !== 'svar') : esc(w)}</div>`).join('')}`,
-          text: 'På dörren sitter tre ord skrivna med Unown. Bara ett av dem öppnar dörren. Läs ledtråden!',
-          buttons: words.map((w, i) => [w, `Ord ${i + 1}`, 'yellow']) });
-        PR.skillResult('read', ans === 'MORGON');
+          html: `${words.map((w, i) => `<div class="nb-word${i === point ? ' nb-point' : ''}"><b>Ord ${i + 1}</b>${AV.unownTiles ? AV.unownTiles(w, letters) : esc(w)}</div>`).join('')}`,
+          text: `På dörren sitter tre ord skrivna med Unown. Bara ett av dem öppnar dörren. Ledtråden: ${clue}${point >= 0 ? ` Sam viskar: "Jag tror att det är ord ${point + 1}!"` : ''}`,
+          buttons: [['nej', 'Gå tillbaka'], ...(letters ? [] : [['hjalp', 'Sam, hjälp!']]), ...words.map((w, i) => [w, `Ord ${i + 1}`, 'yellow'])] });
+        if (ans === 'nej') return;
+        if (ans === 'hjalp') { letters = true; continue; }
+        if (first) PR.skillResult('read', ans === 'MORGON');
+        first = false;
         if (ans === 'MORGON') break;
-        await modal({ title: 'Dörren är stängd', cls: 'mo-dark-card', text: 'Dörren knarrar men öppnas inte. Läs ledtråden en gång till!', buttons: [['ok', 'Okej', 'yellow']] });
+        misses += 1;
+        await modal({ title: 'Dörren är stängd', cls: 'mo-dark-card', text: misses >= 2 ? 'Dörren knarrar men öppnas inte. Sam kommer fram och tittar på orden.' : 'Dörren knarrar men öppnas inte. Läs ledtråden en gång till!', buttons: [['ok', 'Okej', 'yellow']] });
       }
       B().dorr = true; save();
       if (window.Sfx) window.Sfx.play('catch');

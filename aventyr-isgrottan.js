@@ -137,37 +137,50 @@
     }
     return { N: 5, rocks: new Set([7, 13]), start: [4, 0], goal: [0, 4], min: 2 };
   };
-  const playGlid = () => new Promise((resolve) => {
+  // L = en fast bana { N, rocks, start, goal, min } (annars en slumpad), o = { title, skates: bild med skridskor }.
+  // "Visa mig" visar nästa drag (bästa vägen räknas ut). Används också av Isbron på stigen (aventyr-huvudvag.js).
+  const nextMove = (L, from) => {
+    const key = ([r, c]) => r * L.N + c, prev = new Map([[key(from), null]]), q = [from];
+    while (q.length) {
+      const p = q.shift();
+      if (p[0] === L.goal[0] && p[1] === L.goal[1]) { let k = key(p), d = null; while (prev.get(k)) { d = prev.get(k).d; k = prev.get(k).k; } return d; }
+      for (const dir of 'udlr') { const np = slide(L.rocks, L.N, p, dir); if (!prev.has(key(np))) { prev.set(key(np), { k: key(p), d: dir }); q.push(np); } }
+    }
+    return null;
+  };
+  const playGlid = (fixed, o = {}) => new Promise((resolve) => {
     stopSpeaking();
-    const L = makeLevel();
-    let me = [...L.start], moves = 0, busy = false;
+    const L = fixed || makeLevel();
+    let me = [...L.start], moves = 0, busy = false, hint = null;
     if (window.Aventyr) window.Aventyr.glid = { ...L, me: () => me, slide: (p, d) => slide(L.rocks, L.N, p, d) }; // används av testerna
     const ARR = { u: 'M12 19V6M7 10l5-5 5 5', d: 'M12 5v13M7 14l5 5 5-5', l: 'M19 12H6M10 7l-5 5 5 5', r: 'M5 12h13M14 7l5 5-5 5' };
     const draw = () => {
       view.innerHTML = `<div class="bar"><button type="button" class="btn" id="glBack">${I.back}Stigen</button>${stats()}</div>
-        <section class="panel is-box"><h1>Isglidet</h1>
+        <section class="panel is-box"><h1>${esc(o.title || 'Isglidet')}</h1>
           <p class="lead">På isen glider du tills du stöter i en sten. Kan du stanna på flaggan?</p>
           <div class="is-ice" style="--n:${L.N}">${Array.from({ length: L.N * L.N }, (_, i) => {
             const r = Math.floor(i / L.N), c = i % L.N;
             const cls = L.rocks.has(i) ? 'rock' : r === L.goal[0] && c === L.goal[1] ? 'goal' : '';
             return `<span class="is-cell ${cls}">${r === me[0] && c === me[1] ? `<span class="is-me">${PR.avatar(PR.wear(ME.look, PR.ITEM['ft-skridskor']), 44)}</span>` : ''}</span>`;
           }).join('')}</div>
-          <div class="is-pad">${['u', 'l', 'r', 'd'].map((d) => `<button type="button" class="btn is-dir is-${d}" data-d="${d}" aria-label="${{ u: 'Upp', d: 'Ner', l: 'Vänster', r: 'Höger' }[d]}"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="${ARR[d]}"/></svg></button>`).join('')}</div>
-          <p class="hint">Drag: ${moves} · Det går att klara på ${L.min}. <button type="button" class="btn" id="glReset">Börja om</button></p>
+          <div class="is-pad">${['u', 'l', 'r', 'd'].map((d) => `<button type="button" class="btn is-dir is-${d}${hint === d ? ' is-hint' : ''}" data-d="${d}" aria-label="${{ u: 'Upp', d: 'Ner', l: 'Vänster', r: 'Höger' }[d]}"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="${ARR[d]}"/></svg></button>`).join('')}</div>
+          <p class="hint">Drag: ${moves} · Det går att klara på ${L.min}. <button type="button" class="btn" id="glReset">Börja om</button> <button type="button" class="btn" id="glHelp">Visa mig</button></p>
         </section>`;
       $('#glBack', view).addEventListener('click', () => { resolve(false); renderMap(); });
-      $('#glReset', view).addEventListener('click', () => { me = [...L.start]; moves = 0; draw(); });
+      $('#glReset', view).addEventListener('click', () => { if (busy) return; me = [...L.start]; moves = 0; hint = null; draw(); });
+      $('#glHelp', view).addEventListener('click', () => { if (busy) return; hint = nextMove(L, me); if (!hint) { me = [...L.start]; hint = nextMove(L, me); } draw(); speak(`Prova ${{ u: 'upp', d: 'ner', l: 'vänster', r: 'höger' }[hint]}!`); });
       view.querySelectorAll('.is-dir').forEach((b) => b.addEventListener('click', async () => {
         if (busy) return;
         const np = slide(L.rocks, L.N, me, b.dataset.d);
         if (np[0] === me[0] && np[1] === me[1]) { AV.toast('Där tar det stopp direkt!'); return; }
-        me = np; moves++; draw();
+        me = np; moves++; hint = null; draw();
         if (me[0] === L.goal[0] && me[1] === L.goal[1]) { busy = true; await AV.wait(400); resolve(moves); }
       }));
     };
     draw();
     speak('Du glider tills du stöter i en sten. Kan du stanna på flaggan?');
   });
+  AV.playGlid = playGlid;
   const visitGlid = async () => {
     const g = GL();
     if (!PR.owns('ft-skridskor')) { await modal({ title: 'Isglidet', text: 'En stor, blank isyta med stenar här och där. Utan skridskor ramlar man direkt! Skridskor finns i Topis bastubod.' }); return; }

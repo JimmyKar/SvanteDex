@@ -109,15 +109,19 @@
   const LY = () => { const l = MO().lykt = MO().lykt || {}; l.n = +l.n || 0; return l; };
   const COLORS = ['#E8483B', '#F2C318', '#3D8BEA', '#5FAE48', '#E8679E', '#7B4FD6'];
   const saturday = () => new Date().getDay() === 6;
-  const playPattern = () => new Promise((resolve) => {
+  // o = { rounds: [antal per omgång], title }. Används också av Lyktbron på stigen (aventyr-huvudvag.js).
+  // Lyktorna har nummer, så att färg aldrig är enda ledtråden. "Visa igen" är gratis.
+  // Efter två missar i samma omgång lyser nästa rätta lykta svagt.
+  const playPattern = (o = {}) => new Promise((resolve) => {
     stopSpeaking();
-    const lv = PR.textLevel(), rounds = lv === 'latt' ? [3, 3, 4] : lv === 'mellan' ? [3, 4, 5] : [4, 5, 6];
-    let r = 0, seq = [], pos = 0, busy = true, misses = 0;
+    const lv = PR.textLevel(), rounds = o.rounds || (lv === 'latt' ? [3, 3, 4] : lv === 'mellan' ? [3, 4, 5] : [4, 5, 6]);
+    let r = 0, seq = [], pos = 0, busy = true, misses = 0, roundMiss = 0;
     view.innerHTML = `<div class="bar"><button type="button" class="btn" id="lyBack">${I.back}Stigen</button>${stats()}</div>
-      <section class="panel ly-box"><h1>Tänd lyktorna</h1>
+      <section class="panel ly-box"><h1>${esc(o.title || 'Tänd lyktorna')}</h1>
         <p class="lead" id="lyMsg">Titta noga i vilken ordning lyktorna lyser!</p>
-        <div class="ly-grid">${COLORS.map((c, i) => `<button type="button" class="ly-btn" data-i="${i}" style="--c:${c}" aria-label="Lykta ${i + 1}"><span></span></button>`).join('')}</div>
+        <div class="ly-grid">${COLORS.map((c, i) => `<button type="button" class="ly-btn" data-i="${i}" style="--c:${c}" aria-label="Lykta ${i + 1}"><span><b class="ly-num">${i + 1}</b></span></button>`).join('')}</div>
         <p class="hint" id="lyRound"></p>
+        <button type="button" class="btn" id="lyAgain">Visa igen</button>
       </section>`;
     // Om barnet lämnar skärmen mitt i spelet slutar allt tyst
     const alive = () => document.body.contains(btns[0]);
@@ -133,18 +137,20 @@
       for (const i of seq) await flash(i);
       busy = false; msg('Nu du! Tryck på lyktorna i samma ordning.');
     };
-    const start = () => { seq = Array.from({ length: rounds[r] }, () => rnd(COLORS.length)); if (window.Aventyr) window.Aventyr.lyseq = seq; show(); }; // lyseq används av testerna
+    const hintNext = () => { btns.forEach((b) => b.classList.remove('ly-hint')); if (roundMiss >= 2 && alive() && seq[pos] !== undefined) btns[seq[pos]].classList.add('ly-hint'); };
+    $('#lyAgain', view).addEventListener('click', () => { if (!busy) show(); });
+    const start = () => { roundMiss = 0; seq = Array.from({ length: rounds[r] }, () => rnd(COLORS.length)); if (window.Aventyr) window.Aventyr.lyseq = seq; show(); }; // lyseq används av testerna
     $('#lyBack', view).addEventListener('click', () => { resolve(false); renderMap(); });
     btns.forEach((b) => b.addEventListener('click', async () => {
       if (busy) return;
       const i = +b.dataset.i;
       busy = true; await flash(i, 260); busy = false;
       if (i !== seq[pos]) {
-        misses++;
-        msg(misses >= 3 ? 'Nästan! Vi tittar en gång till.' : 'Hoppsan! Titta en gång till.');
-        await AV.wait(900); show(); return;
+        misses++; roundMiss++;
+        msg(roundMiss >= 2 ? 'Nästan! Vi tittar igen, och sedan lyser nästa lykta lite grann.' : 'Hoppsan! Titta en gång till.');
+        await AV.wait(900); await show(); hintNext(); return;
       }
-      pos++;
+      pos++; hintNext();
       if (pos === seq.length) {
         r++;
         if (r === rounds.length) { busy = true; resolve(true); return; }
@@ -154,6 +160,7 @@
     start();
   });
   const SAM_TEXT = 'Ur skuggan kommer en pojke i luvtröja. Han heter Sam. "Ni borde inte lägga er i det här", säger han tyst. "Den med de gula ögonen gillar inte ljus." Sedan springer han iväg mot Klocktornet.';
+  AV.playPattern = playPattern;
   const visitLyktor = async () => {
     const e = MO(), l = LY();
     if (!e.beats.lykt) {

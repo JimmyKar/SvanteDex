@@ -1,0 +1,100 @@
+// Äventyret: korta moment på huvudvägen i Morgonlandet (GRANSKNING-AKT-2.md del 4).
+// Varje område får något bara det kan göra, direkt på stigen. Momenten är korta, har en gratis hjälpknapp
+// och blir lättare efter två missar. De långa spelen vid sidan av stigen finns kvar som frivilliga.
+// - Bärskogen (stopp 5): Bärspåret. Hitta bären som Kapten Dimma tappade. Spåret leder till hans gömma.
+// - Lyktstaden (stopp 3): Lyktbron. Tänd lyktorna på bron i rätt ordning (lyktmönstret i aventyr-lyktstaden.js).
+// - Isgrottan (stopp 5): Isbron. Glid över isen till flaggan med Topis lånade skridskor (isglidet i aventyr-isgrottan.js).
+// (Virvelöarna har Överfarten i aventyr-virvel.js.)
+// Sparas i Morgonlandets state.extra.beats: barspar, lyktbro, isbro (klara). Inget annat ändras.
+// Den som redan har gått förbi stoppet märker ingenting (MO_BLOCK gäller bara just det stoppet).
+// Del av äventyret. Delar på saker med de andra aventyr-filerna via window.AventyrInre (se aventyr.js).
+(() => {
+  const AV = window.AventyrInre;
+  if (!AV) return; // ingen spelare vald än
+  const { ME, PR, esc, speak, stopSpeaking, I, view, $, state, save, modal, stats, MO, MO_BLOCK, rnd } = AV;
+  const fwd = (n) => (...x) => AV[n](...x);
+  const renderMap = fwd('renderMap');
+  const B = () => MO().beats;
+
+  // ---------- Bärskogen: Bärspåret ----------
+  const playBerries = () => new Promise((resolve) => {
+    stopSpeaking();
+    const lv = PR.textLevel(), n = lv === 'latt' ? 5 : lv === 'mellan' ? 6 : 7, decoys = lv === 'latt' ? 0 : lv === 'mellan' ? 2 : 4;
+    // Bären ligger i ett spår från vänster till höger, lite huller om buller. Blommor (på mellan och svår) är inte bär.
+    const spots = Array.from({ length: n }, (_, i) => ({ x: 8 + i * (84 / (n - 1)), y: 30 + rnd(45), berry: true, got: false }));
+    for (let i = 0; i < decoys; i++) spots.push({ x: 10 + rnd(80), y: 15 + rnd(70), berry: false, got: false });
+    let help = false;
+    const say = `Kapten Dimma har tappat bär från sin korg. Hitta alla ${n} bären! Tryck på dem.`;
+    const draw = () => {
+      const found = spots.filter((s) => s.berry && s.got).length;
+      view.innerHTML = `<div class="bar"><button type="button" class="btn" id="hvBack">${I.back}Stigen</button>${stats()}</div>
+        <section class="panel hv-box"><h1>Bärspåret</h1>
+          <p class="lead">${esc(say)}</p>
+          <div class="hv-forest">${spots.map((s, i) => s.got ? '' : `<button type="button" class="hv-spot ${s.berry ? 'berry' : 'flower'}${help && s.berry ? ' hv-glow' : ''}" data-i="${i}" style="left:${s.x}%;top:${s.y}%" aria-label="${s.berry ? 'Bär' : 'Blomma'}"><span></span></button>`).join('')}
+            <span class="hv-leaf" style="left:20%;top:20%"></span><span class="hv-leaf" style="left:55%;top:60%"></span><span class="hv-leaf" style="left:78%;top:25%"></span></div>
+          <p class="hint">${found} av ${n} bär</p>
+          <div class="vv-btns"><button type="button" class="btn" id="hvHear">Hör igen</button>${help ? '' : '<button type="button" class="btn" id="hvHelp">Visa mig</button>'}</div>
+        </section>`;
+      $('#hvBack', view).addEventListener('click', () => { resolve(false); renderMap(); });
+      $('#hvHear', view).addEventListener('click', () => speak(say));
+      if ($('#hvHelp', view)) $('#hvHelp', view).addEventListener('click', () => { help = true; draw(); speak('Titta på bären som lyser!'); });
+      view.querySelectorAll('.hv-spot').forEach((b) => b.addEventListener('click', () => {
+        const s = spots[+b.dataset.i];
+        if (!s.berry) { AV.toast('Det där är en blomma, inte ett bär!'); return; }
+        s.got = true;
+        if (window.Sfx) window.Sfx.play('coin');
+        if (spots.every((x) => !x.berry || x.got)) { resolve(true); return; }
+        draw();
+      }));
+    };
+    if (window.Aventyr) window.Aventyr.berries = spots; // används av testerna
+    draw();
+    speak(say);
+  });
+  MO_BLOCK.bar = {
+    at: 5,
+    done: () => !!B().barspar,
+    run: async () => {
+      const ans = await modal({ title: 'Små röda prickar', text: 'På stigen ligger små röda bär, ett här och ett där. Någon har tappat dem! Kanske leder de någonstans?', buttons: [['nej', 'Inte nu'], ['ja', 'Följ bären!', 'yellow']] });
+      if (ans !== 'ja') return;
+      if (!await playBerries()) return;
+      B().barspar = true; state.potions = (+state.potions || 0) + 2; save();
+      await modal({ title: 'En gömma!', html: `<div class="mo-pair">${PR.avatar(AV.DIMMA_LOOK, 100)}</div>`,
+        text: 'Bärspåret slutar vid en ihålig stubbe. Där inne ligger Kapten Dimmas kudde och en halväten bärpaj. Han sover här på dagen! Du hittar också 2 drycker som han har glömt.' });
+      renderMap();
+    }
+  };
+
+  // ---------- Lyktstaden: Lyktbron ----------
+  MO_BLOCK.lykt = {
+    at: 3,
+    done: () => !!B().lyktbro,
+    run: async () => {
+      const ans = await modal({ title: 'Den mörka bron', text: 'En bro går över kanalen, men den är alldeles mörk. Lyktorna på bron måste tändas i rätt ordning, annars är det för mörkt att gå över. Titta noga när de blinkar!', buttons: [['nej', 'Inte nu'], ['ja', 'Jag provar!', 'yellow']] });
+      if (ans !== 'ja') return;
+      const lv = PR.textLevel();
+      const ok = await AV.playPattern({ rounds: lv === 'latt' ? [3] : lv === 'mellan' ? [3, 4] : [4, 5], title: 'Lyktbron' });
+      if (!ok) return;
+      B().lyktbro = true; save();
+      await modal({ title: 'Bron lyser!', text: 'Alla lyktor på bron lyser i rött, gult och blått. Nu kan du gå över kanalen. På andra sidan luktar det stekt ris!' });
+      renderMap();
+    }
+  };
+
+  // ---------- Isgrottan: Isbron ----------
+  // En fast, kort bana (minst tre drag). Topi lånar ut skridskor, så man behöver inte köpa några.
+  const ISBRO = { N: 5, rocks: new Set([2, 3, 10, 19]), start: [4, 0], goal: [1, 3], min: 3 };
+  MO_BLOCK.is = {
+    at: 5,
+    done: () => !!B().isbro,
+    run: async () => {
+      const ans = await modal({ title: 'En frusen sjö', text: `Stigen går över en blank, frusen sjö. Topi kommer springande: "Låna mina gamla skridskor, ${ME.name}! På isen glider man tills man stöter i en sten. Stanna på flaggan!"`, buttons: [['nej', 'Inte nu'], ['ja', 'Ta på skridskorna', 'yellow']] });
+      if (ans !== 'ja') return;
+      const moves = await AV.playGlid({ ...ISBRO, rocks: new Set(ISBRO.rocks) }, { title: 'Isbron' });
+      if (!moves) return;
+      B().isbro = true; save();
+      await modal({ title: 'Över sjön!', text: `Du kom över på ${moves} drag! Topi jublar och tar tillbaka skridskorna. "Vill du ha egna finns de i min bastubod. Då kan du åka på det stora Isglidet också!"` });
+      renderMap();
+    }
+  };
+})();

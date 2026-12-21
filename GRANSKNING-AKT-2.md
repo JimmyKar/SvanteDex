@@ -117,7 +117,7 @@ Största risken är ett kämpigt första område följt av en ensam favorit som 
 
 ## 4. Ge varje plats något bara den kan göra
 
-> **Påbörjat i v92.** Virvelöarna har nu Överfarten på huvudvägen (vänd en pil, valfri skatt). Övriga platser väntar på speltest med barnen.
+> **Påbörjat i v92–v93.** Virvelöarna har Överfarten (vänd en pil, valfri skatt). Bärskogen har Bärspåret, Lyktstaden Lyktbron och Isgrottan Isbron. Dörren i Nattborgen har fått hjälp. Utvärderas när barnen kommer dit.
 
 | Plats | Behåll | Nästa förbättring på huvudvägen |
 |---|---|---|

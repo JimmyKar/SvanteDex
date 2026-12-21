@@ -4,7 +4,7 @@ En Pokédex med spel för Svante (6 år) och Selma (9 år) på iPad. Allt är p�
 
 **Appen:** https://jimmykar.github.io/SvanteDex/. Öppna den i Safari och välj Dela → Lägg till på hemskärmen.
 
-> **Senast uppdaterad:** 21 december 2026 (v92: Överfarten på stigen i Virvelöarna, en kort pilgåta med skattkista). Den här filen hålls aktuell vid varje ändring, så att arbetet kan fortsätta i en ny session.
+> **Senast uppdaterad:** 21 december 2026 (v93: korta moment på stigen i Bärskogen, Lyktstaden och Isgrottan, och mer hjälp i dörren i Nattborgen). Den här filen hålls aktuell vid varje ändring, så att arbetet kan fortsätta i en ny session.
 
 ---
 
@@ -108,6 +108,7 @@ En Pokédex med spel för Svante (6 år) och Selma (9 år) på iPad. Allt är p�
 - **Uppdragsboken** (knappen Uppdrag) visar dagens läxa, dagens uppdrag, ägget, insektstävlingen (på tävlingsdagar), fyren och kartan. Siffran på knappen visar hur många som är kvar.
 - **Efter Vera:** en kort läskig scen när fyren slocknar och någon med gula ögon står på klipporna. Sedan varm choklad med Lotta och Stefan.
 - **Bärskogen** (område 2, nivå 9–15): insekter och gräs-Pokémon, på kvällen även Gastly och Murkrow. Lysande ögon blinkar i buskarna.
+  - **Bärspåret** (på stigen, stopp 5): Kapten Dimma har tappat bär. Barnet hittar och trycker på alla bären (5–7 efter läsnivån; på mellan och svår finns blommor som inte är bär). "Visa mig" får bären att lysa. Spåret leder till Dimmas gömma i en stubbe med 2 drycker.
   - **Kapten Dimma** visar sig första gången: en sömnig figur i nattmössa och pyjamas som har plockat alla bär.
   - **Fritids:** Abbe och Per-Arne ger ett Pokémon-ägg. Man värmer det en gång om dagen, och efter tre dagar kläcks en bebis (Pichu, Cleffa, Igglybuff, Togepi, Tyrogue, Smoochum, Elekid eller Magby, alla olika). När alla bebisar är kläckta finns ägg med de startpokémon man inte valde, och sedan kan man få fler ägg om man vill (till exempel en ny Tyrogue för en annan utveckling). Man kan också leka kurragömma en gång om dagen (10 mynt).
   - **Loppis:** tre begagnade saker varje dag (två kläder eller frisyrer och en möbel) till halva priset.
@@ -121,6 +122,7 @@ En Pokédex med spel för Svante (6 år) och Selma (9 år) på iPad. Allt är p�
   - **Kammaren under Ruinerna** öppnas med 12 olika Unown-bokstäver: en målning av en ensam nattväktare, och en Larvitar som sover där.
   - **Stenledaren Greta** ger Stenmärket och kartbit tre, och berättar om nattväktaren som försvann för hundra år sedan.
 - **Lyktstaden** (område 4, nivå 20–26), en blinkning till Vietnam: lyktor som gungar över kartan, eld-Pokémon i gränderna och på kvällen Houndour, Murkrow och Misdreavus.
+  - **Lyktbron** (på stigen, stopp 3): bron över kanalen är mörk. Barnet tänder lyktorna i samma ordning som de blinkar (en eller två korta omgångar). Lyktorna har nummer, "Visa igen" är gratis och efter två missar lyser nästa lykta svagt. Samma hjälp finns nu i lyktfesten.
   - **Flytande marknaden:** stekt ris (20 mynt: hela laget blir pigga och får lite erfarenhet) och drakfruktsjuice (15 mynt). Varje dag finns också ett **drakfruktsfrö** (det första gratis, sedan 10 mynt) som hamnar hos Lillemor i Kanto (`extra.dfro` = dagen).
   - **Lotte Mart:** varuhus med rulltrappa. Våning 1 kläder (Konisk stråhatt, röd och gul sidenskjorta), våning 2 möbler (Röd lykta, Lyktslinga, Rismatta), våning 3 utrustning (Ficklampa, Ryggsäck, Cykel för 150 mynt).
   - **Lyktfesten:** första gången slocknar lyktorna en efter en, två gula ögon lyser och **Sam** visar sig i mörkret (bara text än så länge). Man tänder lyktorna igen genom att trycka i samma ordning som de lyser (tre omgångar, längre efter nivå). Sedan kan man hjälpa till en gång om dagen, med dubbla mynt på lördagar.
@@ -142,6 +144,7 @@ En Pokédex med spel för Svante (6 år) och Selma (9 år) på iPad. Allt är p�
   - **Virvelgrottan:** Lugia sover där inne. Efter slutet på akt 2 kan man gå in och fånga Lugia.
   - **Vattenledaren Nora** ger Vågmärket och kartbit sex, och berättar att det mörka ovädret kom från Isgrottan.
 - **Isgrottan** (område 7, nivå 36–42): Swinub, Seel, Delibird, Sneasel, Jynx med flera, och Lapras som supersällsynt.
+  - **Isbron** (på stigen, stopp 5): en frusen sjö. Topi lånar ut skridskor, och barnet glider till flaggan på en liten fast bana (minst tre drag). "Visa mig" visar nästa drag, både här och på det stora Isglidet.
   - **Topis bastu:** bastun har frusit av det mörka ovädret. En eld-Pokémon (i laget, i lådan eller som hjälpare, till exempel Charizard) tinar den. Sedan finns **Topis galna utmaning** en gång om dagen: tryck snabbt så att man springer 12 eller 16 varv runt bastun på 10 sekunder, och sedan ett dopp i isvaken.
   - **Bastuboden:** **Skridskor** (70 mynt, nya fötter `skridskor`), Vit mössa och Bastuhandduk.
   - **Isglidet** (kräver skridskor): man glider tills man stöter i en sten och ska stanna på flaggan. Rutnätet är 5, 6 eller 7 rutor stort efter nivå och har alltid en lösning.
@@ -156,7 +159,7 @@ En Pokédex med spel för Svante (6 år) och Selma (9 år) på iPad. Allt är p�
   - **Gruvan:** gräv en gång om dagen och hitta en låda, metall eller en Onix (ibland Steelix).
   - **Stålledaren Rune** ger Stålmärket och den sista kartbiten. Kartan blir hel och visar **Nattborgen**. Stigen slutar med knappen "Till Nattborgen".
 - **Nattborgen** (nivå 50–57, inget märke, som Mästarön): öppnas när kartan är hel. Kapten Sara kör dit, och Sam och Kapten Dimma följer med till porten. Kortet Nattborgen finns under Områden.
-  - Stigen har mörka Pokémon och två Skuggvakter. Mitt på stigen står **en stor svart dörr** med tre ord skrivna med Unown. Man läser ledtråden och väljer ordet som öppnar (MORGON).
+  - Stigen har mörka Pokémon och två Skuggvakter. Mitt på stigen står **en stor svart dörr** med tre ord skrivna med Unown. Man läser ledtråden och väljer ordet som öppnar (MORGON). Ledtråden läses upp. På svår nivå kan Sam visa bokstäverna, efter två fel pekar han på rätt ord, man kan gå tillbaka, och bara första svaret räknas för läsnivån.
   - **Slutstriden** mot **Nattskuggan** (Murkrow, Houndoom, Sneasel, Gengar och Tyranitar, nivå 52–57). Förlorar man kan man försöka igen.
   - **Vändningen:** under huvan finns **nattväktaren** från målningen i Ruinerna, en ensam gammal man som glömt hur fin morgonen är. Han ger tillbaka klockkläppen.
   - **Morgonen:** båten skyndar till Klocktornet, man trycker tre gånger på Morgonklockan, och solen går upp. Den långa natten är slut (`beats.morgon`). **Ho-Oh** flyger runt tornet. Nattväktaren blir lykttändare i Lyktstaden.
@@ -286,6 +289,7 @@ Knappen **Tillsammans** på startsidan syns när det finns minst två tränare. 
 | `aventyr-isgrottan.js` | Akt 2: Isgrottan (Topis bastu och utmaning, bastuboden, isglidet, Sams vändning, Tove) |
 | `aventyr-stalberget.js` | Akt 2: Stålberget (den långa natten, mörkret och ljuset, Verkstaden, tågväxlarna, Gruvan, Rune och den hela kartan) |
 | `aventyr-lyktstaden.js` | Akt 2: Lyktstaden (marknaden, Lotte Mart, lyktfesten, stationen med tåget, tidtabellen och paketen, Linh) |
+| `aventyr-huvudvag.js` | Korta moment på stigen i Morgonlandet: Bärspåret, Lyktbron och Isbron (Överfarten finns i `aventyr-virvel.js`) |
 | `aventyr-fortsatt.js` | Fortsätt berättelsen i Morgonlandet efter ett avbrott: tittar på sparat läge och visar scenen som saknas |
 | `aventyr-efter.js` | Akt 2: Professor Carls brev, kusinerna i Färjestad, Morfar Anders och Lillemor på lyktfesten, ledarna som kämpar igen och cykelbanan |
 | `aventyr-nattborgen.js` | Akt 2: Nattborgen, dörren, slutstriden, Morgonklockan, festen, slutet och Ho-Oh, Lugia och Celebi efteråt |
@@ -305,7 +309,7 @@ Knappen **Tillsammans** på startsidan syns när det finns minst två tränare. 
 | `GRANSKNING-AKT-2.md` | Tester och förbättringsförslag för Morgonlandet |
 | `PLAN.md` | Allt som har byggts och idéer för nästa steg |
 
-**Så hänger äventyrets filer ihop:** de tjugo `aventyr`-filerna läses in i ordningen i `index.html` (`aventyr.js`, `-sidostigar`, `-fiske`, `-carl`, `-strid`, `-pussel`, `-drak`, `-mastar`, `-morgon`, `-ruinerna`, `-lyktstaden`, `-klocktornet`, `-virvel`, `-isgrottan`, `-stalberget`, `-nattborgen`, `-efter`, `-fortsatt`, `-stuga`, `-karta`). Nya områden i Morgonlandet kan läggas i egna filer efter `-morgon` och fylla i krokarna där (se `index.html`). Var och en är en egen funktion som hämtar det den behöver från `window.AventyrInre` och lägger dit det som andra filer använder (`Object.assign(AV, {...})` sist i filen). Funktioner som finns i en fil längre fram hämtas med `fwd('namn')`. Det sparade läget (`state`) är ett och samma objekt i alla filer. Därför byts det aldrig ut: `resetState()` tömmer det i stället.
+**Så hänger äventyrets filer ihop:** de tjugoett `aventyr`-filerna läses in i ordningen i `index.html` (`aventyr.js`, `-sidostigar`, `-fiske`, `-carl`, `-strid`, `-pussel`, `-drak`, `-mastar`, `-morgon`, `-ruinerna`, `-lyktstaden`, `-klocktornet`, `-virvel`, `-isgrottan`, `-stalberget`, `-nattborgen`, `-efter`, `-fortsatt`, `-huvudvag`, `-stuga`, `-karta`). Nya områden i Morgonlandet kan läggas i egna filer efter `-morgon` och fylla i krokarna där (se `index.html`). Var och en är en egen funktion som hämtar det den behöver från `window.AventyrInre` och lägger dit det som andra filer använder (`Object.assign(AV, {...})` sist i filen). Funktioner som finns i en fil längre fram hämtas med `fwd('namn')`. Det sparade läget (`state`) är ett och samma objekt i alla filer. Därför byts det aldrig ut: `resetState()` tömmer det i stället.
 
 **Två länder:** `state` är antingen Kanto (`svantedex-p<id>-adventure`) eller Morgonlandet (`svantedex-p<id>-morgon`). `goLand()` i `aventyr.js` sparar det land man lämnar och lägger in det andra i samma `state`-objekt. `inMorgon()` och `landAreas()` säger vilket land som gäller. Morgonlandets områden ligger i `MORGON` (med `land: 'morgon'`, och `soon: true` för de som inte är byggda). `Aventyr.edit` ändrar alltid Kanto.
 
