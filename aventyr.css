@@ -1,4 +1,10 @@
 /* Svantes äventyr */
+.adv-paused { max-width: min(440px, 90vw); border: 0; border-radius: 24px; padding: 24px; color: var(--ink); text-align: center; }
+.adv-paused::backdrop { background: rgba(18, 27, 54, .6); }
+.adv-paused .btn { vertical-align: middle; margin: 4px; }
+@supports not selector(dialog:modal) {
+  .adv-paused[open] { position: fixed; top: 15%; z-index: 99999; box-shadow: 0 0 0 100vmax rgba(18, 27, 54, .6); }
+}
 .game.featured { grid-column: 1 / -1; flex-direction: row; justify-content: center; gap: 22px; background: #DDF0D2; box-shadow: 0 4px 0 #B6D9A4; padding: 22px; flex-wrap: wrap; text-align: left; }
 .game.featured .display { font-size: 38px; }
 .game.featured .gicon { background: #5FAE48; color: #fff; }

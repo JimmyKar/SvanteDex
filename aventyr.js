@@ -292,16 +292,56 @@
   // landet låses (LOCKED), inget sparas där, och äventyret visar en ruta för en vuxen (renderLocked i aventyr-karta.js).
   const LOCKED = { kanto: false, morgon: false };
   const rawOf = (k) => { try { return localStorage.getItem(k); } catch (e) { return undefined; } };
-  const parseRaw = (raw) => { if (raw === null) return { ok: true, val: null }; if (raw === undefined) return { ok: false }; try { return { ok: true, val: JSON.parse(raw) }; } catch (e) { return { ok: false }; } };
-  const isObj = (o) => !!o && typeof o === 'object' && !Array.isArray(o);
-  // Läs Kanto. Ger { state } eller { state: null, broken: true }.
-  const readKanto = () => {
-    const p = parseRaw(rawOf(KEY));
-    if (!p.ok || (p.val !== null && !isObj(p.val))) return { state: null, broken: true };
-    return { state: p.val, broken: false };
+  // Kom ihåg exakt det som den här fliken har läst eller själv sparat för tränaren.
+  // En annan flik kan hinna spara medan den här sover, även före nästa storage-händelse.
+  const known = new Map([[KEY, rawOf(KEY)], [MKEY, rawOf(MKEY)]]);
+  let paused = false;
+  const pauseTab = (failedRead) => {
+    if (paused) return;
+    paused = true;
+    stopSpeaking();
+    const box = document.createElement('dialog');
+    box.className = 'adv-paused';
+    box.setAttribute('aria-labelledby', 'pausedTitle');
+    const text = failedRead ? 'Det gick inte att läsa spelet. Be en vuxen om hjälp.'
+      : 'Spelet har ändrats på ett annat ställe. Hämta det senaste för att spela här.';
+    box.innerHTML = `<h1 id="pausedTitle">Spelet är pausat</h1><p>${text}</p>
+      <button type="button" class="btn round" aria-label="Läs högt">${I.speaker}</button>
+      <button type="button" class="btn yellow">${failedRead ? 'Försök igen' : 'Hämta det senaste'}</button>`;
+    box.addEventListener('cancel', (e) => e.preventDefault());
+    box.querySelector('.round').onclick = () => speak(text);
+    box.querySelector('.yellow').onclick = () => location.reload();
+    document.body.appendChild(box);
+    if (box.showModal) box.showModal();
+    else box.open = true;
   };
-  let state;
-  { const r = readKanto(); state = r.state; LOCKED.kanto = r.broken; }
+  const isCurrent = () => {
+    if (paused) return false;
+    for (const [key, previous] of known) {
+      if (previous === undefined) continue; // redan låst vid start
+      const raw = rawOf(key);
+      if (raw !== previous) { pauseTab(raw === undefined); return false; }
+    }
+    return true;
+  };
+  window.addEventListener('storage', (e) => {
+    if (e.key === null || known.has(e.key)) isCurrent();
+  });
+  window.addEventListener('pageshow', isCurrent);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) isCurrent(); });
+
+  // Bara en helt saknad nyckel får skapa en ny sparning. Även texten "null" är ett läsfel.
+  const readLand = (key) => {
+    const raw = known.get(key);
+    if (raw === null) return null;
+    try {
+      const s = JSON.parse(raw);
+      if (PR.validAdventure(s, key === MKEY)) return s;
+    } catch {}
+    LOCKED[key === MKEY ? 'morgon' : 'kanto'] = true;
+    return null;
+  };
+  let state = readLand(KEY);
   if (state && state.v === 1) {
     // Flytta över sparat spel från steg 1
     state.areas = { skog: { pos: state.pos || 0, beaten: state.beaten || [], opened: state.opened || [] } };
@@ -309,39 +349,53 @@
     delete state.pos; delete state.beaten; delete state.opened;
     state.v = 2;
   }
-  if (state && state.v !== 2) LOCKED.kanto = true; // okänd version (till exempel från en nyare app): rör den inte
-  if (LOCKED.kanto || !state) state = fresh();
+  if (!state) state = fresh();
   const freshMorgon = () => ({ v: 2, land: 'morgon', here: true, uid: 1, team: [], box: [], caught: [], balls: 5, potions: 2, badges: [], area: 'farje', areas: {}, extra: {} });
-  const readMorgon = () => { const p = parseRaw(rawOf(MKEY)); const m = p.ok ? p.val : null; return isObj(m) && m.v === 2 && Array.isArray(m.team) ? m : null; };
-  // Morgonlandets sparning finns men går inte att läsa: lås landet.
-  const morgonBroken = () => { const raw = rawOf(MKEY); return raw !== null && !readMorgon(); };
-  LOCKED.morgon = morgonBroken();
+  const readMorgon = () => readLand(MKEY);
   // Ett skrivfel (till exempel full lagring) visas en gång, så att en vuxen kan hjälpa till.
   let warned = false;
   const writeFail = () => { if (warned) return; warned = true; try { SD.toast('Det gick inte att spara äventyret. Be en vuxen om hjälp.'); } catch (e) {} };
-  const write = (k, o) => { try { localStorage.setItem(k, JSON.stringify(o)); return true; } catch (e) { writeFail(); return false; } };
-  function save0() { if (!LOCKED.kanto) write(KEY, state); }
-  const save = () => { const m = inMorgon(); if (LOCKED[m ? 'morgon' : 'kanto']) return; write(m ? MKEY : KEY, state); };
+  const write = (key, value) => {
+    if (LOCKED[key === MKEY ? 'morgon' : 'kanto'] || !isCurrent()) return false;
+    try {
+      const raw = JSON.stringify(value);
+      if (raw !== known.get(key)) localStorage.setItem(key, raw);
+      known.set(key, raw);
+      return true;
+    } catch { writeFail(); return false; }
+  };
+  const save = () => write(inMorgon() ? MKEY : KEY, state);
   const locked = () => LOCKED[inMorgon() ? 'morgon' : 'kanto'];
-  { const m = readMorgon(); if (m && m.here) { save0(); state = m; LAND = 'morgon'; } }
+  { const m = readMorgon(); if (m && m.here) { save(); state = m; LAND = 'morgon'; } }
   // Byt innehåll i samma objekt i stället för att byta objektet, så att alla äventyrsfiler ser samma läge.
   const replaceState = (o) => { for (const k of Object.keys(state)) delete state[k]; Object.assign(state, o); };
   // Börja om: töm samma objekt. Bara i Kanto (i Morgonlandet finns ingen knapp för att börja om).
   const resetState = () => replaceState(inMorgon() ? freshMorgon() : fresh());
   // Resa mellan Kanto och Morgonlandet. Det land man lämnar sparas först.
   const goLand = (to) => {
-    if (to === LAND) return;
+    if (to === LAND) return true;
+    if (!isCurrent()) return false;
     if (to === 'morgon') {
-      save();
+      if (!locked() && !save()) return false;
       const m = readMorgon() || freshMorgon();
-      m.here = true; LAND = 'morgon'; replaceState(m);
+      m.here = true;
+      if (!LOCKED.morgon && !write(MKEY, m)) return false;
+      LAND = 'morgon'; replaceState(m);
     } else {
-      state.here = false; save();
-      const r = readKanto(), k = r.state;
-      if (r.broken || (k && k.v !== 2)) LOCKED.kanto = true;
-      LAND = 'kanto'; replaceState(!LOCKED.kanto && k ? k : fresh());
+      if (!locked() && !write(MKEY, { ...state, here: false })) return false;
+      const k = readLand(KEY);
+      LAND = 'kanto'; replaceState(k || fresh());
     }
-    save();
+    return true;
+  };
+  // Byten och gåvor till Kanto kan också ske medan tränaren är i Morgonlandet.
+  const editKanto = (fn) => {
+    if (LOCKED.kanto || !isCurrent()) return;
+    const k = inMorgon() ? readLand(KEY) : state;
+    if (!k || k.v !== 2) return;
+    const mk = (id, lvl) => { const m = { uid: k.uid++, id, lvl, xp: 0, hp: 0 }; m.hp = maxHp(m); return m; };
+    const result = fn(k, { make: inMorgon() ? mk : make, maxHp });
+    if (write(KEY, k)) return result;
   };
   save();
   const area = () => { const a = AREA[state.area]; return a && !a.soon && !!a.land === inMorgon() ? a : landAreas()[0]; };
@@ -454,7 +508,7 @@
   const TYPE_ROWS = [['water', 'fire'], ['fire', 'grass'], ['grass', 'water'], ['electric', 'water'], ['flying', 'grass'], ['rock', 'fire'], ['ground', 'electric'], ['psychic', 'fighting'], ['ice', 'dragon']];
 
   Object.assign(AV, {
-    MASTER, MORGON, NATTBORG, KEY, MKEY, LOCKED, locked, rawOf, inMorgon, longNight, landAreas, goLand, readMorgon,
+    MASTER, MORGON, NATTBORG, KEY, MKEY, LOCKED, locked, rawOf, inMorgon, longNight, landAreas, goLand, readMorgon, editKanto,
     MAIN, puzzleDone, secretOpen, badgeTotal,
     SD, ME, PR, fmt, LV, BY_ID, TYPES, img, tint, esc, speak, stopSpeaking, I, wordsHtml, shuffle, markSeen,
     view, toast, heightText, heightCmp, $, wait, reduced, pick, SUPER, effect, movesFor, EVOLVE, maxHp, make,

@@ -898,7 +898,7 @@
   };
 
   window.Profiles = {
-    activeId, current, key, KANTO, dexMax, dexList, avatar, face, genitive, chooseAgain, LEVELS, step, textLevel, skillResult, readSkill,
+    validAdventure, activeId, current, key, KANTO, dexMax, dexList, avatar, face, genitive, chooseAgain, LEVELS, step, textLevel, skillResult, readSkill,
     ITEMS, ITEM, isOn, wear, wallet, earn, spend, owns, buy, buyAt, setLook, checkRewards, TOGGLE, DAILY_MINI,
     renderStart: (root) => { if (data.list.length) renderPicker(root); else renderCreate(root); }
   };

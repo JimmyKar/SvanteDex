@@ -486,17 +486,7 @@
     whereIs,
     // Används av syskon.js för byten: ändra sparat läge för tränaren som spelar nu.
     // I Morgonlandet ändras Kanto-sparningen direkt, så att julklappar, byten och trädgården hamnar i Kanto som förut.
-    edit: (fn) => {
-      if (AV.LOCKED.kanto) return undefined; // Kanto går inte att läsa: ändra ingenting
-      if (!inMorgon()) { const r = fn(state, { make, maxHp }); save(); return r; }
-      let k = null;
-      try { k = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { k = null; }
-      if (!k || k.v !== 2) return undefined;
-      const mk = (id, lvl) => { const m = { uid: k.uid++, id, lvl, xp: 0, hp: 0 }; m.hp = maxHp(m); return m; };
-      const r = fn(k, { make: mk, maxHp });
-      try { localStorage.setItem(KEY, JSON.stringify(k)); } catch (e) {}
-      return r;
-    },
+    edit: AV.editKanto,
     maxHp, finishRest: AV.finishRest
   };
   // Om appen öppnades direkt på äventyret hann app.js visa sidan innan den här filen laddades.

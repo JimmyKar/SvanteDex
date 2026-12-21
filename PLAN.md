@@ -477,8 +477,9 @@ Ordning (ett steg i taget):
    - [ ] Utvärdera momenten när barnen kommer dit: förstår de målet, vill de göra en tur till, tar Selma den långa vägen? Färjestad, Ruinerna, Klocktornet och Stålberget har redan egna stopp på stigen (fyren, stenen, trappan, ljuset).
 20. ✅ **[Ny granskning av akt 2 i v93](GRANSKNING-AKT-2-V93.md)** dokumenterad i v94. Huvudväg, avbrott, samling, stöd, svårighetsgrad, gamla sparningar och offline provade i Chromium. Nedan är förslag från granskningen. Inga av dessa fel har rättats i v94.
    - [x] **v96** Skydda originalen vid ogiltig eller avbruten import och vid fullt lagringsutrymme. `tranare.js` kontrollerar filen, sparar råtexten tillfälligt och verifierar bytet. Vid avbrott återställs originalen före spelstart. `tests/kopia.py` provade i Chromium med två tränare, äldre Kanto, Morgonlandet, full lagring, tio avbrottslägen och elva skrivfel. Även uppdatering från v95 och offlinestart testade.
-   - [ ] Stoppa en gammal flik från att skriva över nyare framsteg. Prova kistan i Bärskogen med samma tränare i två flikar.
-   - [ ] Skilj saknad nyckel från läsfel även vid resa och för plånboken. Kontrollera att slutbelöningen går att slutföra om en skrivning misslyckas.
+   - [x] **v97** Pausa äldre flikar vid ändringar i samma tränares äventyr. Kontroller före skrivning, efter vila och när en annan flik sparar. Kistan i Bärskogen, belöningen och framstegen fanns kvar efter omladdning. Även två olika tränare, byte av land och läsfel testades i Chromium med `tests/flikar.py`. Huvudvägen genom akt 2 provades med förstärkt testlag.
+   - [x] **v97** Skilj saknad nyckel från läsfel vid resa. Lås även sparad text `null` och ofullständiga äventyr utan att ersätta originalet.
+   - [ ] Skilj saknad nyckel från läsfel för plånboken. Kontrollera att slutbelöningen går att slutföra om en skrivning misslyckas.
    - [ ] Gör hjälpen synlig i Bärspåret, uppdatera den vid omspelning på Lyktbron och efter ändrade pilar på Överfarten. Stoppa båten när spelaren lämnar.
    - [ ] Behåll dagens försök i Brända tornet när bollar saknas. Kontrollera mattesteg 2 och 3 mot föräldrarsidan.
    - [ ] Visa nästa faktiska hinder och läs upp ett uppdrag åt gången. Prova Veras råd, frivillig omväg till skatten och möjligheten att önska ett nytt ägg med barnen.

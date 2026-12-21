@@ -51,7 +51,7 @@
       buttons: [['nej', 'Inte nu'], ['ja', 'Ja, vi åker!', 'yellow']] });
     if (ans !== 'ja') return;
     await sail();
-    goLand('morgon');
+    if (!goLand('morgon')) return;
     if (!state.team.length) return renderStart();
     renderMap();
   };
@@ -62,7 +62,7 @@
       buttons: [['nej', 'Stanna här'], ['ja', 'Ja, åk hem!', 'yellow']] });
     if (ans !== 'ja') return;
     await sail();
-    goLand('kanto');
+    if (!goLand('kanto')) return;
     renderMap();
   };
 

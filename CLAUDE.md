@@ -35,6 +35,10 @@ En ny version av koden får aldrig göra att gamla sparningar slutar fungera.
 7. **Testa alltid med en gammal sparning** innan ändringen sparas: lägg in sparade data i det gamla formatet, öppna appen och kontrollera att allt finns kvar.
 8. **Byt inte namn på repot och flytta inte appen till en annan adress.** Sparade data hör till adressen och skulle se ut att försvinna.
 
+### Samma tränare i två flikar
+
+Skriv äventyret med `save()` i `aventyr.js` eller med `Aventyr.edit` för ändringar i Kanto från andra speldelar. Sparfunktionen jämför innehållet med vad fliken senast läste eller själv skrev. Skriv därför inte direkt till den aktiva tränarens landsnycklar. Vid en förändring utifrån pausas fliken. Testa med `python3 -B tests/flikar.py`.
+
 ### Säkerhetskopior
 
 `SvanteDex:import-v1` är en tillfällig ångerkopia i localStorage, utanför `svantedex-`. Den saknas normalt och får aldrig följa med i en export. Kör `recoverImport` före läsning av profilerna och starta inte appen om återställningen misslyckas. Radera aldrig ångerkopian för att komma förbi ett fel. Behåll äldre filformat vid ändringar av `checkBackup`. Kör `python3 tests/kopia.py` vid ändringar av import eller återställning.
