@@ -88,6 +88,17 @@ if (window.Profiles) {
   let seen = new Set();
   try { seen = new Set(JSON.parse(localStorage.getItem(K('seen')) || '[]')); } catch (e) {}
   const saveSeen = () => { try { localStorage.setItem(K('seen'), JSON.stringify([...seen])); } catch (e) {} };
+  // Fångade Pokémon (v107): läses från äventyrets båda länder (Kanto och Morgonlandet). Bara läsning, sparar aldrig.
+  // En nyckel som saknas eller inte går att läsa ger bara inga markeringar.
+  const readCaught = () => {
+    const s = new Set();
+    for (const k of ['adventure', 'morgon']) {
+      try { const o = JSON.parse(localStorage.getItem(K(k)) || 'null'); if (o && Array.isArray(o.caught)) o.caught.forEach((id) => { if (Number.isInteger(id)) s.add(id); }); } catch (e) {}
+    }
+    return s;
+  };
+  let caught = readCaught();
+  const BALL = '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="M2 12a10 10 0 0 1 20 0z" fill="#E3350D"/><path d="M2 12a10 10 0 0 0 20 0z" fill="#fff"/><circle cx="12" cy="12" r="10" fill="none" stroke="#1D2342" stroke-width="2"/><path d="M2 12h20" stroke="#1D2342" stroke-width="2"/><circle cx="12" cy="12" r="3.4" fill="#fff" stroke="#1D2342" stroke-width="2"/></svg>';
   const MILESTONES = { 10: 'Du har sett 10 Pokémon!', 25: 'Wow, 25 Pokémon!', 50: 'Halvvägs till 100! 50 Pokémon!', 75: '75 Pokémon! Snyggt!', 100: '100 Pokémon! Du är en riktig expert!', 125: '125 Pokémon! Nästan alla!', 151: 'ALLA 151! Du är en Pokémon-mästare!' };
 
   // ---------- Mynt ----------
@@ -167,13 +178,14 @@ if (window.Profiles) {
   let homeScroll = 0;
 
   const buildHome = () => {
-    const chips = [['all', 'Alla', '#1D2342'], ['unseen', 'Inte sett än', '#FFC93C'], ...DEX_TYPES.map((t) => [t, TYPES[t][0], TYPES[t][1]])]
+    const chips = [['all', 'Alla', '#1D2342'], ['unseen', 'Inte sett än', '#FFC93C'], ['caught', 'Fångade', '#E3350D'], ['uncaught', 'Inte fångat än', '#9AA0B8'], ...DEX_TYPES.map((t) => [t, TYPES[t][0], TYPES[t][1]])]
       .map(([k, label, c]) => `<button type="button" class="chip${k === 'all' ? ' on' : ''}" data-type="${k}" aria-pressed="${k === 'all'}"><span class="dot" style="background:${c}"></span>${label}</button>`).join('');
     const cards = DEX.map((p) => `
       <a class="card" href="#p-${p.id}" data-id="${p.id}" aria-label="${esc(p.name)}">
         <div class="pic" style="background:${tint(p.types[0])}"><img src="${img(p.id)}" alt="" loading="lazy" decoding="async"></div>
         <span class="fav-mark" ${favs.has(p.id) ? '' : 'hidden'}>${I.heart(true, 20)}</span>
         <span class="seen-mark" ${seen.has(p.id) ? '' : 'hidden'} title="Sett">${I.star(true)}</span>
+        <span class="caught-mark" ${caught.has(p.id) ? '' : 'hidden'} title="Fångad">${BALL}</span>
         <div class="name-row"><span class="display">${esc(p.name)}</span><span class="num">${num(p.id)}</span></div>
         <div class="badges">${badges(p)}</div>
       </a>`).join('');
@@ -236,6 +248,8 @@ if (window.Profiles) {
       let ok = true;
       if (q) ok = norm(p.name).includes(q) || (!isNaN(n) && String(p.id).startsWith(String(n)));
       if (ok && state.type === 'unseen') ok = !seen.has(p.id);
+      else if (ok && state.type === 'caught') ok = caught.has(p.id);
+      else if (ok && state.type === 'uncaught') ok = !caught.has(p.id);
       else if (ok && state.type !== 'all') ok = p.types.includes(state.type);
       if (ok && state.favOnly) ok = favs.has(p.id);
       card.hidden = !ok; if (ok) shown++;
@@ -245,6 +259,8 @@ if (window.Profiles) {
     empty.textContent = state.favOnly && favs.size === 0
       ? 'Du har inga favoriter än. Tryck på hjärtat hos en Pokémon!'
       : state.type === 'unseen' && !state.q.trim() && !state.favOnly ? 'Du har sett alla! Grymt jobbat!'
+      : state.type === 'caught' && !state.q.trim() && !state.favOnly ? 'Du har inte fångat någon här än. Fånga Pokémon i Äventyret!'
+      : state.type === 'uncaught' && !state.q.trim() && !state.favOnly ? 'Du har fångat alla! Fantastiskt!'
       : state.q.trim() ? 'Hittade ingen Pokémon. Prova ett annat namn!'
       : 'Ingen Pokémon passar här. Prova en annan typ!';
   };
@@ -253,7 +269,9 @@ if (window.Profiles) {
 
   function updateSeen() {
     const n = [...seen].filter((x) => x <= DEXMAX).length;
-    $('#seenText', home).textContent = n === 0 ? `${DEXN} Pokémon att upptäcka` : n >= DEXN ? `Du har sett alla ${DEXN}!` : `Du har sett ${n} av ${DEXN}`;
+    const c = [...caught].filter((x) => x <= DEXMAX).length;
+    $('#seenText', home).textContent = (n === 0 ? `${DEXN} Pokémon att upptäcka` : n >= DEXN ? `Du har sett alla ${DEXN}!` : `Du har sett ${n} av ${DEXN}`)
+      + (c ? ` · fångat ${c}` : '');
     $('#seenBar', home).style.width = (Math.min(n, DEXN) / DEXN * 100) + '%';
   }
   const markSeen = (id) => {
@@ -1024,6 +1042,10 @@ if (window.Profiles) {
     else if (h === 'berattelser') show(() => window.Berattelser && window.Berattelser.render(), 'Sagor');
     else {
       view.hidden = true; view.innerHTML = ''; home.hidden = false;
+      // Fångade kan ha ändrats i äventyret: uppdatera markeringarna och filtret.
+      caught = readCaught();
+      home.querySelectorAll('.card').forEach((c) => { const m = $('.caught-mark', c); if (m) m.hidden = !caught.has(+c.dataset.id); });
+      updateSeen(); filter();
       const hc = $('#homeCoins', home); if (hc) hc.textContent = PR.wallet().coins;
       const wb = $('#whoBtn .face', home); if (wb) wb.outerHTML = PR.face(ME.look, 40);
       if (window.Jul) window.Jul.home($('#julBtn', home));

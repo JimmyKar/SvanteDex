@@ -4,7 +4,7 @@ En Pokédex med spel för Svante (6 år) och Selma (9 år) på iPad. Allt är p�
 
 **Appen:** https://jimmykar.github.io/SvanteDex/. Öppna den i Safari och välj Dela → Lägg till på hemskärmen.
 
-> **Senast uppdaterad den 21 december 2026** (v106). Professor Carl tipsar nu om alla pusselbitar som saknas, även Lillemors bit (efter första skörden) och biten i Mörka djupet.
+> **Senast uppdaterad den 21 december 2026** (v107). SvanteDex visar vilka Pokémon man har fångat i äventyret: en röd-vit boll på kortet, filtren Fångade och Inte fångat än, och antalet fångade under rubriken.
 
 ---
 
@@ -24,6 +24,7 @@ En Pokédex med spel för Svante (6 år) och Selma (9 år) på iPad. Allt är p�
 - Alla **151 Pokémon** från första generationen, med bild, fakta, styrkor och utveckling.
 - Lättlästa texter. **Läs högt** markerar varje ord, och man kan trycka på ett ord för att höra det.
 - Sök, filter på typ, favoriter och en samling med de Pokémon man har sett ("Du har sett 37 av 151").
+- **Fångade Pokémon** (v107) får en röd-vit boll på kortet (över stjärnan för sett). Filtren **Fångade** och **Inte fångat än** och texten "fångat 12" under rubriken. Uppgiften läses från äventyrets `caught` i både Kanto och Morgonlandet (`readCaught` i `app.js`, bara läsning) och uppdateras när man går tillbaka till startsidan.
 - **Var finns den?** visar var Pokémon går att fånga i äventyret.
 
 ### Tränare, mynt och byar

@@ -735,3 +735,7 @@ svg { flex: none; }
 .ms-q { position: absolute; right: -10px; top: -14px; width: 40px; height: 40px; border-radius: 50%; background: #E8483B; color: #fff; font-family: Fredoka, sans-serif; font-size: 28px; display: grid; place-items: center; }
 .ms-the-end { font-family: Fredoka, sans-serif; font-size: 30px; font-weight: 600; margin: 14px 0; }
 @media (prefers-reduced-motion: reduce) { .ms-hero, .ms-guests span { animation: none; } }
+
+/* Fångade Pokémon i SvanteDex (app.js, v107): bollen ligger över stjärnan för sett */
+.caught-mark { position: absolute; top: 18px; left: 18px; width: 34px; height: 34px; border-radius: 17px; background: #fff; display: flex; align-items: center; justify-content: center; }
+.caught-mark svg { width: 24px; height: 24px; }
