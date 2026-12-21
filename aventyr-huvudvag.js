@@ -91,15 +91,17 @@
     klock: 'Mina Pokémon har ingen stor svaghet. Mörker och Spöke är bra mot Hypno och Girafarig. Träna laget i trapporna och sätt din starkaste Pokémon först.',
     virvel: 'Blixt och gräs är bra mot vatten. Mareep och Chikorita är fina val!',
     is: 'Kamp och stål är bäst mot min is. Eld och sten fungerar också!',
-    stal: 'Eld och mark biter på stål. Prova en eld-Pokémon!'
+    stal: 'Eld och mark biter på stål. Prova en eld-Pokémon!',
+    natt: 'Psst! Kamp, mark och vatten är bra mot Nattskuggans mörker. Psykisk är bra mot Gengar. Sätt din starkaste först!'
   };
   AV.leaderLoss = async (a) => {
     if (!TIPS[a.id]) return;
     const f = MO().forlust = MO().forlust && typeof MO().forlust === 'object' ? MO().forlust : {};
     f[a.id] = (+f[a.id] || 0) + 1; save();
     if (f[a.id] < 2) return;
-    const who = a.leader[0], look = AV.TRAINER_LOOK[who];
-    await modal({ title: `${who} ger dig ett tips`, fig: look ? PR.avatar(look, 120) : '', text: `Bra kämpat, ${ME.name}! ${TIPS[a.id]} Glöm inte att vila på Center.`, buttons: [['ok', 'Tack!', 'yellow']] });
+    // I Nattborgen är det Sam som viskar tipset (Nattskuggan ger inga tips).
+    const sam = a.id === 'natt', who = sam ? 'Sam' : a.leader[0], look = sam ? AV.SAM_LOOK : AV.TRAINER_LOOK[who];
+    await modal({ title: sam ? 'Sam viskar ett tips' : `${who} ger dig ett tips`, fig: look ? PR.avatar(look, 120) : '', text: `Bra kämpat, ${ME.name}! ${TIPS[a.id]} Glöm inte att vila på Center.`, buttons: [['ok', 'Tack!', 'yellow']] });
   };
 
   // ---------- Isgrottan: Isbron ----------

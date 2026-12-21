@@ -4,7 +4,7 @@ En Pokédex med spel för Svante (6 år) och Selma (9 år) på iPad. Allt är p�
 
 **Appen:** https://jimmykar.github.io/SvanteDex/. Öppna den i Safari och välj Dela → Lägg till på hemskärmen.
 
-> **Senast uppdaterad den 21 december 2026** (v102). En Pokémon som har varit med i striden men blivit trött får nu en fjärdedel av erfarenheten, så startvännen som står först i laget inte fastnar på låg nivå. Den förblir trött tills den vilar, även om den går upp i nivå eller utvecklas.
+> **Senast uppdaterad den 21 december 2026** (v103). Mästarön har en taktikruta före varje vakt och en Mästardryck efter varje vakt, med samma nivåer som förut. En förlust mot en vild Pokémon flyttar inte barnet bakåt. Sam ger ett tips i Nattborgen. Laget-knappen visar trötta Pokémon. Isgrottan och Nattborgen har egna stigar.
 
 ---
 
@@ -58,7 +58,8 @@ En Pokédex med spel för Svante (6 år) och Selma (9 år) på iPad. Allt är p�
   - Klockan går även när appen är stängd. Lådan visar liv, tid och strider kvar. Tryck på högtalaren för att höra hur det går. Du kan välja **Ta med** tidigare om det finns plats i laget. Då får din Pokémon behålla det liv den hunnit få.
   - Samma regler gäller alla tränare i Kanto och Morgonlandet. Pokémon som redan låg i lådan före v95 är helt utvilade.
   - **Varma källan** i Vulkanen gör hela laget piggt.
-  - Om alla i laget blir trötta går man två steg tillbaka och alla blir pigga.
+  - Om alla i laget blir trötta mot en tränare eller ledare går man två steg tillbaka och alla blir pigga. Mot en vild Pokémon vilar laget på samma ställe, så att det inte straffas att träna.
+  - **Trötta Pokémon** syns som "zzz" och ett antal på Laget-knappen. När den första i laget är trött säger en röd rad på kartan att man kan vila på Center, ge en dryck eller sätta en pigg Pokémon först.
 - **Det hemliga pusslet** (öppnar Drakfjället, som byggs nu): 9 pusselbitar.
   - När ett områdes ledare är besegrad glittrar en bit nära en speciell plats: Trädkojan i Skogen, Sandslottet på Stranden, Kristallspåret i Grottan, Varma källan i Vulkanen, Igloon på Snöberget, Fågelholken i Himlaskogen och Hemsökta huset i Spökskogen.
   - En bit finns i Grottan när man har tagit sig ut ur Mörka djupet, och en hos Lillemor efter första skörden.
@@ -88,7 +89,7 @@ En Pokédex med spel för Svante (6 år) och Selma (9 år) på iPad. Allt är p�
   - Första gången kör **Kapten Sara** dit med båten.
   - **Träningsstranden** har vilda Pokémon från nivå 47. Sedan kommer ett Center.
   - **Turneringen** består av fyra Mästarvakter i rad: Saga, Alicia, Luna och Embla med nya lag på nivå 52–56. Sist kommer **Mästaren Farbror Danne** (lång, kort brunt hår och svarta glasögon) med Alakazam, Machamp, Snorlax, Gyarados, Charizard och Mew på nivå 58–62.
-  - Svårigheten är fast. Blir hela laget trött i turneringen börjar den om från första vakten, men man tappar inget annat.
+  - Nivåerna är fasta. **Före varje vakt** visas vaktens Pokémon och typer och vilka typer som är bäst, och barnet väljer vem som börjar (stjärna för den som är bra mot dem). **Efter varje vunnen vakt** gör en **Mästardryck** en valfri Pokémon helt pigg, även en trött. Blir hela laget trött i turneringen börjar den om från första vakten, men man tappar inget annat.
   - Vinnaren får titeln "Mästare" på tränarkortet, **Mästarmanteln**, **Mästarpokalen** (en möbel) och ett lag i **Mästarhallen** med datum.
   - Första gången firar alla från spelet, och sedan visar Professor Carl en karta med skuggor av nya Pokémon: **"Slut på akt 1. Fortsättning följer!"**
   - Turneringen går att göra om. Mästarhallen kan visa slutet igen.
@@ -110,7 +111,7 @@ En Pokédex med spel för Svante (6 år) och Selma (9 år) på iPad. Allt är p�
   - **Fyren:** efter den läskiga kvällen är fyren släckt. Fyrvaktaren Gösta behöver en Pokémon av typen Elektrisk (till exempel Mareep) för att tända den igen.
 - **Uppdragsboken** (knappen Uppdrag) visar först ett gult kort med **Nästa steg** (`nextGoal()` i `aventyr-morgon.js`: momentet på stigen, berättelsen som väntar, ledaren, kartbitarna eller Nattborgen) som läses upp automatiskt. Under "Fler saker att göra" finns dagens läxa, dagens uppdrag, ägget, insektstävlingen (på tävlingsdagar), fyren, kartan och resten, öppna först. Siffran på knappen visar hur många som är kvar.
 - **Den gula knappen** säger vad momentet på stigen är (`label` i `MO_BLOCK`, till exempel "Hitta bären"), och texten under kartan (`hint`) berättar vad som har hänt. Carl säger samma sak först i sina tips.
-- **Ledartips:** efter två förluster mot samma ledare i Morgonlandet ger ledaren ett konkret tips om vilken typ som hjälper (Vera: Mareep i gräset och Blixt). Räknas i `extra.forlust`.
+- **Ledartips:** efter två förluster mot samma ledare i Morgonlandet ger ledaren ett konkret tips om vilken typ som hjälper (Vera: Mareep i gräset och Blixt). I Nattborgen viskar Sam tipset. Räknas i `extra.forlust`.
 - **Lilla båten** på Virvelöarna ligger kvar vid bryggan tills skattkistan är tagen, så man kan styra en gång till längs den nedre raden.
 - **Önska ett ägg:** när alla åtta bebisar har kläckts en gång frågar Per-Arne vilken bebis nästa ägg ska bli (eller "Överraska mig"). Sparas i `extra.agg.want` tills ägget kläcks.
 - **Efter Vera:** en kort läskig scen när fyren slocknar och någon med gula ögon står på klipporna. Sedan varm choklad med Lotta och Stefan.
@@ -150,7 +151,7 @@ En Pokédex med spel för Svante (6 år) och Selma (9 år) på iPad. Allt är p�
   - **Bryggan:** fiske med egen lista (bland annat Kingdra som supersällsynt).
   - **Virvelgrottan:** Lugia sover där inne. Efter slutet på akt 2 kan man gå in och fånga Lugia.
   - **Vattenledaren Nora** ger Vågmärket och kartbit sex, och berättar att det mörka ovädret kom från Isgrottan.
-- **Isgrottan** (område 7, nivå 36–42): Swinub, Seel, Delibird, Sneasel, Jynx med flera, och Lapras som supersällsynt.
+- **Isgrottan** (område 7, nivå 36–42, egen stig som går in och ner i grottan till Tove längst ner): Swinub, Seel, Delibird, Sneasel, Jynx med flera, och Lapras som supersällsynt.
   - **Isbron** (på stigen, stopp 5): en frusen sjö. Topi lånar ut skridskor, och barnet glider till flaggan på en liten fast bana (minst tre drag). "Visa mig" visar nästa drag, både här och på det stora Isglidet.
   - **Topis bastu:** bastun har frusit av det mörka ovädret. En eld-Pokémon (i laget, i lådan eller som hjälpare, till exempel Charizard) tinar den. Sedan finns **Topis galna utmaning** en gång om dagen: tryck snabbt så att man springer 12 eller 16 varv runt bastun på 10 sekunder, och sedan ett dopp i isvaken.
   - **Bastuboden:** **Skridskor** (70 mynt, nya fötter `skridskor`), Vit mössa och Bastuhandduk.
@@ -165,7 +166,7 @@ En Pokédex med spel för Svante (6 år) och Selma (9 år) på iPad. Allt är p�
   - **Stationen:** tåget står still i mörkret. Man hjälper Tobias att lägga om **tågväxlarna** så att spåret leder till rätt station (fyra eller åtta stationer efter nivå). Första gången rullar tåget igen och Judith och Siw jublar. Sedan en gång om dagen.
   - **Gruvan:** gräv en gång om dagen och hitta en låda, metall eller en Onix (ibland Steelix).
   - **Stålledaren Rune** ger Stålmärket och den sista kartbiten. Kartan blir hel och visar **Nattborgen**. Stigen slutar med knappen "Till Nattborgen".
-- **Nattborgen** (nivå 50–57, inget märke, som Mästarön): öppnas när kartan är hel. Kapten Sara kör dit, och Sam och Kapten Dimma följer med till porten. Kortet Nattborgen finns under Områden.
+- **Nattborgen** (nivå 50–57, inget märke, som Mästarön, egen stig som klättrar uppför borgen till tronen): öppnas när kartan är hel. Kapten Sara kör dit, och Sam och Kapten Dimma följer med till porten. Kortet Nattborgen finns under Områden.
   - Stigen har mörka Pokémon och två Skuggvakter. Mitt på stigen står **en stor svart dörr** med tre ord skrivna med Unown. Man läser ledtråden och väljer ordet som öppnar (MORGON). Ledtråden läses upp. På svår nivå kan Sam visa bokstäverna, efter två fel pekar han på rätt ord, man kan gå tillbaka, och bara första svaret räknas för läsnivån.
   - **Slutstriden** mot **Nattskuggan** (Murkrow, Houndoom, Sneasel, Gengar och Tyranitar, nivå 52–57). Förlorar man kan man försöka igen.
   - **Vändningen:** under huvan finns **nattväktaren** från målningen i Ruinerna, en ensam gammal man som glömt hur fin morgonen är. Han ger tillbaka klockkläppen.

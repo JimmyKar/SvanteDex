@@ -6,9 +6,9 @@
 
 **Det största problemet är att startvännen fastnar.** En Pokémon som är trött efter en strid får ingen erfarenhet. Den som står först i laget slåss först och blir oftast trött först, så den växer inte. I mina genomspelningar slutade Kanto med startvännen på nivå 9 i mitten av alla körningar, och den utvecklades aldrig två gånger. I Morgonlandet stannade den runt nivå 13. Jag kontrollerade regeln i appen: en Quilava som stred först och föll fick 0 erfarenhet, medan Ampharos som avslutade striden gick från nivå 48 till 50.
 
-**Svårigheten kommer i stora toppar, inte jämnt.** Det mesta av akt 2 vinns på 0–2 förluster per område. Virvelöarna, Isgrottan och Stålberget sticker ut. Där behöver 7–36 % av körningarna 10 försök eller fler, beroende på hur barnet sätter ihop laget. I Kanto är toppen ännu större: Mästarön kräver i mitten 16–24 förluster.
+**Svårigheten kommer i stora toppar, inte jämnt.** Det mesta av akt 2 vinns på 0–2 förluster per område. Virvelöarna, Isgrottan och Stålberget sticker ut. Där behöver 7–36 % av körningarna 10 försök eller fler, beroende på hur barnet sätter ihop laget. I Kanto är toppen ännu större: Mästarön kräver i mitten 21–35 omstarter (rättat i v103, se avsnitt 2).
 
-**En liten ändring löser båda.** Låt den som har stridit men blivit trött få en fjärdedel av erfarenheten. Då utvecklas startvännen i alla körningar, ingen del av akt 2 kräver 10 försök, och slutstriden är fortfarande spännande. Ändringen tar inte bort några nivåer.
+**En liten ändring löser det mesta.** Låt den som har stridit men blivit trött få en fjärdedel av erfarenheten. Då utvecklas startvännen i alla körningar, nästan ingen del av akt 2 kräver 10 försök, och slutstriden är fortfarande spännande. Ändringen tar inte bort några nivåer. Mästarön behövde mer, se avsnitt 2.
 
 **Resten av mekaniken håller.** Stigen har inga dagsspärrar, en förlust kostar bara två steg, hjälpen i momenten fungerar och slutet går att fortsätta efter avbrott. Upplevelsen blir lite enformig av att alla områden har samma tolv stopp. Momenten och sidoplatserna i akt 2 bryter mönstret på ett bra sätt.
 
@@ -84,21 +84,32 @@ Utan fixen hjälper också det som en förälder kan säga: "Sätt den starkaste
 
 ### Kanto (det barnen spelar nu)
 
-| | Drakfjället: mitten | Drakfjället: 10+ | Mästarön: mitten | Mästarön: 10+ |
-|---|---:|---:|---:|---:|
-| A i dag | 9 | 46 % | 24 | 68 % |
-| Startvännen först, sedan de starkaste, bästa draget | 3 | 7 % | 16 | 59 % |
-| B i dag | 5 | 13 % | 21 | 55 % |
-| A med fix | 1 | 0 % | 4 | 0 % |
-| B med fix | 1 | 0 % | 8 | 12 % |
+| | Drakfjället: mitten | Drakfjället: 10+ |
+|---|---:|---:|
+| A i dag | 9 | 46 % |
+| Startvännen först, sedan de starkaste, bästa draget | 3 | 7 % |
+| B i dag | 5 | 13 % |
+| A med fix | 1 | 0 % |
+| B med fix | 1 | 0 % |
 
-Mästarön är svårast i hela appen. Det beror på tre saker:
+**Rättelse (v103):** de första siffrorna för Mästarön var fel. Simuleringen räknade med två vakter och att barnet bara gick två steg bakåt. I spelet är det fyra vakter i rad före Farbror Danne, och turneringen börjar om från första vakten. Så här blir det med de riktiga reglerna. Siffrorna är hur många gånger turneringen börjar om innan barnet blir Mästare, i mitten av körningarna.
+
+| Mästarön | A | Startvännen först, sedan de starkaste | B |
+|---|---:|---:|---:|
+| v101 och tidigare | 21 | 22 | 35 |
+| v102 (en fjärdedel till den som föll) | 18 | 14 | 22 |
+| v103 (taktikruta och Mästardryck) | 7 | 6 | 11 |
+
+Med v103 tar striderna på ön omkring 20–35 minuter för den som blir Mästare, och laget hamnar runt nivå 90–100. Danne vinns på första försöket i bara 8–9 % av körningarna. Turneringen är alltså fortfarande en riktig utmaning, men den går att klara med taktik.
+
+Mästarön var svårast i hela appen. Det beror på fyra saker:
 
 1. Turneringen börjar om från första vakten vid varje förlust.
 2. Bara de som är pigga får tillbaka liv mellan vakterna.
 3. Vakterna räknas som vanliga tränare och slår därför hårdare än ledarna. Tränare har 1,35 i styrka och ledare 1,2.
+4. Det är 24 motståndare i rad. Även ett lag på nivå 70 orkar inte hela vägen med bara 30 % liv tillbaka mellan vakterna.
 
-En svår final är rimlig. Men en mitten på 16–24 förluster är troligen för mycket för en sexåring. Med fixen blir det 4–8 förluster.
+Nivåerna är oförändrade i v103. I stället ser barnet nästa vakts Pokémon och väljer vem som börjar, och efter varje vakt gör en Mästardryck en valfri Pokémon helt pigg.
 
 ## 3. Avslutningen
 
@@ -145,14 +156,14 @@ Tre av ledartipsen från v100 stämde inte med spelets typtabell:
 ## 7. Förslag i ordning
 
 1. *(Gjort i v102.)* **Ge en fjärdedel av erfarenheten till den som föll.** Det är den största vinsten och den minsta ändringen: några rader i `gainXp`, plus en text.
-2. **Låt en vild förlust ske på samma ställe.** Barnet ska inte flyttas bakåt för att det tränade.
-3. **Lägg till ett tips från Sam vid Nattborgen** efter två förluster.
-4. **Mjuka upp Mästarön:**
+2. *(Gjort i v103.)* **Låt en vild förlust ske på samma ställe.** Barnet ska inte flyttas bakåt för att det tränade.
+3. *(Gjort i v103.)* **Lägg till ett tips från Sam vid Nattborgen** efter två förluster.
+4. *(Gjort i v103 med taktikruta och Mästardryck, utan lägre nivåer.)* **Mjuka upp Mästarön:**
    - räkna vakterna som ledare (styrka 1,2)
    - eller låt laget få tillbaka hälften av livet mellan vakterna
    - mät hur det går för barnen innan du gör mer
-5. **Visa trötta Pokémon på kartan,** till exempel en liten "zzz" vid Laget, och säg "Gå till Center" när den första i laget är trött.
-6. **Ge Isgrottan och Nattborgen en egen ritning** för stigen.
+5. *(Gjort i v103.)* **Visa trötta Pokémon på kartan,** till exempel en liten "zzz" vid Laget, och säg "Gå till Center" när den första i laget är trött.
+6. *(Gjort i v103.)* **Ge Isgrottan och Nattborgen en egen ritning** för stigen.
 
 ## Ett prov med barnen
 

@@ -485,11 +485,11 @@ Ordning (ett steg i taget):
    - [x] Visa nästa faktiska hinder och läs upp ett uppdrag åt gången. Prova Veras råd, frivillig omväg till skatten och möjligheten att önska ett nytt ägg med barnen. ✅ v100: gula knappen och Carl säger momentets namn, Uppdragsboken har ett kort med nästa steg som läses upp för sig, ledarna ger tips efter två förluster, Lilla båten ligger kvar tills skatten är tagen och Per-Arne låter barnet önska en bebis. Prova med barnen (se provet i GRANSKNING-AKT-2-V93.md).
 21. ✅ **[Granskning av spelmekanik och svårighet i v100](GRANSKNING-SPEL-V100.md)**. 600 genomspelningar per lagstrategi av Kanto och Morgonlandet med spelets stridsregler. v101 rättar tipsen från Holger, Tove och Linh. Förslag, i ordning:
    - [x] Ge en fjärdedel av erfarenheten till den som har stridit men blivit trött, så att startvännen inte fastnar (bara mer erfarenhet, inga nivåer försvinner). ✅ v102: `took` i `startBattle` minns vem som har varit ute. Den trötta förblir trött vid nivå och utveckling. Provat i appen: Quilava som föll gick från nivå 15 till 16, och Cyndaquil utvecklades medan den vilade.
-   - [ ] Låt en förlust mot en vild Pokémon ske på samma ställe i stället för två steg bakåt.
-   - [ ] Sam ger ett tips efter två förluster mot Nattskuggan.
-   - [ ] Mjuka upp Mästarön (vakterna som ledare eller halva livet tillbaka mellan vakterna), efter att ha mätt barnens försök.
-   - [ ] Visa trötta Pokémon tydligare och föreslå Center när den första i laget är trött.
-   - [ ] Egen ritning för stigen i Isgrottan och Nattborgen.
+   - [x] Låt en förlust mot en vild Pokémon ske på samma ställe i stället för två steg bakåt. ✅ v103
+   - [x] Sam ger ett tips efter två förluster mot Nattskuggan. ✅ v103
+   - [x] Mjuka upp Mästarön utan att sänka nivåerna. ✅ v103: taktikruta före varje vakt (`masterPlan`) och en Mästardryck efter varje vakt (`masterBreak`). Simulerat: 6–11 omstarter i mitten i stället för 21–35. Halva livet tillbaka gav nästan ingen skillnad, eftersom de trötta förblev trötta. Mät barnens försök innan något mer ändras.
+   - [x] Visa trötta Pokémon tydligare och föreslå Center när den första i laget är trött. ✅ v103
+   - [x] Egen ritning för stigen i Isgrottan och Nattborgen. ✅ v103: `LAYOUT_IS` och `LAYOUT_BORG` i `aventyr.js`; sidoplatserna i Isgrottan flyttade.
 
 Varje steg är ett eget bygge med test och push. Akt 2 är stor, minst lika stor som akt 1, och tar många omgångar.
 

@@ -68,7 +68,7 @@ README.md är det som används för att fortsätta i en ny session, så den mås
 - **Morbror Olof** bor på Drakfjället och hjälper barnen där. Han har kort brunt hår (nästan inget) och mustasch.
 - **Drakledaren Embla** är ledare på Drakfjället (åttonde märket).
 - **Farbror Danne** är Mästaren på Mästarön: lång, kort brunt hår och svarta glasögon.
-- **Mästarön** (`MASTER` i `aventyr.js`, `master: true`) ligger inte i `AREAS` och ger inget märke, precis som Safariparken.
+- **Mästarön** (`MASTER` i `aventyr.js`, `master: true`) ligger inte i `AREAS` och ger inget märke, precis som Safariparken. Nivåerna i turneringen ska vara utmanande och sänks inte. Taktikrutan före varje vakt (`masterPlan`) och Mästardrycken efter varje vakt (`masterBreak`) finns i `aventyr-mastar.js`.
 - **Drakfjället** ligger sist i `AREAS` med `secret: true`. `MAIN` är de sju vanliga områdena. "Alla märken" (`allBadges`, Stjärnmästarkepsen, albumet, pusslet) betyder alltid de sju i `MAIN`. Använd `unlocked(a)`, `secretOpen()` och `badgeTotal()` i stället för att räkna med `AREAS.length`.
 - **Två länder i äventyret:** `state` är Kanto eller Morgonlandet. Byt bara land med `goLand()`. Använd `inMorgon()` och `landAreas()` i stället för `AREAS` när något ska fungera i båda länderna. Andra filer (album, hus, tränarkortet, julen, syskon, trädgården) läser och ändrar bara Kanto; `Aventyr.edit` skriver alltid i Kanto.
 - **Vindledaren Vera** är första ledaren i Morgonlandet (Färjestad, Vindmärket).
@@ -86,6 +86,7 @@ README.md är det som används för att fortsätta i en ny session, så den mås
 - **Erfarenhet:** `xpNeed(m)` tar lagmedlemmen, inte nivån. I strid får den som fäller full erfarenhet, andra pigga hälften och den som har varit ute men blivit trött en fjärdedel (`took` i `startBattle`, v102). En trött Pokémon ska förbli trött (0 liv) när den går upp i nivå eller utvecklas. Glada Pokémon i Mitt hus ger bonus bara i Kanto.
 - **SvanteDex-antalet** (`SD.DEX`, `SD.DEXMAX`) läses om vid sidbyte. Ändras det (någon blev Mästare) laddas sidan om. Läs hellre `PR.dexList()` direkt i ny kod.
 - **Hjälp i minispel** ska räknas från barnets aktuella läge, eller börja om från ett känt läge. Lås knapparna under animationer och pauser, och kontrollera att barnet inte har lämnat skärmen innan ett svar visas.
+- **Stigar:** `LAYOUT_A` och `LAYOUT_B` delas av många områden. Isgrottan har `LAYOUT_IS` och Nattborgen `LAYOUT_BORG`. Om en ritning ändras: flytta sidoplatserna (`sides`) så att de inte hamnar på stigen och kontrollera med en skärmbild.
 - **Moment på stigen** (`MO_BLOCK[område]`) har `label` (kort handling på gula knappen, till exempel "Hitta bären") och `hint` (texten under kartan). `nextGoal()` i `aventyr-morgon.js` väljer Uppdragsbokens nästa steg; lägg till nya hinder där.
 - **Moment på stigen** (`MO_BLOCK[område]`) gäller bara just det stoppet, så den som redan har gått förbi märker inget. Ett nytt moment ska vara kort, ha en gratis hjälpknapp och bli lättare efter två missar. Bara ett `MO_BLOCK` per område.
 - **Strider utanför stigen** (till exempel kusinerna) skickar `onWin` och `onLose` till `startBattle`. Då rörs inte `beaten` eller `pos`.

@@ -439,6 +439,7 @@
         }
       } else {
         await modal({ title: 'Du vann!', text: `${cfg.who} gav dig 2 stjärnbollar och ${coins} mynt.` });
+        if (area().master && AV.masterBreak) await AV.masterBreak(); // Mästardrycken mellan vakterna (aventyr-mastar.js)
         if (area().land && AV.MO_TRAINER && AV.MO_TRAINER[cfg.who]) await AV.MO_TRAINER[cfg.who](cfg); // händelser efter vissa tränare i Morgonlandet
       }
       renderMap();
@@ -448,10 +449,11 @@
       if (area().master && await AV.masterLose(cfg)) return;
       if (cfg.onLose) { healAll(); save(); await cfg.onLose(); return; }
       const P = prog();
-      P.pos = Math.max(0, (wildFight ? P.pos : cfg.stopIndex) - 2);
+      // En förlust mot en vild Pokémon flyttar inte barnet (v103): att träna ska inte straffas.
+      if (!wildFight) P.pos = Math.max(0, cfg.stopIndex - 2);
       healAll();
       save();
-      await modal({ title: 'Alla i laget är trötta.', text: 'Ni går tillbaka två steg och vilar. Sedan får du försöka igen!', buttons: [['ok', 'Okej', 'yellow']] });
+      await modal({ title: 'Alla i laget är trötta.', text: wildFight ? 'Ni vilar en stund här. Sedan kan ni träna mer eller gå vidare!' : 'Ni går tillbaka två steg och vilar. Sedan får du försöka igen!', buttons: [['ok', 'Okej', 'yellow']] });
       if (cfg.kind === 'leader' && AV.inMorgon() && AV.leaderLoss) await AV.leaderLoss(area()); // tips efter två förluster (aventyr-huvudvag.js)
       renderMap();
     };

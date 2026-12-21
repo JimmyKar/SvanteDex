@@ -162,6 +162,8 @@
     const d = STOPS.map((s, i) => `${i ? 'L' : 'M'}${s.x} ${s.y}`).join(' ');
     const mx = (x) => (4 + x * 0.92).toFixed(1), my = (y) => (7 + y * 0.86).toFixed(1);
     const LA = landAreas(), idx = LA.indexOf(a), nextArea = idx >= 0 ? LA[idx + 1] : null;
+    // Trötta Pokémon syns på Laget-knappen, och en egen rad säger till när den första i laget är trött (v103).
+    const tiredN = state.team.filter((m) => m.hp <= 0).length, leadTired = !!state.team[0] && state.team[0].hp <= 0 && state.team.some((m) => m.hp > 0);
     let btnLabel = 'Gå vidare!', btnOff = false, hint = '';
     if (blocking(pos)) { btnLabel = `Kämpa mot ${cur.who}!`; hint = `${cur.who} vill kämpa!`; }
     else if (a.safari && pos === STOPS.length - 1) { btnLabel = 'Gå ut'; hint = 'Här tar parken slut. Tryck på savannen du har gått förbi för att leta mer.'; }
@@ -284,10 +286,11 @@
         <span class="me" style="left:${mx(cur.x)}%;top:${my(cur.y)}%"><span class="me-name">${esc(ME.name)}</span><span class="me-row">${PR.avatar(ME.look, 44)}${ME.look.companion ? `<img class="me-pet" src="${img(ME.look.companion)}" alt="">` : ''}${inMorgon() ? AV.helperImgs() : ''}</span></span>
       </div>
       <div class="adv-foot">
-        <p>${esc(hint)}${canSearch ? `<br><span class="small">Tryck på ${a.wildLabel.toLowerCase()} du har gått förbi för att leta efter fler Pokémon.</span>` : ''}${state.team.some((m) => m.hp < maxHp(m)) ? (STOPS.some((s, i) => s.kind === 'center' && i <= pos) ? '<br><span class="small">Trötta Pokémon? Tryck på Center för att vila.</span>' : state.potions > 0 ? '<br><span class="small">Trötta Pokémon? Tryck på Laget och ge dem en dryck.</span>' : '<br><span class="small">Trötta Pokémon? Det finns ett Center längre fram.</span>') : ''}</p>
+        ${leadTired ? `<p class="tired-note">${esc(name(state.team[0]))} är trött och står först i laget. ${STOPS.some((s, i) => s.kind === 'center' && i <= pos) ? 'Tryck på Center för att vila, eller' : 'Ge en dryck under Laget, eller'} sätt en pigg Pokémon först under Laget.</p>` : ''}
+        <p>${esc(hint)}${canSearch ? `<br><span class="small">Tryck på ${a.wildLabel.toLowerCase()} du har gått förbi för att leta efter fler Pokémon.</span>` : ''}${!leadTired && state.team.some((m) => m.hp < maxHp(m)) ? (STOPS.some((s, i) => s.kind === 'center' && i <= pos) ? '<br><span class="small">Trötta Pokémon? Tryck på Center för att vila.</span>' : state.potions > 0 ? '<br><span class="small">Trötta Pokémon? Tryck på Laget och ge dem en dryck.</span>' : '<br><span class="small">Trötta Pokémon? Det finns ett Center längre fram.</span>') : ''}</p>
         <div class="adv-foot-btns">
           ${a.id === 'farje' ? '<button type="button" class="btn" id="stugaBtn">Stugan</button>' : ''}
-          <button type="button" class="btn" id="teamBtn">${ICON.person('#1D2342', 24)}Laget</button>
+          <button type="button" class="btn" id="teamBtn">${ICON.person('#1D2342', 24)}Laget${tiredN ? `<span class="team-zzz" aria-label="${tiredN} trötta">zzz ${tiredN}</span>` : ''}</button>
           <button type="button" class="btn yellow big" id="go" ${btnOff ? 'disabled' : ''}>${esc(btnLabel)}${btnOff ? '' : I.next}</button>
         </div>
       </div>`;
@@ -341,7 +344,7 @@
     });
     $('#go', view).addEventListener('click', () => {
       if (story) { AV.storyResume(story); return; }
-      if (blocking(P.pos)) { startBattle(stopBattle(P.pos)); return; }
+      if (blocking(P.pos)) { fightAt(P.pos); return; }
       if (a.deep && P.pos >= STOPS.length - 1) { leaveDeep(); return; }
       if (a.safari && P.pos >= STOPS.length - 1) { leaveSafari(); return; }
       if (P.pos >= STOPS.length - 1) {
@@ -433,6 +436,13 @@
     return { kind: s.kind, who: s.who, team: s.team, stopIndex: i, badge: s.badge, look: TRAINER_LOOK[s.who] };
   };
 
+  // Mästarön: taktikrutan före varje vakt (aventyr-mastar.js). Annars startar striden direkt.
+  const fightAt = async (i) => {
+    const s = stopBattle(i);
+    if (area().master && AV.masterPlan && (s.kind === 'trainer' || s.kind === 'leader')) await AV.masterPlan(s);
+    startBattle(s);
+  };
+
   const arrive = async (i) => {
     const s = stopsOf(area())[i], P = prog();
     if (s.kind === 'grass') { renderMap(); await wait(reduced() ? 0 : 350); renderWild(); return; }
@@ -454,6 +464,7 @@
       startBattle(stopBattle(i));
     } else if (s.kind === 'trainer' || s.kind === 'leader') {
       const lk = TRAINER_LOOK[s.who];
+      if (area().master && AV.masterPlan) { await fightAt(i); return; }
       await modal({ title: `${s.who} vill kämpa!`, fig: lk ? (lk.svg ? lk.svg(130) : PR.avatar(lk, 130)) : '', cls: lk && lk.svg ? 'mo-dark-card' : '', text: s.kind === 'leader' ? (s.badge ? `Vinn för att få ${s.badge}!` : 'Det här är den sista striden!') : '', buttons: [['ok', 'Kör!', 'yellow']] });
       startBattle(stopBattle(i));
     }

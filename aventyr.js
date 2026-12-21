@@ -77,6 +77,9 @@
   // ---------- Områden ----------
   const LAYOUT_A = [[6, 80], [15, 60], [24, 80], [33, 58], [40, 34], [50, 20], [60, 37], [68, 60], [77, 80], [87, 64], [78, 40], [93, 16]];
   const LAYOUT_B = [[7, 22], [17, 42], [11, 66], [25, 82], [37, 64], [45, 40], [57, 22], [70, 38], [63, 64], [77, 82], [90, 62], [92, 26]];
+  // Egna stigar (v103): Isgrottan går in och ner i grottan och slutar längst ner, Nattborgen klättrar uppför borgen till tronen.
+  const LAYOUT_IS = [[6, 16], [19, 26], [32, 14], [45, 26], [58, 14], [71, 26], [86, 16], [88, 52], [72, 62], [56, 50], [40, 62], [14, 80]];
+  const LAYOUT_BORG = [[8, 86], [24, 78], [40, 88], [56, 78], [72, 86], [88, 70], [74, 50], [56, 44], [38, 54], [20, 44], [30, 18], [54, 14]];
   const KINDS = ['start', 'grass', 'chest', 'grass', 'trainer', 'grass', 'center', 'grass', 'trainer', 'grass', 'chest', 'leader'];
   const AREAS = [
     { id: 'skog', name: 'Skogen', base: 2, layout: LAYOUT_A, mirror: false, bg: '#D3EDC6', deco: '#B4DE9E', road: '#F3E3B5',
@@ -256,16 +259,16 @@
         { id: 'virvel-dyk', type: 'mo', kind: 'dyk', from: 6, x: 66, y: 10, label: 'Dykplatsen' },
         { id: 'virvel-lugia', type: 'mo', kind: 'lugia', from: 9, x: 97, y: 90, label: 'Virvelgrottan' },
         { id: 'virvel-bat', type: 'mo', kind: 'vagbat', from: 3, x: 48, y: 84, label: 'Lilla båten' }] },
-    { id: 'is', land: 'morgon', name: 'Isgrottan', base: 36, layout: LAYOUT_A, mirror: true, bg: '#E6F3F8', deco: '#C9E6F2', road: '#FFFFFF', sky: '#BFE3F5',
+    { id: 'is', land: 'morgon', name: 'Isgrottan', base: 36, layout: LAYOUT_IS, mirror: false, bg: '#E6F3F8', deco: '#C9E6F2', road: '#FFFFFF', sky: '#BFE3F5',
       wildLabel: 'Is', wildColor: '#7ACFCB', wildIcon: 'snow',
       wild: [[220, 22], [86, 18], [90, 16], [225, 15], [41, 14], [215, 12], [221, 10], [124, 8], [87, 6], [91, 4], [131, 2]],
       night: [[215, 15], [42, 12], [93, 8]],
       trainers: [['Skidåkaren Frida', [[220, 37], [87, 38], [225, 39]]], ['Sam', [[198, 39], [215, 40], [229, 41]]]],
       leader: ['Isledaren Tove', [[221, 40], [87, 41], [124, 41], [215, 42], [131, 44]]], badge: 'Ismärket',
       // Platserna sköts av aventyr-isgrottan.js
-      sides: [{ id: 'is-bastu', type: 'mo', kind: 'bastu', from: 1, x: 96, y: 42, label: 'Topis bastu' },
-        { id: 'is-vak', type: 'spot', from: 2, x: 72, y: 96, label: 'Isvaken', text: 'Ett runt hål i isen. Här nappar det året om!' },
-        { id: 'is-glid', type: 'mo', kind: 'isglid', from: 6, x: 34, y: 12, label: 'Isglidet' }] },
+      sides: [{ id: 'is-bastu', type: 'mo', kind: 'bastu', from: 1, x: 8, y: 48, label: 'Topis bastu' },
+        { id: 'is-vak', type: 'spot', from: 2, x: 30, y: 44, label: 'Isvaken', text: 'Ett runt hål i isen. Här nappar det året om!' },
+        { id: 'is-glid', type: 'mo', kind: 'isglid', from: 6, x: 96, y: 36, label: 'Isglidet' }] },
     { id: 'stal', land: 'morgon', name: 'Stålberget', base: 42, layout: LAYOUT_A, mirror: false, bg: '#D5D8E2', deco: '#B9BDCB', road: '#EEF0F5', sky: '#5A6180',
       wildLabel: 'Berg', wildColor: '#9A9AB8', wildIcon: 'rock',
       wild: [[74, 20], [75, 16], [81, 16], [95, 14], [227, 12], [82, 10], [41, 10], [215, 8], [212, 4], [208, 3], [246, 2]],
@@ -278,7 +281,7 @@
         { id: 'stal-gruva', type: 'mo', kind: 'gruva', from: 6, x: 66, y: 10, label: 'Gruvan' }] }
   ];
   // Nattborgen: finalen i akt 2. Ligger inte i MORGON och ger inget märke (castle: true). Öppnas när kartan är hel.
-  const NATTBORG = { id: 'natt', land: 'morgon', castle: true, name: 'Nattborgen', base: 50, layout: LAYOUT_A, mirror: false, bg: '#2A2350', deco: '#3B3470', road: '#5A5290', sky: '#120E1F',
+  const NATTBORG = { id: 'natt', land: 'morgon', castle: true, name: 'Nattborgen', base: 50, layout: LAYOUT_BORG, mirror: false, bg: '#2A2350', deco: '#3B3470', road: '#5A5290', sky: '#120E1F',
     wildLabel: 'Skuggor', wildColor: '#735797', wildIcon: 'moon', eyes: true,
     wild: [[198, 20], [228, 18], [200, 15], [93, 15], [215, 12], [229, 8], [94, 6], [197, 3]],
     trainers: [['Skuggvakten Mörk', [[198, 50], [228, 51], [93, 52]]], ['Skuggvakten Natt', [[215, 51], [200, 52], [229, 53]]]],

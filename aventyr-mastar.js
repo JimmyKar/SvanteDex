@@ -31,7 +31,7 @@
     state.area = MASTER.id; prog(); save(); renderMap();
     if (m.champ === 0 && !m.toldRules) {
       m.toldRules = true; save();
-      await modal({ title: 'Mästarön', text: 'På Träningsstranden finns starka vilda Pokémon. Träna ditt lag där. Sedan börjar turneringen: fyra Mästarvakter i rad och sist Mästaren. Om hela laget blir trött börjar turneringen om från första vakten. Lycka till!', buttons: [['ok', 'Jag är redo!', 'yellow']] });
+      await modal({ title: 'Mästarön', text: 'På Träningsstranden finns starka vilda Pokémon. Träna ditt lag där. Sedan börjar turneringen: fyra Mästarvakter i rad och sist Mästaren. Före varje vakt får du se deras Pokémon och välja vem som börjar. Mellan vakterna får du en Mästardryck. Om hela laget blir trött börjar turneringen om från första vakten. Lycka till!', buttons: [['ok', 'Jag är redo!', 'yellow']] });
     }
   };
 
@@ -143,5 +143,42 @@
   };
   const isChamp = () => MX().champ > 0;
 
-  Object.assign(AV, { goMaster, masterWin, masterLose, championWin, visitHall, masterHint, isChamp, HALL, SHIP, MX });
+  // ---------- Taktik före varje vakt (v103) ----------
+  // Visar nästa vakts Pokémon och typer och låter barnet välja vem som börjar. Nivåerna ändras inte.
+  // Den valda flyttas först i laget (samma som "Först i striden" under Laget). Inget nytt sparfält.
+  const { effect, movesFor, maxHp, name, TYPES } = AV;
+  const TYPE_LIST = Object.keys(TYPES);
+  const vsFoes = (types, foes) => foes.reduce((s, [id]) => s + effect(types, BY_ID.get(id).types), 0) / foes.length;
+  const memberScore = (m, foes) => foes.reduce((s, [id]) => s + Math.max(...movesFor(m.id).map((mv) => effect(mv.type, BY_ID.get(id).types) * mv.power)), 0) / foes.length;
+  const masterPlan = async (cfg) => {
+    const fit = state.team.filter((m) => m.hp > 0);
+    if (!Array.isArray(cfg.team)) return;
+    const foes = cfg.team;
+    const best = TYPE_LIST.filter((t) => t !== 'normal').map((t) => [t, vsFoes(t, foes)]).sort((x, y) => y[1] - x[1]).slice(0, 2).map(([t]) => TYPES[t][0]);
+    const foeHtml = `<div class="ms-foes">${foes.map(([id, lvl]) => `<span><img src="${img(id)}" alt=""><b>${esc(BY_ID.get(id).name)}</b><small>${BY_ID.get(id).types.map((x) => TYPES[x][0]).join(', ')} · ${lvl}</small></span>`).join('')}</div>`;
+    const good = (m) => memberScore(m, foes) >= 1.4;
+    const label = (m) => `${good(m) ? '★ ' : ''}${esc(name(m))} · nivå ${m.lvl}${m.hp < maxHp(m) ? ` · ${Math.round(100 * m.hp / maxHp(m))} % liv` : ''}`;
+    const choose = fit.length >= 2;
+    const ans = await modal({ title: `Nästa: ${cfg.who}`, html: foeHtml,
+      text: `${cfg.who} har ${foes.length} Pokémon. Bäst mot dem är ${best[0]} och ${best[1]}.${choose ? ' Stjärnan visar vem i laget som är bra mot dem. Vem ska börja?' : ''}`,
+      buttons: choose ? [...fit.map((m) => [String(m.uid), label(m), good(m) ? 'yellow' : '']), ['same', 'Som laget står']] : [['ok', 'Kör!', 'yellow']] });
+    const pickM = fit.find((m) => String(m.uid) === ans);
+    if (pickM && state.team[0] !== pickM) { state.team.splice(state.team.indexOf(pickM), 1); state.team.unshift(pickM); save(); }
+  };
+
+  // Paus efter varje vunnen vakt: en Mästardryck gör en Pokémon helt pigg, även en trött. Barnet väljer vem.
+  // Nivåerna är desamma, men turneringen kräver taktik i stället för bara nivåer. Inget sparfält: drycken används direkt.
+  const masterBreak = async () => {
+    const need = state.team.filter((m) => m.hp < maxHp(m));
+    if (!need.length) return;
+    const ans = await modal({ title: 'Paus mellan vakterna', big: true,
+      text: 'Du får en Mästardryck. Den gör en Pokémon helt pigg, även en som är trött. Vem ska få den? Tänk på vem som är bra mot nästa vakt!',
+      buttons: need.map((m) => [String(m.uid), `${esc(name(m))} · nivå ${m.lvl} · ${m.hp <= 0 ? 'trött' : `${Math.round(100 * m.hp / maxHp(m))} % liv`}`, 'yellow']) });
+    const m = need.find((x) => String(x.uid) === ans);
+    if (!m) return;
+    m.hp = maxHp(m); save();
+    await modal({ title: `${name(m)} är pigg igen!`, text: 'Nu kan du gå till nästa vakt.' });
+  };
+
+  Object.assign(AV, { goMaster, masterWin, masterLose, championWin, visitHall, masterHint, isChamp, HALL, SHIP, MX, masterPlan, masterBreak });
 })();
