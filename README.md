@@ -4,7 +4,7 @@ En Pokédex med spel för Svante (6 år) och Selma (9 år) på iPad. Allt är p�
 
 **Appen:** https://jimmykar.github.io/SvanteDex/. Öppna den i Safari och välj Dela → Lägg till på hemskärmen.
 
-> **Senast uppdaterad den 21 december 2026** (v104). Lådan under Laget kan sorteras: I ordning, Nyast, Starkast, Nummer och Typ. Sorteringen ändrar bara visningen, inte hur lådan sparas.
+> **Senast uppdaterad den 21 december 2026** (v105). Erfarenhetstrappan är brantare från nivå 30, och mycket svagare motståndare ger mindre erfarenhet. På Mästarön blir de som orkade helt pigga mellan vakterna, och barnet får två Mästardrycker. Inga Pokémon tappar nivåer.
 
 ---
 
@@ -50,6 +50,7 @@ En Pokédex med spel för Svante (6 år) och Selma (9 år) på iPad. Allt är p�
 - **Kvälls-Pokémon** efter klockan 18.
 - **Alla 151 går att fånga.** Den som har alla får en fest och Mew-kronan.
 - **Alla 251.** När du har fångat alla i Kanto och Morgonlandet blir det fest på kartan. Du får Celebi-kransen i garderoben. Alla 251 går att fånga med en enda tränare, vilken startpokémon man än väljer (testat med ett skript som räknar alla vägar). Professor Carls tips visar var varje Pokémon finns.
+- **Erfarenhetstrappan** (`xpNeed` i `aventyr.js`, v105): 8 × nivå till nästa nivå upp till nivå 30, sedan gradvis brantare. Nivå 50 kräver 600, nivå 70 kräver 1 120 och nivå 100 kräver 2 200. En motståndare ger 7 × sin nivå, men mot en motståndare mer än 5 nivåer under blir det gradvis mindre, ner till en fjärdedel vid 20 nivåer under (`weakXp`).
 - **Erfarenhet i strid:** den som fäller motståndaren får full erfarenhet och de andra pigga i laget hälften. Den som har varit ute i striden men blivit trött får en fjärdedel ("vilar, men lärde sig ändå lite!"). Den förblir trött tills den vilar, även om den går upp i nivå eller utvecklas.
 - **Göra Pokémon pigga igen:**
   - **Center** på stigen: där blir hela laget pigga, och man får minst tre stjärnbollar. Efteråt kan man trycka på Center (Vila här) igen när man vill.
@@ -90,7 +91,7 @@ En Pokédex med spel för Svante (6 år) och Selma (9 år) på iPad. Allt är p�
   - Första gången kör **Kapten Sara** dit med båten.
   - **Träningsstranden** har vilda Pokémon från nivå 47. Sedan kommer ett Center.
   - **Turneringen** består av fyra Mästarvakter i rad: Saga, Alicia, Luna och Embla med nya lag på nivå 52–56. Sist kommer **Mästaren Farbror Danne** (lång, kort brunt hår och svarta glasögon) med Alakazam, Machamp, Snorlax, Gyarados, Charizard och Mew på nivå 58–62.
-  - Nivåerna är fasta. **Före varje vakt** visas vaktens Pokémon och typer och vilka typer som är bäst, och barnet väljer vem som börjar (stjärna för den som är bra mot dem). **Efter varje vunnen vakt** gör en **Mästardryck** en valfri Pokémon helt pigg, även en trött. Blir hela laget trött i turneringen börjar den om från första vakten, men man tappar inget annat.
+  - Nivåerna är fasta. **Före varje vakt** visas vaktens Pokémon och typer och vilka typer som är bäst, och barnet väljer vem som börjar (stjärna för den som är bra mot dem). **Efter varje vunnen vakt** blir de som orkade helt pigga, och barnet får två **Mästardrycker** som gör en valfri Pokémon helt pigg, även en trött. Blir hela laget trött i turneringen börjar den om från första vakten, men man tappar inget annat.
   - Vinnaren får titeln "Mästare" på tränarkortet, **Mästarmanteln**, **Mästarpokalen** (en möbel) och ett lag i **Mästarhallen** med datum.
   - Första gången firar alla från spelet, och sedan visar Professor Carl en karta med skuggor av nya Pokémon: **"Slut på akt 1. Fortsättning följer!"**
   - Turneringen går att göra om. Mästarhallen kan visa slutet igen.

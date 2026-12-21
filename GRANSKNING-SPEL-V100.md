@@ -170,3 +170,7 @@ Tre av ledartipsen från v100 stämde inte med spelets typtabell:
 1. **Titta i Laget** i Kanto och Morgonlandet. Hur långt efter ligger startvännen?
 2. **Låt Svante spela en ledarstrid utan hjälp.** Väljer han attack efter färg, eller trycker han på den första knappen?
 3. **Räkna försöken** vid Drakfjället, Mästarön och Isgrottan. Fler än fem försök utan att laget växer märkbart betyder att förslag 1 behövs.
+
+## Uppföljning v105: erfarenhetstrappan
+
+Trappan var linjär: 8 × nivå till nästa nivå, och en motståndare gav 7 × sin nivå. Det betydde ungefär en fälld motståndare per nivå på alla nivåer, och laget kunde nå nivå 85–100 genom att slåss mot vakterna om och om igen. I v105 är trappan brantare från nivå 30, och mycket svagare motståndare ger mindre. Mästarön fick två Mästardrycker, och de pigga blir helt pigga mellan vakterna, så att turneringen går att klara på nivå 70–80 med taktik. Simulerat: 6–9 omstarter och 35–42 minuters strid för barn som väljer bra drag, och omkring 20 omstarter för barn som trycker på måfå.

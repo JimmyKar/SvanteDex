@@ -71,7 +71,12 @@
   const atkStat = (m) => { const p = BY_ID.get(m.id); return Math.max(p.atk, p.spa); };
   const defStat = (m) => { const p = BY_ID.get(m.id); return (p.df + p.spd) / 2; };
   const name = (m) => BY_ID.get(m.id).name;
-  const xpNeed = (m) => m.lvl * 8;
+  // Erfarenhet till nästa nivå. Samma som förut (8 × nivå) upp till nivå 30, sedan gradvis brantare (v105):
+  // nivå 50 kräver 1,5 gånger så mycket, nivå 70 dubbelt. Ingen Pokémon tappar nivåer; de går bara upp långsammare.
+  const xpNeed = (m) => Math.round(m.lvl * 8 * (1 + Math.max(0, m.lvl - 30) / 40));
+  // Mot en mycket svagare motståndare ger striden mindre erfarenhet (v105): full upp till 5 nivåer under,
+  // sedan 5 procentenheter mindre per nivå ner till en fjärdedel vid 20 nivåer under.
+  const weakXp = (myLvl, foeLvl) => { const d = myLvl - foeLvl; return d <= 5 ? 1 : d >= 20 ? 0.25 : 1 - (d - 5) * 0.05; };
   const healAll = () => state.team.forEach((m) => { m.hp = maxHp(m); });
 
   // ---------- Områden ----------
@@ -516,7 +521,7 @@
     MAIN, puzzleDone, secretOpen, badgeTotal,
     SD, ME, PR, fmt, LV, BY_ID, TYPES, img, tint, esc, speak, stopSpeaking, I, wordsHtml, shuffle, markSeen,
     view, toast, heightText, heightCmp, $, wait, reduced, pick, SUPER, effect, movesFor, EVOLVE, maxHp, make,
-    atkStat, defStat, name, xpNeed, healAll, KINDS, AREAS, allBadges, DEEP_AT, DEEP, SAFARI, SAFARI_PRICE,
+    atkStat, defStat, name, xpNeed, weakXp, healAll, KINDS, AREAS, allBadges, DEEP_AT, DEEP, SAFARI, SAFARI_PRICE,
     AREA, state, save, resetState, area, prog, unlocked, isNight, NIGHT, rollWild, ICON, isFight, isBig,
     caughtCount, doorOpen, DOOR, startMewtwo, deepInfo, stopStyle, labelOf, hpBar, pill, stats, modal,
     TYPE_ROWS

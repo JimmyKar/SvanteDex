@@ -6,7 +6,7 @@
   const {
     SD, ME, PR, fmt, LV, BY_ID, TYPES, img, tint, esc, speak, stopSpeaking, I, wordsHtml, shuffle, markSeen,
     view, toast, heightText, heightCmp, $, wait, reduced, pick, effect, movesFor, EVOLVE, maxHp, make,
-    atkStat, defStat, name, xpNeed, healAll, AREAS, allBadges, ANDERS_LOOK, TRAINER_LOOK, state, save,
+    atkStat, defStat, name, xpNeed, weakXp, healAll, AREAS, allBadges, ANDERS_LOOK, TRAINER_LOOK, state, save,
     resetState, area, prog, rollWild, ICON, isBig, doorOpen, startMewtwo, deepInfo, hpBar, pill, stats, modal,
     Carl, MAIN, secretOpen, badgeTotal, unlocked, OLOF_LOOK, caughtCount, inMorgon, landAreas
   } = AV;
@@ -319,7 +319,8 @@
       for (const m of state.team) {
         const tired = m.hp <= 0;
         if (tired && !took.has(m)) continue;
-        const share = tired ? Math.ceil(gain / 4) : m === me ? gain : Math.ceil(gain / 2);
+        const g = Math.max(1, Math.round(gain * weakXp(m.lvl, foe.lvl))); // mindre mot mycket svagare motståndare
+        const share = tired ? Math.ceil(g / 4) : m === me ? g : Math.ceil(g / 2);
         m.xp += Math.round(share * (happy.includes(m.uid) ? 1.25 : 1));
         if (tired && !toldRest.has(m)) { toldRest.add(m); msgs.push(`${name(m)} vilar, men lärde sig ändå lite!`); }
         while (m.xp >= xpNeed(m)) {
@@ -386,7 +387,9 @@
       if (cfg.onWin) { healAll(); save(); await evolveCheck(); await cfg.onWin(); return; }
       const P = prog();
       P.beaten.push(cfg.stopIndex);
-      state.team.forEach((m) => { if (m.hp > 0) m.hp = Math.min(maxHp(m), m.hp + Math.round(maxHp(m) * 0.3)); });
+      // Efter en vinst får de pigga 30 % liv. På Mästarön blir de pigga helt pigga mellan vakterna (v105); de trötta förblir trötta.
+      const back = area().master ? 1 : 0.3;
+      state.team.forEach((m) => { if (m.hp > 0) m.hp = Math.min(maxHp(m), m.hp + Math.round(maxHp(m) * back)); });
       if (cfg.kind === 'mewtwo') {
         save();
         await evolveCheck();

@@ -31,7 +31,7 @@
     state.area = MASTER.id; prog(); save(); renderMap();
     if (m.champ === 0 && !m.toldRules) {
       m.toldRules = true; save();
-      await modal({ title: 'Mästarön', text: 'På Träningsstranden finns starka vilda Pokémon. Träna ditt lag där. Sedan börjar turneringen: fyra Mästarvakter i rad och sist Mästaren. Före varje vakt får du se deras Pokémon och välja vem som börjar. Mellan vakterna får du en Mästardryck. Om hela laget blir trött börjar turneringen om från första vakten. Lycka till!', buttons: [['ok', 'Jag är redo!', 'yellow']] });
+      await modal({ title: 'Mästarön', text: 'På Träningsstranden finns starka vilda Pokémon. Träna ditt lag där. Sedan börjar turneringen: fyra Mästarvakter i rad och sist Mästaren. Före varje vakt får du se deras Pokémon och välja vem som börjar. Mellan vakterna blir de som orkade pigga igen, och du får två Mästardrycker. Om hela laget blir trött börjar turneringen om från första vakten. Lycka till!', buttons: [['ok', 'Jag är redo!', 'yellow']] });
     }
   };
 
@@ -146,7 +146,7 @@
   // ---------- Taktik före varje vakt (v103) ----------
   // Visar nästa vakts Pokémon och typer och låter barnet välja vem som börjar. Nivåerna ändras inte.
   // Den valda flyttas först i laget (samma som "Först i striden" under Laget). Inget nytt sparfält.
-  const { effect, movesFor, maxHp, name, TYPES } = AV;
+  const { effect, movesFor, maxHp, name, TYPES, toast } = AV;
   const TYPE_LIST = Object.keys(TYPES);
   const vsFoes = (types, foes) => foes.reduce((s, [id]) => s + effect(types, BY_ID.get(id).types), 0) / foes.length;
   const memberScore = (m, foes) => foes.reduce((s, [id]) => s + Math.max(...movesFor(m.id).map((mv) => effect(mv.type, BY_ID.get(id).types) * mv.power)), 0) / foes.length;
@@ -169,15 +169,18 @@
   // Paus efter varje vunnen vakt: en Mästardryck gör en Pokémon helt pigg, även en trött. Barnet väljer vem.
   // Nivåerna är desamma, men turneringen kräver taktik i stället för bara nivåer. Inget sparfält: drycken används direkt.
   const masterBreak = async () => {
-    const need = state.team.filter((m) => m.hp < maxHp(m));
-    if (!need.length) return;
-    const ans = await modal({ title: 'Paus mellan vakterna', big: true,
-      text: 'Du får en Mästardryck. Den gör en Pokémon helt pigg, även en som är trött. Vem ska få den? Tänk på vem som är bra mot nästa vakt!',
-      buttons: need.map((m) => [String(m.uid), `${esc(name(m))} · nivå ${m.lvl} · ${m.hp <= 0 ? 'trött' : `${Math.round(100 * m.hp / maxHp(m))} % liv`}`, 'yellow']) });
-    const m = need.find((x) => String(x.uid) === ans);
-    if (!m) return;
-    m.hp = maxHp(m); save();
-    await modal({ title: `${name(m)} är pigg igen!`, text: 'Nu kan du gå till nästa vakt.' });
+    // Två Mästardrycker efter varje vakt (v105). Barnet väljer en Pokémon för varje dryck.
+    for (let n = 1; n <= 2; n++) {
+      const need = state.team.filter((m) => m.hp < maxHp(m));
+      if (!need.length) return;
+      const ans = await modal({ title: `Paus mellan vakterna · dryck ${n} av 2`, big: true,
+        text: n === 1 ? 'Alla som orkade är pigga igen. Du får två Mästardrycker. En dryck gör en Pokémon helt pigg, även en som är trött. Vem ska få den första? Tänk på vem som är bra mot nästa vakt!' : 'Vem ska få den andra Mästardrycken?',
+        buttons: need.map((m) => [String(m.uid), `${esc(name(m))} · nivå ${m.lvl} · ${m.hp <= 0 ? 'trött' : `${Math.round(100 * m.hp / maxHp(m))} % liv`}`, 'yellow']) });
+      const m = need.find((x) => String(x.uid) === ans);
+      if (!m) return;
+      m.hp = maxHp(m); save();
+      toast(`${name(m)} är pigg igen!`);
+    }
   };
 
   Object.assign(AV, { goMaster, masterWin, masterLose, championWin, visitHall, masterHint, isChamp, HALL, SHIP, MX, masterPlan, masterBreak });

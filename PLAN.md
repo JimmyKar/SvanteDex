@@ -491,6 +491,7 @@ Ordning (ett steg i taget):
    - [x] Visa trötta Pokémon tydligare och föreslå Center när den första i laget är trött. ✅ v103
    - [x] Egen ritning för stigen i Isgrottan och Nattborgen. ✅ v103: `LAYOUT_IS` och `LAYOUT_BORG` i `aventyr.js`; sidoplatserna i Isgrottan flyttade.
 22. ✅ **Sortera lådan (v104):** knappar för I ordning, Nyast, Starkast, Nummer och Typ under Laget. Bara visningen ändras (`sortedBox` i `aventyr-strid.js`), `state.box` sparas i samma ordning som förut.
+23. ✅ **Erfarenhetstrappan (v105):** brantare från nivå 30 (nivå 50 ×1,5, nivå 70 ×2), mindre erfarenhet mot motståndare mer än 5 nivåer under (en fjärdedel vid 20 under). Mästarön: de pigga blir helt pigga mellan vakterna och två Mästardrycker. Simulerat: Mästarön 6–9 omstarter och 35–42 minuters strid för barn som väljer bra drag, laget på nivå 70–80 i stället för 85–100. Akt 2 blir något svårare (Tove på första försöket 23 % i stället för 33 %). Utvärdera med barnen.
 
 Varje steg är ett eget bygge med test och push. Akt 2 är stor, minst lika stor som akt 1, och tar många omgångar.
 
