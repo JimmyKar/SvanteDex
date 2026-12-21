@@ -483,6 +483,13 @@ Ordning (ett steg i taget):
    - [x] Gör hjälpen synlig i Bärspåret, uppdatera den vid omspelning på Lyktbron och efter ändrade pilar på Överfarten. Stoppa båten när spelaren lämnar. ✅ v99: egna klasser `hv-berry`/`hv-flower` och en gul ring (krockade med de gamla `.berry`-reglerna), lyktmönstret släcker ledtråden under visning och tänder den när barnet får turen, knapparna är låsta under pauserna, Överfartens hjälp börjar om från startläget, båten och Strömmarna stannar när man går ut och kan inte startas två gånger.
    - [x] Behåll dagens försök i Brända tornet när bollar saknas. Kontrollera mattesteg 2 och 3 mot föräldrarsidan. ✅ v99: tornet räknar inget försök utan bollar och pekar mot Center. Skolans steg 0–1 högst 10, steg 2 högst 20, steg 3 högst 100, även felalternativen. Testat i Chromium (hjälpen gjord fel först, enligt granskningen) och med `tests/flikar.py`, `tests/final.py` och `tests/kopia.py`.
    - [x] Visa nästa faktiska hinder och läs upp ett uppdrag åt gången. Prova Veras råd, frivillig omväg till skatten och möjligheten att önska ett nytt ägg med barnen. ✅ v100: gula knappen och Carl säger momentets namn, Uppdragsboken har ett kort med nästa steg som läses upp för sig, ledarna ger tips efter två förluster, Lilla båten ligger kvar tills skatten är tagen och Per-Arne låter barnet önska en bebis. Prova med barnen (se provet i GRANSKNING-AKT-2-V93.md).
+21. ✅ **[Granskning av spelmekanik och svårighet i v100](GRANSKNING-SPEL-V100.md)**. 600 genomspelningar per lagstrategi av Kanto och Morgonlandet med spelets stridsregler. v101 rättar tipsen från Holger, Tove och Linh. Förslag, i ordning:
+   - [ ] Ge en fjärdedel av erfarenheten till den som har stridit men blivit trött, så att startvännen inte fastnar (bara mer erfarenhet, inga nivåer försvinner).
+   - [ ] Låt en förlust mot en vild Pokémon ske på samma ställe i stället för två steg bakåt.
+   - [ ] Sam ger ett tips efter två förluster mot Nattskuggan.
+   - [ ] Mjuka upp Mästarön (vakterna som ledare eller halva livet tillbaka mellan vakterna), efter att ha mätt barnens försök.
+   - [ ] Visa trötta Pokémon tydligare och föreslå Center när den första i laget är trött.
+   - [ ] Egen ritning för stigen i Isgrottan och Nattborgen.
 
 Varje steg är ett eget bygge med test och push. Akt 2 är stor, minst lika stor som akt 1, och tar många omgångar.
 

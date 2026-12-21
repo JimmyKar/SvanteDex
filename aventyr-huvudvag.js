@@ -87,10 +87,10 @@
     farje: 'Leta efter Mareep i gräset här i Färjestad. Prova Blixt! Elektriska Pokémon är bra mot mina flygande vänner.',
     bar: 'Mina insekter och gräs-Pokémon tål inte eld eller flygande Pokémon. Ta med en sådan och träna i gräset först!',
     ruin: 'Vatten och gräs är bra mot mina sten-Pokémon. Träna en sådan Pokémon i gräset först.',
-    lykt: 'Vatten släcker eld! Fiska fram en vatten-Pokémon vid bryggan, eller ta med en som du redan har.',
-    klock: 'Kamp-Pokémon är starka mot mina vanliga Pokémon. Träna lite i gräset och vila på Center innan.',
+    lykt: 'Vatten, mark och sten är bra mot eld! Fiska i hamnen i Färjestad, eller ta med en sten-Pokémon från Ruinerna.',
+    klock: 'Mina Pokémon har ingen stor svaghet. Mörker och Spöke är bra mot Hypno och Girafarig. Träna laget i trapporna och sätt din starkaste Pokémon först.',
     virvel: 'Blixt och gräs är bra mot vatten. Mareep och Chikorita är fina val!',
-    is: 'Eld, sten och stål smälter min is. Ta med en eld-Pokémon!',
+    is: 'Kamp och stål är bäst mot min is. Eld och sten fungerar också!',
     stal: 'Eld och mark biter på stål. Prova en eld-Pokémon!'
   };
   AV.leaderLoss = async (a) => {

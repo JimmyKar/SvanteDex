@@ -4,7 +4,7 @@ En Pokédex med spel för Svante (6 år) och Selma (9 år) på iPad. Allt är p�
 
 **Appen:** https://jimmykar.github.io/SvanteDex/. Öppna den i Safari och välj Dela → Lägg till på hemskärmen.
 
-> **Senast uppdaterad den 21 december 2026** (v100). Den gula knappen säger vad uppgiften på stigen är, och Uppdragsboken visar och läser upp ett nästa steg i taget. Ledarna ger tips efter två förluster. Lilla båten på Virvelöarna ligger kvar för en tur till skatten, och den som har kläckt alla bebisar får önska sig ett ägg.
+> **Senast uppdaterad den 21 december 2026** (v101). Ny granskning av spelmekanik, upplevelse och svårighet i hela spelet ([GRANSKNING-SPEL-V100.md](GRANSKNING-SPEL-V100.md)). Ledartipsen från Holger, Tove och Linh pekar nu på rätt typer.
 
 ---
 
@@ -317,6 +317,7 @@ Knappen **Tillsammans** på startsidan syns när det finns minst två tränare. 
 | `sw.js` | Offline och uppdateringar (höj `APP` vid varje ändring) |
 | `CLAUDE.md` | Regler för den som bygger vidare |
 | `GRANSKNING-AKT-2.md` | Tester och förbättringsförslag för Morgonlandet |
+| `GRANSKNING-SPEL-V100.md` | Spelmekanik, upplevelse och svårighet i Kanto och Morgonlandet, med provkörda strider |
 | `PLAN.md` | Allt som har byggts och idéer för nästa steg |
 
 **Så hänger äventyrets filer ihop:** de tjugoett `aventyr`-filerna läses in i ordningen i `index.html` (`aventyr.js`, `-sidostigar`, `-fiske`, `-carl`, `-strid`, `-pussel`, `-drak`, `-mastar`, `-morgon`, `-ruinerna`, `-lyktstaden`, `-klocktornet`, `-virvel`, `-isgrottan`, `-stalberget`, `-nattborgen`, `-efter`, `-fortsatt`, `-huvudvag`, `-stuga`, `-karta`). Nya områden i Morgonlandet kan läggas i egna filer efter `-morgon` och fylla i krokarna där (se `index.html`). Var och en är en egen funktion som hämtar det den behöver från `window.AventyrInre` och lägger dit det som andra filer använder (`Object.assign(AV, {...})` sist i filen). Funktioner som finns i en fil längre fram hämtas med `fwd('namn')`. Det sparade läget (`state`) är ett och samma objekt i alla filer. Därför byts det aldrig ut: `resetState()` tömmer det i stället.
@@ -331,7 +332,7 @@ Kör `python3 tests/kopia.py` med Playwright och Chromium. Testet använder en l
 
 ## Granskning av akt 2
 
-[Den nya granskningen av v93](GRANSKNING-AKT-2-V93.md) följer upp [den första genomgången](GRANSKNING-AKT-2.md). Alla fem testade avbrott gick att fortsätta från. Skolans läsläxa, fiskeboken och de nya vägarna till 251 fungerade i testerna. Återläsning av kopior fick skydd i v96. V97 skyddar äventyret i äldre flikar och vid läsfel under resan. V98 skyddar plånboken och slutbelöningen. Kvar är bland annat hjälpen på stigen, försöket i Brända tornet och skolans matteintervall. Se [Plan 23](PLAN.md) för uppföljning.
+[Granskningen av spelmekaniken i v100](GRANSKNING-SPEL-V100.md) visar att den som står först i laget och blir trött inte får erfarenhet, så startvännen fastnar på låg nivå. Den visar också att Isgrottan och Mästarön är de brantaste topparna. [Den nya granskningen av v93](GRANSKNING-AKT-2-V93.md) följer upp [den första genomgången](GRANSKNING-AKT-2.md). Alla fem testade avbrott gick att fortsätta från. Skolans läsläxa, fiskeboken och de nya vägarna till 251 fungerade i testerna. Återläsning av kopior fick skydd i v96. V97 skyddar äventyret i äldre flikar och vid läsfel under resan. V98 skyddar plånboken och slutbelöningen. Kvar är bland annat hjälpen på stigen, försöket i Brända tornet och skolans matteintervall. Se [Plan 23](PLAN.md) för uppföljning.
 
 ## Idéer för nästa steg
 - **Slöjdboden hos Lillemor förblir stängd tills föräldern ger klartecken.** Idén är att väva, fläta, sticka och tälja. Det man gör blir möbler, och stickade halsdukar kan sättas på Pokémon.
