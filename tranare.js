@@ -70,6 +70,9 @@
       Object.values(s.areas).every(validStop) && (s.extra === undefined || object(s.extra));
   };
 
+  const validWallet = (w) => object(w) && Number.isFinite(w.coins) && Array.isArray(w.owned) &&
+    w.owned.every((id) => typeof id === 'string');
+
   // Kontrollera kända format utan att bygga om innehållet. Tidiga kopior har inget Morgonland.
   const checkBackup = (file) => {
     if (file?.app !== 'svantedex' || file.v !== 1 || !rawMap(file.data)) throw Error();
@@ -92,7 +95,7 @@
       if (kind === 'adventure' || kind === 'morgon') {
         if (!validAdventure(v, kind === 'morgon')) throw Error();
       } else if (kind === 'wallet') {
-        if (!object(v) || !Number.isFinite(v.coins) || !Array.isArray(v.owned) || !v.owned.every((id) => typeof id === 'string')) throw Error();
+        if (!validWallet(v)) throw Error();
       } else if (['seen', 'fav', 'stories'].includes(kind)) {
         if (!Array.isArray(v)) throw Error();
       } else if (v === null || (['skill', 'house', 'stuga', 'album', 'memory', 'chapters', 'matte', 'syskon', 'jul', 'tradgard', 'uppdrag'].includes(kind) && !object(v))) throw Error();
@@ -594,22 +597,53 @@
   // ---------- Mynt ----------
   const DAILY_MINI = 50;
   const today = () => { const d = new Date(); return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; };
-  const wallet = () => {
-    const w = Object.assign({ coins: 0, owned: [], day: '', dayMini: 0 }, readJSON(key('wallet'), {}));
-    if (w.day !== today()) { w.day = today(); w.dayMini = 0; }
-    return w;
+  // Bara en lyckad läsning får ligga till grund för en skrivning. Spara aldrig en tom
+  // reservplånbok över originalet och ändra inte en plånbok som en annan flik har uppdaterat.
+  const walletSource = new WeakMap();
+  const walletWarning = (text) => {
+    if (window.SD) window.SD.toast(text);
   };
-  const saveWallet = (w) => { try { localStorage.setItem(key('wallet'), JSON.stringify(w)); } catch (e) {} };
+  const wallet = () => {
+    const empty = { coins: 0, owned: [], day: today(), dayMini: 0 };
+    try {
+      const k = key('wallet'), raw = localStorage.getItem(k);
+      const w = raw === null ? empty : JSON.parse(raw);
+      if (!validWallet(w)) throw Error();
+      if (w.day !== today() || !Number.isFinite(w.dayMini)) { w.day = today(); w.dayMini = 0; }
+      walletSource.set(w, { k, raw });
+      return w;
+    } catch {
+      walletWarning('Plånboken går inte att läsa. Be en vuxen om hjälp.');
+      return empty;
+    }
+  };
+  const saveWallet = (w) => {
+    const source = walletSource.get(w);
+    if (!source || !validWallet(w) || source.k !== key('wallet')) return false;
+    try {
+      if (localStorage.getItem(source.k) !== source.raw) {
+        walletWarning('Plånboken har ändrats. Försök igen.');
+        return false;
+      }
+      const raw = JSON.stringify(w);
+      localStorage.setItem(source.k, raw);
+      source.raw = raw;
+      return true;
+    } catch {
+      walletWarning('Det gick inte att spara i plånboken. Be en vuxen om hjälp.');
+      return false;
+    }
+  };
   // kind: 'mini' (minispel, tak per dag) eller 'adv' (äventyret, inget tak). Returnerar hur många mynt man fick.
   const earn = (n, kind = 'adv') => {
     if (!activeId()) return 0;
     const w = wallet();
     let got = n;
     if (kind === 'mini') { got = Math.max(0, Math.min(n, DAILY_MINI - w.dayMini)); w.dayMini += got; }
-    w.coins += got; saveWallet(w);
-    return got;
+    w.coins += got;
+    return saveWallet(w) ? got : 0;
   };
-  const spend = (n) => { const w = wallet(); if (w.coins < n) return false; w.coins -= n; saveWallet(w); return true; };
+  const spend = (n) => { const w = wallet(); if (w.coins < n) return false; w.coins -= n; return saveWallet(w); };
   // Rismattan såldes med eget id i Stugan i v86–87. Behåll båda köpen.
   const owns = (id) => {
     if (FREE.includes(id)) return true;
@@ -620,13 +654,13 @@
   const buy = (id) => {
     const it = ITEM[id], w = wallet();
     if (!it || owns(id) || w.coins < it.price) return false;
-    w.coins -= it.price; w.owned.push(id); saveWallet(w); return true;
+    w.coins -= it.price; w.owned.push(id); return saveWallet(w);
   };
   // Köp till ett annat pris (Loppis i Morgonlandet)
   const buyAt = (id, price) => {
     const it = ITEM[id], w = wallet();
     if (!it || owns(id) || w.coins < price) return false;
-    w.coins -= price; w.owned.push(id); saveWallet(w); return true;
+    w.coins -= price; w.owned.push(id); return saveWallet(w);
   };
   // Specialsaker: ges automatiskt när man klarar målet. Returnerar namnen på nya saker.
   const checkRewards = () => {
@@ -645,7 +679,7 @@
     const pk = (adv.extra && adv.extra.peaks) || {};
     if (pk.is && pk.ask && pk.eld) give('r-drakvingar');
     if (adv.extra && adv.extra.master && adv.extra.master.champ > 0) { give('r-mastarmantel'); give('m-mastarpokal'); }
-    if (got.length) saveWallet(w);
+    if (got.length && !saveWallet(w)) return [];
     return got;
   };
   const setLook = (look) => { const p = current(); if (!p) return; p.look = look; store(data); };
@@ -899,7 +933,7 @@
 
   window.Profiles = {
     validAdventure, activeId, current, key, KANTO, dexMax, dexList, avatar, face, genitive, chooseAgain, LEVELS, step, textLevel, skillResult, readSkill,
-    ITEMS, ITEM, isOn, wear, wallet, earn, spend, owns, buy, buyAt, setLook, checkRewards, TOGGLE, DAILY_MINI,
+    ITEMS, ITEM, isOn, wear, wallet, saveWallet, earn, spend, owns, buy, buyAt, setLook, checkRewards, TOGGLE, DAILY_MINI,
     renderStart: (root) => { if (data.list.length) renderPicker(root); else renderCreate(root); }
   };
 })();

@@ -156,18 +156,38 @@
       text: 'Ur solljuset kommer en enorm fågel med fjädrar i alla regnbågens färger. Det är Ho-Oh! Den flyger ett varv runt Klocktornet och tittar på dig. Sedan landar den högst upp i tornet.' });
     await modal({ title: 'Nattväktaren', fig: PR.avatar(NATTVAKT, 130),
       text: 'Nattväktaren har tårar i ögonen. "Så vackert. Jag hade glömt." Från och med i kväll tänder han lyktorna i Lyktstaden igen, varje kväll. Dag och natt behövs båda.' });
-    giveRewards();
+    if (!giveRewards()) {
+      await modal({ title: 'Vi behöver spara', text: 'Allt gick inte att spara. Be en vuxen om hjälp. Tryck sedan på Fortsätt berättelsen.' });
+      renderMap(); return;
+    }
     renderParty();
   };
-  // Belöningen ges exakt en gång. Allt här sker utan paus, så det sparas tillsammans.
-  // beats.lon = belöningen är given. Äldre sparningar utan fältet: manteln visar att den är given.
-  const rewardsGiven = () => B().lon === true || (!!B().slut && PR.owns('r-morgonmantel'));
+  // Före v98 var manteln bevis på en färdig äldre final. Med nytt plånbokskvitto
+  // kan manteln redan finnas när bollarna fortfarande väntar på att sparas.
+  const MANTLE = 'r-morgonmantel';
+  const rewardsGiven = (w) => B().lon === true ||
+    (B().slut && w.morgonReward !== true && w.owned.includes(MANTLE));
   const giveRewards = () => {
-    if (rewardsGiven()) return;
-    joinHelpers(true);
-    if (PR.buyAt) PR.buyAt('r-morgonmantel', 0);
-    AV.SD.earn(300, 'adv');
-    state.balls += 10; B().lon = true; save();
+    const w = PR.wallet();
+    if (rewardsGiven(w)) return true;
+    // Mynt, mantel och kvitto i en skrivning. Nästa försök hoppar över den här delen.
+    if (w.morgonReward !== true) {
+      w.coins += 300;
+      w.owned.push(MANTLE);
+      w.morgonReward = true;
+      if (!PR.saveWallet(w)) return false;
+    }
+    // Bollar, hjälpare och deras kvitto hör ihop i landet. Vid fel kan vi försöka igen.
+    const added = joinHelpers();
+    state.balls += 10;
+    B().lon = true;
+    if (!save()) {
+      state.balls -= 10;
+      B().lon = false;
+      return false;
+    }
+    if (added.length) AV.toast(`${added.join(', ')} kämpar nu med dig!`);
+    return true;
   };
 
   // ---------- Festen och slutet på akt 2 ----------
@@ -209,7 +229,7 @@
 
   // ---------- Efteråt: hjälparna får kämpa ----------
   // Kopior av hjälparna läggs i lådan i Morgonlandet (Kanto ändras inte). Varje Kanto-Pokémon går bara med en gång.
-  const joinHelpers = (show) => {
+  const joinHelpers = () => {
     if (!B().morgon) return [];
     const e = MO(); e.joined = Array.isArray(e.joined) ? e.joined : [];
     const added = [];
@@ -221,11 +241,9 @@
       if (!state.caught.includes(h.id)) state.caught.push(h.id);
       added.push(BY_ID.get(h.id).name);
     }
-    save();
-    if (show && added.length) AV.toast(`${added.join(', ')} kämpar nu med dig!`);
     return added;
   };
-  AV.joinHelpers = () => joinHelpers(true);
+  AV.joinHelpers = joinHelpers; // Den som väljer hjälpare sparar efteråt.
 
   // ---------- Fortsätt finalen efter ett avbrott (används av aventyr-fortsatt.js) ----------
   // 'final' = slutstriden är vunnen men klockan har inte ringt, 'lon' = belöningen saknas, 'fest' = festen har inte visats.
@@ -235,7 +253,7 @@
   };
   AV.finaleStep = () => {
     if (finalWon() && !B().morgon) return 'final';
-    if (B().slut && !rewardsGiven()) return 'lon';
+    if (B().slut && !rewardsGiven(PR.wallet())) return 'lon';
     if (B().lon === true && !B().fest) return 'fest';
     return null;
   };

@@ -166,14 +166,14 @@
   const openMail = (i) => {
     const s = readSy(MYID), x = s.inbox[i];
     if (!x) return;
-    s.inbox.splice(i, 1); saveSy(MYID, s);
     let t = '';
-    if (x.k === 'coins') { const c = SD.earn(+x.n || 0, 'adv'); t = `${x.from} skickade ${c} mynt till dig!`; pop(); }
+    if (x.k === 'coins') { const c = SD.earn(+x.n || 0, 'adv'); if (!c) return; t = `${x.from} skickade ${c} mynt till dig!`; pop(); }
     else if (x.k === 'item') {
       const w = PR.wallet();
-      if (PR.ITEM[x.item] && !w.owned.includes(x.item)) { w.owned.push(x.item); try { localStorage.setItem(PR.key('wallet'), JSON.stringify(w)); } catch (e) {} }
+      if (PR.ITEM[x.item] && !w.owned.includes(x.item)) { w.owned.push(x.item); if (!PR.saveWallet(w)) return; }
       t = `${x.from} gav dig ${(PR.ITEM[x.item] || {}).name || 'en sak'}! Den finns i garderoben.`;
     } else t = x.text || '';
+    s.inbox.splice(i, 1); saveSy(MYID, s);
     toast(t); speak(x.k === 'letter' ? `${x.from} skriver: ${t}` : t);
     render();
   };
@@ -215,7 +215,7 @@
       const w = PR.wallet(), i = w.owned.indexOf(it.id);
       if (i < 0) return;
       w.owned.splice(i, 1);
-      try { localStorage.setItem(PR.key('wallet'), JSON.stringify(w)); } catch (e) {}
+      if (!PR.saveWallet(w)) return;
       post(sendTo, { k: 'item', item: it.id }); countSent();
       done(`Du gav ${it.name} till ${to.name}!`);
     }));

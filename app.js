@@ -99,7 +99,7 @@ if (window.Profiles) {
       const el = document.createElement('div');
       el.className = 'coinpop'; el.innerHTML = `${coinIcon(28)}<span>+${got} mynt</span>`;
       document.body.appendChild(el); setTimeout(() => el.remove(), 1600);
-    } else if (kind === 'mini' && !capTold) {
+    } else if (kind === 'mini' && !capTold && PR.wallet().dayMini >= PR.DAILY_MINI) {
       capTold = true;
       toast(`Du har fått ${PR.DAILY_MINI} mynt från minispelen idag. Fler mynt finns i äventyret!`);
     }
