@@ -535,3 +535,11 @@
 .adv-locked details { text-align: left; margin-top: 18px; }
 .adv-locked summary { cursor: pointer; font-weight: 700; min-height: 44px; display: flex; align-items: center; }
 .adv-locked-raw { width: 100%; font: 12px/1.4 ui-monospace, monospace; margin: 8px 0; }
+
+/* Överfarten på stigen i Virvelöarna (aventyr-virvel.js, playVag) */
+.vv-cell { position: relative; }
+.vv-chest { position: absolute; right: 4px; bottom: 4px; width: 22px; height: 16px; border-radius: 4px 4px 3px 3px; background: linear-gradient(#C8873A 0 45%, #8E5A24 45%); box-shadow: inset 0 0 0 2px #5A3A14; }
+.vv-hint { animation: vv-blink 1s ease-in-out infinite; box-shadow: 0 0 0 4px #FFE27A; }
+@keyframes vv-blink { 50% { background: rgba(255, 226, 122, .6); } }
+.vv-btns { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 12px; }
+@media (prefers-reduced-motion: reduce) { .vv-hint { animation: none; background: rgba(255, 226, 122, .6); } }

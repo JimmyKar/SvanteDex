@@ -4,7 +4,7 @@ En Pokédex med spel för Svante (6 år) och Selma (9 år) på iPad. Allt är p�
 
 **Appen:** https://jimmykar.github.io/SvanteDex/. Öppna den i Safari och välj Dela → Lägg till på hemskärmen.
 
-> **Senast uppdaterad:** 21 december 2026 (v91: rättade fel från granskningen av akt 2: tidtabellen, fiskeboken, stekt ris, husbonusen, Unown-bokstäverna, dagens uppdrag, kartbiten som är stulen, Carls råd, kapitelboken, räkning till 10 och ledarnas nivåer). Den här filen hålls aktuell vid varje ändring, så att arbetet kan fortsätta i en ny session.
+> **Senast uppdaterad:** 21 december 2026 (v92: Överfarten på stigen i Virvelöarna, en kort pilgåta med skattkista). Den här filen hålls aktuell vid varje ändring, så att arbetet kan fortsätta i en ny session.
 
 ---
 
@@ -134,6 +134,7 @@ En Pokédex med spel för Svante (6 år) och Selma (9 år) på iPad. Allt är p�
   - **Klockspelet:** fyra klockor spelar en melodi som man spelar efter, en gång om dagen.
   - **Klockledaren Holger** ger Klockmärket och kartbit fem.
 - **Virvelöarna** (område 6, nivå 30–36): man flyger dit med piloten Kim. Vatten-Pokémon, Lapras som supersällsynt, Chinchou och Lanturn på kvällen. Tåget går inte till öarna.
+  - **Överfarten** (på stigen, efter kistan): stigen slutar vid vattnet och barnet styr en liten båt till nästa ö genom att vända en pil. Det räcker med en pil. Efter en miss finns knappen "Visa mig", och efter två missar blinkar rätt ruta. Den som tar den långa vägen längs nedre raden hittar en skattkista (20 mynt och 2 stjärnbollar, en gång).
   - **Flygplatsen:** flyg till andra områden man har varit i, och souvenirbutiken med **Dykmask** (80 mynt, ny ansiktssak `dykmask`) och **Snäckhalsband**.
   - **Strömmarna:** ett rutnät med pilar (3, 4 eller 5 kolumner efter nivå). Man vänder pilarna så att båten kommer fram till ön. Första gången syns Lugia som en stor vit skugga under vattnet och sjunger.
   - **Dykplatsen** (kräver dykmasken): en gång om dagen väljer man var man dyker och hittar en Pokémon, en skattkista eller en pärla.

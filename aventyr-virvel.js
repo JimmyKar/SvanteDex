@@ -7,7 +7,7 @@
   const AV = window.AventyrInre;
   if (!AV) return; // ingen spelare vald än
   const { ME, PR, BY_ID, esc, speak, stopSpeaking, I, view, $, state, save, prog, make, modal, TRAINER_LOOK, LOTTA_LOOK, STEFAN_LOOK, stats,
-    MORGON, unlocked, MO, MO_SIDES, MO_ARRIVE, MO_WIN, MO_ICONS, MO_COLOR, MO_QUESTS, rnd } = AV;
+    MORGON, unlocked, MO, MO_SIDES, MO_ARRIVE, MO_WIN, MO_BLOCK, MO_ICONS, MO_COLOR, MO_QUESTS, rnd } = AV;
   // Finns i en fil som läses in senare. Anropas först när allt är inläst.
   const fwd = (n) => (...x) => AV[n](...x);
   const renderMap = fwd('renderMap');
@@ -113,6 +113,72 @@
     draw();
     speak('Tryck på rutorna för att vända pilarna. Båten ska fram till ön.');
   });
+  // ---------- Överfarten på stigen: vänd en pil (huvudvägen, GRANSKNING-AKT-2.md del 4) ----------
+  // En liten fast bana. Det räcker att vända en pil (rutan i mitten). Den som tar den längre vägen
+  // längs nedre raden når en skattkista. Sparas i beats.vag (klar) och beats.vagskatt (skatten tagen).
+  const VAG_AT = 2;
+  const VAG_START = () => [['r', 'r', 'r'], ['r', 'r', 'd'], ['r', 'r', 'd']];
+  const VAG_KEY = [1, 1], VAG_SKATT = [2, 1];
+  const playVag = () => new Promise((resolve) => {
+    stopSpeaking();
+    const cols = 3, grid = VAG_START();
+    let miss = 0, help = false;
+    GOAL = 0;
+    const say = 'Tryck på en ruta för att vända pilen. Båten börjar vid flaggan och ska fram till ön. Det räcker att vända en pil!';
+    const draw = (boat) => {
+      view.innerHTML = `<div class="bar"><button type="button" class="btn" id="vgBack">${I.back}Stigen</button>${stats()}</div>
+        <section class="panel vv-box"><h1>Över till nästa ö</h1>
+          <p class="lead">${esc(say)}</p>
+          <div class="vv-sea" style="--cols:${cols}">
+            ${[0, 1, 2].map((r) => `<span class="vv-edge left">${r === 1 ? '<i class="vv-start"></i>' : ''}</span>${grid[r].map((d, c) => {
+              const key = help && r === VAG_KEY[0] && c === VAG_KEY[1], chest = !MO().beats.vagskatt && r === VAG_SKATT[0] && c === VAG_SKATT[1];
+              return `<button type="button" class="vv-cell${boat && boat.some(([br, bc]) => br === r && bc === c) ? ' trail' : ''}${key ? ' vv-hint' : ''}" data-r="${r}" data-c="${c}" aria-label="${chest ? 'Pil vid skattkistan' : key ? 'Pil, tryck här' : 'Pil'}"><svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="${ARROW[d]}"/></svg>${chest ? '<i class="vv-chest"></i>' : ''}</button>`;
+            }).join('')}<span class="vv-edge right">${r === GOAL ? '<i class="vv-island"></i>' : ''}</span>`).join('')}
+          </div>
+          <div class="vv-btns"><button type="button" class="btn" id="vgHear">Hör igen</button>${miss >= 1 && !help ? '<button type="button" class="btn" id="vgHelp">Visa mig</button>' : ''}<button type="button" class="btn yellow big" id="vgGo">Kör båten!</button></div>
+        </section>`;
+      $('#vgBack', view).addEventListener('click', () => { resolve(null); renderMap(); });
+      $('#vgHear', view).addEventListener('click', () => speak(say));
+      if ($('#vgHelp', view)) $('#vgHelp', view).addEventListener('click', () => { help = true; draw(); speak('Tryck på rutan som blinkar. Då pekar pilen uppåt.'); });
+      view.querySelectorAll('.vv-cell').forEach((b) => b.addEventListener('click', () => {
+        const r = +b.dataset.r, c = +b.dataset.c;
+        grid[r][c] = DIRS[(DIRS.indexOf(grid[r][c]) + 1) % 3]; draw();
+      }));
+      $('#vgGo', view).addEventListener('click', async () => {
+        const res = run(grid, cols);
+        draw(res.path);
+        await AV.wait(AV.reduced() ? 100 : 700);
+        if (res.ok) { resolve({ skatt: res.path.some(([r, c]) => r === VAG_SKATT[0] && c === VAG_SKATT[1]) }); return; }
+        miss += 1;
+        if (miss >= 2) help = true; // efter två missar visas rätt ruta direkt
+        const why = res.crash ? 'Krasch! Båten åkte in i klipporna vid kanten.' : res.loop ? 'Båten snurrar runt i en virvel!' : 'Båten kom fram, men till fel ställe.';
+        await modal({ title: 'Oj!', text: `${why} ${help ? 'Titta på rutan som blinkar.' : 'Vänd en pil och försök igen.'}`, buttons: [['ok', 'Okej', 'yellow']] });
+        draw();
+      });
+    };
+    if (window.Aventyr) window.Aventyr.strom = { grid, cols, goal: () => GOAL }; // används av testerna
+    draw();
+    speak(say);
+  });
+  MO_BLOCK.virvel = {
+    at: VAG_AT,
+    done: () => !!MO().beats.vag,
+    run: async () => {
+      const e = MO();
+      const ans = await modal({ title: 'Stigen tar slut', text: 'Stigen slutar vid vattnet. Nästa ö ligger en bit bort, och strömmarna snurrar åt alla håll. En liten båt ligger vid bryggan. Kan du styra den över?', buttons: [['nej', 'Inte nu'], ['ja', 'Ja!', 'yellow']] });
+      if (ans !== 'ja') return;
+      const res = await playVag();
+      if (!res) return;
+      const skatt = res.skatt && !e.beats.vagskatt;
+      e.beats.vag = true;
+      if (skatt) { e.beats.vagskatt = true; state.balls += 2; }
+      save();
+      const coins = skatt ? AV.SD.earn(20, 'adv') : 0;
+      await modal({ title: 'Framme!', text: skatt ? `Båten tog den långa vägen och hittade en skattkista! Du får ${coins} mynt och 2 stjärnbollar. Nu kan du gå vidare på ön.` : 'Båten kom fram till nästa ö! Nu kan du gå vidare. Psst: längs nedre raden fanns en skattkista. Strömmarna vid sidan av stigen är lika kluriga.' });
+      renderMap();
+    }
+  };
+
   const visitStrom = async () => {
     const s = ST(), e = MO();
     if (s.day === today()) { await modal({ title: 'Strömmarna', text: `Du har redan styrt båten i dag. Du har klarat strömmarna ${s.n} ${s.n === 1 ? 'gång' : 'gånger'}. Kom tillbaka i morgon!` }); return; }

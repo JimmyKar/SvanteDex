@@ -117,6 +117,8 @@ Största risken är ett kämpigt första område följt av en ensam favorit som 
 
 ## 4. Ge varje plats något bara den kan göra
 
+> **Påbörjat i v92.** Virvelöarna har nu Överfarten på huvudvägen (vänd en pil, valfri skatt). Övriga platser väntar på speltest med barnen.
+
 | Plats | Behåll | Nästa förbättring på huvudvägen |
 |---|---|---|
 | Färjestad | Hamnen, familjen och skolan | Låt ett ljus från fyren synas genom stugfönstret när barnet hjälpt Gösta. Ge en gratis första uppgift hemma. |
