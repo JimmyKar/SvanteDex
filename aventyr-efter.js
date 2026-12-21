@@ -104,7 +104,7 @@
   const rematch = async (a) => {
     const [who, team] = a.leader, look = TRAINER_LOOK[who], o = rvOf(a.id), fig = look ? PR.avatar(look, 120) : '';
     if (o.day === AV.todayStr()) { await modal({ title: who, fig, text: `Vilken match i dag, ${ME.name}! Kom tillbaka i morgon, så kämpar vi igen.` }); return; }
-    const base = 65 + MORGON.indexOf(a) + Math.min(o.wins, 3);
+    const base = Math.min(65 + MORGON.indexOf(a) + Math.min(o.wins, 3), 73); // starkaste Pokémon är base + 2, alltså högst 75
     const ans = await modal({ title: `${who} vill kämpa igen!`, fig,
       text: `Mina Pokémon har tränat hårt sedan sist. Nu är de på nivå ${base} och starkare än någonsin. Vågar du?`, buttons: [['nej', 'Inte nu'], ['ja', 'Ja!', 'yellow']] });
     if (ans !== 'ja' || !state.team.length) return;

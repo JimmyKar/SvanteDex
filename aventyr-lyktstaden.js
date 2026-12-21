@@ -65,7 +65,7 @@
       if (ans === 'ris') {
         for (const m of state.team) {
           m.xp = (m.xp || 0) + 15;
-          while (m.xp >= AV.xpNeed(m.lvl)) { m.xp -= AV.xpNeed(m.lvl); m.lvl += 1; up.push(AV.name(m)); m.hp = AV.maxHp(m); }
+          while (m.xp >= AV.xpNeed(m)) { m.xp -= AV.xpNeed(m); m.lvl += 1; up.push(AV.name(m)); m.hp = AV.maxHp(m); }
         }
       }
       save();
@@ -203,7 +203,7 @@
     const s = PR.step('math'), pad = (n) => String(n).padStart(2, '0');
     let q, r;
     if (s <= 1) { const now = 1 + rnd(6), add = 1 + rnd(4); q = `Tåget går klockan ${now + add}. Nu är klockan ${now}. Hur många timmar är det kvar?`; r = add; }
-    else if (s <= 3) { const h = 8 + rnd(8), m = [0, 10, 20][rnd(3)], add = [10, 20, 30, 40][rnd(4)]; q = `Tåget går ${h}.${pad(m + add)}. Klockan är ${h}.${pad(m)}. Hur många minuter är det kvar?`; r = add; }
+    else if (s <= 3) { const h = 8 + rnd(8), m = [0, 10, 20][rnd(3)], add = [10, 20, 30, 40][rnd(4)], t = m + add; q = `Tåget går ${h + Math.floor(t / 60)}.${pad(t % 60)}. Klockan är ${h}.${pad(m)}. Hur många minuter är det kvar?`; r = add; }
     else { const h = 8 + rnd(8), m = [30, 40, 45, 50][rnd(4)], add = [15, 20, 25, 30, 35][rnd(5)], t = m + add; q = `Tåget går ${t >= 60 ? h + 1 : h}.${pad(t % 60)}. Klockan är ${h}.${pad(m)}. Hur många minuter är det kvar?`; r = add; }
     const set = new Set([r]); while (set.size < 3) set.add(Math.max(1, r + (rnd(2) ? 1 : -1) * (s <= 1 ? 1 + rnd(2) : 5 * (1 + rnd(2)))));
     return { q, r, choices: AV.shuffle([...set]) };

@@ -38,7 +38,7 @@
       if (!e.karta.got.includes(a.id)) {
         e.karta.got.push(a.id); save();
         await modal({ title: 'En kartbit!', fig: PR.avatar(TRAINER_LOOK[who] || {}, 120),
-          text: `${who} ger dig en kartbit. Nu har du ${e.karta.got.length} av ${MORGON.length} bitar.` });
+          text: `${who} ger dig en kartbit. Nu har du ${e.karta.got.length - (e.karta.stolen ? 1 : 0)} av ${MORGON.length} bitar.` });
       }
       await AV.morgonLeaderStory(a);
     } else if (p.kind === 'sam') {

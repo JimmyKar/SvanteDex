@@ -308,8 +308,9 @@
     };
     const gainXp = async (foe) => {
       const gain = foe.lvl * 7;
-      // Glada Pokémon i Mitt hus får 25 % mer erfarenhet
-      const happy = window.Hus ? window.Hus.happyUids() : [];
+      // Glada Pokémon i Mitt hus får 25 % mer erfarenhet. Huset hör till Kanto, så bara där
+      // (Morgonlandets Pokémon har egna nummer som kan vara samma som i Kanto).
+      const happy = window.Hus && !AV.inMorgon() ? window.Hus.happyUids() : [];
       const msgs = [];
       for (const m of state.team) {
         if (m.hp <= 0) continue;

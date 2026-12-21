@@ -35,7 +35,8 @@
     ['tio', 'Fiska upp 10 Pokémon', 10, (f) => f.n >= 10],
     ['tung30', 'Fånga en fisk som väger mer än 30 kg', 20, (f) => !!f.record && f.record.kg > 30],
     ['sju', 'Fånga 7 olika sorters fiskar', 25, (f) => Object.keys(f.book).length >= 7],
-    ['alla4', 'Fiska på alla fyra fiskeplatserna', 30, (f) => (f.places || []).length >= 4],
+    // Morgonlandet har en egen fiskebok och tre fiskeplatser (samma id, egen lista med inlösta utmaningar).
+    ['alla4', () => AV.inMorgon() ? 'Fiska på alla tre fiskeplatserna' : 'Fiska på alla fyra fiskeplatserna', 30, (f) => (f.places || []).length >= (AV.inMorgon() ? 3 : 4)],
     ['tung100', 'Fånga en fisk som väger mer än 100 kg', 40, (f) => !!f.record && f.record.kg > 100],
     ['gyarados', 'Fånga en Gyarados', 50, (f) => !!f.book[130]]
   ];
@@ -130,12 +131,15 @@
   const renderFishBook = (back) => {
     stopSpeaking();
     const f = FISH();
-    const places = Object.keys(FISH_POOLS);
+    // Bara platserna i det land man är i, och även fiskar som bara nappar på kvällen.
+    const places = Object.keys(FISH_POOLS).filter((pl) => !!(AV.AREA[pl] && AV.AREA[pl].land) === AV.inMorgon());
+    const poolOf = (pl) => { const day = FISH_POOLS[pl].map(([id]) => id), night = (NIGHT_FISH[pl] || []).map(([id]) => id).filter((id) => !day.includes(id)); return [...day.map((id) => [id, false]), ...night.map((id) => [id, true])]; };
+    const saveKey = AV.inMorgon() ? 'morgon' : 'adventure';
     let rivals = [];
     try {
       rivals = (JSON.parse(localStorage.getItem('svantedex-profiles') || '{}').list || []).map((pr) => {
         let fx = null;
-        try { fx = ((JSON.parse(localStorage.getItem(`svantedex-p${pr.id}-adventure`) || 'null') || {}).extra || {}).fish || null; } catch (e) {}
+        try { fx = ((JSON.parse(localStorage.getItem(`svantedex-p${pr.id}-${saveKey}`) || 'null') || {}).extra || {}).fish || null; } catch (e) {}
         return { name: pr.name, me: String(pr.id) === String(PR.activeId()), n: fx ? fx.n || 0 : 0, rec: fx && fx.record ? fx.record : null };
       });
     } catch (e) {}
@@ -148,12 +152,12 @@
         <p class="lead">${f.record ? `Din rekordfisk: ${esc(BY_ID.get(f.record.id).name)}, ${kgText(f.record.kg)} kg. ` : ''}Du fiskar med: ${RODS[f.rod][0]}.${f.rod === 'vanligt' ? ' Efter 10 fiskar får du ett Bra spö.' : f.rod === 'bra' ? ' Efter 25 fiskar får du ett Superspö.' : ''}</p>
         <h2 class="fb-place">Fiskar-Fabbes utmaningar</h2>
         <div class="fb-ch">${CHALLENGES.map(([cid, txt, coins, ok]) => { const done = f.claimed.includes(cid), ready = ok(f) && !done; return `<div class="fb-ch-row${done ? ' done' : ''}">
-          <span>${done ? '✔' : ready ? '★' : '○'}</span><b>${txt}</b>${ready ? `<button type="button" class="btn yellow" data-claim="${cid}">Hämta ${coins} mynt</button>` : `<i>${done ? 'Klar!' : `${coins} mynt`}</i>`}</div>`; }).join('')}</div>
+          <span>${done ? '✔' : ready ? '★' : '○'}</span><b>${typeof txt === 'function' ? txt() : txt}</b>${ready ? `<button type="button" class="btn yellow" data-claim="${cid}">Hämta ${coins} mynt</button>` : `<i>${done ? 'Klar!' : `${coins} mynt`}</i>`}</div>`; }).join('')}</div>
         ${rivals.length ? `<h2 class="fb-place">Fisketävling</h2>
         <div class="fb-ch">${rivals.map((r) => `<div class="fb-ch-row${r.me ? ' me' : ''}"><span>${best && r === best ? '👑' : '🎣'}</span><b>${esc(r.name)}</b><i>${r.rec ? `Rekord: ${esc(BY_ID.get(r.rec.id).name)}, ${kgText(r.rec.kg)} kg · ${r.n} fiskar` : 'Har inte fiskat än'}</i></div>`).join('')}</div>` : ''}
         ${places.map((pl) => `<h2 class="fb-place">${FISH_PLACE[pl]}</h2>
-          <div class="fb-grid">${FISH_POOLS[pl].map(([id]) => { const e = f.book[id]; return `<span class="fb-card${e ? '' : ' unknown'}">
-            <img src="${img(id)}" alt=""><b>${e ? esc(BY_ID.get(id).name) : '?'}</b><span>${e ? `${e.c} st · störst ${kgText(e.best)} kg` : 'Inte fångad än'}</span></span>`; }).join('')}</div>`).join('')}
+          <div class="fb-grid">${poolOf(pl).map(([id, night]) => { const e = f.book[id]; return `<span class="fb-card${e ? '' : ' unknown'}">
+            <img src="${img(id)}" alt=""><b>${e ? esc(BY_ID.get(id).name) : '?'}</b><span>${e ? `${e.c} st · störst ${kgText(e.best)} kg` : night ? 'Nappar bara på kvällen' : 'Inte fångad än'}</span></span>`; }).join('')}</div>`).join('')}
       </div>`;
     $('#back', view).addEventListener('click', back || renderMap);
     view.querySelectorAll('[data-claim]').forEach((b) => b.addEventListener('click', () => {

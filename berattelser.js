@@ -290,7 +290,7 @@
       [249, "Det är Lugia!", "Det är Lugia. Den sover i en grotta.", "Det är Lugia, säger Vattenledaren Nora. Den sover i Virvelgrottan och vaknar bara när något stort händer."],
       [230, "Ovädret kommer från isen.", "Nora säger att ovädret kommer från Isgrottan.", "Nora pekar mot norr. Det mörka ovädret kommer från Isgrottan, säger hon. Där har någon sett Sam."]
     ], questions: [["Hur kom {namn} till Virvelöarna?", "Med flygplan", "Med tåg", "Med cykel"], ["Vem sjöng under vattnet?", "Lugia", "Magikarp", "Kim"]] },
-    { title: "Sam ångrar sig", need: (m) => moBadges(m) >= 6, pages: [
+    { title: "Sam ångrar sig", need: (m) => moBeat(m, 'sam'), /* först när barnet har mött Sam i Isgrottan */ pages: [
       [220, "Isgrottan är kall.", "I Isgrottan är allt is. Swinub letar svamp i snön.", "I Isgrottan glittrar isen överallt. Små Swinub letar svamp under snön med sina nosar."],
       [220, "Topi har en bastu.", "Topi har en bastu. Han springer runt den och badar i isen!", "Den galne Topi har en bastu mitt i isen. Han springer runt den och hoppar sedan i en isvak. Brrr!"],
       [198, "Sam vill kämpa.", "Där står Sam. Han vill kämpa mot {namn}.", "Längre in står Sam med sin Murkrow. Han vill kämpa, men händerna darrar och han ser ledsen ut."],

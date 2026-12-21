@@ -50,7 +50,10 @@
     }
     if (!a.deep && pos === STOPS.length - 1 && P.beaten.includes(pos)) {
       const LA = landAreas(), next = LA[LA.indexOf(a) + 1];
-      if (a.land) lines.push(next && unlocked(next) ? `Du har klarat ${a.name}! Tryck på Till ${next.name} för att fortsätta.` : next ? `Bron till ${next.name} lagas just nu. Fånga fler Pokémon här så länge!` : '');
+      const beats = (state.extra && state.extra.beats) || {};
+      if (a.castle) lines.push(beats.morgon ? 'Du räddade morgonen! Ho-Oh, Lugia och Celebi har vaknat någonstans i Morgonlandet.' : 'Nattskuggan väntar längst bort på stigen. Du klarar det!');
+      else if (a.land && !next) lines.push(AV.morgonEndHint ? AV.morgonEndHint() : '');
+      else if (a.land) lines.push(next && unlocked(next) ? `Du har klarat ${a.name}! Tryck på Till ${next.name} för att fortsätta.` : next ? `Bron till ${next.name} lagas just nu. Fånga fler Pokémon här så länge!` : '');
       else lines.push(next && unlocked(next) ? `Du har klarat ${a.name}! Tryck på Till ${next.name} för att fortsätta.` : `Du har alla ${state.badges.includes('drak') ? 'åtta' : allBadges()} märken! Nu kan du försöka fånga alla 151. Du har ${state.caught.length}.`);
     }
     const evo = state.team.map((m) => ({ m, l: (EVOLVE[m.id] || []).map(([, l]) => l)[0] })).filter((x) => x.l).sort((x, y) => (x.l - x.m.lvl) - (y.l - y.m.lvl))[0];

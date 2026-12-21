@@ -64,6 +64,8 @@ Ett automatiskt test bör börja med varje startval separat, räkna alla nåbara
 
 ## 2. Fel som märks under vanligt spel
 
+> **Åtgärdat i v90–v91.** Alla rader i tabellen nedan är rättade och testade i Chromium.
+
 | Prioritet och belägg | Problem | Åtgärd och kontroll |
 |---|---|---|
 | Hög, återskapat | Direkt efter första mästarvinsten i samma flik gav `Profiles.dexMax()` 251 men `SD.DEXMAX` 151. Skolans läsuppgift försökte läsa `text` på en art som saknades. Omladdning gav 251. | Uppdatera listor och gränser vid vinsten i akt 1. Använd aktuell lista i skolan och hantera tomt urval. Testa vinst → båt → läxa → ny faktasida utan omladdning. |

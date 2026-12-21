@@ -71,7 +71,7 @@
     const fig = PR.avatar(SMITH, 120);
     for (;;) {
       const list = WARES.map((id) => PR.ITEM[id]).filter(Boolean), w = PR.wallet();
-      const b = await modal({ title: 'Verkstaden', fig, text: `Smeden Hedvig torkar händerna: Ficklampor och ryggsäckar! Cyklar har jag inte gjort klart än. Du har ${w.coins} mynt.`,
+      const b = await modal({ title: 'Verkstaden', fig, text: `Smeden Hedvig torkar händerna: Ficklampor och ryggsäckar! Cyklar finns på Lotte Mart i Lyktstaden. Du har ${w.coins} mynt.`,
         html: `<div class="mo-shop">${list.map((it) => `<p><b>${esc(it.name)}</b> · ${PR.owns(it.id) ? 'Köpt' : `${it.price} mynt`}${it.id === 'u-ficklampa' ? '<br><span>Lyser upp mörka ställen.</span>' : ''}</p>`).join('')}</div>`,
         buttons: [['nej', 'Hejdå'], ...list.filter((it) => !PR.owns(it.id)).map((it) => [it.id, `${esc(it.name)} (${it.price})`, 'yellow'])] });
       const it = PR.ITEM[b];

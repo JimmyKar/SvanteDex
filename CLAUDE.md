@@ -74,6 +74,7 @@ README.md är det som används för att fortsätta i en ny session, så den mås
 - **Sagor** med `after: '<beat>'` syns först när den händelsen finns i Morgonlandets `extra.beats`. `reward` är en sak som ges när sagan läses klart.
 - **Scener efter en vinst i Morgonlandet** ska gå att köra igen: varje del vaktas av en `beats`-flagga och visas bara en gång. Lägg till nya sådana scener i `pending()` i `aventyr-fortsatt.js`, så att de fortsätter efter ett avbrott. Belöningar som ges i slutet av en scen ska sparas tillsammans med en flagga (som `beats.lon`).
 - **Alla 251 ska gå att fånga** med en tränare och varje startval. En ny plats där man kan få Pokémon utanför gräset läggs i `AV.MO_CATCH` (`[[id, …], 'Plats: hur']`), så att Professor Carls tips (`whereIs`) visar den. Ta inte bort en art från en lista utan att kontrollera att den finns någon annanstans.
+- **Erfarenhet:** `xpNeed(m)` tar lagmedlemmen, inte nivån. Glada Pokémon i Mitt hus ger bonus bara i Kanto.
 - **SvanteDex-antalet** (`SD.DEX`, `SD.DEXMAX`) läses om vid sidbyte. Ändras det (någon blev Mästare) laddas sidan om. Läs hellre `PR.dexList()` direkt i ny kod.
 - **Strider utanför stigen** (till exempel kusinerna) skickar `onWin` och `onLose` till `startBattle`. Då rörs inte `beaten` eller `pos`.
 - **Utrustning** har `slot: 'gear'` i `ITEMS` (till exempel `u-ficklampa` och `u-cykel`). Den syns inte på figuren och säljs inte på Loppis.

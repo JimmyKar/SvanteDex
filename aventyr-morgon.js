@@ -128,10 +128,10 @@
   };
   const renderKarta = () => {
     stopSpeaking();
-    const n = MO().karta.got.length;
+    const n = MO().karta.got.length - (MO().karta.stolen ? 1 : 0); // en stulen bit räknas inte som hittad
     const text = n === 0 ? 'Kartan är sönderriven i åtta bitar. Varje ledare i Morgonlandet har en bit.'
       : n < MORGON.length ? `Du har ${n} av ${MORGON.length} kartbitar. Varje ledare har en bit till.` : 'Kartan är hel! Den visar vägen till något hemligt …';
-    const st = MO().karta.stolen ? ` Men en bit är stulen av Nattskuggan! Den måste vi få tillbaka.` : '';
+    const st = MO().karta.stolen ? ` Och en bit är stulen av Nattskuggan! Den måste vi få tillbaka.` : '';
     view.innerHTML = `<div class="bar"><button type="button" class="btn" id="moBack">${I.back}Stigen</button>${stats()}</div>
       <section class="panel mo-box"><h1>Lotta och Stefans karta</h1>
         ${kartaHtml()}
@@ -142,7 +142,7 @@
     $('#moRead', view).addEventListener('click', () => speak(text + st));
   };
   const MAPICON = '<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M4 5l5-2 6 2 5-2v16l-5 2-6-2-5 2z"/><path d="M9 3v16M15 5l-1 4 1 3-1 4 1 3"/></svg>';
-  const kartaBtn = () => `<button type="button" class="btn" id="kartaBtn">${MAPICON}Kartan ${MO().karta.got.length}/${MORGON.length}</button>`;
+  const kartaBtn = () => { const k = MO().karta, have = k.got.length - (k.stolen ? 1 : 0); return `<button type="button" class="btn" id="kartaBtn">${MAPICON}Kartan ${have}/${MORGON.length}${k.stolen ? ' · 1 stulen' : ''}</button>`; };
 
   // ---------- Områden i Morgonlandet ----------
   const renderWorld = () => {
@@ -196,7 +196,7 @@
     if (firstTime) { e.karta.got.push(a.id); save(); }
     await modal({ title: `Du fick ${cfg.badge}!`, big: true, fig: PR.avatar(TRAINER_LOOK[cfg.who] || {}, 120),
       text: `Du vann mot ${cfg.who} och fick 4 stjärnbollar och ${coins} mynt.${firstTime ? ` ${cfg.who.split(' ').pop()} ger dig också en kartbit!` : ''}`, buttons: [['ok', 'Hurra!', 'yellow']] });
-    if (firstTime) await modal({ title: 'En kartbit!', html: kartaHtml(), text: `Nu har du ${e.karta.got.length} av ${MORGON.length} bitar. Tryck på Kartan för att titta på den.` });
+    if (firstTime) await modal({ title: 'En kartbit!', html: kartaHtml(), text: `Nu har du ${e.karta.got.length - (e.karta.stolen ? 1 : 0)} av ${MORGON.length} bitar. Tryck på Kartan för att titta på den.` });
     await leaderStory(a);
     const next = MORGON[MORGON.indexOf(a) + 1];
     if (next && next.soon) await modal({ title: `Vägen till ${next.name}`, text: `Bron till ${next.name} lagas just nu. Den blir klar snart! Under tiden kan du fånga fler Pokémon här.` });
@@ -246,10 +246,12 @@
   // Carls tips i Morgonlandet
   const morgonHint = () => {
     if (!inMorgon()) return '';
+    // Det som stoppar berättelsen kommer först, dagens läxa sist.
     const n = MO().karta.got.length, k = MO().skola || {};
-    if (k.day !== AV.todayStr()) return ' Fröken Anna och fröken Sara har en läxa åt dig i Skolan.';
     if (n === 0) return ' Lotta och Stefans karta är sönderriven i åtta bitar. Varje ledare har en bit.';
     if (MO().beats.fyren && !(MO().fyren && MO().fyren.lit)) return ' Fyren är släckt. Fyrvaktaren Gösta behöver hjälp av en Pokémon av typen Elektrisk.';
+    if (MO().karta.stolen) return ' Nattskuggan har stulit en av dina kartbitar. Fortsätt framåt i Morgonlandet, så får du kanske tillbaka den.';
+    if (k.day !== AV.todayStr()) return ' Fröken Anna och fröken Sara har en läxa åt dig i Skolan.';
     return '';
   };
 
@@ -332,7 +334,8 @@
     const s = PR.step('math'), a = BY_ID.get(PK[rnd(PK.length)]).name, b = BY_ID.get(PK[rnd(PK.length)]).name;
     let q, r, near = 3;
     if (s <= 0) { const x = 1 + rnd(5), y = 1 + rnd(4); q = `Det finns ${x} ${a} och ${y} ${b}. Hur många är det tillsammans?`; r = x + y; }
-    else if (s === 1) { const x = 6 + rnd(10), y = 1 + rnd(5); if (rnd(2)) { q = `${x} ${a} leker i hamnen. ${y} går hem. Hur många är kvar?`; r = x - y; } else { q = `${x} ${a} och ${y} ${b} väntar på båten. Hur många är de?`; r = x + y; } }
+    // Steg 1 är plus och minus till 10 (som på föräldrarsidan): alla tal och svar högst 10.
+    else if (s === 1) { if (rnd(2)) { const x = 4 + rnd(7), y = 1 + rnd(x - 1); q = `${x} ${a} leker i hamnen. ${y} går hem. Hur många är kvar?`; r = x - y; } else { const x = 2 + rnd(7), y = 1 + rnd(10 - x); q = `${x} ${a} och ${y} ${b} väntar på båten. Hur många är de?`; r = x + y; } }
     else if (s === 2) { const x = 10 + rnd(30), y = 2 + rnd(9); q = rnd(2) ? `Willys har ${x} drakfrukter. De säljer ${y}. Hur många finns kvar?` : `Det kommer ${x} båtar och sedan ${y} till. Hur många båtar?`; r = q.includes('säljer') ? x - y : x + y; }
     else if (s === 3) { const x = 20 + rnd(60), y = 10 + rnd(30); q = `Vera har flugit ${x} meter. Hon flyger ${y} meter till. Hur långt har hon flugit?`; r = x + y; near = 10; }
     else if (s === 4) { const x = [2, 5, 10][rnd(3)], y = 2 + rnd(8); q = `${y} ${a} har ${x} bär var. Hur många bär är det?`; r = x * y; near = 4; }
@@ -388,7 +391,9 @@
     return list[Math.abs(h) % list.length];
   };
   const a0night = (id) => MORGON.some((a) => (a.night || []).some(([x]) => x === id)) && !MORGON.some((a) => (a.wild || []).some(([x]) => x === id));
-  const caughtSince = (id, uid0) => [...state.team, ...state.box].some((m) => m.id === id && m.uid >= uid0);
+  // Samma art, eller en utveckling av den (om barnet hann utveckla fångsten innan det kom tillbaka).
+  const family = (id) => { const out = new Set([id]); for (const x of out) for (const [to] of AV.EVOLVE[x] || []) out.add(to); return out; };
+  const caughtSince = (id, uid0) => { const f = family(id); return [...state.team, ...state.box].some((m) => f.has(m.id) && m.uid >= uid0); };
   const visitGast = async () => {
     const fig = both(100);
     let d = dag();

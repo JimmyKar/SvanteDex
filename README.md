@@ -4,7 +4,7 @@ En Pokédex med spel för Svante (6 år) och Selma (9 år) på iPad. Allt är p�
 
 **Appen:** https://jimmykar.github.io/SvanteDex/. Öppna den i Safari och välj Dela → Lägg till på hemskärmen.
 
-> **Senast uppdaterad:** 21 december 2026 (v90: alla 251 går att fånga, fler ägg på fritids, Raikou, Entei och Suicune efter slutet, och SvanteDex visar de nya direkt när man blir Mästare). Den här filen hålls aktuell vid varje ändring, så att arbetet kan fortsätta i en ny session.
+> **Senast uppdaterad:** 21 december 2026 (v91: rättade fel från granskningen av akt 2: tidtabellen, fiskeboken, stekt ris, husbonusen, Unown-bokstäverna, dagens uppdrag, kartbiten som är stulen, Carls råd, kapitelboken, räkning till 10 och ledarnas nivåer). Den här filen hålls aktuell vid varje ändring, så att arbetet kan fortsätta i en ny session.
 
 ---
 
@@ -102,8 +102,8 @@ En Pokédex med spel för Svante (6 år) och Selma (9 år) på iPad. Allt är p�
 - **Sidospår i Färjestad:**
   - **Willys:** fem stjärnbollar (20 mynt), en dryck (8 mynt) eller drakfruktsjuice (15 mynt, hela laget blir piggt).
   - **Skolan:** en läxa om dagen med tre frågor. Fröken Anna har läsläxor (läs texten och gissa vilken Pokémon det är) och fröken Sara räkneläxor, varannan dag. Svårigheten följer läs- och räknestegen. Ger mynt och stjärnbollar.
-  - **Lotta och Stefan:** Dagens uppdrag, att fånga en viss Pokémon som är lätt att hitta. Ger 20 mynt och 3 stjärnbollar.
-  - **Hamnen:** fiske med havets Pokémon (Remoraid, Chinchou, Qwilfish, Corsola, Mantine …). Fiskeboken i Morgonlandet är egen.
+  - **Lotta och Stefan:** Dagens uppdrag, att fånga en viss Pokémon som är lätt att hitta. Ger 20 mynt och 3 stjärnbollar. Det räknas även om man hinner utveckla den fångade Pokémon innan man kommer tillbaka.
+  - **Hamnen:** fiske med havets Pokémon (Remoraid, Chinchou, Qwilfish, Corsola, Mantine …). Fiskeboken i Morgonlandet är egen: den visar bara Morgonlandets tre fiskeplatser (med fiskar som bara nappar på kvällen), rekord och fisketävling från Morgonlandet, och utmaningen gäller alla tre platserna.
   - **Fyren:** efter den läskiga kvällen är fyren släckt. Fyrvaktaren Gösta behöver en Pokémon av typen Elektrisk (till exempel Mareep) för att tända den igen.
 - **Uppdragsboken** (knappen Uppdrag) visar dagens läxa, dagens uppdrag, ägget, insektstävlingen (på tävlingsdagar), fyren och kartan. Siffran på knappen visar hur många som är kvar.
 - **Efter Vera:** en kort läskig scen när fyren slocknar och någon med gula ögon står på klipporna. Sedan varm choklad med Lotta och Stefan.
@@ -117,7 +117,7 @@ En Pokédex med spel för Svante (6 år) och Selma (9 år) på iPad. Allt är p�
 - **Hjälpare:** efter första märket hämtar Kapten Sara upp till tre gamla Pokémon från Kanto. De kämpar inte, men syns bredvid tränaren, hjälper till i sidospår (en elektrisk hjälpare kan tända fyren, en stark kan lyfta stenen i Ruinerna) och hittar en liten present varje dag. Man byter hjälpare hos Lotta och Stefan. Kanto ändras inte.
 - **Ruinerna** (område 3, nivå 15–21): Unown, Natu, Geodude, Phanpy, Smeargle med flera, och Misdreavus på kvällen.
   - **Jättestenen:** en sten spärrar stigen. **Store starke Macke** lyfter den om man räknar två tal med honom (eller direkt om man har en stark hjälpare, till exempel Machamp eller Snorlax).
-  - **Unown-väggen:** en gång om dagen lägger man tre ord med Unown-bokstäver efter en ledtråd (lätta, mellan eller svåra ord efter läsnivån; på svår nivå syns inga bokstäver under). Första gången lyser väggen och skriver AKTA NATTEN. Bokstäverna samlas.
+  - **Unown-väggen:** en gång om dagen lägger man tre ord med Unown-bokstäver efter en ledtråd (lätta, mellan eller svåra ord efter läsnivån; på svår nivå syns inga bokstäver under). Första gången lyser väggen och skriver AKTA NATTEN. Bokstäverna samlas, och alla 26 går att hitta på varje läsnivå (ord som QUIZ, WOK, ZOO och TAXI).
   - **Kammaren under Ruinerna** öppnas med 12 olika Unown-bokstäver: en målning av en ensam nattväktare, och en Larvitar som sover där.
   - **Stenledaren Greta** ger Stenmärket och kartbit tre, och berättar om nattväktaren som försvann för hundra år sedan.
 - **Lyktstaden** (område 4, nivå 20–26), en blinkning till Vietnam: lyktor som gungar över kartan, eld-Pokémon i gränderna och på kvällen Houndour, Murkrow och Misdreavus.

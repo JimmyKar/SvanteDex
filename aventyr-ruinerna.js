@@ -80,11 +80,15 @@
   const WORDS = {
     latt: [['SOL', 'Den lyser på himlen på dagen.'], ['HAV', 'Där simmar fiskar och valar.'], ['BOK', 'Den läser man i.'], ['MUS', 'Ett litet djur som piper.'],
       ['BIL', 'Den kör på vägen.'], ['TAK', 'Det sitter högst upp på ett hus.'], ['KO', 'Den säger mu.'], ['IS', 'Fruset vatten.'], ['UGGLA', 'En fågel som är vaken på natten.'],
-      ['APA', 'Ett djur som klättrar i träd.'], ['FOT', 'Den har man skor på.'], ['NOS', 'Den luktar man med.'], ['REGN', 'Vatten som faller från himlen.'], ['ROS', 'En blomma som kan ha taggar.'], ['EK', 'Ett stort träd med ekollon.']],
+      ['APA', 'Ett djur som klättrar i träd.'], ['FOT', 'Den har man skor på.'], ['NOS', 'Den luktar man med.'], ['REGN', 'Vatten som faller från himlen.'], ['ROS', 'En blomma som kan ha taggar.'], ['EK', 'Ett stort träd med ekollon.'],
+      ['ZOO', 'Där bor många djur.'], ['WOK', 'En stor panna för stekt ris.'], ['TAXI', 'En bil som man betalar för att åka i.'], ['QUIZ', 'Ett spel med frågor.'],
+      ['CYKEL', 'Den har två hjul och trampor.'], ['DAG', 'När solen lyser.'], ['JUL', 'Då kommer tomten.']],
     mellan: [['NATT', 'När det är mörkt ute och alla sover.'], ['LJUS', 'Det motsatta till mörker.'], ['KARTA', 'Den visar vägen.'], ['KLOCKA', 'Den visar vad tiden är.'],
-      ['BUSKE', 'En liten växt där Pokémon gömmer sig.'], ['STEN', 'Hård och grå. Här finns det massor av dem.'], ['DRAKE', 'Ett stort djur som kan spruta eld.'], ['FJUN', 'Mjukt som Jumpluff.']],
+      ['BUSKE', 'En liten växt där Pokémon gömmer sig.'], ['STEN', 'Hård och grå. Här finns det massor av dem.'], ['DRAKE', 'Ett stort djur som kan spruta eld.'], ['FJUN', 'Mjukt som Jumpluff.'],
+      ['PIZZA', 'Mat med ost och tomat.'], ['HIMMEL', 'Där flyger fåglarna.'], ['VAGN', 'Den rullar efter tåget.'], ['WOK', 'En stor panna för stekt ris.'], ['QUIZ', 'Ett spel med frågor.'], ['YXA', 'Med den hugger man ved.']],
     svar: [['MORGON', 'När solen går upp och dagen börjar.'], ['DRAKFRUKT', 'En rosa frukt med svarta prickar inuti.'], ['KLOCKTORN', 'Där ringer Morgonklockan.'],
-      ['LYKTA', 'Den lyser i mörkret när man bär den.'], ['SKUGGA', 'Den mörka formen som följer dig i solen.'], ['RUINER', 'Gamla stenhus, som här.'], ['NATTUGGLA', 'En fågel som är vaken när alla sover.']]
+      ['LYKTA', 'Den lyser i mörkret när man bär den.'], ['SKUGGA', 'Den mörka formen som följer dig i solen.'], ['RUINER', 'Gamla stenhus, som här.'], ['NATTUGGLA', 'En fågel som är vaken när alla sover.'],
+      ['BLIXT', 'Ett ljus som kommer med åskan.'], ['HJUL', 'Det rullar under tåget och cykeln.'], ['PIZZA', 'Mat med ost och tomat.'], ['WOKPANNA', 'I den steker man ris.'], ['QUIZ', 'Ett spel med frågor.'], ['VULKAN', 'Ett berg som kan spruta eld.']]
   };
   const WALL_LOOK = { skin: '#F1C7A8', hairStyle: 'knut', hair: '#2B2B2B', head: 'solhatt', headColor: '#C89B3C', face: 'glasogon', shirt: '#E9D9B0', pants: '#6B5A30' };
   const visitUnown = async () => {
