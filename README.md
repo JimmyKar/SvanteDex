@@ -4,7 +4,7 @@ En Pokédex med spel för Svante (6 år) och Selma (9 år) på iPad. Allt är p�
 
 **Appen:** https://jimmykar.github.io/SvanteDex/. Öppna den i Safari och välj Dela → Lägg till på hemskärmen.
 
-> **Senast uppdaterad:** 21 december 2026 (v93: korta moment på stigen i Bärskogen, Lyktstaden och Isgrottan, och mer hjälp i dörren i Nattborgen). Den här filen hålls aktuell vid varje ändring, så att arbetet kan fortsätta i en ny session.
+> **Senast uppdaterad den 21 december 2026** (v94). [Ny granskning av akt 2](GRANSKNING-AKT-2-V93.md) efter ändringarna i v89–v93. Spelregler och sparformat är oförändrade i v94.
 
 ---
 
@@ -108,7 +108,7 @@ En Pokédex med spel för Svante (6 år) och Selma (9 år) på iPad. Allt är p�
 - **Uppdragsboken** (knappen Uppdrag) visar dagens läxa, dagens uppdrag, ägget, insektstävlingen (på tävlingsdagar), fyren och kartan. Siffran på knappen visar hur många som är kvar.
 - **Efter Vera:** en kort läskig scen när fyren slocknar och någon med gula ögon står på klipporna. Sedan varm choklad med Lotta och Stefan.
 - **Bärskogen** (område 2, nivå 9–15): insekter och gräs-Pokémon, på kvällen även Gastly och Murkrow. Lysande ögon blinkar i buskarna.
-  - **Bärspåret** (på stigen, stopp 5): Kapten Dimma har tappat bär. Barnet hittar och trycker på alla bären (5–7 efter läsnivån; på mellan och svår finns blommor som inte är bär). "Visa mig" får bären att lysa. Spåret leder till Dimmas gömma i en stubbe med 2 drycker.
+  - **Bärspåret** (på stigen, stopp 5): Kapten Dimma har tappat bär. Barnet hittar och trycker på alla bären (5–7 efter läsnivån; på mellan och svår finns blommor som inte är bär). ”Visa mig” ska få bären att lysa, men markeringen syns inte i Chromium. Spåret leder till Dimmas gömma i en stubbe med 2 drycker.
   - **Kapten Dimma** visar sig första gången: en sömnig figur i nattmössa och pyjamas som har plockat alla bär.
   - **Fritids:** Abbe och Per-Arne ger ett Pokémon-ägg. Man värmer det en gång om dagen, och efter tre dagar kläcks en bebis (Pichu, Cleffa, Igglybuff, Togepi, Tyrogue, Smoochum, Elekid eller Magby, alla olika). När alla bebisar är kläckta finns ägg med de startpokémon man inte valde, och sedan kan man få fler ägg om man vill (till exempel en ny Tyrogue för en annan utveckling). Man kan också leka kurragömma en gång om dagen (10 mynt).
   - **Loppis:** tre begagnade saker varje dag (två kläder eller frisyrer och en möbel) till halva priset.
@@ -259,7 +259,8 @@ Knappen **Tillsammans** på startsidan syns när det finns minst två tränare. 
 - **Ta inte bort ikonen från hemskärmen**, eftersom det kan radera det sparade.
 - Gör en **säkerhetskopia** på föräldrarsidan ibland.
 - Uppdateringar kommer när appen startas om: svep bort den och öppna den igen.
-- **Sparskydd i äventyret:** om sparningen för Kanto eller Morgonlandet finns men inte går att läsa (trasig text, okänd version eller lagringen svarar inte) skrivs den aldrig över. Äventyret visar då "Äventyret vilar" med en ruta för vuxna där texten kan kopieras. I Morgonlandet finns knappen "Åk hem till Kanto". Om en sparning misslyckas (till exempel full lagring) visas ett meddelande en gång. Töm inte Safari för att lösa ett spelfel.
+- Vid trasig JSON eller okänd version i äventyret kan spelet visa ”Äventyret vilar” vid start. En vuxen kan kopiera texten. Töm aldrig Safari för att lösa ett spelfel.
+- **Ha samma tränare öppen på ett ställe åt gången.** En gammal flik kan skriva över nyare framsteg. Behåll tidigare säkerhetskopior. Läs bara in en betrodd kopia när det verkligen behövs. Om lagringen blir full under importen kan den gamla sparningen redan vara raderad. Se [sparriskerna och testfallen](GRANSKNING-AKT-2-V93.md#2-sparsäkerhet).
 - **Nya Pokémon i det vilda (v90):** Wooper i Färjestad, Sudowoodo och Bellossom i Bärskogen, Shuckle och Espeon i Ruinerna, Snubbull och Blissey i Lyktstaden, Wobbuffet, Porygon2 och Crobat (kväll) i Klocktornet, Politoed och Slowking på Virvelöarna, Scizor på Stålberget.
 - **Fortsätt berättelsen:** om iPaden stängs mitt i en viktig scen i Morgonlandet (efter en ledarvinst, Sam, kartan som blir hel, slutstriden, klockan, soluppgången eller festen) blir den gula knappen på kartan "Fortsätt berättelsen". Scenen visas igen, och belöningen i slutet ges exakt en gång.
 
@@ -317,10 +318,10 @@ Knappen **Tillsammans** på startsidan syns när det finns minst två tränare. 
 
 ## Granskning av akt 2
 
-[Granskningen av Morgonlandet](GRANSKNING-AKT-2.md) beskriver tester, spelupplevelse och öppna fel. Högst prioritet har avbrott vid Sam, Rune och finalen. Följ dialogerna hela vägen till nästa vanliga karta innan du stänger spelet. Andra kända brister gäller bland annat samlingen, läxan direkt efter mästarvinsten och fiskeboken.
+[Den nya granskningen av v93](GRANSKNING-AKT-2-V93.md) följer upp [den första genomgången](GRANSKNING-AKT-2.md). Alla fem testade avbrott gick att fortsätta från. Skolans läsläxa, fiskeboken och de nya vägarna till 251 fungerade i testerna. Återläsning av kopior, samtidiga flikar och skrivfel behöver säkras först. Sedan kommer hjälpen på stigen, försöket i Brända tornet och skolans matteintervall. Se [Plan 23](PLAN.md) för uppföljning.
 
 ## Idéer för nästa steg
-- **Slöjdboden hos Lillemor:** väva, fläta, sticka och tälja. Det man gör blir möbler, och stickade halsdukar kan sättas på Pokémon.
+- **Slöjdboden hos Lillemor förblir stängd tills föräldern ger klartecken.** Idén är att väva, fläta, sticka och tälja. Det man gör blir möbler, och stickade halsdukar kan sättas på Pokémon.
 - Fler kapitelböcker (till exempel en resa i Mörka djupet).
 - Syskonkamp (vänskaplig strid mot syskonets lag).
 - Skattjakt där den ena gömmer en skatt och skriver en ledtråd.

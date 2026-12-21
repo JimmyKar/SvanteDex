@@ -3,7 +3,9 @@
 Allt nedan ska byggas. Bygg ett steg i taget. Varje steg är litet nog för en kort arbetsstund.
 Läs CLAUDE.md först. Följ reglerna där, särskilt om sparade framsteg.
 
-## Status: Plan 1–16, Plan 17 steg 1–3 och 5–7 och Plan 18–20 är klara. Plan 21, Drakfjället, och Plan 22, Mästarön (slutet på akt 1), är klara. Nu: planerar Plan 23, akt 2 – Morgonlandet. Nästa: Slöjdboden (Plan 17 steg 4) när det är dags. Nästa steg är inte bestämt än. Se "Idéer för nästa steg" i README.md.
+## Status för planerna
+
+Plan 1–16, Plan 17 steg 1–3 och 5–7 samt Plan 18–22 är klara. Även äventyret i Plan 23, Morgonlandet, är färdigbyggt. Se punkt 20 i Plan 23 för den nya granskningen och föreslagen ordning för rättningar. Slöjdboden i Plan 17 steg 4 är stängd tills föräldern ger klartecken.
 
 Börja här: läs CLAUDE.md och README.md. Planerna nedan beskriver vad som har byggts och var koden finns.
 
@@ -460,13 +462,20 @@ Ordning (ett steg i taget):
    - ✅ Akvarium och drakfruktsträdgård (v87). Test i Chromium med äldre sparningar, sidbyte, omladdning, dagbyte, skörd och matning.
 
    - ✅ v88. Samma rismatta i båda husen. Gamla köp gäller. Kuddar med initialer, tydligare uppläsning och test av offlineköp i Chromium.
-19. ✅ **[Granskning av akt 2](GRANSKNING-AKT-2.md)** utförd. Följande är fortfarande öppet, i rekommenderad ordning.
+19. ✅ **[Granskning av akt 2](GRANSKNING-AKT-2.md)** utförd. Åtgärder i v89–v93 följer här. Se punkt 20 för kvarvarande risker.
    - [x] Återuppta avbrutna scener vid Sam, ledarna och finalen utan förlorade eller dubbla belöningar. Skydda oläsbara sparningar. ✅ v89: `aventyr-fortsatt.js` ("Fortsätt berättelsen" på kartan för saknad kartbit, ledarens scen, Sam, hel karta, slutstriden, klockan, soluppgången och festen), `beats.vakt`/`lon`/`fest` i finalen, Runes text pekar mot båten. `LOCKED` i `aventyr.js`: trasig eller okänd sparning skrivs aldrig över, rutan "Äventyret vilar" med kopiering, meddelande vid skrivfel. Testat i Chromium med alla fem avbrotten från granskningen, en gammal färdig sparning, trasig Kanto, Kanto v3, trasig Morgon och Morgon med trasig Kanto, och de gamla testsparningarna.
    - [x] Gör alla 251 nåbara från varje startval. Rätta ledtrådar och övergången från Mästarön till läxan. ✅ v90: 15 arter i det vilda, fler ägg på fritids (de två andra startfamiljerna, sedan valfritt), Raikou, Entei och Suicune i Brända tornet efter slutet (`extra.hund`), `AV.MO_CATCH` för Carls tips (alla 152–251 har nu ett tips), `refreshDex` i `app.js` och skolans läsuppgift läser `PR.dexList()`. Testat med skript (100 av 100 för alla tre startval) och i Chromium.
    - [x] Rätta tidtabellen, fiskeboken, erfarenheten, ordlistorna och uppdragsboken. ✅ v91: tidtabellen räknar i minuter (inga 8.60), fiskeboken visar bara landets platser, kvällsfiskar, rekord och tävling (Morgonlandet: tre platser), stekt ris använder `xpNeed(m)`, husbonusen bara i Kanto, Unown-ord för alla 26 bokstäver på varje nivå, dagens uppdrag godkänner utvecklad fångst, kartknappen visar "1 stulen", Carl har råd för Stålberget och borgen och tar det som stoppar stigen före läxan, kapitel 7 öppnas efter Sam, räknesteg 1 håller sig till 10, Verkstaden pekar mot Lotte Mart, ledarnas returstrider högst nivå 75. (Äggen rättades i v90.)
    - [x] Prova ett kort vägval i Virvelöarna. ✅ v92: Överfarten (`MO_BLOCK.virvel` vid stopp 2, `playVag` i `aventyr-virvel.js`): vänd en pil, "Hör igen", "Visa mig" efter en miss, blinkande ruta efter två, valfri längre väg till en skattkista (`beats.vag`, `beats.vagskatt`). Testat i Chromium.
    - [x] Fler moment på stigen (föräldern ville bygga vidare och utvärdera senare). ✅ v93: `aventyr-huvudvag.js` med Bärspåret (Bärskogen, stopp 5), Lyktbron (Lyktstaden, stopp 3) och Isbron (Isgrottan, stopp 5). Lyktmönstret och isglidet fick hjälp (nummer, Visa igen, Visa mig, ledtråd efter två missar). Dörren i Nattborgen: uppläst ledtråd, Sam hjälper, gå tillbaka, bara första svaret räknas. Testat i Chromium.
    - [ ] Utvärdera momenten när barnen kommer dit: förstår de målet, vill de göra en tur till, tar Selma den långa vägen? Färjestad, Ruinerna, Klocktornet och Stålberget har redan egna stopp på stigen (fyren, stenen, trappan, ljuset).
+20. ✅ **[Ny granskning av akt 2 i v93](GRANSKNING-AKT-2-V93.md)** dokumenterad i v94. Huvudväg, avbrott, samling, stöd, svårighetsgrad, gamla sparningar och offline provade i Chromium. Nedan är förslag från granskningen. Inga av dessa fel har rättats i v94.
+   - [ ] Bevara originalen vid ogiltig eller avbruten import och vid fullt lagringsutrymme. Prova både gamla och nya kopior.
+   - [ ] Stoppa en gammal flik från att skriva över nyare framsteg. Prova kistan i Bärskogen med samma tränare i två flikar.
+   - [ ] Skilj saknad nyckel från läsfel även vid resa och för plånboken. Kontrollera att slutbelöningen går att slutföra om en skrivning misslyckas.
+   - [ ] Gör hjälpen synlig i Bärspåret, uppdatera den vid omspelning på Lyktbron och efter ändrade pilar på Överfarten. Stoppa båten när spelaren lämnar.
+   - [ ] Behåll dagens försök i Brända tornet när bollar saknas. Kontrollera mattesteg 2 och 3 mot föräldrarsidan.
+   - [ ] Visa nästa faktiska hinder och läs upp ett uppdrag åt gången. Prova Veras råd, frivillig omväg till skatten och möjligheten att önska ett nytt ägg med barnen.
 
 Varje steg är ett eget bygge med test och push. Akt 2 är stor, minst lika stor som akt 1, och tar många omgångar.
 
