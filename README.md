@@ -4,7 +4,7 @@ En Pokédex med spel för Svante (6 år) och Selma (9 år) på iPad. Allt är p�
 
 **Appen:** https://jimmykar.github.io/SvanteDex/. Öppna den i Safari och välj Dela → Lägg till på hemskärmen.
 
-> **Senast uppdaterad den 21 december 2026** (v108). Båten till Mästarön går först när man har fångat minst 120 av de 151 Pokémon. Den som redan har varit på ön stängs inte ute.
+> **Senast uppdaterad den 23 december 2026** (v108). Ny granskning av hela spelet med betyg och alla fynd per typ: [GRANSKNING-HELA-SPELET-V108.md](GRANSKNING-HELA-SPELET-V108.md). Spelet är inte ändrat sedan den 21 december.
 
 ---
 
@@ -323,6 +323,7 @@ Knappen **Tillsammans** på startsidan syns när det finns minst två tränare. 
 | `sw.js` | Offline och uppdateringar (höj `APP` vid varje ändring) |
 | `CLAUDE.md` | Regler för den som bygger vidare |
 | `GRANSKNING-AKT-2.md` | Tester och förbättringsförslag för Morgonlandet |
+| `GRANSKNING-HELA-SPELET-V108.md` | Hela spelet: betyg per område och alla fynd per typ, med nummer |
 | `GRANSKNING-SPEL-V100.md` | Spelmekanik, upplevelse och svårighet i Kanto och Morgonlandet, med provkörda strider |
 | `PLAN.md` | Allt som har byggts och idéer för nästa steg |
 
