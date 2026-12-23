@@ -153,6 +153,18 @@
       text: `Hurra, ${ME.name}! Alla jublar. Det regnar blommor! Du får Celebi-kransen. Den finns i din garderob i byn.`,
       buttons: [['ok', 'Hurra!', 'yellow']] });
   };
+  // Liggande iPad (v109): gör kartan lägre om den gula knappen annars hamnar under skärmkanten.
+  const fitMap = () => {
+    const map = $('.adv-map', view), go = $('#go', view);
+    if (!map || !go) return;
+    map.style.height = ''; map.style.minHeight = '';
+    if (innerWidth <= innerHeight || innerHeight < 600) return;
+    const over = go.getBoundingClientRect().bottom + scrollY + 10 - innerHeight;
+    if (over > 0) { map.style.minHeight = '0'; map.style.height = `${Math.max(320, map.offsetHeight - over)}px`; }
+  };
+  window.addEventListener('resize', fitMap);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitMap); // höjderna ändras när typsnittet har laddats
+
   const renderMap = () => {
     if (AV.locked()) { renderLocked(); return; }
     stopSpeaking();
@@ -200,7 +212,7 @@
       ? `<button type="button" class="glitter" id="glitterBtn" style="left:${mx(STOPS[gi].x + 5)}%;top:${my(STOPS[gi].y - 10)}%" aria-label="Glittrande gräs"><span></span><span></span><span></span></button>` : '';
     const doorBtn = a.deep && pos === STOPS.length - 1 && P.beaten.includes(pos) && doorOpen()
       ? `<button type="button" class="stop side-hut" id="doorBtn" style="left:${mx(last.x + 1)}%;top:${my(last.y + 30)}%" aria-label="Den hemliga dörren"><span class="dotbig" style="background:#120E1F">${DOOR}</span><span class="stop-label">Hemliga dörren</span></button>` : '';
-    const holeBtn = a.id === 'grotta' && deepInfo().done ? `<button type="button" class="deep-spot" id="deepSpot" style="left:${mx(53)}%;top:${my(64)}%" aria-label="Svarta hålet"><span></span><span class="stop-label">Hålet</span></button>` : '';
+    const holeBtn = a.id === 'grotta' && deepInfo().done ? `<button type="button" class="deep-spot" id="deepSpot" style="left:${mx(51)}%;top:${my(66)}%" aria-label="Svarta hålet"><span></span><span class="stop-label">Hålet</span></button>` : '';
     const colSd = (a.sides || []).find((sd) => !sd.type || sd.type === 'collect');
     const qk = colSd ? (colSd.quest || 'lotta') : 'lotta', snowy = !!(colSd && colSd.type === 'collect');
     const q = (state.extra && state.extra.quest && state.extra.quest[qk]) || {};
@@ -295,6 +307,7 @@
         </div>
       </div>`;
 
+    fitMap();
     if (a.id === 'farje') view.querySelector('#stugaBtn').onclick = AV.openStuga;
     $('#teamBtn', view).addEventListener('click', renderTeam);
     $('#tipBtn', view).addEventListener('click', () => Carl.open({ where: 'map' }));

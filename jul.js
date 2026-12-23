@@ -104,7 +104,7 @@
   };
 
   // 1–23 december: nedräkning och ett paket att skaka.
-  const HINTS = ['Det prasslar i paketet!', 'Det låter som en Pokéboll.', 'Paketet är mjukt på ena sidan.', 'Något rör sig där inne!', 'Det klirrar som mynt.'];
+  const HINTS = ['Det prasslar i paketet!', 'Det låter som en stjärnboll.', 'Paketet är mjukt på ena sidan.', 'Något rör sig där inne!', 'Det klirrar som mynt.'];
   const renderFore = () => {
     const n = daysLeft(), text = n === 1
       ? `Hej ${ME.name}! I morgon är det julafton. Då kommer jag med en julklapp till dig. Du får skaka på paketet, men inte öppna det än!`
@@ -189,10 +189,10 @@
   // 25–31 december: en liten klapp under granen varje dag.
   const SMALL = [
     ['coins', 20, '20 mynt'],
-    ['balls', 3, 'tre Pokébollar'],
+    ['balls', 3, 'tre stjärnbollar'],
     ['potions', 2, 'två drycker'],
     ['coins', 20, '20 mynt'],
-    ['balls', 3, 'tre Pokébollar'],
+    ['balls', 3, 'tre stjärnbollar'],
     ['potions', 2, 'två drycker'],
     ['coins', 30, '30 mynt']
   ];

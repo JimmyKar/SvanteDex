@@ -173,15 +173,15 @@
           PR.spend(5); ctx.onHelp();
           const q = ctx.question;
           const left = [...view.querySelectorAll('.ask-opts .pick:not(:disabled)')];
-          if (q.kind === 'truth') {
-            const real = BY_ID.get(ctx.wild.id).types[0];
-            out.text = `Psst! ${BY_ID.get(ctx.wild.id).name} är en ${TYPES[real][0]}-Pokémon. Stämmer det med det som står i texten?`;
-          } else if (left.length > 2) {
+          if (left.length > 2) {
             const wrongBtn = shuffle(left.filter((b) => b.dataset.o !== q.answer))[0];
             wrongBtn.disabled = true; wrongBtn.classList.add('gone');
             out.text = `Jag tog bort ${wrongBtn.dataset.o}. Det är inte rätt svar. Nu är det lite lättare!`;
           } else {
-            out.text = `Rätt svar börjar på ${q.answer[0].toUpperCase()}. Läs texten igen!`;
+            // Två svar kvar: visa meningen där svaret finns, annars så många ord att svaren går att skilja åt.
+            const other = (left.find((b) => b.dataset.o !== q.answer) || { dataset: { o: '' } }).dataset.o.split(' '), w = q.answer.split(' ');
+            let n = 0; while (n < w.length - 1 && w[n] === other[n]) n++;
+            out.text = q.help ? `Läs den här meningen en gång till: ${q.help}` : w.length > 1 ? `Rätt svar börjar så här: ${w.slice(0, n + 1).join(' ')} …` : `Rätt svar börjar på ${q.answer[0].toUpperCase()}. Läs texten igen!`;
           }
         }
       }

@@ -41,6 +41,10 @@ if (window.Profiles) {
   const BY_ID = new Map(POKEMON.map((p) => [p.id, p]));
   // Typer som finns bland de Pokémon som syns (Mörker kommer först i akt 2)
   const DEX_TYPES = TYPE_ORDER.filter((t) => PR.dexList().some((p) => p.types.includes(t)));
+  // Familjen för den som är Mästare (v109): de nya Pokémon (152–251) räknas med, till exempel Onix → Steelix.
+  // data.js har bara Kanto-familjen på 1–151. Läs alltid familjen med fam(p).
+  const FAM2 = new Map(POKEMON.filter((p) => p.id > 151).flatMap((p) => p.evo.flat().filter((id) => id <= 151).map((id) => [id, p])));
+  const fam = (p) => { const q = PR.dexMax() > 151 && FAM2.get(p.id); return q ? { evo: q.evo, more: q.more } : { evo: p.evo, more: p.more }; };
   const img = (id) => `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${id}.png`;
   const num = (id) => '#' + String(id).padStart(3, '0');
   const tint = (t, pct = 22) => {
@@ -314,6 +318,8 @@ if (window.Profiles) {
         }
       };
       await Promise.all([worker(), worker(), worker(), worker()]);
+      // Bokstäverna på Unown-väggen i Morgonlandet (sparas av sw.js)
+      if (DEXMAX > 151) await Promise.all([...'abcdefghijklmnopqrstuvwxyz'].map((c) => fetch(`https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/201${c === 'a' ? '' : '-' + c}.png`, { mode: 'cors' }).catch(() => {})));
       const now = await countSaved();
       btn.disabled = false; btn.textContent = 'Spara alla bilder';
       show(now);
@@ -341,14 +347,15 @@ if (window.Profiles) {
       ['Styrka', Math.max(p.atk, p.spa)],
       ['Tålighet', Math.round((p.hp + p.df + p.spd) / 3)]
     ];
-    const evo = p.evo.length ? `
+    const F = fam(p);
+    const evo = F.evo.length ? `
       <section class="panel evo-panel"><h2>Så utvecklas den</h2><div class="evo">
-        ${p.evo.map((stage) => `<div class="stage">${stage.map((m) => {
+        ${F.evo.map((stage) => `<div class="stage">${stage.map((m) => {
           const e = BY_ID.get(m);
           return `<a href="#p-${m}" class="${m === id ? 'evo-me' : ''}" ${m === id ? 'aria-current="page"' : ''}><img src="${img(m)}" alt="" loading="lazy" style="background:${tint(e.types[0])}">${esc(e.name)}</a>`;
         }).join('')}</div>`).join(`<span class="arrow">${I.arrow}</span>`)}
-      </div>${p.more ? '<p class="hint" style="margin-top:8px">Fler i familjen finns i senare Pokémon-spel.</p>' : ''}</section>` : `
-      <section class="panel evo-panel"><h2>Så utvecklas den</h2><p class="hint" style="font-size:18px">${p.more ? `${esc(p.name)} har familj i senare Pokémon-spel. De finns inte i SvanteDex än.` : `${esc(p.name)} utvecklas inte. Den är alltid sig lik!`}</p></section>`;
+      </div>${F.more ? '<p class="hint" style="margin-top:8px">Fler i familjen finns i senare Pokémon-spel.</p>' : ''}</section>` : `
+      <section class="panel evo-panel"><h2>Så utvecklas den</h2><p class="hint" style="font-size:18px">${F.more ? `${esc(p.name)} har familj i senare Pokémon-spel. De finns inte i SvanteDex än.` : `${esc(p.name)} utvecklas inte. Den är alltid sig lik!`}</p></section>`;
 
     view.innerHTML = `
       <div class="bar">
@@ -776,9 +783,9 @@ if (window.Profiles) {
       return makeStatement();
     }
     // Utveckling
-    const flat = p.evo.flat();
-    const stage = p.evo.findIndex((s) => s.includes(p.id));
-    const later = stage >= 0 && p.evo[stage + 1] ? p.evo[stage + 1] : [];
+    const evo = fam(p).evo, flat = evo.flat();
+    const stage = evo.findIndex((s) => s.includes(p.id));
+    const later = stage >= 0 && evo[stage + 1] ? evo[stage + 1] : [];
     if (!later.length) return makeStatement();
     const truth = Math.random() < 0.5;
     const target = truth ? later[Math.floor(Math.random() * later.length)] : randId(flat);
@@ -1057,6 +1064,11 @@ if (window.Profiles) {
     }
     lastRoute = h;
   };
+
+  // Appen kan ha legat öppen över natten: räkna om julknappen när den syns igen (v109).
+  const wake = () => { if (document.visibilityState === 'visible' && home && !home.hidden && window.Jul && $('#julBtn', home)) window.Jul.home($('#julBtn', home)); };
+  document.addEventListener('visibilitychange', wake);
+  window.addEventListener('pageshow', wake);
 
   if (!ME) {
     // Ingen spelare vald än: visa Vem är du? eller Skapa tränare.

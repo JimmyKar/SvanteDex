@@ -4,7 +4,7 @@ En Pokédex med spel för Svante (6 år) och Selma (9 år) på iPad. Allt är p�
 
 **Appen:** https://jimmykar.github.io/SvanteDex/. Öppna den i Safari och välj Dela → Lägg till på hemskärmen.
 
-> **Senast uppdaterad den 23 december 2026** (v108). Ny granskning av hela spelet med betyg och alla fynd per typ: [GRANSKNING-HELA-SPELET-V108.md](GRANSKNING-HELA-SPELET-V108.md). Spelet är inte ändrat sedan den 21 december.
+> **Senast uppdaterad den 23 december 2026** (v109). Nya läsfrågor som kräver läsförståelse till alla 251 Pokémon (`fragor.js`), och räkneuppgifter i två led från steg 2. Gula knappen syns alltid när iPaden ligger ner. Den som är Mästare ser rätt utvecklingar. Senaste granskningen: [GRANSKNING-HELA-SPELET-V108.md](GRANSKNING-HELA-SPELET-V108.md).
 
 ---
 
@@ -114,6 +114,7 @@ En Pokédex med spel för Svante (6 år) och Selma (9 år) på iPad. Allt är p�
   - **Hamnen:** fiske med havets Pokémon (Remoraid, Chinchou, Qwilfish, Corsola, Mantine …). Fiskeboken i Morgonlandet är egen: den visar bara Morgonlandets tre fiskeplatser (med fiskar som bara nappar på kvällen), rekord och fisketävling från Morgonlandet, och utmaningen gäller alla tre platserna.
   - **Fyren:** efter den läskiga kvällen är fyren släckt. Fyrvaktaren Gösta behöver en Pokémon av typen Elektrisk (till exempel Mareep) för att tända den igen.
 - **Uppdragsboken** (knappen Uppdrag) visar först ett gult kort med **Nästa steg** (`nextGoal()` i `aventyr-morgon.js`: momentet på stigen, berättelsen som väntar, ledaren, kartbitarna eller Nattborgen) som läses upp automatiskt. Under "Fler saker att göra" finns dagens läxa, dagens uppdrag, ägget, insektstävlingen (på tävlingsdagar), fyren, kartan och resten, öppna först. Siffran på knappen visar hur många som är kvar.
+- **Läsfrågor när man fångar** (v109): varje Pokémon har en lätt och en svår fråga i `fragor.js`. Lässteg 0–1 får mest den lätta, där svaret är omformulerat. Steg 2 får mest den svåra, och steg 3–4 den svåra, där man måste förstå eller dra en slutsats. "Vem handlar det om?" och en typfråga utan svaret i texten kommer ibland. Samma läsfråga ställs inte två gånger om samma vilda Pokémon. Var tredje fråga är matte, och från mattesteg 2 är ungefär var tredje av dem i två led. Läsläxan i Skolan använder samma läsfrågor.
 - **Den gula knappen** säger vad momentet på stigen är (`label` i `MO_BLOCK`, till exempel "Hitta bären"), och texten under kartan (`hint`) berättar vad som har hänt. Carl säger samma sak först i sina tips.
 - **Ledartips:** efter två förluster mot samma ledare i Morgonlandet ger ledaren ett konkret tips om vilken typ som hjälper (Vera: Mareep i gräset och Blixt). I Nattborgen viskar Sam tipset. Räknas i `extra.forlust`.
 - **Lilla båten** på Virvelöarna ligger kvar vid bryggan tills skattkistan är tagen, så man kan styra en gång till längs den nedre raden.
@@ -287,6 +288,7 @@ Knappen **Tillsammans** på startsidan syns när det finns minst två tränare. 
 |---|---|
 | `index.html` | Sidan som laddar allt |
 | `style.css`, `aventyr.css` | Utseende |
+| `fragor.js` | Läsfrågorna, en rad per Pokémon. Kontrolleras av `node tests/fragor.js` |
 | `data.js` | Fakta och svenska texter för Pokémon 1–251. Nr 152 och uppåt (akt 2) syns bara för den som är Mästare. Siffror från PokéAPI:s tabeller på GitHub. |
 | `tranare.js` | Tränare, figurer, kläder, mynt, föräldrarsida, säkerhetskopior, motorn för anpassad svårighet och hur många Pokémon som syns i SvanteDex (`dexMax`) |
 | `app.js` | Uppslagsverket, minispelen och navigeringen |
@@ -335,7 +337,7 @@ Knappen **Tillsammans** på startsidan syns när det finns minst två tränare. 
 
 ## Test av sparningar
 
-Kör `python3 tests/kopia.py` med Playwright och Chromium. Testet använder en lokal provsida och påhittade tränare. Det provar bland annat full lagring, avbrott och återställning av en äldre kopia. Kör även `python3 -B tests/flikar.py` för kistan i Bärskogen, olika tränare, omladdning och läsfel under båtresan. `python3 -B tests/final.py` provar plånboken och skrivfel mitt i slutbelöningen.
+Kör `python3 tests/kopia.py` med Playwright och Chromium. Testet använder en lokal provsida och påhittade tränare. Det provar bland annat full lagring, avbrott och återställning av en äldre kopia. Kör `node tests/fragor.js` när en text i `data.js` eller en fråga ändras. Kör även `python3 -B tests/flikar.py` för kistan i Bärskogen, olika tränare, omladdning och läsfel under båtresan. `python3 -B tests/final.py` provar plånboken och skrivfel mitt i slutbelöningen.
 
 ## Granskning av akt 2
 

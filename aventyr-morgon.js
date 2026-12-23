@@ -344,33 +344,32 @@
     else { const x = 3 + rnd(7), y = 3 + rnd(7); if (rnd(2)) { q = `${x} båtar har ${y} Pokémon i varje. Hur många Pokémon?`; r = x * y; } else { q = `${x * y} drakfrukter delas lika mellan ${x} ${a}. Hur många får var och en?`; r = y; } near = 4; }
     return { q, right: String(r), choices: opts(r, near, max).map(String), kind: 'math' };
   };
-  const readQ = () => {
-    const lvl = PR.textLevel(), ids = PR.dexList().filter((p) => p.id > 151 && p.id !== 201 && p.text).map((p) => p.id);
-    const id = ids.length ? ids[rnd(ids.length)] : 152, p = BY_ID.get(id);
-    const sent = (p.text.match(/[^.!?]+[.!?]+/g) || [p.text]).map((x) => x.trim());
-    const text = sent.slice(0, lvl === 'latt' ? 1 : lvl === 'mellan' ? 2 : 3).join(' ').split(p.name).join('???');
-    const others = new Set([id]);
-    while (others.size < (lvl === 'svar' ? 4 : 3)) others.add(ids[rnd(ids.length)]);
-    return { q: `${text} Vem är ???`, right: p.name, choices: AV.shuffle([...others].map((x) => BY_ID.get(x).name)), kind: 'read', pic: id };
+  // Läsläxan använder samma läsfrågor som i äventyret (fragor.js, lasQuestion i aventyr-strid.js). asked = redan ställda i dag.
+  const readQ = (asked) => {
+    const ids = PR.dexList().filter((p) => p.id > 151 && !asked.has(p.id)).map((p) => p.id);
+    const id = ids.length ? ids[rnd(ids.length)] : 152, st = PR.step('read'), f = AV.lasQuestion(id, st, st >= 3 ? 4 : st === 2 ? 3 : 2);
+    asked.add(id);
+    return { q: `${f.text} ${f.q}`, right: f.answer, choices: f.options, kind: 'read', pic: id };
   };
   const visitSkola = async () => {
     const k = skola(), lexDay = new Date().getDate() % 2 === 0 ? 'read' : 'math';
     const fig = PR.avatar(lexDay === 'read' ? ANNA : SARA_F, 120), who = lexDay === 'read' ? 'Fröken Anna' : 'Fröken Sara';
     if (lexDone()) { await modal({ title: who, fig, text: `Bra jobbat i dag, ${ME.name}! Du har gjort ${k.n} ${k.n === 1 ? 'läxa' : 'läxor'}. Kom tillbaka i morgon, då har vi en ny läxa.` }); return; }
     const ans = await modal({ title: 'Skolan', html: `<div class="mo-pair">${PR.avatar(ANNA, 110)}${PR.avatar(SARA_F, 110)}</div>`,
-      text: `Hej ${ME.name}! Vi är fröken Anna och fröken Sara. Varje dag har vi en liten läxa. I dag har ${who.toLowerCase()} ${lexDay === 'read' ? 'en läsläxa' : 'en räkneläxa'}. Vill du göra den?`,
+      text: `Hej ${ME.name}! Vi är fröken Anna och fröken Sara. Varje dag har vi en liten läxa. I dag har ${who.replace('Fr', 'fr')} ${lexDay === 'read' ? 'en läsläxa' : 'en räkneläxa'}. Vill du göra den?`,
       buttons: [['nej', 'Inte nu'], ['ja', 'Ja!', 'yellow']] });
     if (ans !== 'ja') return;
     let right = 0;
+    const asked = new Set();
     for (let n = 0; n < 3; n++) {
-      const Q = lexDay === 'read' ? readQ() : mathQ();
+      const Q = lexDay === 'read' ? readQ(asked) : mathQ();
       let first = true;
       for (;;) {
         const a = await modal({ title: `Fråga ${n + 1} av 3`, fig, text: Q.q, say: Q.kind === 'math' || PR.textLevel() === 'latt',
           buttons: Q.choices.map((c) => [c, esc(c), 'yellow']) });
         const ok = a === Q.right;
         if (first) { PR.skillResult(Q.kind, ok); if (ok) right++; }
-        if (ok) { await modal({ title: 'Rätt!', fig, pic: Q.pic, text: Q.kind === 'read' ? `Det var ${Q.right}!` : `Ja, svaret är ${Q.right}.` }); break; }
+        if (ok) { await modal({ title: 'Rätt!', fig, pic: Q.pic, text: `Ja, svaret är: ${Q.right}.` }); break; }
         first = false;
         await modal({ title: 'Inte riktigt', fig, text: 'Läs en gång till och försök igen!', buttons: [['ok', 'Okej', 'yellow']] });
       }

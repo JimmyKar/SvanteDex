@@ -22,10 +22,6 @@
   // ---------- Läsfrågor ----------
   const TYPE_LIST = Object.keys(TYPES).filter((t) => t !== 'dark' || PR.dexMax() > 151); // Mörker finns bara i akt 2
   const typeName = (t) => TYPES[t][0];
-  const firstSentences = (p, n) => {
-    const parts = p.text.match(/[^.!?]+[.!?]/g) || [p.text];
-    return parts.slice(0, n).map((s) => s.trim().split(p.name).join('Den')).join(' ').replace(/Den Den/g, 'Den');
-  };
   // Läsnivå: Lätt = en mening och två svar, Mellan = som förut, Svår = längre text och fyra svar.
   const NOPT_ = () => [2, 2, 3, 4, 4][PR.step('read')];
   const NSENT_ = () => [1, 1, 2, 3, 4][PR.step('read')];
@@ -41,6 +37,14 @@
   const makeMath = (id) => {
     const n = BY_ID.get(id).name, st = PR.step('math');
     const T = (text, q, ans, spread = 2, pics) => ({ kind: 'math', math: true, text, q, answer: String(ans), options: numOpts(ans, spread), pics });
+    // Från steg 2 är ungefär var tredje uppgift i två led (v109). Första ledets svar är ett av felsvaren.
+    const T2 = (text, q, ans, half, spread = 2) => { const o = T(text, q, ans, spread); if (half !== ans && half >= 0) { const w = o.options.filter((x) => x !== String(ans) && x !== String(half)); o.options = shuffle([String(ans), String(half), w[0]]); } return o; };
+    if (st >= 2 && Math.random() < 0.35) {
+      if (st === 2) { const a = rnd(5, 11), b = rnd(3, 8), c = rnd(2, 6); return T2(`${n} har ${a} bär. Den hittar ${b} till. Sedan äter den upp ${c}.`, 'Hur många bär har den nu?', a + b - c, a + b); }
+      if (st === 3) { const a = rnd(40, 90), b = rnd(8, 19), c = rnd(6, 15); return T2(`${n} har ${a} mynt. Den köper en mössa för ${b} mynt och en banan för ${c} mynt.`, 'Hur många mynt är kvar?', a - b - c, a - b, 10); }
+      if (st === 4) { const t = rnd(3, 9), k = rnd(3, 8), c = rnd(2, t - 1 || 2); return T2(`Det finns ${k} korgar med ${t} bär i varje. ${n} äter upp ${c} bär.`, 'Hur många bär är kvar?', t * k - c, t * k); }
+      const t = rnd(4, 9), k = rnd(3, 6), c = rnd(2, 6); return T2(`${n} samlar ${t * k} bär. Den delar dem lika mellan ${k} vänner. Sedan får varje vän ${c} bär till.`, 'Hur många bär har varje vän nu?', t + c, t);
+    }
     if (st === 0) { const a = rnd(1, 4), b = rnd(1, 4); return T(`Här är ${a} ${n}. Det kommer ${b} till.`, 'Hur många är de nu?', a + b, 1, [a, b]); }
     if (st === 1) {
       if (Math.random() < 0.5) { const a = rnd(2, 6), b = rnd(1, 4); return T(`${n} har ${a} bär. ${n} hittar ${b} bär till.`, 'Hur många bär har den nu?', a + b, 1); }
@@ -69,41 +73,39 @@
     if (r < 0.7) { const t = rnd(4, 12), k = rnd(3, 9); return T(`${t * k} Pokémon ska åka båt. Det får plats ${k} i varje båt.`, 'Hur många båtar behövs?', t, 1); }
     const a = rnd(200, 800), b = rnd(100, 199); return T(`${n} flög ${a} meter på morgonen och ${b} meter på kvällen.`, 'Hur långt flög den sammanlagt?', a + b, 100);
   };
-  const makeQuestion = (id) => {
+  // ---------- Läsfrågor med förståelse (v109) ----------
+  // Frågorna finns i fragor.js. Steg 0–1: lätt fråga med omformulerat svar. Steg 2: mest svåra. Steg 3–4: svåra.
+  // Typfrågan är ovanlig och har inte svaret i texten. asked = frågor som redan har ställts om samma vilda Pokémon.
+  const meningar = (p) => (p.text.split(p.name).join('§').match(/[^.!?]+[.!?]/g) || [p.text]).map((s) => s.trim().split('§').join(p.name));
+  const lasQuestion = (id, st, nopt, asked = new Set()) => {
+    const p = BY_ID.get(id), f = FRAGOR.get(id);
+    if (!f) return null;
+    const hard = st === 0 ? false : st === 1 ? Math.random() < 0.3 : st === 2 ? Math.random() < 0.7 : true;
+    const fr = [hard ? f.svar : f.latt, hard ? f.latt : f.svar].find((x) => !asked.has(x.q));
+    if (!fr) return null;
+    const sent = meningar(p)[f.mening - 1];
+    return { kind: 'las', text: st === 0 && fr === f.latt ? sent : p.text, q: fr.q, help: fr === f.latt ? sent : '',
+      options: shuffle([fr.right, ...shuffle(fr.wrong).slice(0, nopt - 1)]), answer: fr.right };
+  };
+  // Texten utan namn till "Vem handlar det om?". Meningar där namnet inte går att byta mot "den" tas bort.
+  const hideName = (p, n) => {
+    const all = meningar(p), ok = all.filter((s) => !new RegExp(`(^|\\s)(en|varje|bli|blir) ${p.name}`, 'i').test(s));
+    return (ok.length ? ok : all).slice(0, n).map((s) => { const x = s.split(p.name).join('den'); return x[0].toUpperCase() + x.slice(1); }).join(' ');
+  };
+  const makeQuestion = (id, asked = new Set()) => {
     qCount++;
     if (qCount % 3 === 0) return makeMath(id);
-    const p = BY_ID.get(id);
-    const kind = PR.step('read') === 0 ? pick(['type', 'truth']) : pick(['type', 'size', 'truth', 'who']);
-    const extra = (n) => n > 0 ? ' ' + firstSentences(p, n) : '';
-    if (kind === 'type') {
-      const t = p.types[0];
-      const others = shuffle(TYPE_LIST.filter((x) => !p.types.includes(x))).slice(0, NOPT_() - 1);
-      return { kind, text: `${p.name} är en ${typeName(t)}-Pokémon.${extra(NSENT_() - 1)}`, q: `Vilken typ är ${p.name}?`,
-        options: shuffle([t, ...others].map(typeName)), answer: typeName(t) };
-    }
-    if (kind === 'size') {
-      const weight = LV() === 'svar' && Math.random() < 0.5;
-      const right = weight ? `${fmt(p.w)} kg` : heightText(p.h);
-      const alts = new Set([right]);
-      for (const f of shuffle([0.2, 0.3, 0.5, 2, 3, 5, 8])) {
-        alts.add(weight ? `${fmt(Math.max(0.1, Math.round(p.w * f * 10) / 10))} kg` : heightText(Math.max(10, Math.round(p.h * f / 10) * 10)));
-        if (alts.size === NOPT_()) break;
-      }
-      const text = LV() === 'latt' ? `${p.name} är ${heightText(p.h)} lång.`
-        : LV() === 'svar' ? `${p.name} är ${heightText(p.h)} lång och väger ${fmt(p.w)} kg. ${heightCmp(p.h)}.${extra(1)}`
-        : `${p.name} är ${right} lång. ${heightCmp(p.h)}.`;
-      return { kind, text, q: weight ? `Hur mycket väger ${p.name}?` : `Hur lång är ${p.name}?`, options: shuffle([...alts]), answer: right };
-    }
-    if (kind === 'truth') {
-      const truth = Math.random() < 0.5;
-      const t = truth ? p.types[0] : pick(TYPE_LIST.filter((x) => !p.types.includes(x)));
-      const before = LV() === 'latt' ? '' : firstSentences(p, NSENT_() - 1) + ' ';
-      return { kind, text: `${before}${p.name} är en ${typeName(t)}-Pokémon.`, q: 'Är det sant?',
-        options: ['Sant', 'Falskt'], answer: truth ? 'Sant' : 'Falskt' };
+    const p = BY_ID.get(id), st = PR.step('read'), r = Math.random();
+    if (st === 0 || r < 0.8) { const q = lasQuestion(id, st, NOPT_(), asked); if (q) return q; }
+    // Typfrågan visar en mening som inte nämner typen, till exempel inte "är en ovanlig drake".
+    const clue = meningar(p).find((s) => !p.types.some((t) => s.toLowerCase().includes(typeName(t).toLowerCase().replace(/(isk|ande)$/, ''))));
+    if (st >= 2 && r >= 0.9 && clue) {
+      const t = p.types[0], others = shuffle(TYPE_LIST.filter((x) => !p.types.includes(x))).slice(0, NOPT_() - 1);
+      return { kind: 'type', text: clue, q: `Vilken typ är ${p.name}?`, options: shuffle([t, ...others].map(typeName)), answer: typeName(t) };
     }
     const others = [];
     while (others.length < NOPT_() - 1) others.push(SD.randId([id, ...others]));
-    return { kind: 'who', text: firstSentences(p, NSENT_()), q: 'Vem handlar det om?',
+    return { kind: 'who', text: hideName(p, NSENT_()), q: 'Vem handlar det om?',
       options: shuffle([id, ...others].map((x) => BY_ID.get(x).name)), answer: p.name, hideName: true };
   };
 
@@ -117,7 +119,9 @@
     const [rareText, chance] = sure ? ['Spårets Pokémon', 1] : forced && forced.chance ? [forced.label || rarity(wild.w)[0], forced.chance] : rarity(wild.w);
     const isNew = !state.caught.includes(wild.id);
     markSeen(wild.id);
-    let wrong = 0, busy = false, helped = false, question = makeQuestion(wild.id);
+    const asked = new Set(); // samma läsfråga ställs inte två gånger om samma Pokémon
+    const nextQ = () => { const q = makeQuestion(wild.id, asked); asked.add(q.q); return q; };
+    let wrong = 0, busy = false, helped = false, question = nextQ();
 
     const draw = () => {
       const hide = question.hideName;
@@ -180,7 +184,7 @@
         fb.className = 'feedback'; fb.textContent = 'Inte riktigt. Här kommer en ny fråga!';
         speak('Inte riktigt. Här kommer en ny fråga!');
         busy = true; await wait(1400); busy = false;
-        question = makeQuestion(wild.id); draw(); return;
+        question = nextQ(); draw(); return;
       }
       b.classList.add('right');
       if (safari && state.safari.balls <= 0) { busy = true; leaveSafari('Safaribollarna är slut! Tack för besöket.'); return; }
@@ -222,7 +226,7 @@
         fb.className = 'feedback'; fb.textContent = 'Åh nej, den kom loss! Svara på en ny fråga.';
         speak('Åh nej, den kom loss!');
         await wait(1600); busy = false;
-        question = makeQuestion(wild.id); draw();
+        question = nextQ(); draw();
       }
     };
     draw();
@@ -608,6 +612,6 @@
   };
 
   Object.assign(AV, {
-    renderWild, startBattle, renderTeam, finishRest
+    renderWild, startBattle, renderTeam, finishRest, lasQuestion
   });
 })();

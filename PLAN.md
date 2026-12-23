@@ -498,14 +498,19 @@ Ordning (ett steg i taget):
 27. **[Granskning av hela spelet i v108](GRANSKNING-HELA-SPELET-V108.md)** (betyg 4 av 5). Kvar att göra, i ordning:
    - [ ] S1: lås "Börja om äventyret" bakom föräldrarnas lösenord, med ångerkopia.
    - [ ] S2: visa senaste säkerhetskopia, påminn och be om skyddad lagring.
-   - [ ] U1: gula knappen synlig i Morgonlandet när iPaden ligger ner.
-   - [ ] T1: följ barnens väg till 120 fångade och justera vid behov.
-   - [ ] I1: rätt utvecklingar för den som är Mästare (SvanteDex och Sant eller falskt).
-   - [ ] I2: rätta meningar där namnet byts mot "Den".
-   - [ ] J1: uppdatera julknappen när appen öppnas igen.
+   - [x] U1: gula knappen synlig i Morgonlandet när iPaden ligger ner. ✅ v109 (`fitMap` i `aventyr-karta.js`).
+   - [x] T1: struket. Barnen klarade 120 lätt.
+   - [x] I1: rätt utvecklingar för den som är Mästare (SvanteDex och Sant eller falskt). ✅ v109 (`fam` i `app.js`).
+   - [x] I2: rätta meningar där namnet byts mot "Den". ✅ v109 (`hideName` i `aventyr-strid.js`).
+   - [x] J1: uppdatera julknappen när appen öppnas igen. ✅ v109.
    - [ ] S3 och S4: skydda oläsbara nycklar (hus, trädgård, album, jul, sedda, favoriter, tränarlistan).
    - [ ] K1: lägg skärmgenomgången, slumptesten, simulatorn och testet med gamla sparningar i `tests/`.
-   - [ ] Låga: S5, T2, T3, I3, I4, U2, U3, U4, N1, K2.
+   - [x] U3, N1 och I3. ✅ v109
+   - [x] T2: struket, spelet är redan för lätt.
+   - [ ] Låga: S5, I4, U2, U4, K2.
+28. **Lagom svårt i akt 2** (båda barnen är där, december 2026). Föräldern tycker att striderna är för lätta och att läsfrågorna hade svaret direkt i texten.
+   - [x] Läsfrågor med förståelse och matte i två led. ✅ v109
+   - [ ] Strider: samma svårighet för båda barnen. Mål ungefär 1 förlust per ledare, ibland 2. Bärskogen till Klocktornet höjs tydligt, resten lite. Ledarna byter Pokémon när barnet har övertag och dricker en dryck en gång. Inte alla nivåer lika mycket: +10 % överallt gör Isgrottan dubbelt så svår men lämnar mitten lätt. Väntar på att föräldern berättar var barnen är och vilken nivå lagen har.
 
 Varje steg är ett eget bygge med test och push. Akt 2 är stor, minst lika stor som akt 1, och tar många omgångar.
 
