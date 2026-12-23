@@ -162,8 +162,16 @@
     const over = go.getBoundingClientRect().bottom + scrollY + 10 - innerHeight;
     if (over > 0) { map.style.minHeight = '0'; map.style.height = `${Math.max(320, map.offsetHeight - over)}px`; }
   };
-  window.addEventListener('resize', fitMap);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitMap); // höjderna ändras när typsnittet har laddats
+  // Figuren står ovanför stoppet. Högst upp på kartan får den inte plats där och ställs i stället bredvid, in mot mitten (v112).
+  const placeMe = () => {
+    const map = $('.adv-map', view), me = map && $('.me', map);
+    if (!me) return;
+    me.classList.remove('me-left', 'me-right');
+    if (me.getBoundingClientRect().top < map.getBoundingClientRect().top + 2) me.classList.add(parseFloat(me.style.left) > 50 ? 'me-left' : 'me-right');
+  };
+  const layoutMap = () => { fitMap(); placeMe(); };
+  window.addEventListener('resize', layoutMap);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(layoutMap); // höjderna ändras när typsnittet har laddats
 
   const renderMap = () => {
     if (AV.locked()) { renderLocked(); return; }
@@ -307,7 +315,7 @@
         </div>
       </div>`;
 
-    fitMap();
+    layoutMap();
     if (a.id === 'farje') view.querySelector('#stugaBtn').onclick = AV.openStuga;
     $('#teamBtn', view).addEventListener('click', renderTeam);
     $('#tipBtn', view).addEventListener('click', () => Carl.open({ where: 'map' }));

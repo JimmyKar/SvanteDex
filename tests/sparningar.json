@@ -1,0 +1,985 @@
+{
+ "ny": {
+  "svantedex-profiles": {
+   "seq": 2,
+   "list": [
+    {
+     "id": "1",
+     "name": "Test",
+     "level": "latt",
+     "created": 1,
+     "look": {
+      "skin": "#FBE0CC",
+      "hair": "#6B4423",
+      "hairStyle": "kort",
+      "head": "keps",
+      "headColor": "#E8483B",
+      "shirt": "#3D8BEA",
+      "pants": "#1D2342"
+     }
+    },
+    {
+     "id": "2",
+     "name": "Syskon",
+     "level": "mellan",
+     "created": 2,
+     "look": {
+      "skin": "#FBE0CC",
+      "hair": "#6B4423",
+      "hairStyle": "kort",
+      "head": "keps",
+      "headColor": "#E8483B",
+      "shirt": "#3D8BEA",
+      "pants": "#1D2342"
+     }
+    }
+   ]
+  }
+ },
+ "kanto": {
+  "svantedex-profiles": {
+   "seq": 2,
+   "list": [
+    {
+     "id": "1",
+     "name": "Test",
+     "level": "latt",
+     "created": 1,
+     "look": {
+      "skin": "#FBE0CC",
+      "hair": "#6B4423",
+      "hairStyle": "kort",
+      "head": "keps",
+      "headColor": "#E8483B",
+      "shirt": "#3D8BEA",
+      "pants": "#1D2342"
+     }
+    },
+    {
+     "id": "2",
+     "name": "Syskon",
+     "level": "mellan",
+     "created": 2,
+     "look": {
+      "skin": "#FBE0CC",
+      "hair": "#6B4423",
+      "hairStyle": "kort",
+      "head": "keps",
+      "headColor": "#E8483B",
+      "shirt": "#3D8BEA",
+      "pants": "#1D2342"
+     }
+    }
+   ]
+  },
+  "svantedex-p1-adventure": {
+   "v": 2,
+   "uid": 20,
+   "team": [
+    {
+     "uid": 1,
+     "id": 6,
+     "lvl": 30,
+     "xp": 10,
+     "hp": 90
+    },
+    {
+     "uid": 2,
+     "id": 25,
+     "lvl": 24,
+     "xp": 0,
+     "hp": 60
+    },
+    {
+     "uid": 3,
+     "id": 131,
+     "lvl": 22,
+     "xp": 0,
+     "hp": 70
+    }
+   ],
+   "box": [
+    {
+     "uid": 4,
+     "id": 143,
+     "lvl": 20,
+     "xp": 0,
+     "hp": 80
+    },
+    {
+     "uid": 5,
+     "id": 129,
+     "lvl": 10,
+     "xp": 0,
+     "hp": 30
+    }
+   ],
+   "caught": [
+    4,
+    5,
+    6,
+    25,
+    131,
+    143,
+    129,
+    16,
+    19
+   ],
+   "balls": 12,
+   "potions": 3,
+   "badges": [
+    "skog",
+    "strand",
+    "grotta",
+    "vulkan",
+    "sno"
+   ],
+   "area": "himmel",
+   "areas": {
+    "skog": {
+     "pos": 11,
+     "beaten": [
+      3,
+      7,
+      11
+     ],
+     "opened": [
+      5
+     ]
+    },
+    "strand": {
+     "pos": 11,
+     "beaten": [
+      3,
+      7,
+      11
+     ],
+     "opened": []
+    },
+    "grotta": {
+     "pos": 11,
+     "beaten": [
+      3,
+      7,
+      11
+     ],
+     "opened": []
+    },
+    "vulkan": {
+     "pos": 11,
+     "beaten": [
+      3,
+      7,
+      11
+     ],
+     "opened": []
+    },
+    "sno": {
+     "pos": 11,
+     "beaten": [
+      3,
+      7,
+      11
+     ],
+     "opened": []
+    },
+    "himmel": {
+     "pos": 4,
+     "beaten": [
+      3
+     ],
+     "opened": []
+    }
+   },
+   "extra": {
+    "quest": {
+     "lotta": {
+      "got": [
+       0,
+       1,
+       2
+      ],
+      "done": true
+     }
+    },
+    "trail": {
+     "skog-pika": true
+    },
+    "fish": {
+     "n": 12,
+     "rod": "bra",
+     "book": {},
+     "record": null
+    },
+    "daily": {
+     "day": "2026-12-19",
+     "done": true
+    }
+   },
+   "deep": {
+    "mewtwo": false
+   }
+  },
+  "svantedex-p1-wallet": {
+   "coins": 500,
+   "owned": [
+    "r-mastarkeps"
+   ]
+  },
+  "svantedex-p1-seen": [
+   1,
+   4,
+   25
+  ]
+ },
+ "mastare": {
+  "svantedex-profiles": {
+   "seq": 2,
+   "list": [
+    {
+     "id": "1",
+     "name": "Test",
+     "level": "latt",
+     "created": 1,
+     "look": {
+      "skin": "#FBE0CC",
+      "hair": "#6B4423",
+      "hairStyle": "kort",
+      "head": "keps",
+      "headColor": "#E8483B",
+      "shirt": "#3D8BEA",
+      "pants": "#1D2342"
+     }
+    },
+    {
+     "id": "2",
+     "name": "Syskon",
+     "level": "mellan",
+     "created": 2,
+     "look": {
+      "skin": "#FBE0CC",
+      "hair": "#6B4423",
+      "hairStyle": "kort",
+      "head": "keps",
+      "headColor": "#E8483B",
+      "shirt": "#3D8BEA",
+      "pants": "#1D2342"
+     }
+    }
+   ]
+  },
+  "svantedex-p1-adventure": {
+   "v": 2,
+   "uid": 20,
+   "team": [
+    {
+     "uid": 1,
+     "id": 6,
+     "lvl": 62,
+     "xp": 0,
+     "hp": 999
+    },
+    {
+     "uid": 2,
+     "id": 149,
+     "lvl": 60,
+     "xp": 0,
+     "hp": 999
+    }
+   ],
+   "box": [
+    {
+     "uid": 4,
+     "id": 143,
+     "lvl": 20,
+     "xp": 0,
+     "hp": 80
+    },
+    {
+     "uid": 5,
+     "id": 129,
+     "lvl": 10,
+     "xp": 0,
+     "hp": 30
+    }
+   ],
+   "caught": [
+    6,
+    25,
+    131,
+    143,
+    129,
+    124
+   ],
+   "balls": 12,
+   "potions": 3,
+   "badges": [
+    "skog",
+    "strand",
+    "grotta",
+    "vulkan",
+    "sno",
+    "himmel",
+    "spok",
+    "drak"
+   ],
+   "area": "drak",
+   "areas": {
+    "skog": {
+     "pos": 11,
+     "beaten": [
+      3,
+      7,
+      11
+     ],
+     "opened": [
+      5
+     ]
+    },
+    "strand": {
+     "pos": 11,
+     "beaten": [
+      3,
+      7,
+      11
+     ],
+     "opened": []
+    },
+    "grotta": {
+     "pos": 11,
+     "beaten": [
+      3,
+      7,
+      11
+     ],
+     "opened": []
+    },
+    "vulkan": {
+     "pos": 11,
+     "beaten": [
+      3,
+      7,
+      11
+     ],
+     "opened": []
+    },
+    "sno": {
+     "pos": 11,
+     "beaten": [
+      3,
+      7,
+      11
+     ],
+     "opened": []
+    },
+    "himmel": {
+     "pos": 4,
+     "beaten": [
+      3
+     ],
+     "opened": []
+    },
+    "drak": {
+     "pos": 11,
+     "beaten": [
+      3,
+      7,
+      11
+     ],
+     "opened": []
+    }
+   },
+   "extra": {
+    "quest": {
+     "lotta": {
+      "got": [
+       0,
+       1,
+       2
+      ],
+      "done": true
+     }
+    },
+    "trail": {
+     "skog-pika": true
+    },
+    "fish": {
+     "n": 12,
+     "rod": "bra",
+     "book": {},
+     "record": null
+    },
+    "daily": {
+     "day": "2026-12-19",
+     "done": true
+    },
+    "puzzle": {
+     "got": [
+      "skog",
+      "strand",
+      "grotta",
+      "vulkan",
+      "djupet",
+      "sno",
+      "himmel",
+      "spok",
+      "tradgard"
+     ],
+     "placed": [
+      "skog",
+      "strand",
+      "grotta",
+      "vulkan",
+      "djupet",
+      "sno",
+      "himmel",
+      "spok",
+      "tradgard"
+     ],
+     "done": true
+    },
+    "drak": {
+     "met": true
+    },
+    "master": {
+     "visited": "2026-12-01",
+     "champ": 1,
+     "best": 5,
+     "teams": [],
+     "end": true
+    }
+   },
+   "deep": {
+    "mewtwo": false
+   }
+  },
+  "svantedex-p1-wallet": {
+   "coins": 200,
+   "owned": []
+  },
+  "svantedex-p1-house": {
+   "items": [
+    {
+     "id": "m-sang",
+     "x": 20,
+     "y": 90
+    },
+    {
+     "id": "m-julgran",
+     "x": 60,
+     "y": 90
+    }
+   ],
+   "wall": "#FFF",
+   "floor": "#DDD"
+  },
+  "svantedex-p1-morgon": {
+   "v": 2,
+   "land": "morgon",
+   "here": false,
+   "uid": 5,
+   "team": [
+    {
+     "uid": 1,
+     "id": 157,
+     "lvl": 90,
+     "xp": 0,
+     "hp": 999
+    },
+    {
+     "uid": 2,
+     "id": 237,
+     "lvl": 90,
+     "xp": 0,
+     "hp": 999
+    }
+   ],
+   "box": [],
+   "caught": [
+    155,
+    157,
+    237
+   ],
+   "balls": 9,
+   "potions": 2,
+   "badges": [
+    "farje",
+    "bar",
+    "ruin",
+    "lykt",
+    "klock",
+    "virvel",
+    "is",
+    "stal"
+   ],
+   "area": "stal",
+   "areas": {
+    "stal": {
+     "pos": 11,
+     "beaten": [
+      4,
+      8,
+      11
+     ],
+     "opened": []
+    }
+   },
+   "extra": {
+    "intro": true,
+    "karta": {
+     "got": [
+      "farje",
+      "bar",
+      "ruin",
+      "lykt",
+      "klock",
+      "virvel",
+      "is",
+      "stal"
+     ],
+     "stolen": null
+    },
+    "beats": {
+     "fyren": true,
+     "helpers": true,
+     "macke": true,
+     "lykt": true,
+     "toppen": true,
+     "sam": true,
+     "natt": true,
+     "ljus": true,
+     "tagstal": true,
+     "rune": true,
+     "kartahel": true,
+     "arrive-farje": true,
+     "arrive-bar": true,
+     "arrive-ruin": true,
+     "arrive-lykt": true,
+     "arrive-klock": true,
+     "arrive-virvel": true,
+     "arrive-is": true,
+     "arrive-stal": true
+    },
+    "helpers": [
+     {
+      "uid": 1,
+      "id": 6,
+      "lvl": 62
+     }
+    ],
+    "hgift": "2026-12-31"
+   }
+  }
+ },
+ "morgon": {
+  "svantedex-profiles": {
+   "seq": 2,
+   "list": [
+    {
+     "id": "1",
+     "name": "Test",
+     "level": "latt",
+     "created": 1,
+     "look": {
+      "skin": "#FBE0CC",
+      "hair": "#6B4423",
+      "hairStyle": "kort",
+      "head": "keps",
+      "headColor": "#E8483B",
+      "shirt": "#3D8BEA",
+      "pants": "#1D2342"
+     }
+    },
+    {
+     "id": "2",
+     "name": "Syskon",
+     "level": "mellan",
+     "created": 2,
+     "look": {
+      "skin": "#FBE0CC",
+      "hair": "#6B4423",
+      "hairStyle": "kort",
+      "head": "keps",
+      "headColor": "#E8483B",
+      "shirt": "#3D8BEA",
+      "pants": "#1D2342"
+     }
+    }
+   ]
+  },
+  "svantedex-p1-adventure": {
+   "v": 2,
+   "uid": 20,
+   "team": [
+    {
+     "uid": 1,
+     "id": 6,
+     "lvl": 62,
+     "xp": 0,
+     "hp": 999
+    },
+    {
+     "uid": 2,
+     "id": 149,
+     "lvl": 60,
+     "xp": 0,
+     "hp": 999
+    }
+   ],
+   "box": [
+    {
+     "uid": 4,
+     "id": 143,
+     "lvl": 20,
+     "xp": 0,
+     "hp": 80
+    },
+    {
+     "uid": 5,
+     "id": 129,
+     "lvl": 10,
+     "xp": 0,
+     "hp": 30
+    }
+   ],
+   "caught": [
+    6,
+    25,
+    131,
+    143,
+    129,
+    124
+   ],
+   "balls": 12,
+   "potions": 3,
+   "badges": [
+    "skog",
+    "strand",
+    "grotta",
+    "vulkan",
+    "sno",
+    "himmel",
+    "spok",
+    "drak"
+   ],
+   "area": "drak",
+   "areas": {
+    "skog": {
+     "pos": 11,
+     "beaten": [
+      3,
+      7,
+      11
+     ],
+     "opened": [
+      5
+     ]
+    },
+    "strand": {
+     "pos": 11,
+     "beaten": [
+      3,
+      7,
+      11
+     ],
+     "opened": []
+    },
+    "grotta": {
+     "pos": 11,
+     "beaten": [
+      3,
+      7,
+      11
+     ],
+     "opened": []
+    },
+    "vulkan": {
+     "pos": 11,
+     "beaten": [
+      3,
+      7,
+      11
+     ],
+     "opened": []
+    },
+    "sno": {
+     "pos": 11,
+     "beaten": [
+      3,
+      7,
+      11
+     ],
+     "opened": []
+    },
+    "himmel": {
+     "pos": 4,
+     "beaten": [
+      3
+     ],
+     "opened": []
+    },
+    "drak": {
+     "pos": 11,
+     "beaten": [
+      3,
+      7,
+      11
+     ],
+     "opened": []
+    }
+   },
+   "extra": {
+    "quest": {
+     "lotta": {
+      "got": [
+       0,
+       1,
+       2
+      ],
+      "done": true
+     }
+    },
+    "trail": {
+     "skog-pika": true
+    },
+    "fish": {
+     "n": 12,
+     "rod": "bra",
+     "book": {},
+     "record": null
+    },
+    "daily": {
+     "day": "2026-12-19",
+     "done": true
+    },
+    "puzzle": {
+     "got": [
+      "skog",
+      "strand",
+      "grotta",
+      "vulkan",
+      "djupet",
+      "sno",
+      "himmel",
+      "spok",
+      "tradgard"
+     ],
+     "placed": [
+      "skog",
+      "strand",
+      "grotta",
+      "vulkan",
+      "djupet",
+      "sno",
+      "himmel",
+      "spok",
+      "tradgard"
+     ],
+     "done": true
+    },
+    "drak": {
+     "met": true
+    },
+    "master": {
+     "visited": "2026-12-01",
+     "champ": 1,
+     "best": 5,
+     "teams": [],
+     "end": true
+    }
+   },
+   "deep": {
+    "mewtwo": false
+   }
+  },
+  "svantedex-p1-wallet": {
+   "coins": 200,
+   "owned": []
+  },
+  "svantedex-p1-house": {
+   "items": [
+    {
+     "id": "m-sang",
+     "x": 20,
+     "y": 90
+    },
+    {
+     "id": "m-julgran",
+     "x": 60,
+     "y": 90
+    }
+   ],
+   "wall": "#FFF",
+   "floor": "#DDD"
+  },
+  "svantedex-p1-morgon": {
+   "v": 2,
+   "land": "morgon",
+   "here": true,
+   "uid": 5,
+   "team": [
+    {
+     "uid": 1,
+     "id": 157,
+     "lvl": 90,
+     "xp": 0,
+     "hp": 999
+    },
+    {
+     "uid": 2,
+     "id": 237,
+     "lvl": 90,
+     "xp": 0,
+     "hp": 999
+    }
+   ],
+   "box": [],
+   "caught": [
+    155,
+    157,
+    237
+   ],
+   "balls": 9,
+   "potions": 2,
+   "badges": [
+    "farje",
+    "bar",
+    "ruin",
+    "lykt",
+    "klock",
+    "virvel",
+    "is",
+    "stal"
+   ],
+   "area": "stal",
+   "areas": {
+    "stal": {
+     "pos": 11,
+     "beaten": [
+      4,
+      8,
+      11
+     ],
+     "opened": []
+    }
+   },
+   "extra": {
+    "intro": true,
+    "karta": {
+     "got": [
+      "farje",
+      "bar",
+      "ruin",
+      "lykt",
+      "klock",
+      "virvel",
+      "is",
+      "stal"
+     ],
+     "stolen": null
+    },
+    "beats": {
+     "fyren": true,
+     "helpers": true,
+     "macke": true,
+     "lykt": true,
+     "toppen": true,
+     "sam": true,
+     "natt": true,
+     "ljus": true,
+     "tagstal": true,
+     "rune": true,
+     "kartahel": true,
+     "arrive-farje": true,
+     "arrive-bar": true,
+     "arrive-ruin": true,
+     "arrive-lykt": true,
+     "arrive-klock": true,
+     "arrive-virvel": true,
+     "arrive-is": true,
+     "arrive-stal": true
+    },
+    "helpers": [
+     {
+      "uid": 1,
+      "id": 6,
+      "lvl": 62
+     }
+    ],
+    "hgift": "2026-12-31"
+   }
+  }
+ },
+ "gammal": {
+  "svantedex-profiles": {
+   "seq": 2,
+   "list": [
+    {
+     "id": "1",
+     "name": "Test",
+     "level": "latt",
+     "created": 1,
+     "look": {
+      "skin": "#FBE0CC",
+      "hair": "#6B4423",
+      "hairStyle": "kort",
+      "head": "keps",
+      "headColor": "#E8483B",
+      "shirt": "#3D8BEA",
+      "pants": "#1D2342"
+     }
+    },
+    {
+     "id": "2",
+     "name": "Syskon",
+     "level": "mellan",
+     "created": 2,
+     "look": {
+      "skin": "#FBE0CC",
+      "hair": "#6B4423",
+      "hairStyle": "kort",
+      "head": "keps",
+      "headColor": "#E8483B",
+      "shirt": "#3D8BEA",
+      "pants": "#1D2342"
+     }
+    }
+   ]
+  },
+  "svantedex-p1-adventure": {
+   "v": 1,
+   "uid": 3,
+   "team": [
+    {
+     "uid": 1,
+     "id": 4,
+     "lvl": 7,
+     "xp": 2,
+     "hp": 20
+    },
+    {
+     "uid": 2,
+     "id": 16,
+     "lvl": 5,
+     "xp": 0,
+     "hp": 14
+    }
+   ],
+   "box": [],
+   "caught": [
+    4,
+    16
+   ],
+   "balls": 5,
+   "potions": 1,
+   "badges": [],
+   "pos": 3,
+   "beaten": [
+    1
+   ],
+   "opened": [
+    2
+   ]
+  }
+ }
+}

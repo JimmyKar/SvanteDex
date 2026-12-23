@@ -4,7 +4,7 @@ En Pokédex med spel för Svante (6 år) och Selma (9 år) på iPad. Allt är p�
 
 **Appen:** https://jimmykar.github.io/SvanteDex/. Öppna den i Safari och välj Dela → Lägg till på hemskärmen.
 
-> **Senast uppdaterad den 23 december 2026** (v111). Svårare strider i akt 2: högre nivåer från Bärskogen till Virvelöarna, och ledarna byter Pokémon en gång och dricker en dryck en gång. Senaste granskningen: [GRANSKNING-HELA-SPELET-V108.md](GRANSKNING-HELA-SPELET-V108.md).
+> **Senast uppdaterad den 23 december 2026** (v112). Hela granskningen av v108 är åtgärdad. Figuren och namnet syns alltid på kartan, orden är lättare att träffa, och jämförelser som "längre än du" stämmer för båda barnen. Stridsreglerna ligger i `regler.js`. Senaste granskningen: [GRANSKNING-HELA-SPELET-V108.md](GRANSKNING-HELA-SPELET-V108.md).
 
 ---
 
@@ -51,7 +51,7 @@ En Pokédex med spel för Svante (6 år) och Selma (9 år) på iPad. Allt är p�
 - **Kvälls-Pokémon** efter klockan 18.
 - **Alla 151 går att fånga.** Den som har alla får en fest och Mew-kronan.
 - **Alla 251.** När du har fångat alla i Kanto och Morgonlandet blir det fest på kartan. Du får Celebi-kransen i garderoben. Alla 251 går att fånga med en enda tränare, vilken startpokémon man än väljer (testat med ett skript som räknar alla vägar). Professor Carls tips visar var varje Pokémon finns.
-- **Erfarenhetstrappan** (`xpNeed` i `aventyr.js`, v105): 8 × nivå till nästa nivå upp till nivå 30, sedan gradvis brantare. Nivå 50 kräver 600, nivå 70 kräver 1 120 och nivå 100 kräver 2 200. En motståndare ger 7 × sin nivå, men mot en motståndare mer än 5 nivåer under blir det gradvis mindre, ner till en fjärdedel vid 20 nivåer under (`weakXp`).
+- **Erfarenhetstrappan** (`xpNeed` i `regler.js`, v105): 8 × nivå till nästa nivå upp till nivå 30, sedan gradvis brantare. Nivå 50 kräver 600, nivå 70 kräver 1 120 och nivå 100 kräver 2 200. En motståndare ger 7 × sin nivå, men mot en motståndare mer än 5 nivåer under blir det gradvis mindre, ner till en fjärdedel vid 20 nivåer under (`weakXp`).
 - **Erfarenhet i strid:** den som fäller motståndaren får full erfarenhet och de andra pigga i laget hälften. Den som har varit ute i striden men blivit trött får en fjärdedel ("vilar, men lärde sig ändå lite!"). Den förblir trött tills den vilar, även om den går upp i nivå eller utvecklas.
 - **Göra Pokémon pigga igen:**
   - **Center** på stigen: där blir hela laget pigga, och man får minst tre stjärnbollar. Efteråt kan man trycka på Center (Vila här) igen när man vill.
@@ -294,6 +294,7 @@ Knappen **Tillsammans** på startsidan syns när det finns minst två tränare. 
 | `data.js` | Fakta och svenska texter för Pokémon 1–251. Nr 152 och uppåt (akt 2) syns bara för den som är Mästare. Siffror från PokéAPI:s tabeller på GitHub. |
 | `tranare.js` | Tränare, figurer, kläder, mynt, föräldrarsida, säkerhetskopior, motorn för anpassad svårighet och hur många Pokémon som syns i SvanteDex (`dexMax`) |
 | `app.js` | Uppslagsverket, minispelen och navigeringen |
+| `regler.js` | Reglerna för strider: attacker, utveckling, liv, skada, erfarenhet och ledarnas knep. Används av spelet och av simulatorn |
 | `aventyr.js` | Äventyrets grund: attacker, utveckling, områden, sparat läge, ikoner och rutan som frågar saker |
 | `aventyr-sidostigar.js` | Sidostigar, hyddor, spår, Dagens spår och motståndarnas utseende |
 | `aventyr-fiske.js` | Fisket, fiskespelet och fiskeboken |
@@ -337,9 +338,24 @@ Knappen **Tillsammans** på startsidan syns när det finns minst två tränare. 
 
 ---
 
-## Test av sparningar
+## Tester
 
-Kör `python3 tests/kopia.py` med Playwright och Chromium. Testet använder en lokal provsida och påhittade tränare. Det provar bland annat full lagring, avbrott och återställning av en äldre kopia. Kör `node tests/fragor.js` när en text i `data.js` eller en fråga ändras. Kör även `python3 -B tests/flikar.py` för kistan i Bärskogen, olika tränare, omladdning och läsfel under båtresan. `python3 -B tests/final.py` provar plånboken och skrivfel mitt i slutbelöningen. `python3 -B tests/trygg.py` provar skadade nycklar, börja om och ångra, påminnelsen om kopia, skadad tränarlista och julklappen. `python3 -B tests/ledare.py` provar ledarnas dryck och byte. `node tests/strider.js` simulerar alla strider i akt 2 och visar hur ofta man förlorar mot varje ledare.
+Alla ligger i `tests/` och använder påhittade sparningar. De med Python kräver Playwright och Chromium. Kör till exempel `python3 -B tests/gamla.py`.
+
+| Test | Provar | När |
+|---|---|---|
+| `gamla.py` | Äldre sparningar (även `v: 1`): inget som barnen har samlat försvinner | Alltid |
+| `trygg.py` | Skadade nycklar, börja om och ångra, påminnelsen om kopia, skadad tränarlista, julklappen | Sparningar |
+| `kopia.py` | Säkerhetskopior: full lagring, avbrott och återställning av en äldre kopia | Import, återställning |
+| `flikar.py` | Samma tränare i två flikar, omladdning, läsfel under båtresan | `save()`, resor |
+| `final.py` | Plånboken och skrivfel mitt i slutbelöningen | Slutet, mynt |
+| `ledare.py` | Ledarnas byte, dryck och tips i riktiga strider | Strider |
+| `node tests/strider.js` | Simulerar akt 2 och visar hur ofta man förlorar mot varje ledare | Nivåer, `regler.js` |
+| `node tests/fragor.js` | Läsfrågorna till alla 251 | `data.js`, `fragor.js` |
+| `skarmar.py [mapp]` | Alla skärmar och kartor i tre storlekar (cirka 4 minuter), med skärmbilder om man anger en mapp | Utseende, kartor |
+| `slump.py [första] [sista]` | Trycker på måfå och letar efter fel och saker som försvinner | Större ändringar |
+
+`hjalp.py` och `sparningar.json` delas av testerna.
 
 ## Granskning av akt 2
 

@@ -22,61 +22,13 @@
   const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
   const pick = (a) => a[Math.floor(Math.random() * a.length)];
 
-  // ---------- Attacker och typer ----------
-  const MOVE = {
-    normal: 'Tackla', fire: 'Eldslunga', water: 'Vattenstråle', grass: 'Bladvirvel', electric: 'Blixt',
-    bug: 'Insektsbett', flying: 'Vindpust', poison: 'Giftsprut', ground: 'Jordskalv', rock: 'Stenkast',
-    psychic: 'Tankevåg', fighting: 'Karateslag', ice: 'Isvind', ghost: 'Skuggslag', dragon: 'Drakklo',
-    fairy: 'Feglitter', steel: 'Stålslag', dark: 'Mörkerbett'
-  };
-  const SUPER = {
-    fire: ['grass', 'bug', 'ice', 'steel'], water: ['fire', 'rock', 'ground'], grass: ['water', 'rock', 'ground'],
-    electric: ['water', 'flying'], ice: ['grass', 'flying', 'dragon', 'ground'], fighting: ['rock', 'ice', 'steel', 'dark'],
-    poison: ['grass', 'fairy'], ground: ['fire', 'electric', 'rock', 'poison', 'steel'], flying: ['grass', 'bug', 'fighting'],
-    psychic: ['fighting', 'poison'], bug: ['grass', 'psychic', 'dark'], rock: ['fire', 'flying', 'bug', 'ice'],
-    ghost: ['psychic', 'ghost'], dragon: ['dragon'], fairy: ['dragon', 'fighting', 'dark'], steel: ['rock', 'ice', 'fairy'],
-    dark: ['psychic', 'ghost']
-  };
-  const effect = (moveType, targetTypes) => {
-    let m = 1;
-    for (const t of targetTypes) {
-      if (SUPER[moveType] && SUPER[moveType].includes(t)) m *= 2;
-      else if (moveType !== 'normal' && SUPER[t] && SUPER[t].includes(moveType)) m *= 0.5;
-    }
-    return Math.min(2, Math.max(0.5, m));
-  };
-  const movesFor = (id) => {
-    const p = BY_ID.get(id);
-    const list = p.types.map((t) => ({ name: MOVE[t], type: t, power: t === 'normal' ? 1 : 1.2 }));
-    if (list.length === 1) list.push(p.types[0] === 'normal' ? { name: 'Snabbattack', type: 'normal', power: 1 } : { name: 'Tackla', type: 'normal', power: 1 });
-    return list;
-  };
-
-  // ---------- Utveckling (nivåer anpassade för SvanteDex, snabbare än i spelen) ----------
-  const EVOLVE = {"1":[[2,10]],"2":[[3,20]],"4":[[5,10]],"5":[[6,22]],"7":[[8,10]],"8":[[9,22]],"10":[[11,4]],"11":[[12,6]],"13":[[14,4]],"14":[[15,6]],"16":[[17,11]],"17":[[18,22]],"19":[[20,12]],"21":[[22,12]],"23":[[24,14]],"25":[[26,15]],"27":[[28,14]],"29":[[30,10]],"30":[[31,15]],"32":[[33,10]],"33":[[34,15]],"35":[[36,15]],"37":[[38,15]],"39":[[40,15]],"41":[[42,14]],"43":[[44,13]],"44":[[45,15]],"46":[[47,15]],"48":[[49,19]],"50":[[51,16]],"52":[[53,15]],"54":[[55,20]],"56":[[57,17]],"58":[[59,15]],"60":[[61,16]],"61":[[62,15]],"63":[[64,10]],"64":[[65,15]],"66":[[67,17]],"67":[[68,15]],"69":[[70,13]],"70":[[71,15]],"72":[[73,19]],"74":[[75,16]],"75":[[76,15]],"77":[[78,25]],"79":[[80,15]],"81":[[82,19]],"84":[[85,19]],"86":[[87,21]],"88":[[89,24]],"90":[[91,15]],"92":[[93,16]],"93":[[94,15]],"96":[[97,16]],"98":[[99,17]],"100":[[101,15]],"102":[[103,15]],"104":[[105,17]],"109":[[110,22]],"111":[[112,26]],"116":[[117,20]],"118":[[119,20]],"120":[[121,15]],"129":[[130,12]],"133":[[134,15],[135,15],[136,15]],"138":[[139,25]],"140":[[141,25]],"147":[[148,19]],"148":[[149,34]]};
-  // Akt 2 (Morgonlandet). Bara nya Pokémon läggs till, så att inget i Kanto ändras.
-  Object.assign(EVOLVE, {"152":[[153,10]],"153":[[154,22]],"155":[[156,10]],"156":[[157,22]],"158":[[159,10]],"159":[[160,22]],"161":[[162,12]],"163":[[164,14]],
-    "165":[[166,12]],"167":[[168,14]],"170":[[171,19]],"172":[[25,8]],"173":[[35,8]],"174":[[39,8]],"175":[[176,14]],"177":[[178,16]],"179":[[180,10]],"180":[[181,22]],
-    "183":[[184,14]],"187":[[188,10]],"188":[[189,17]],"191":[[192,14]],"194":[[195,14]],"204":[[205,20]],"209":[[210,16]],"216":[[217,22]],"218":[[219,24]],
-    "220":[[221,22]],"223":[[224,18]],"228":[[229,18]],"231":[[232,18]],"236":[[106,15],[107,15],[237,15]],"238":[[124,20]],"239":[[125,20]],"240":[[126,20]],
-    "246":[[247,22]],"247":[[248,38]]});
-  // Nästa steg ska alltid komma minst fem nivåer efter det förra.
-  for (const list of Object.values(EVOLVE)) for (const [to, lvl] of list) {
-    if (EVOLVE[to]) EVOLVE[to] = EVOLVE[to].map(([t, l]) => [t, Math.max(l, lvl + 5)]);
-  }
+  // ---------- Regler (regler.js, samma som simulatorn i tests/strider.js använder) ----------
+  const RULES = window.Regler(BY_ID);
+  const { SUPER, effect, movesFor, EVOLVE, maxHp, atkStat, defStat, xpNeed, weakXp, isBig } = RULES;
 
   // ---------- Pokémon i äventyret ----------
-  const maxHp = (m) => Math.round(12 + m.lvl * 3 + BY_ID.get(m.id).hp * m.lvl / 40);
   const make = (id, lvl) => { const m = { uid: state ? state.uid++ : 0, id, lvl, xp: 0, hp: 0 }; m.hp = maxHp(m); return m; };
-  const atkStat = (m) => { const p = BY_ID.get(m.id); return Math.max(p.atk, p.spa); };
-  const defStat = (m) => { const p = BY_ID.get(m.id); return (p.df + p.spd) / 2; };
   const name = (m) => BY_ID.get(m.id).name;
-  // Erfarenhet till nästa nivå. Samma som förut (8 × nivå) upp till nivå 30, sedan gradvis brantare (v105):
-  // nivå 50 kräver 1,5 gånger så mycket, nivå 70 dubbelt. Ingen Pokémon tappar nivåer; de går bara upp långsammare.
-  const xpNeed = (m) => Math.round(m.lvl * 8 * (1 + Math.max(0, m.lvl - 30) / 40));
-  // Mot en mycket svagare motståndare ger striden mindre erfarenhet (v105): full upp till 5 nivåer under,
-  // sedan 5 procentenheter mindre per nivå ner till en fjärdedel vid 20 nivåer under.
-  const weakXp = (myLvl, foeLvl) => { const d = myLvl - foeLvl; return d <= 5 ? 1 : d >= 20 ? 0.25 : 1 - (d - 5) * 0.05; };
   const healAll = () => state.team.forEach((m) => { m.hp = maxHp(m); });
 
   // ---------- Områden ----------
@@ -219,7 +171,7 @@
       sides: [{ id: 'bar-fritids', type: 'mo', kind: 'fritids', from: 1, x: 96, y: 42, label: 'Fritids' },
         { id: 'bar-loppis', type: 'mo', kind: 'loppis', from: 3, x: 79, y: 36, label: 'Loppis' },
         { id: 'bar-tavling', type: 'mo', kind: 'tavling', from: 6, x: 33, y: 12, label: 'Insektstävlingen' },
-        { id: 'bar-helgedom', type: 'mo', kind: 'helgedom', from: 9, x: 6, y: 90, label: 'Den gamla stenen' }] },
+        { id: 'bar-helgedom', type: 'mo', kind: 'helgedom', from: 9, x: 9, y: 90, label: 'Den gamla stenen' }] },
     { id: 'ruin', land: 'morgon', name: 'Ruinerna', base: 15, layout: LAYOUT_A, mirror: false, bg: '#E8DFC9', deco: '#CDBE9C', road: '#F7EFD9', sky: '#BFE3F5',
       wildLabel: 'Stenar', wildColor: '#B6A136', wildIcon: 'rock',
       wild: [[74, 25], [201, 20], [177, 18], [27, 18], [41, 15], [231, 12], [206, 10], [203, 9], [95, 8], [207, 8], [213, 6], [235, 4], [196, 3]],
@@ -460,7 +412,6 @@
   };
   const LABEL = { start: 'Start', chest: 'Kista', trainer: 'Tränare', center: 'Center', leader: 'Ledare', boss: 'Utgång' };
   const isFight = (kind) => kind === 'trainer' || kind === 'leader' || kind === 'boss';
-  const isBig = (kind) => kind === 'leader' || kind === 'boss' || kind === 'mewtwo';
   const caughtCount = () => new Set(state.caught.filter((id) => id >= 1 && id <= 151)).size;
   const doorOpen = () => state.badges.length >= 5 && !deepInfo().mewtwo;
   const DOOR = '<svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#FFE27A" stroke-width="2.2" stroke-linejoin="round"><path d="M6 21V5a6 6 0 0 1 12 0v16z"/><circle cx="14.5" cy="13" r="1.2" fill="#FFE27A"/></svg>';
@@ -520,7 +471,7 @@
     MASTER, MORGON, NATTBORG, KEY, MKEY, LOCKED, locked, rawOf, inMorgon, longNight, landAreas, goLand, readMorgon, editKanto,
     MAIN, puzzleDone, secretOpen, badgeTotal,
     SD, ME, PR, fmt, LV, BY_ID, TYPES, img, tint, esc, speak, stopSpeaking, I, wordsHtml, shuffle, markSeen,
-    view, toast, heightText, heightCmp, $, wait, reduced, pick, SUPER, effect, movesFor, EVOLVE, maxHp, make,
+    view, toast, heightText, heightCmp, $, wait, reduced, pick, SUPER, effect, movesFor, EVOLVE, RULES, maxHp, make,
     atkStat, defStat, name, xpNeed, weakXp, healAll, KINDS, AREAS, allBadges, DEEP_AT, DEEP, SAFARI, SAFARI_PRICE,
     AREA, state, save, resetState, area, prog, unlocked, isNight, NIGHT, rollWild, ICON, isFight, isBig,
     caughtCount, doorOpen, DOOR, startMewtwo, deepInfo, stopStyle, labelOf, hpBar, pill, stats, modal,

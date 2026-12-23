@@ -1,5 +1,5 @@
-// Simulerar striderna i Morgonlandet med reglerna från aventyr-strid.js. Kör: node tests/strider.js [omgångar per startvän]
-// Lag, nivåer och EVOLVE läses från aventyr.js. Ändras stridsreglerna i aventyr-strid.js måste battle() ändras här också.
+// Simulerar striderna i Morgonlandet. Kör: node tests/strider.js [omgångar per startvän]
+// Reglerna kommer från regler.js och lagen från aventyr.js, så simulatorn följer spelet av sig själv.
 // Siffrorna är en jämförelse mellan versioner, inte ett facit för hur det går för barnen.
 const fs = require('fs'), vm = require('vm'), path = require('path');
 const read = (f) => fs.readFileSync(path.join(__dirname, '..', f), 'utf8');
@@ -9,56 +9,38 @@ vm.createContext(ctx);
 const run = (code, name) => { vm.runInContext(code.replace(/^\s*const (\w+)/, '$1'), ctx); return ctx[name]; };
 vm.runInContext(read('data.js').replace(/^const POKEMON/m, 'POKEMON'), ctx);
 const BY = new Map(ctx.POKEMON.map((p) => [p.id, p]));
-const SUPER = run(cut(/ {2}const SUPER = \{[\s\S]*?\n? *\};/), 'SUPER');
-const EVOLVE = run(cut(/ {2}const EVOLVE = \{[\s\S]*?\n? *\};/), 'EVOLVE');
-vm.runInContext(cut(/ {2}Object\.assign\(EVOLVE, \{[\s\S]*?\}\);/), ctx); // akt 2
+const { EVOLVE, maxHp, xpNeed: need, movesFor, damage, foeBoost, bestMove: best, foeMove, potionHp, xpGain, leaderTrick } = require('../regler.js')(BY);
 const AREAS = [...run(cut(/ {2}const MORGON = \[[\s\S]*?\n {2}\];/), 'MORGON'), run(cut(/ {2}const NATTBORG = \{[\s\S]*?\};/), 'NATTBORG')];
 
 let R = Math.random;
 const seed = (s) => { R = () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; };
-const types = (m) => BY.get(m.id).types;
-const effect = (mt, tt) => { let m = 1; for (const t of tt) { if (SUPER[mt] && SUPER[mt].includes(t)) m *= 2; else if (mt !== 'normal' && SUPER[t] && SUPER[t].includes(mt)) m *= 0.5; } return Math.min(2, Math.max(0.5, m)); };
-const moves = (m) => { const l = types(m).map((t) => ({ type: t, power: t === 'normal' ? 1 : 1.2 })); if (l.length === 1) l.push({ type: 'normal', power: 1 }); return l; };
-const maxHp = (m) => Math.round(12 + m.lvl * 3 + BY.get(m.id).hp * m.lvl / 40);
-const need = (m) => Math.round(m.lvl * 8 * (1 + Math.max(0, m.lvl - 30) / 40));
-const weak = (a, b) => { const d = a - b; return d <= 5 ? 1 : d >= 20 ? 0.25 : 1 - (d - 5) * 0.05; };
 const make = (id, lvl) => { const m = { id, lvl, xp: 0 }; m.hp = maxHp(m); return m; };
 const healAll = (s) => s.team.forEach((m) => { m.hp = maxHp(m); });
-const best = (a, b) => moves(a).map((m) => ({ m, v: effect(m.type, types(b)) * m.power })).sort((x, y) => y.v - x.v)[0].m;
-const bestEff = (a, b) => Math.max(...moves(a).map((m) => effect(m.type, types(b))));
 const any = (l) => l[Math.floor(R() * l.length)];
 
 function battle(s, spec, kind, good, clever) {
-  const foes = spec.map(([id, l]) => make(id, l)), wild = kind === 'wild', big = kind === 'leader', took = new Set();
-  let fi = 0, drink = clever ? 1 : 0, swap = drink, me = s.team.find((m) => m.hp > 0);
+  const foes = spec.map(([id, l]) => make(id, l)), took = new Set(), left = { drink: clever ? 1 : 0, swap: clever ? 1 : 0 };
+  let fi = 0, me = s.team.find((m) => m.hp > 0);
   if (!me) { healAll(s); me = s.team[0]; }
-  const hit = (a, d, mv, enemy) => {
-    const pa = BY.get(a.id), pd = BY.get(d.id), boost = enemy && !wild ? (big ? 1.2 : 1.35) : 1;
-    d.hp = Math.max(0, d.hp - Math.max(2, Math.round((4 + a.lvl * 1.2) * mv.power * effect(mv.type, pd.types) * boost * Math.sqrt(Math.max(pa.atk, pa.spa) / ((pd.df + pd.spd) / 2)) * (0.85 + R() * 0.15))));
-  };
+  const hit = (a, d, mv, boost) => { d.hp = Math.max(0, d.hp - damage(a, d, mv, boost, R)); };
   const enemy = () => {
-    const foe = foes[fi];
-    if (swap && bestEff(me, foe) >= 2) {
-      const rank = (f) => bestEff(me, f) / bestEff(f, me);
-      const next = foes.slice(fi + 1, -1).filter((f) => bestEff(me, f) < 2).sort((a, b) => rank(a) - rank(b))[0];
-      if (next) { swap--; foes[foes.indexOf(next)] = foe; foes[fi] = next; return true; }
-    }
-    if (drink && foe.hp < maxHp(foe) * 0.35) { drink--; foe.hp = Math.min(maxHp(foe), foe.hp + Math.round(maxHp(foe) / 2)); return true; }
-    hit(foe, me, !wild && R() < (big ? 0.75 : 0.6) ? best(foe, me) : any(moves(foe)), true);
+    const foe = foes[fi], t = leaderTrick(left, foes, fi, me);
+    if (t && t.swap) { foes[foes.indexOf(t.swap)] = foe; foes[fi] = t.swap; return true; }
+    if (t) { foe.hp = t.drink; return true; }
+    hit(foe, me, foeMove(foe, me, kind, R), foeBoost(kind));
     if (me.hp <= 0) me = s.team.find((m) => m.hp > 0);
     return !!me;
   };
   for (let n = 0; n < 500; n++) {
     took.add(me);
-    if (s.potions > 0 && me.hp < maxHp(me) * 0.3) { s.potions--; me.hp = Math.min(maxHp(me), me.hp + 15 + me.lvl * 2); if (!enemy()) return false; continue; }
+    if (s.potions > 0 && me.hp < maxHp(me) * 0.3) { s.potions--; me.hp = potionHp(me); if (!enemy()) return false; continue; }
     const foe = foes[fi];
-    hit(me, foe, R() < good ? best(me, foe) : any(moves(me)), false);
+    hit(me, foe, R() < good ? best(me, foe) : any(movesFor(me.id)), 1);
     if (foe.hp > 0) { if (!enemy()) return false; continue; }
     for (const m of s.team) {
       const tired = m.hp <= 0;
       if (tired && !took.has(m)) continue;
-      const g = Math.max(1, Math.round(foe.lvl * 7 * weak(m.lvl, foe.lvl)));
-      m.xp += tired ? Math.ceil(g / 4) : m === me ? g : Math.ceil(g / 2);
+      m.xp += xpGain(m, foe, tired ? 'tired' : m === me ? 'active' : 'team');
       while (m.xp >= need(m)) { m.xp -= need(m); const b = maxHp(m); m.lvl++; if (!tired) m.hp = Math.min(maxHp(m), m.hp + maxHp(m) - b + 3); }
     }
     if (++fi >= foes.length) {

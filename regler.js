@@ -1,0 +1,94 @@
+// Äventyrets regler utan skärm och sparning: attacker, utveckling, liv, skada, erfarenhet och ledarnas knep.
+// Både spelet (aventyr.js, aventyr-strid.js) och simulatorn (tests/strider.js) läser den här filen, så att de alltid är lika.
+// Regler(BY_ID) får tabellen med alla Pokémon. rnd är Math.random i spelet och ett bestämt slumptal i simulatorn.
+const Regler = (BY_ID) => {
+  // ---------- Attacker och typer ----------
+  const MOVE = {
+    normal: 'Tackla', fire: 'Eldslunga', water: 'Vattenstråle', grass: 'Bladvirvel', electric: 'Blixt',
+    bug: 'Insektsbett', flying: 'Vindpust', poison: 'Giftsprut', ground: 'Jordskalv', rock: 'Stenkast',
+    psychic: 'Tankevåg', fighting: 'Karateslag', ice: 'Isvind', ghost: 'Skuggslag', dragon: 'Drakklo',
+    fairy: 'Feglitter', steel: 'Stålslag', dark: 'Mörkerbett'
+  };
+  const SUPER = {
+    fire: ['grass', 'bug', 'ice', 'steel'], water: ['fire', 'rock', 'ground'], grass: ['water', 'rock', 'ground'],
+    electric: ['water', 'flying'], ice: ['grass', 'flying', 'dragon', 'ground'], fighting: ['rock', 'ice', 'steel', 'dark'],
+    poison: ['grass', 'fairy'], ground: ['fire', 'electric', 'rock', 'poison', 'steel'], flying: ['grass', 'bug', 'fighting'],
+    psychic: ['fighting', 'poison'], bug: ['grass', 'psychic', 'dark'], rock: ['fire', 'flying', 'bug', 'ice'],
+    ghost: ['psychic', 'ghost'], dragon: ['dragon'], fairy: ['dragon', 'fighting', 'dark'], steel: ['rock', 'ice', 'fairy'],
+    dark: ['psychic', 'ghost']
+  };
+  const effect = (moveType, targetTypes) => {
+    let m = 1;
+    for (const t of targetTypes) {
+      if (SUPER[moveType] && SUPER[moveType].includes(t)) m *= 2;
+      else if (moveType !== 'normal' && SUPER[t] && SUPER[t].includes(moveType)) m *= 0.5;
+    }
+    return Math.min(2, Math.max(0.5, m));
+  };
+  const movesFor = (id) => {
+    const p = BY_ID.get(id);
+    const list = p.types.map((t) => ({ name: MOVE[t], type: t, power: t === 'normal' ? 1 : 1.2 }));
+    if (list.length === 1) list.push(p.types[0] === 'normal' ? { name: 'Snabbattack', type: 'normal', power: 1 } : { name: 'Tackla', type: 'normal', power: 1 });
+    return list;
+  };
+
+  // ---------- Utveckling (nivåer anpassade för SvanteDex, snabbare än i spelen) ----------
+  const EVOLVE = {"1":[[2,10]],"2":[[3,20]],"4":[[5,10]],"5":[[6,22]],"7":[[8,10]],"8":[[9,22]],"10":[[11,4]],"11":[[12,6]],"13":[[14,4]],"14":[[15,6]],"16":[[17,11]],"17":[[18,22]],"19":[[20,12]],"21":[[22,12]],"23":[[24,14]],"25":[[26,15]],"27":[[28,14]],"29":[[30,10]],"30":[[31,15]],"32":[[33,10]],"33":[[34,15]],"35":[[36,15]],"37":[[38,15]],"39":[[40,15]],"41":[[42,14]],"43":[[44,13]],"44":[[45,15]],"46":[[47,15]],"48":[[49,19]],"50":[[51,16]],"52":[[53,15]],"54":[[55,20]],"56":[[57,17]],"58":[[59,15]],"60":[[61,16]],"61":[[62,15]],"63":[[64,10]],"64":[[65,15]],"66":[[67,17]],"67":[[68,15]],"69":[[70,13]],"70":[[71,15]],"72":[[73,19]],"74":[[75,16]],"75":[[76,15]],"77":[[78,25]],"79":[[80,15]],"81":[[82,19]],"84":[[85,19]],"86":[[87,21]],"88":[[89,24]],"90":[[91,15]],"92":[[93,16]],"93":[[94,15]],"96":[[97,16]],"98":[[99,17]],"100":[[101,15]],"102":[[103,15]],"104":[[105,17]],"109":[[110,22]],"111":[[112,26]],"116":[[117,20]],"118":[[119,20]],"120":[[121,15]],"129":[[130,12]],"133":[[134,15],[135,15],[136,15]],"138":[[139,25]],"140":[[141,25]],"147":[[148,19]],"148":[[149,34]]};
+  // Akt 2 (Morgonlandet). Bara nya Pokémon läggs till, så att inget i Kanto ändras.
+  Object.assign(EVOLVE, {"152":[[153,10]],"153":[[154,22]],"155":[[156,10]],"156":[[157,22]],"158":[[159,10]],"159":[[160,22]],"161":[[162,12]],"163":[[164,14]],
+    "165":[[166,12]],"167":[[168,14]],"170":[[171,19]],"172":[[25,8]],"173":[[35,8]],"174":[[39,8]],"175":[[176,14]],"177":[[178,16]],"179":[[180,10]],"180":[[181,22]],
+    "183":[[184,14]],"187":[[188,10]],"188":[[189,17]],"191":[[192,14]],"194":[[195,14]],"204":[[205,20]],"209":[[210,16]],"216":[[217,22]],"218":[[219,24]],
+    "220":[[221,22]],"223":[[224,18]],"228":[[229,18]],"231":[[232,18]],"236":[[106,15],[107,15],[237,15]],"238":[[124,20]],"239":[[125,20]],"240":[[126,20]],
+    "246":[[247,22]],"247":[[248,38]]});
+  // Nästa steg ska alltid komma minst fem nivåer efter det förra.
+  for (const list of Object.values(EVOLVE)) for (const [to, lvl] of list) {
+    if (EVOLVE[to]) EVOLVE[to] = EVOLVE[to].map(([t, l]) => [t, Math.max(l, lvl + 5)]);
+  }
+
+  // ---------- Liv, styrka och erfarenhet ----------
+  const maxHp = (m) => Math.round(12 + m.lvl * 3 + BY_ID.get(m.id).hp * m.lvl / 40);
+  const atkStat = (m) => { const p = BY_ID.get(m.id); return Math.max(p.atk, p.spa); };
+  const defStat = (m) => { const p = BY_ID.get(m.id); return (p.df + p.spd) / 2; };
+  // Erfarenhet till nästa nivå. Samma som förut (8 × nivå) upp till nivå 30, sedan gradvis brantare (v105):
+  // nivå 50 kräver 1,5 gånger så mycket, nivå 70 dubbelt. Ingen Pokémon tappar nivåer; de går bara upp långsammare.
+  const xpNeed = (m) => Math.round(m.lvl * 8 * (1 + Math.max(0, m.lvl - 30) / 40));
+  // Mot en mycket svagare motståndare ger striden mindre erfarenhet (v105): full upp till 5 nivåer under,
+  // sedan 5 procentenheter mindre per nivå ner till en fjärdedel vid 20 nivåer under.
+  const weakXp = (myLvl, foeLvl) => { const d = myLvl - foeLvl; return d <= 5 ? 1 : d >= 20 ? 0.25 : 1 - (d - 5) * 0.05; };
+
+  // ---------- Strid ----------
+  const isBig = (kind) => kind === 'leader' || kind === 'boss' || kind === 'mewtwo';
+  const typesOf = (m) => BY_ID.get(m.id).types;
+  // Motståndaren slår lite hårdare i strider mot tränare (1,35) och ledare (1,2), men inte vilda.
+  const foeBoost = (kind) => kind === 'wild' ? 1 : isBig(kind) ? 1.2 : 1.35;
+  const damage = (att, def, mv, boost, rnd) => Math.max(2, Math.round((4 + att.lvl * 1.2) * mv.power * effect(mv.type, typesOf(def)) * boost * Math.sqrt(atkStat(att) / defStat(def)) * (0.85 + rnd() * 0.15)));
+  const bestMove = (a, b) => movesFor(a.id).map((m) => ({ m, v: effect(m.type, typesOf(b)) * m.power })).sort((x, y) => y.v - x.v)[0].m;
+  const bestEff = (a, b) => Math.max(...movesFor(a.id).map((m) => effect(m.type, typesOf(b))));
+  const foeMove = (foe, me, kind, rnd) => {
+    if (kind !== 'wild' && rnd() < (isBig(kind) ? 0.75 : 0.6)) return bestMove(foe, me);
+    const l = movesFor(foe.id);
+    return l[Math.floor(rnd() * l.length)];
+  };
+  const potionHp = (m) => Math.min(maxHp(m), m.hp + 15 + m.lvl * 2);
+  // Erfarenhet när foe har fällts: den som fällde får allt, pigga i laget hälften och den som blev trött i striden en fjärdedel.
+  const xpGain = (m, foe, role) => {
+    const g = Math.max(1, Math.round(foe.lvl * 7 * weakXp(m.lvl, foe.lvl)));
+    return role === 'tired' ? Math.ceil(g / 4) : role === 'active' ? g : Math.ceil(g / 2);
+  };
+  // Ledarna i Morgonlandet (v111): ett byte och en dryck per strid. Båda kostar ledarens tur.
+  // Svaret är { swap: nästa Pokémon }, { drink: nya liv } eller null. left = { swap, drink } räknas ner här.
+  const leaderTrick = (left, foes, fi, me) => {
+    const foe = foes[fi];
+    if (left.swap && bestEff(me, foe) >= 2) {
+      // Byt till den som tål barnets Pokémon bäst. Den starkaste sparas till sist.
+      const rank = (f) => bestEff(me, f) / bestEff(f, me);
+      const next = foes.slice(fi + 1, -1).filter((f) => bestEff(me, f) < 2).sort((x, y) => rank(x) - rank(y))[0];
+      if (next) { left.swap--; return { swap: next }; }
+    }
+    if (left.drink && foe.hp < maxHp(foe) * 0.35) { left.drink--; return { drink: Math.min(maxHp(foe), foe.hp + Math.round(maxHp(foe) / 2)) }; }
+    return null;
+  };
+
+  return { SUPER, effect, movesFor, EVOLVE, maxHp, atkStat, defStat, xpNeed, weakXp, isBig, foeBoost, damage, bestMove, bestEff, foeMove, potionHp, xpGain, leaderTrick };
+};
+if (typeof module !== 'undefined') module.exports = Regler; else window.Regler = Regler;

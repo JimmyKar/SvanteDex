@@ -6,6 +6,8 @@
 
 *Uppföljning v110: S1 till S5 är åtgärdade.*
 
+*Uppföljning v112: I4, U2, U4, K1 och K2 är åtgärdade. T3 (striderna i akt 2) justerades i v111.*
+
 ## Värdering
 
 **Helhetsbetyg: 4 av 5.** Spelet är stabilt, rikt på innehåll och väl anpassat till två barn med olika läsnivå. Inga krascher hittades i vanligt spel. Den största risken är att barnens framsteg kan försvinna: ett barn kan själv radera hela äventyret med två tryck, och ingenting påminner er om att spara en kopia.

@@ -504,14 +504,14 @@ Ordning (ett steg i taget):
    - [x] I2: rätta meningar där namnet byts mot "Den". ✅ v109 (`hideName` i `aventyr-strid.js`).
    - [x] J1: uppdatera julknappen när appen öppnas igen. ✅ v109.
    - [x] S3 och S4: oläsbara nycklar skrivs aldrig över (`PR.saveJSON`), och en skadad tränarlista kan lagas på föräldrarsidan. ✅ v110
-   - [ ] K1: lägg skärmgenomgången, slumptesten och testet med gamla sparningar i `tests/`. Simulatorn för akt 2 finns där (`tests/strider.js`, v111).
+   - [x] K1: skärmgenomgången, slumptesten, testet med gamla sparningar och simulatorn ligger i `tests/`. ✅ v112
    - [x] U3, N1 och I3. ✅ v109
    - [x] T2: struket, spelet är redan för lätt.
    - [x] S5: julklappen ligger kvar om äventyret är pausat eller låst. ✅ v110
-   - [ ] Låga: I4, U2, U4, K2.
+   - [x] Låga: I4 (jämförelser som stämmer för 110–145 cm), U2 (figuren ställs bredvid stoppet högst upp, `placeMe`), U4 (ord är minst 44 punkter höga), K2 (`regler.js`). ✅ v112
 28. **Lagom svårt i akt 2** (båda barnen är där, december 2026). Föräldern tycker att striderna är för lätta och att läsfrågorna hade svaret direkt i texten.
    - [x] Läsfrågor med förståelse och matte i två led. ✅ v109
-   - [x] Strider: samma svårighet för båda barnen. ✅ v111. Bärskogen till Virvelöarna har högre nivåer, Isgrottan till Nattborgen är oförändrade. Ledarna byter en gång och dricker en dryck en gång (`leaderTrick` i `aventyr-strid.js`), men inte efter två förluster. Simulerat med bra drag (förluster per ledare, före → efter): Färjestad 1,0 → 1,0, Bärskogen 0,3 → 0,8, Ruinerna 0,5 → 1,0, Lyktstaden 0,3 → 1,3, Klocktornet 0,4 → 1,3, Virvelöarna 1,4 → 1,5, Isgrottan 2,2 → 1,9, Stålberget 0,9 → 1,3, Nattborgen 1,3 → 1,6. Den äldre simulatorn räknade för lågt, eftersom trötta Pokémon vaknade när de gick upp i nivå.
+   - [x] Strider: samma svårighet för båda barnen. ✅ v111. Bärskogen till Virvelöarna har högre nivåer, Isgrottan till Nattborgen är oförändrade. Ledarna byter en gång och dricker en dryck en gång (`leaderTrick` i `regler.js`), men inte efter två förluster. Simulerat med bra drag (förluster per ledare, före → efter): Färjestad 1,0 → 1,0, Bärskogen 0,3 → 0,8, Ruinerna 0,5 → 1,0, Lyktstaden 0,3 → 1,3, Klocktornet 0,4 → 1,3, Virvelöarna 1,4 → 1,5, Isgrottan 2,2 → 1,9, Stålberget 0,9 → 1,3, Nattborgen 1,3 → 1,6. Den äldre simulatorn räknade för lågt, eftersom trötta Pokémon vaknade när de gick upp i nivå.
    - [ ] Fråga föräldern hur det går mot ledarna och justera nivåerna i `MORGON` vid behov.
 
 Varje steg är ett eget bygge med test och push. Akt 2 är stor, minst lika stor som akt 1, och tar många omgångar.

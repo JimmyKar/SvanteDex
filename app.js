@@ -154,19 +154,20 @@ if (window.Profiles) {
   // ---------- Hjälpare för storlekar ----------
   const fmt = (n) => n.toLocaleString('sv-SE', { maximumFractionDigits: 1 });
   const heightText = (cm) => cm < 100 ? `${cm} cm` : `${fmt(cm / 100)} m`;
+  // Jämförelserna ska stämma för både en sexåring och en nioåring (ungefär 110–145 cm och 18–40 kg).
   const heightCmp = (cm) =>
     cm <= 25 ? 'Ungefär som en banan' :
     cm <= 45 ? 'Ungefär som en katt' :
     cm <= 80 ? 'Når dig upp till magen' :
-    cm <= 105 ? 'Nästan lika lång som du' :
-    cm <= 130 ? 'Ungefär lika lång som du' :
+    cm <= 105 ? 'Ungefär som ett litet barn' :
+    cm <= 145 ? 'Ungefär som ett skolbarn' :
     cm <= 200 ? 'Lika lång som en vuxen' :
     cm <= 450 ? 'Längre än en vuxen' : 'Längre än en giraff';
   const weightCmp = (kg) =>
     kg < 1 ? 'Lättare än ett mjölkpaket' :
     kg < 5 ? 'Ungefär som en katt' :
     kg < 15 ? 'Ungefär som en liten hund' :
-    kg < 30 ? 'Ungefär lika tung som du' :
+    kg < 40 ? 'Ungefär som ett barn' :
     kg < 60 ? 'Som en stor hund' :
     kg < 120 ? 'Ungefär som en vuxen' :
     kg < 300 ? 'Ungefär som en björn' : 'Nästan som en häst';
@@ -770,13 +771,13 @@ if (window.Profiles) {
         why: truth ? `Ja! ${p.name} är ${TYPE_NOUN(t)}.` : `Nej! ${p.name} är ${p.types.map(TYPE_NOUN).join(' och ')}.` };
     }
     if (kind < 0.8) {
-      if (p.h > 130 || p.h < 100) {
-        const truth = p.h > 130;
+      if (p.h > 155 || p.h < 100) {
+        const truth = p.h > 155;
         return { id: p.id, text: `${p.name} är längre än du.`, truth,
           why: `${truth ? 'Ja' : 'Nej'}! ${p.name} är ${heightText(p.h)} lång.` };
       }
-      if (p.w > 30 || p.w < 15) {
-        const truth = p.w > 30;
+      if (p.w > 45 || p.w < 15) {
+        const truth = p.w > 45;
         return { id: p.id, text: `${p.name} är tyngre än du.`, truth,
           why: `${truth ? 'Ja' : 'Nej'}! ${p.name} väger ${fmt(p.w)} kg.` };
       }

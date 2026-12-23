@@ -5,7 +5,7 @@
   if (!AV) return; // ingen spelare vald än
   const {
     SD, ME, PR, fmt, LV, BY_ID, TYPES, img, tint, esc, speak, stopSpeaking, I, wordsHtml, shuffle, markSeen,
-    view, toast, heightText, heightCmp, $, wait, reduced, pick, effect, movesFor, EVOLVE, maxHp, make,
+    view, toast, heightText, heightCmp, $, wait, reduced, pick, effect, movesFor, EVOLVE, RULES, maxHp, make,
     atkStat, defStat, name, xpNeed, weakXp, healAll, AREAS, allBadges, ANDERS_LOOK, TRAINER_LOOK, state, save,
     resetState, area, prog, rollWild, ICON, isBig, doorOpen, startMewtwo, deepInfo, hpBar, pill, stats, modal,
     Carl, MAIN, secretOpen, badgeTotal, unlocked, OLOF_LOOK, caughtCount, inMorgon, landAreas
@@ -291,8 +291,7 @@
     const attack = async (att, def, mv, defWho) => {
       await say(`${name(att)} använder ${mv.name}!`, 1000);
       const e = effect(mv.type, BY_ID.get(def.id).types);
-      const boost = att !== me && !state.team.includes(att) && !wildFight ? (isBig(cfg.kind) ? 1.2 : 1.35) : 1;
-      const dmg = Math.max(2, Math.round((4 + att.lvl * 1.2) * mv.power * e * boost * Math.sqrt(atkStat(att) / defStat(def)) * (0.85 + Math.random() * 0.15)));
+      const dmg = RULES.damage(att, def, mv, defWho === 'mine' ? RULES.foeBoost(cfg.kind) : 1, Math.random);
       await hit(defWho);
       def.hp = Math.max(0, def.hp - dmg);
       refresh();
@@ -303,36 +302,24 @@
     // Efter två förluster mot samma ledare gör hen inget av det (se AV.leaderLoss). Simulera med node tests/strider.js.
     const clever = cfg.kind === 'leader' && AV.inMorgon() && !cfg.onWin && !(((state.extra || {}).forlust || {})[area().id] >= 2)
       ? { drink: 1, swap: 1 } : { drink: 0, swap: 0 };
-    const bestEff = (a, b) => Math.max(...movesFor(a.id).map((m) => effect(m.type, BY_ID.get(b.id).types)));
     const leaderTrick = async () => {
-      const foe = foes[fi];
-      if (clever.swap && bestEff(me, foe) >= 2) {
-        // Byt till den som tål barnets Pokémon bäst. Den starkaste sparas till sist.
-        const rank = (f) => bestEff(me, f) / bestEff(f, me);
-        const next = foes.slice(fi + 1, -1).filter((f) => bestEff(me, f) < 2).sort((x, y) => rank(x) - rank(y))[0];
-        if (next) {
-          clever.swap--;
-          foes[foes.indexOf(next)] = foe; foes[fi] = next;
-          draw(`${cfg.who} byter till ${name(next)}!`);
-          lock(true); await wait(reduced() ? 700 : 1600);
-          return true;
-        }
-      }
-      if (clever.drink && foe.hp < maxHp(foe) * 0.35) {
-        clever.drink--;
-        foe.hp = Math.min(maxHp(foe), foe.hp + Math.round(maxHp(foe) / 2));
+      const foe = foes[fi], t = RULES.leaderTrick(clever, foes, fi, me);
+      if (!t) return false;
+      if (t.swap) {
+        foes[foes.indexOf(t.swap)] = foe; foes[fi] = t.swap;
+        draw(`${cfg.who} byter till ${name(t.swap)}!`);
+        lock(true); await wait(reduced() ? 700 : 1600);
+      } else {
+        foe.hp = t.drink;
         refresh();
         await say(`${cfg.who} ger ${name(foe)} en dryck!`, 1600);
-        return true;
       }
-      return false;
+      return true;
     };
     const enemyTurn = async () => {
       if (await leaderTrick()) return true;
       const foe = foes[fi];
-      const foeMoves = movesFor(foe.id);
-      const smart = !wildFight && Math.random() < (isBig(cfg.kind) ? 0.75 : 0.6);
-      const mv = smart ? foeMoves.map((m) => ({ m, v: effect(m.type, BY_ID.get(me.id).types) * m.power })).sort((x, y) => y.v - x.v)[0].m : pick(foeMoves);
+      const mv = RULES.foeMove(foe, me, cfg.kind, Math.random);
       await attack(foe, me, mv, 'mine');
       if (me.hp <= 0) {
         await say(`${name(me)} är trött och behöver vila.`, 1500);
@@ -344,7 +331,6 @@
       return true;
     };
     const gainXp = async (foe) => {
-      const gain = foe.lvl * 7;
       // Glada Pokémon i Mitt hus får 25 % mer erfarenhet. Huset hör till Kanto, så bara där
       // (Morgonlandets Pokémon har egna nummer som kan vara samma som i Kanto).
       const happy = window.Hus && !AV.inMorgon() ? window.Hus.happyUids() : [];
@@ -352,8 +338,7 @@
       for (const m of state.team) {
         const tired = m.hp <= 0;
         if (tired && !took.has(m)) continue;
-        const g = Math.max(1, Math.round(gain * weakXp(m.lvl, foe.lvl))); // mindre mot mycket svagare motståndare
-        const share = tired ? Math.ceil(g / 4) : m === me ? g : Math.ceil(g / 2);
+        const share = RULES.xpGain(m, foe, tired ? 'tired' : m === me ? 'active' : 'team'); // mindre mot mycket svagare motståndare
         m.xp += Math.round(share * (happy.includes(m.uid) ? 1.25 : 1));
         if (tired && !toldRest.has(m)) { toldRest.add(m); msgs.push(`${name(m)} vilar, men lärde sig ändå lite!`); }
         while (m.xp >= xpNeed(m)) {
@@ -403,7 +388,7 @@
       if (me.hp >= maxHp(me)) { toast(`${name(me)} är redan pigg.`); return; }
       lock(true);
       state.potions--;
-      me.hp = Math.min(maxHp(me), me.hp + 15 + me.lvl * 2);
+      me.hp = RULES.potionHp(me);
       save(); draw(`${name(me)} dricker och blir piggare!`);
       lock(true); await wait(1200);
       if (await enemyTurn()) { ready(); lock(false); }
