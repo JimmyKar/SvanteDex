@@ -4,7 +4,7 @@ En Pokédex med spel för Svante (6 år) och Selma (9 år) på iPad. Allt är p�
 
 **Appen:** https://jimmykar.github.io/SvanteDex/. Öppna den i Safari och välj Dela → Lägg till på hemskärmen.
 
-> **Senast uppdaterad den 23 december 2026** (v109). Nya läsfrågor som kräver läsförståelse till alla 251 Pokémon (`fragor.js`), och räkneuppgifter i två led från steg 2. Gula knappen syns alltid när iPaden ligger ner. Den som är Mästare ser rätt utvecklingar. Senaste granskningen: [GRANSKNING-HELA-SPELET-V108.md](GRANSKNING-HELA-SPELET-V108.md).
+> **Senast uppdaterad den 23 december 2026** (v110). Tryggare sparningar: "Börja om äventyret" finns bara på föräldrarsidan och går att ångra, spelet påminner om säkerhetskopia, och skadade sparningar skrivs aldrig över. Senaste granskningen: [GRANSKNING-HELA-SPELET-V108.md](GRANSKNING-HELA-SPELET-V108.md).
 
 ---
 
@@ -261,7 +261,8 @@ Knappen **Tillsammans** på startsidan syns när det finns minst två tränare. 
 - På **föräldrarsidan** kan man välja Automatisk eller låsa ett steg, för läsning och räkning separat.
 
 ### För föräldrar och övrigt
-- **Föräldrarsidan** har lösenord. Där kan man byta namn på tränare, ta bort tränare, välja nivå och spara eller läsa in en **säkerhetskopia**.
+- **Föräldrarsidan** har lösenord. Där kan man byta namn på tränare, ta bort tränare, välja nivå, börja om äventyret (och ångra det) och spara eller läsa in en **säkerhetskopia**. Där står också när den senaste kopian sparades. Efter 14 dagar påminner knappen Föräldrar på startsidan.
+- Om listan med tränare är skadad visas "Spelet vilar". På föräldrarsidan kan man läsa in en kopia eller bygga upp listan igen.
 - **Ljudeffekter** kan stängas av under Spel.
 - **Utan internet:** appen fungerar offline efter första gången, och bilderna kan sparas med knappen längst ner.
 
@@ -337,7 +338,7 @@ Knappen **Tillsammans** på startsidan syns när det finns minst två tränare. 
 
 ## Test av sparningar
 
-Kör `python3 tests/kopia.py` med Playwright och Chromium. Testet använder en lokal provsida och påhittade tränare. Det provar bland annat full lagring, avbrott och återställning av en äldre kopia. Kör `node tests/fragor.js` när en text i `data.js` eller en fråga ändras. Kör även `python3 -B tests/flikar.py` för kistan i Bärskogen, olika tränare, omladdning och läsfel under båtresan. `python3 -B tests/final.py` provar plånboken och skrivfel mitt i slutbelöningen.
+Kör `python3 tests/kopia.py` med Playwright och Chromium. Testet använder en lokal provsida och påhittade tränare. Det provar bland annat full lagring, avbrott och återställning av en äldre kopia. Kör `node tests/fragor.js` när en text i `data.js` eller en fråga ändras. Kör även `python3 -B tests/flikar.py` för kistan i Bärskogen, olika tränare, omladdning och läsfel under båtresan. `python3 -B tests/final.py` provar plånboken och skrivfel mitt i slutbelöningen. `python3 -B tests/trygg.py` provar skadade nycklar, börja om och ångra, påminnelsen om kopia, skadad tränarlista och julklappen.
 
 ## Granskning av akt 2
 

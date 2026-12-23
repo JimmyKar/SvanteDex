@@ -496,18 +496,19 @@ Ordning (ett steg i taget):
 25. ✅ **Fångade i SvanteDex (v107):** boll på kortet, filtren Fångade och Inte fångat än, antal under rubriken. Läser bara äventyrets nycklar; en trasig nyckel ger inga markeringar och rörs inte.
 26. ✅ **120 fångade för Mästarön (v108):** Kapten Sara kör båten först när man har fångat 120 av de 151. Inte 151, eftersom Mew dyker upp först vid 145 och Mästarön låser upp akt 2. Den som redan har varit på ön påverkas inte.
 27. **[Granskning av hela spelet i v108](GRANSKNING-HELA-SPELET-V108.md)** (betyg 4 av 5). Kvar att göra, i ordning:
-   - [ ] S1: lås "Börja om äventyret" bakom föräldrarnas lösenord, med ångerkopia.
-   - [ ] S2: visa senaste säkerhetskopia, påminn och be om skyddad lagring.
+   - [x] S1: "Börja om äventyret" finns bara på föräldrarsidan, med ångerkopia. ✅ v110
+   - [x] S2: datum för senaste säkerhetskopian, påminnelse efter 14 dagar och skyddad lagring. ✅ v110
    - [x] U1: gula knappen synlig i Morgonlandet när iPaden ligger ner. ✅ v109 (`fitMap` i `aventyr-karta.js`).
    - [x] T1: struket. Barnen klarade 120 lätt.
    - [x] I1: rätt utvecklingar för den som är Mästare (SvanteDex och Sant eller falskt). ✅ v109 (`fam` i `app.js`).
    - [x] I2: rätta meningar där namnet byts mot "Den". ✅ v109 (`hideName` i `aventyr-strid.js`).
    - [x] J1: uppdatera julknappen när appen öppnas igen. ✅ v109.
-   - [ ] S3 och S4: skydda oläsbara nycklar (hus, trädgård, album, jul, sedda, favoriter, tränarlistan).
+   - [x] S3 och S4: oläsbara nycklar skrivs aldrig över (`PR.saveJSON`), och en skadad tränarlista kan lagas på föräldrarsidan. ✅ v110
    - [ ] K1: lägg skärmgenomgången, slumptesten, simulatorn och testet med gamla sparningar i `tests/`.
    - [x] U3, N1 och I3. ✅ v109
    - [x] T2: struket, spelet är redan för lätt.
-   - [ ] Låga: S5, I4, U2, U4, K2.
+   - [x] S5: julklappen ligger kvar om äventyret är pausat eller låst. ✅ v110
+   - [ ] Låga: I4, U2, U4, K2.
 28. **Lagom svårt i akt 2** (båda barnen är där, december 2026). Föräldern tycker att striderna är för lätta och att läsfrågorna hade svaret direkt i texten.
    - [x] Läsfrågor med förståelse och matte i två led. ✅ v109
    - [ ] Strider: samma svårighet för båda barnen. Mål ungefär 1 förlust per ledare, ibland 2. Bärskogen till Klocktornet höjs tydligt, resten lite. Ledarna byter Pokémon när barnet har övertag och dricker en dryck en gång. Inte alla nivåer lika mycket: +10 % överallt gör Isgrottan dubbelt så svår men lämnar mitten lätt. Väntar på att föräldern berättar var barnen är och vilken nivå lagen har.

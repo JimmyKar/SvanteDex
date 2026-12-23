@@ -6,7 +6,7 @@
   const { ME, PR, esc, speak, stopSpeaking, I, view, img, tint, BY_ID, $, shuffle, wordsHtml, coinIcon } = SD;
   const KEY = PR.key('matte');
   const readM = () => { try { const v = JSON.parse(localStorage.getItem(KEY) || 'null'); return v && typeof v === 'object' ? v : {}; } catch (e) { return {}; } };
-  const saveM = (v) => { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch (e) {} };
+  const saveM = (v) => { PR.saveJSON(KEY, v); };
   const rnd = (lo, hi) => lo + Math.floor(Math.random() * (hi - lo + 1));
   const pick = (a) => a[Math.floor(Math.random() * a.length)];
   const st = () => PR.step('math');

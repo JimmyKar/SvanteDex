@@ -739,3 +739,9 @@ svg { flex: none; }
 /* Fångade Pokémon i SvanteDex (app.js, v107): bollen ligger över stjärnan för sett */
 .caught-mark { position: absolute; top: 18px; left: 18px; width: 34px; height: 34px; border-radius: 17px; background: #fff; display: flex; align-items: center; justify-content: center; }
 .caught-mark svg { width: 24px; height: 24px; }
+
+/* Föräldrarsidan: kopians ålder och börja om (tranare.js, v110) */
+.copy-age { font-weight: 800; font-size: 18px; margin: 0 0 6px; }
+.copy-age.due { color: #B3261E; }
+.parent-msg { flex-basis: 100%; margin: 0; text-align: left; font-size: 17px; }
+.parent-msg:empty { display: none; }

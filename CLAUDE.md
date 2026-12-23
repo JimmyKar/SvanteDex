@@ -43,6 +43,14 @@ Skriv äventyret med `save()` i `aventyr.js` eller med `Aventyr.edit` för ändr
 
 `SvanteDex:import-v1` är en tillfällig ångerkopia i localStorage, utanför `svantedex-`. Den saknas normalt och får aldrig följa med i en export. Kör `recoverImport` före läsning av profilerna och starta inte appen om återställningen misslyckas. Radera aldrig ångerkopian för att komma förbi ett fel. Behåll äldre filformat vid ändringar av `checkBackup`. Kör `python3 tests/kopia.py` vid ändringar av import eller återställning.
 
+### Skydd för skadade sparningar (v110)
+
+- Skriv nycklar som hör till en tränare med `PR.saveJSON(nyckel, värde)`, aldrig med `localStorage.setItem`. Den lämnar en skadad nyckel orörd och svarar `false`. Undantag: äventyret (`save()`, `Aventyr.edit`), plånboken (`PR.saveWallet`) och Stugan har egna skydd.
+- Ge en belöning först när den går att spara. `PR.canSave(nyckel)` svarar på det, och `Aventyr.edit` ger `undefined` om äventyret är pausat eller låst.
+- Dessa nycklar ligger utanför `svantedex-` och följer inte med i en kopia: `SvanteDex:kopia` (datum för senaste kopian), `SvanteDex:angra-<id>` (Kanto och Morgonlandet från före "Börja om äventyret", ligger kvar tills man ångrar eller börjar om igen) och `SvanteDex:trasig-lista` (råtexten av en skadad tränarlista).
+- "Börja om äventyret" får bara finnas på föräldrarsidan.
+- Kör `python3 -B tests/trygg.py` vid ändringar av sparningar.
+
 ## Efter varje ändring
 
 1. Höj `APP` i `sw.js`.

@@ -4,6 +4,8 @@
 
 *Uppföljning v109: U1, U3, I1, I2, I3, N1 och J1 är åtgärdade. T1 och T2 är strukna, eftersom barnen klarade 120 lätt och tycker att striderna är för enkla. Aktuell lista finns i PLAN.md.*
 
+*Uppföljning v110: S1 till S5 är åtgärdade.*
+
 ## Värdering
 
 **Helhetsbetyg: 4 av 5.** Spelet är stabilt, rikt på innehåll och väl anpassat till två barn med olika läsnivå. Inga krascher hittades i vanligt spel. Den största risken är att barnens framsteg kan försvinna: ett barn kan själv radera hela äventyret med två tryck, och ingenting påminner er om att spara en kopia.

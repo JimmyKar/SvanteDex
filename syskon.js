@@ -9,7 +9,7 @@
   const MYID = String(PR.activeId());
   const keyOf = (pid, name) => `svantedex-p${pid}-${name}`;
   const rd = (k, fb) => { try { const v = JSON.parse(localStorage.getItem(k) || 'null'); return v ?? fb; } catch (e) { return fb; } };
-  const wr = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+  const wr = (k, v) => PR.saveJSON(k, v); // skriver aldrig över en skadad nyckel
   const today = () => { const d = new Date(); return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; };
   const profiles = () => { const l = rd('svantedex-profiles', {}); return Array.isArray(l.list) ? l.list : []; };
   const others = () => profiles().filter((p) => String(p.id) !== MYID);

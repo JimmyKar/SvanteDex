@@ -559,8 +559,7 @@
       ${state.box.length > 1 ? `<div class="box-sort" role="group" aria-label="Sortera lådan">${BOX_SORTS.map(([k, l]) => `<button type="button" class="btn${boxSort === k ? ' yellow' : ''}" data-sort="${k}" aria-pressed="${boxSort === k}">${l}</button>`).join('')}</div>` : ''}
       ${state.box.length ? `<div class="team-grid">${boxView.map((m, i) => card(m, 'box', i)).join('')}</div>` : '<p class="hint" style="font-size:18px">Här hamnar Pokémon när laget är fullt.</p>'}
       <div class="adv-head"><h2>Märken</h2><span>${state.badges.length} av ${badgeTotal()}</span></div>
-      <div class="badges-row">${landAreas().map((a) => `<span class="badge-slot${state.badges.includes(a.id) ? ' got' : ''}">${ICON.crown(state.badges.includes(a.id) ? '#C9A227' : '#C5CBDD', 30)}<span>${a.badge}</span></span>`).join('')}</div>
-      ${inMorgon() ? '' : '<p style="text-align:center;margin-top:24px"><button type="button" class="btn" id="reset">Börja om äventyret</button></p>'}`;
+      <div class="badges-row">${landAreas().map((a) => `<span class="badge-slot${state.badges.includes(a.id) ? ' got' : ''}">${ICON.crown(state.badges.includes(a.id) ? '#C9A227' : '#C5CBDD', 30)}<span>${a.badge}</span></span>`).join('')}</div>`;
     $('#toMap', view).addEventListener('click', renderMap);
     view.querySelectorAll('[data-sort]').forEach((b) => b.addEventListener('click', () => {
       boxSort = b.dataset.sort; renderTeam();
@@ -603,12 +602,6 @@
         toast(t); speak(t);
       }
     }));
-    if ($('#reset', view)) $('#reset', view).addEventListener('click', async () => {
-      const ans = await modal({ title: 'Vill du börja om?', text: 'Alla fångade Pokémon i äventyret försvinner. SvanteDex påverkas inte.', say: false,
-        buttons: [['nej', 'Nej, fortsätt'], ['ja', 'Ja, börja om']] });
-      if (ans !== 'ja') return;
-      resetState(); save(); renderStart();
-    });
   };
 
   Object.assign(AV, {

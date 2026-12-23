@@ -8,7 +8,7 @@
   const { ME, PR, esc, speak, stopSpeaking, I, view, img, BY_ID, $, toast, markSeen, wordsHtml } = SD;
   const KEY = PR.key('jul');
   const rd = (k, fb) => { try { const v = JSON.parse(localStorage.getItem(k) || 'null'); return v ?? fb; } catch (e) { return fb; } };
-  const wr = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+  const wr = (k, v) => PR.saveJSON(k, v); // skriver aldrig över en skadad nyckel
   const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
   const pick = (a) => a[Math.floor(Math.random() * a.length)];
 
@@ -152,17 +152,25 @@
   const openBig = () => {
     const y = readYear();
     if (y.eve) return renderTree(); // redan öppnad, till exempel i en annan flik
+    // Klappen öppnas bara om det går att spara, annars kan den försvinna eller ges flera gånger (v110).
+    if (!PR.canSave(KEY)) { notNow(); return; }
     const got = { coins: 100, item: 'r-tomteluva', pk: null };
+    const g = hasTeam() ? giftPokemon() : null, where = g && addPokemon(g.id, g.lvl);
+    if (g && !where) { notNow(); return; } // äventyret är pausat eller låst
     PR.earn(got.coins, 'adv');
     PR.buy(got.item);
-    if (hasTeam()) {
-      const g = giftPokemon();
-      const where = addPokemon(g.id, g.lvl);
+    if (g) {
       got.pk = { id: g.id, lvl: g.lvl, where };
       markSeen(g.id);
     } else { PR.earn(50, 'adv'); got.coins += 50; }
     y.eve = true; y.got = got; saveYear(y);
     showBig(got);
+  };
+
+  const notNow = () => {
+    const t = 'Klappen går inte att öppna just nu. Den ligger kvar! Stäng spelet och öppna det igen, eller be en vuxen om hjälp.';
+    const h = $('#julHint', view); if (h) h.textContent = t; else toast(t);
+    speak(t);
   };
 
   const showBig = (got) => {
@@ -221,10 +229,11 @@
   const openSmall = () => {
     const y = readYear();
     if (y.days.includes(dayStr())) return renderTree();
+    if (!PR.canSave(KEY)) { toast('Klappen går inte att öppna just nu. Be en vuxen om hjälp.'); return; }
     let [kind, n, label] = smallToday();
     if (kind !== 'coins' && !hasTeam()) { kind = 'coins'; n = 15; label = '15 mynt'; }
     if (kind === 'coins') PR.earn(n, 'adv');
-    else window.Aventyr.edit((st) => { st[kind] = (+st[kind] || 0) + n; });
+    else if (!window.Aventyr.edit((st) => { st[kind] = (+st[kind] || 0) + n; return true; })) { toast('Klappen går inte att öppna just nu. Den ligger kvar!'); return; }
     y.days = y.days.concat([dayStr()]); saveYear(y);
     renderTree(label);
   };

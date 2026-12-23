@@ -13,7 +13,7 @@
   const MYID = String(PR.activeId());
   const keyOf = (pid) => `svantedex-p${pid}-tradgard`;
   const rd = (k, fb) => { try { const v = JSON.parse(localStorage.getItem(k) || 'null'); return v ?? fb; } catch (e) { return fb; } };
-  const wr = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+  const wr = (k, v) => PR.saveJSON(k, v); // skriver aldrig över en skadad nyckel
   const obj = (v) => v && typeof v === 'object' && !Array.isArray(v) ? v : {};
   const arr = (v) => Array.isArray(v) ? v : [];
   const today = () => { const d = new Date(); return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; };

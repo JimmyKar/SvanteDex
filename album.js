@@ -9,7 +9,7 @@
   const KEY = PR.key('album');
   const MYID = String(PR.activeId());
   const rd = (k, fb) => { try { const v = JSON.parse(localStorage.getItem(k) || 'null'); return v ?? fb; } catch (e) { return fb; } };
-  const wr = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+  const wr = (k, v) => PR.saveJSON(k, v); // skriver aldrig över en skadad nyckel
   const obj = (v) => v && typeof v === 'object' && !Array.isArray(v) ? v : {};
   const arr = (v) => Array.isArray(v) ? v : [];
   const today = () => { const d = new Date(); return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; };
@@ -239,7 +239,7 @@
       a.seen = a.seen.concat(fresh.map((s) => s.id).filter((id) => !a.seen.includes(id)));
       let bonus = 0;
       for (const p of PAGES) if (!a.pages.includes(p.id) && p.stickers.every((s) => a.got[s[0]])) { a.pages.push(p.id); bonus += 30; }
-      saveAlbum(a);
+      if (!saveAlbum(a)) return; // mynten ges bara om märkena blev sparade
       const got = PR.earn(coins + bonus, 'adv');
       if (window.Sfx) window.Sfx.play('catch');
       pageNo = Math.max(0, SHOWN().indexOf(fresh[0].page));

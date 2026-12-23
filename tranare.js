@@ -122,9 +122,81 @@
     localStorage.removeItem(IMPORT_KEY);
   };
 
-  const load = () => { try { return JSON.parse(localStorage.getItem(LIST_KEY) || 'null') || { seq: 0, list: [] }; } catch (e) { return { seq: 0, list: [] }; } };
-  const store = (d) => { try { localStorage.setItem(LIST_KEY, JSON.stringify(d)); } catch (e) {} };
+  // ---------- Skydd för skadade sparningar (v110) ----------
+  // canSave: en nyckel får skrivas om den saknas eller går att läsa och har samma form (lista eller objekt).
+  // En skadad nyckel lämnas alltid orörd, så att en vuxen kan läsa in en kopia. Använd PR.saveJSON i stället för localStorage.setItem.
+  const canSave = (k, list = false) => {
+    try {
+      const raw = localStorage.getItem(k);
+      if (raw === null) return true;
+      const v = JSON.parse(raw);
+      return v !== null && typeof v === 'object' && Array.isArray(v) === list;
+    } catch (e) { return false; }
+  };
+  let warnedSave = false;
+  const saveJSON = (k, v) => {
+    let ok = canSave(k, Array.isArray(v));
+    if (ok) try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { ok = false; }
+    if (!ok && !warnedSave) { warnedSave = true; if (window.SD && window.SD.toast) window.SD.toast('Något gick inte att spara. Be en vuxen om hjälp.'); }
+    return ok;
+  };
+
+  // Tränarnas id:n som har något sparat, även om listan med tränare saknas.
+  const savedIds = () => [...new Set(Object.keys(localStorage).map((k) => (k.match(/^svantedex-p(\d+)-/) || [])[1]).filter(Boolean))].sort((a, b) => a - b);
+  // Listan räknas som skadad om den inte går att läsa, eller om den saknas fast det finns sparade tränare.
+  const load = () => {
+    const none = { seq: 0, list: [] };
+    try {
+      const raw = localStorage.getItem(LIST_KEY);
+      if (raw === null) return savedIds().length ? { ...none, broken: true } : none;
+      const d = JSON.parse(raw);
+      if (d && Array.isArray(d.list) && d.list.every((p) => p && p.id)) return d;
+    } catch (e) {}
+    return { ...none, broken: true };
+  };
+  const store = (d) => { if (d.broken) return; try { localStorage.setItem(LIST_KEY, JSON.stringify(d)); } catch (e) {} };
   let data = load();
+  // Be webbläsaren att inte rensa sparningarna när iPaden får ont om plats.
+  try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); } catch (e) {}
+
+  // ---------- Senaste säkerhetskopian ----------
+  // Datumet ligger utanför svantedex-*, eftersom det hör till iPaden och inte ska följa med i kopian.
+  const COPY_KEY = 'SvanteDex:kopia', COPY_DAYS = 14;
+  const copyAge = () => { try { const t = Date.parse(localStorage.getItem(COPY_KEY)); return Number.isNaN(t) ? null : Math.max(0, Math.floor((Date.now() - t) / 864e5)); } catch (e) { return null; } };
+  const copyDue = () => data.list.length > 0 && (copyAge() === null || copyAge() >= COPY_DAYS);
+  const copyText = () => { const a = copyAge(); return a === null ? 'Ingen kopia har sparats från den här iPaden än.' : a === 0 ? 'Senaste kopian sparades i dag.' : a === 1 ? 'Senaste kopian sparades i går.' : `Senaste kopian sparades för ${a} dagar sedan.`; };
+  const copyDone = () => { if (!data.broken) try { localStorage.setItem(COPY_KEY, new Date().toISOString()); } catch (e) {} };
+
+  // ---------- Börja om äventyret, med ångerkopia ----------
+  // Bara från föräldrarsidan. Tar bort Kanto och skickar hem tränaren från Morgonlandet, vars sparning finns kvar.
+  // Ångerkopian SvanteDex:angra-<id> = { saved, adventure, morgon } har råtexten från innan och ligger kvar tills man ångrar eller börjar om igen.
+  const undoKey = (id) => `SvanteDex:angra-${id}`;
+  const readUndo = (id) => { try { const u = JSON.parse(localStorage.getItem(undoKey(id))); return u && typeof u.adventure === 'string' ? u : null; } catch (e) { return null; } };
+  const restartAdventure = (id) => {
+    const ak = `svantedex-p${id}-adventure`, mk = `svantedex-p${id}-morgon`;
+    const adventure = localStorage.getItem(ak), morgon = localStorage.getItem(mk);
+    if (adventure === null) return false;
+    let home = null;
+    if (morgon !== null) { try { const m = JSON.parse(morgon); if (m && m.here) home = JSON.stringify({ ...m, here: false }); } catch (e) {} }
+    try {
+      localStorage.setItem(undoKey(id), JSON.stringify({ saved: new Date().toISOString(), adventure, morgon })); // först kopian, sedan ändringen
+      if (home) localStorage.setItem(mk, home);
+      localStorage.removeItem(ak);
+      return true;
+    } catch (e) { return false; }
+  };
+  const undoRestart = (id) => {
+    const u = readUndo(id);
+    if (!u) return false;
+    try {
+      localStorage.setItem(`svantedex-p${id}-adventure`, u.adventure);
+      // Morgonlandet har inte kunnat ändras sedan dess utan en ny mästartitel. Sätt bara tillbaka det om det är orört.
+      const mk = `svantedex-p${id}-morgon`, now = localStorage.getItem(mk);
+      if (typeof u.morgon === 'string' && now !== null) { try { const a = JSON.parse(u.morgon), b = JSON.parse(now); if (JSON.stringify({ ...a, here: false }) === JSON.stringify(b)) localStorage.setItem(mk, u.morgon); } catch (e) {} }
+      localStorage.removeItem(undoKey(id));
+      return true;
+    } catch (e) { return false; }
+  };
   const sess = { get: () => { try { return sessionStorage.getItem(ACTIVE_KEY); } catch (e) { return null; } },
     set: (v) => { try { v === null ? sessionStorage.removeItem(ACTIVE_KEY) : sessionStorage.setItem(ACTIVE_KEY, v); } catch (e) {} } };
 
@@ -320,7 +392,7 @@
     s.lock = s.lock && typeof s.lock === 'object' ? s.lock : {};
     return s;
   };
-  const saveSkill = (id, s) => { try { localStorage.setItem(skillKey(id), JSON.stringify(s)); } catch (e) {} };
+  const saveSkill = (id, s) => { saveJSON(skillKey(id), s); };
   const step = (kind) => { const id = activeId(); if (!id) return kind === 'math' ? 2 : 2; const s = readSkill(id); return typeof s.lock[kind] === 'number' ? s.lock[kind] : s[kind]; };
   const textLevel = () => ['latt', 'latt', 'mellan', 'svar', 'svar'][step('read')];
   const skillResult = (kind, ok) => {
@@ -711,7 +783,7 @@
             </button>`).join('')}
           ${data.list.length < MAX ? `<button type="button" class="who-card new" id="newT"><span class="plus">+</span><span class="display">Ny tränare</span></button>` : ''}
         </div>
-        <button type="button" class="btn small-link" id="parents">Föräldrar</button>
+        <button type="button" class="btn small-link" id="parents">Föräldrar${copyDue() ? ' · dags att spara en kopia' : ''}</button>
       </div>`;
     root.querySelector('#sayWho').addEventListener('click', () => say('Vem är du? Tryck på din tränare.'));
     root.querySelectorAll('.who-card[data-id]').forEach((b) => b.addEventListener('click', () => switchTo(b.dataset.id)));
@@ -787,7 +859,9 @@
         root.querySelectorAll('[data-l]').forEach((b) => b.addEventListener('click', () => { level = b.dataset.l; say(LEVELS[level][0]); draw(); }));
         root.querySelector('#done').addEventListener('click', () => {
           if (!level) return;
-          const id = String(++data.seq);
+          const taken = savedIds(); // ge aldrig en ny tränare någon annans sparningar
+          do { data.seq = (+data.seq || 0) + 1; } while (taken.includes(String(data.seq)) || data.list.some((p) => p.id === String(data.seq)));
+          const id = String(data.seq);
           const first = data.list.length === 0;
           data.list.push({ id, name, look: { ...look }, level, created: Date.now() });
           store(data);
@@ -819,13 +893,13 @@
         </form>
         <p class="feedback" id="pwmsg" aria-live="polite"></p>
       </div>`;
-    root.querySelector('#back').addEventListener('click', () => renderPicker(root));
+    root.querySelector('#back').addEventListener('click', () => (data.broken ? renderBroken : renderPicker)(root));
     root.querySelector('#pwf').addEventListener('submit', async (e) => {
       e.preventDefault();
       const pw = root.querySelector('#pw').value;
       let ok = false;
       try { ok = (await sha256('svantedex:' + pw)) === PARENT_HASH; } catch (err) { ok = false; }
-      if (ok) renderParent(root);
+      if (ok) (data.broken ? renderRepair : renderParent)(root);
       else { root.querySelector('#pwmsg').textContent = 'Fel lösenord.'; root.querySelector('#pw').value = ''; }
     });
     root.querySelector('#pw').focus();
@@ -840,11 +914,12 @@
       const blob = new Blob([JSON.stringify({ app: 'svantedex', v: 1, saved: d.toISOString(), data: all })], { type: 'application/json' });
       const file = new File([blob], fname, { type: 'application/json' });
       try {
-        if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: 'SvanteDex kopia' }); msg.textContent = 'Kopian är klar. Välj Spara i Filer.'; return; }
+        if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: 'SvanteDex kopia' }); copyDone(); msg.textContent = 'Kopian är klar.'; return; }
       } catch (e) { if (e && e.name === 'AbortError') return; }
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob); a.download = fname; document.body.appendChild(a); a.click(); a.remove();
       setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+      copyDone();
       msg.textContent = `Kopian sparades som ${fname}.`;
     });
     let selection = 0;
@@ -893,10 +968,14 @@
             <button type="button" class="btn" data-save>Spara namn</button>
             <label class="parent-lvl">Läsning <select data-lock="read">${(() => { const s = readSkill(p.id); return `<option value="auto">Automatisk (nu: ${READ_NAMES[s.read]})</option>${READ_NAMES.map((n, i) => `<option value="${i}"${s.lock.read === i ? ' selected' : ''}>${n}</option>`).join('')}`; })()}</select></label>
             <label class="parent-lvl">Matte <select data-lock="math">${(() => { const s = readSkill(p.id); return `<option value="auto">Automatisk (nu: ${MATH_NAMES[s.math]})</option>${MATH_NAMES.map((n, i) => `<option value="${i}"${s.lock.math === i ? ' selected' : ''}>${n}</option>`).join('')}`; })()}</select></label>
+            ${localStorage.getItem(keyFor(p.id, 'adventure')) !== null ? '<button type="button" class="btn" data-restart>Börja om äventyret</button>' : ''}
+            ${readUndo(p.id) ? `<button type="button" class="btn yellow" data-undo>Ångra börja om (${esc(String(readUndo(p.id).saved).slice(0, 10))})</button>` : ''}
             <button type="button" class="btn danger" data-del>Ta bort</button>
+            <p class="feedback parent-msg" aria-live="polite"></p>
           </div>`).join('') : '<p class="hint">Det finns inga tränare än.</p>'}
       </div>
       <h2 class="shop-h2">Säkerhetskopia</h2>
+      <p class="copy-age${copyDue() ? ' due' : ''}">${copyText()}</p>
       <p class="hint">Sparar alla tränare, äventyr, mynt och kläder i en fil. Spara den i appen Filer, så kan du läsa in den igen om iPaden byts eller nollställs.</p>
       <div class="parent-backup">
         <button type="button" class="btn yellow" id="exp">Spara kopia</button>
@@ -920,10 +999,27 @@
         if (sel.value === 'auto') delete s.lock[kind]; else { s.lock[kind] = +sel.value; s[kind] = +sel.value; s.hist[kind] = []; }
         saveSkill(id, s);
       }));
+      const note = row.querySelector('.parent-msg');
+      const rb = row.querySelector('[data-restart]');
+      if (rb) rb.addEventListener('click', () => {
+        if (rb.dataset.sure !== '1') {
+          rb.dataset.sure = '1'; rb.classList.add('danger'); rb.textContent = `Ja, börja om för ${p.name}`;
+          note.textContent = `Allt i Kanto försvinner: fångade Pokémon, lag, märken, pusslet och mästartiteln. Morgonlandet sparas, men öppnas först när ${p.name} är Mästare igen. Mynt, kläder och huset finns kvar. Du kan ångra här efteråt.`;
+          return;
+        }
+        if (restartAdventure(id)) renderParent(root);
+        else note.textContent = 'Det gick inte. Inget har ändrats. Kontrollera ledigt utrymme på iPaden.';
+      });
+      const ub = row.querySelector('[data-undo]');
+      if (ub) ub.addEventListener('click', () => {
+        if (ub.dataset.sure !== '1') { ub.dataset.sure = '1'; ub.textContent = 'Ja, hämta tillbaka det gamla'; note.textContent = `Det gamla äventyret kommer tillbaka. Det ${p.name} har gjort i Kanto sedan dess försvinner.`; return; }
+        if (undoRestart(id)) renderParent(root);
+        else note.textContent = 'Det gick inte att ångra. Försök igen.';
+      });
       row.querySelector('[data-del]').addEventListener('click', (e) => {
         const b = e.currentTarget;
         if (b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = `Ja, ta bort ${p.name} och allt ${p.name} har samlat`; return; }
-        Object.keys(localStorage).filter((k) => k.startsWith(`svantedex-p${id}-`)).forEach((k) => localStorage.removeItem(k));
+        Object.keys(localStorage).filter((k) => k.startsWith(`svantedex-p${id}-`) || k === undoKey(id)).forEach((k) => localStorage.removeItem(k));
         data.list = data.list.filter((x) => x.id !== id); store(data);
         if (sess.get() === id) sess.set('valj');
         renderParent(root);
@@ -931,9 +1027,44 @@
     });
   };
 
+  // ---------- Tränarlistan går inte att läsa ----------
+  // Skriver aldrig över den skadade listan utan en vuxen. Råtexten sparas i SvanteDex:trasig-lista när listan byggs upp på nytt.
+  const renderBroken = (root) => {
+    const text = 'Listan med tränare går inte att läsa. Allt ni har samlat finns kvar. Be en vuxen om hjälp.';
+    root.innerHTML = `<div class="quiz"><h1>Spelet vilar</h1><p class="lead">${text}</p>
+      <button type="button" class="btn" id="sayB">${speakerIcon}Läs högt</button>
+      <button type="button" class="btn yellow" id="parents">Föräldrar</button></div>`;
+    root.querySelector('#sayB').addEventListener('click', () => say(text));
+    root.querySelector('#parents').addEventListener('click', () => renderParentGate(root));
+  };
+  const renderRepair = (root) => {
+    const ids = savedIds();
+    root.innerHTML = `
+      <div class="bar"><button type="button" class="btn" id="back">Tillbaka</button></div>
+      <div class="adv-head"><h1>Laga listan med tränare</h1></div>
+      <p class="hint">Listan med namn och figurer är skadad. Själva spelen är sparade var för sig och är inte rörda.</p>
+      <h2 class="shop-h2">Läs in en säkerhetskopia</h2>
+      <p class="hint">Bäst om du har en ny kopia. Den ersätter allt på iPaden.</p>
+      <div class="parent-backup"><button type="button" class="btn" id="exp">Spara det som finns nu</button><label class="btn yellow" for="imp">Läs in kopia</label><input type="file" id="imp" accept="application/json,.json" class="sr"></div>
+      <p class="feedback" id="bmsg" aria-live="polite"></p>
+      <h2 class="shop-h2">Eller bygg upp listan igen</h2>
+      <p class="hint">${ids.length ? `Hittade ${ids.length} sparade tränare. De får namnen ${ids.map((i) => `Tränare ${i}`).join(', ')} och en ny figur. Byt namn här på föräldrarsidan efteråt.` : 'Hittade inga sparade tränare. Listan blir tom.'}</p>
+      <button type="button" class="btn" id="rebuild">Bygg upp listan</button>`;
+    root.querySelector('#back').addEventListener('click', () => renderBroken(root));
+    bindBackup(root);
+    root.querySelector('#rebuild').addEventListener('click', () => {
+      const raw = localStorage.getItem(LIST_KEY);
+      try { if (raw !== null) localStorage.setItem('SvanteDex:trasig-lista', raw); } catch (e) { root.querySelector('#bmsg').textContent = 'Det finns inte plats att spara. Inget har ändrats.'; return; }
+      data = { seq: Math.max(0, ...ids.map(Number)), list: ids.map((id) => ({ id, name: `Tränare ${id}`, look: randomLook(), level: 'mellan', created: Date.now() })) };
+      store(data);
+      renderParent(root);
+    });
+  };
+
   window.Profiles = {
+    canSave, saveJSON,
     validAdventure, activeId, current, key, KANTO, dexMax, dexList, avatar, face, genitive, chooseAgain, LEVELS, step, textLevel, skillResult, readSkill,
     ITEMS, ITEM, isOn, wear, wallet, saveWallet, earn, spend, owns, buy, buyAt, setLook, checkRewards, TOGGLE, DAILY_MINI,
-    renderStart: (root) => { if (data.list.length) renderPicker(root); else renderCreate(root); }
+    renderStart: (root) => { if (data.broken) renderBroken(root); else if (data.list.length) renderPicker(root); else renderCreate(root); }
   };
 })();

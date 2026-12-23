@@ -86,12 +86,12 @@ if (window.Profiles) {
   // ---------- Favoriter ----------
   let favs = new Set();
   try { favs = new Set(JSON.parse(localStorage.getItem(K('fav')) || '[]')); } catch (e) {}
-  const saveFavs = () => { try { localStorage.setItem(K('fav'), JSON.stringify([...favs])); } catch (e) {} };
+  const saveFavs = () => { PR.saveJSON(K('fav'), [...favs]); };
 
   // ---------- Sedda Pokémon (samla) ----------
   let seen = new Set();
   try { seen = new Set(JSON.parse(localStorage.getItem(K('seen')) || '[]')); } catch (e) {}
-  const saveSeen = () => { try { localStorage.setItem(K('seen'), JSON.stringify([...seen])); } catch (e) {} };
+  const saveSeen = () => { PR.saveJSON(K('seen'), [...seen]); };
   // Fångade Pokémon (v107): läses från äventyrets båda länder (Kanto och Morgonlandet). Bara läsning, sparar aldrig.
   // En nyckel som saknas eller inte går att läsa ger bara inga markeringar.
   const readCaught = () => {
@@ -543,7 +543,7 @@ if (window.Profiles) {
   // ---------- Memory ----------
   const LEVELS = { latt: ['Lätt', 6, 4], mellan: ['Mellan', 8, 4], svar: ['Svår', 10, 5] };
   let best = {};
-  try { best = JSON.parse(localStorage.getItem(K('memory')) || '{}'); } catch (e) {}
+  try { best = JSON.parse(localStorage.getItem(K('memory')) || '{}') || {}; } catch (e) {}
   const backSvg = '<svg aria-hidden="true" width="44%" viewBox="0 0 24 24" fill="#FFC93C" stroke="#FFC93C" stroke-width="1.5" stroke-linejoin="round"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z"/></svg>';
 
   const renderMemoryStart = () => {
@@ -614,7 +614,7 @@ if (window.Profiles) {
         if (matched === pairs) {
           earn({ latt: 3, mellan: 5, svar: 8 }[level]);
           const record = !best[level] || moves < best[level];
-          if (record) { best[level] = moves; try { localStorage.setItem(K('memory'), JSON.stringify(best)); } catch (e) {} }
+          if (record) { best[level] = moves; PR.saveJSON(K('memory'), best); }
           const msg = `Du hittade alla! ${moves} drag.` + (record ? ' Nytt rekord!' : '');
           $('#wonText', view).textContent = msg;
           $('#won', view).hidden = false;

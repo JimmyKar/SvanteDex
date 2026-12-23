@@ -18,7 +18,7 @@
     return h;
   };
   let house = readHouse(KEY);
-  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(house)); } catch (e) {} };
+  const save = () => { PR.saveJSON(KEY, house); };
   const advOf = (key) => { try { return JSON.parse(localStorage.getItem(key) || 'null') || {}; } catch (e) { return {}; } };
 
   // ---------- Dagar och glädje ----------
@@ -596,7 +596,7 @@
     view.querySelectorAll('[data-st]').forEach((b) => b.addEventListener('click', () => {
       const hh = readHouse(hk);
       hh.notes = (Array.isArray(hh.notes) ? hh.notes : []).concat([{ from: ME.name, s: b.dataset.st, day: today() }]).slice(-8);
-      try { localStorage.setItem(hk, JSON.stringify(hh)); } catch (e) {}
+      if (!PR.saveJSON(hk, hh)) return;
       const t = `Du lämnade ${STICKERS[b.dataset.st][0].toLowerCase()} till ${prof.name}!`;
       toast(t); speak(t);
       b.classList.add('sent');

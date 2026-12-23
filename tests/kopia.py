@@ -60,7 +60,9 @@ def run(page):
         page.evaluate('data => { localStorage.clear(); Object.assign(localStorage, data, {other:"keep"}) }', data)
 
     def verify(data):
-        assert page.evaluate('({...localStorage})') == {**data, 'other': 'keep'}
+        now = page.evaluate('({...localStorage})')
+        now.pop('SvanteDex:kopia', None)  # datumet för senaste kopian hör till iPaden
+        assert now == {**data, 'other': 'keep'}
         assert not errors, errors
 
     def select(data, version=1):

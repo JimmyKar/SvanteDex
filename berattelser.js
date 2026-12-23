@@ -6,7 +6,7 @@
   const LV = () => PR.textLevel();
   const KEY = PR.key('stories');
   const readList = () => { try { const v = JSON.parse(localStorage.getItem(KEY) || '[]'); return Array.isArray(v) ? v : []; } catch (e) { return []; } };
-  const markRead = (id) => { const l = readList(); if (!l.includes(id)) { l.push(id); try { localStorage.setItem(KEY, JSON.stringify(l)); } catch (e) {} } };
+  const markRead = (id) => { const l = readList(); if (!l.includes(id)) { l.push(id); PR.saveJSON(KEY, l); } };
 
   // Varje sida: [Pokémon-id, Lätt, Mellan, Svår]. Frågor: [fråga, rätt svar, fel, fel].
   const STORIES = [
@@ -197,7 +197,7 @@
   // Sparas som { resa: { n, day }, morgon: { n, day } }. Andra böcker i nyckeln behålls när en bok sparas.
   const readAllCh = () => { try { const v = JSON.parse(localStorage.getItem(CHKEY) || 'null'); return v && typeof v === 'object' && !Array.isArray(v) ? v : {}; } catch (e) { return {}; } };
   const readCh = (book = 'resa') => { const r = readAllCh()[book] || {}; return { n: +r.n || 0, day: r.day || '' }; };
-  const saveCh = (c, book = 'resa') => { try { const all = readAllCh(); all[book] = c; localStorage.setItem(CHKEY, JSON.stringify(all)); } catch (e) {} };
+  const saveCh = (c, book = 'resa') => { const all = readAllCh(); all[book] = c; PR.saveJSON(CHKEY, all); };
   // Sagor med after: visas först när det händelsen har hänt i Morgonlandet (extra.beats i svantedex-p<id>-morgon).
   const afterOk = (st) => { if (!st.after) return true; try { const m = JSON.parse(localStorage.getItem(PR.key('morgon')) || 'null'); return !!(m && m.extra && m.extra.beats && m.extra.beats[st.after]); } catch (e) { return false; } };
   const inSeason = (st) => afterOk(st) && !st.season || (st.season === 'jul' && (new Date().getMonth() === 11 || (new Date().getMonth() === 0 && new Date().getDate() <= 6)));
