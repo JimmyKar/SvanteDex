@@ -53,7 +53,7 @@ Allvar: **Hög** = framsteg kan försvinna eller barnet kan köra fast. **Medel*
 
 | Nr | Allvar | Fynd | Förslag |
 |---|---|---|---|
-| I1 | Medel | Den som är Mästare får fel besked om utveckling. Onix sida säger att familjen inte finns i SvanteDex än, fast Steelix gör det. Det gäller 19 familjer. "Sant eller falskt" kan också säga att det är falskt att Gloom kan bli Bellossom och att Eevee kan bli Espeon | Använd de nya familjerna när tränaren är Mästare |
+| I1 | Medel | Den som är Mästare får fel besked om utveckling. Onix sida säger att familjen inte finns i SvanteDex än, fast Steelix gör det. Det gäller 17 familjer. "Sant eller falskt" kan också säga att det är falskt att Gloom kan bli Bellossom och att Eevee kan bli Espeon | Använd de nya familjerna när tränaren är Mästare |
 | I2 | Medel | I "Vem handlar det om?" byts namnet mot "Den", även mitt i en mening. 16 texter får stor bokstav på fel plats, och tre blir helt fel, till exempel "Varje Den har sin egen färg" (Smeargle, Togepi och Unown) | Skriv "den" inne i meningar, och ge de tre egna texter |
 | I3 | Låg | Julen talar om "tre Pokébollar", men i äventyret heter de stjärnbollar | Skriv stjärnbollar |
 | I4 | Låg | "Längre än du" räknar med ett barn på 100–130 cm och "tyngre än du" med 15–30 kg. Det kan bli fel för Selma, som är 9 år | Höj gränserna eller låt tränaren ha en längd |
@@ -107,7 +107,7 @@ Julafton är provkörd med fyra olika sparningar. Klappen går att öppna, belö
 | Slumpade tryck | 24 omgångar, 9 360 tryck | Ett verkligt fynd (S1) |
 | Trasiga sparningar | 17 nycklar, en i taget | Sex skrivs över (S3), äventyr och plånbok orörda |
 | Frågor när man fångar | 1 250 frågor i fem steg | Rätt svar finns alltid med, inga dubbletter |
-| Strider | 450 genomspelningar per spelsätt, 8 spelsätt | Se T2 och T3 |
+| Strider | 450 genomspelningar per spelsätt, 9 spelsätt | Se T2 och T3 |
 | Utan nät | Omstart med nätet avstängt | Fungerar |
 | Repots tester | `flikar`, `final`, `kopia` | Godkända |
 
