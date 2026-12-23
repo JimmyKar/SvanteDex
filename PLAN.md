@@ -504,14 +504,15 @@ Ordning (ett steg i taget):
    - [x] I2: rätta meningar där namnet byts mot "Den". ✅ v109 (`hideName` i `aventyr-strid.js`).
    - [x] J1: uppdatera julknappen när appen öppnas igen. ✅ v109.
    - [x] S3 och S4: oläsbara nycklar skrivs aldrig över (`PR.saveJSON`), och en skadad tränarlista kan lagas på föräldrarsidan. ✅ v110
-   - [ ] K1: lägg skärmgenomgången, slumptesten, simulatorn och testet med gamla sparningar i `tests/`.
+   - [ ] K1: lägg skärmgenomgången, slumptesten och testet med gamla sparningar i `tests/`. Simulatorn för akt 2 finns där (`tests/strider.js`, v111).
    - [x] U3, N1 och I3. ✅ v109
    - [x] T2: struket, spelet är redan för lätt.
    - [x] S5: julklappen ligger kvar om äventyret är pausat eller låst. ✅ v110
    - [ ] Låga: I4, U2, U4, K2.
 28. **Lagom svårt i akt 2** (båda barnen är där, december 2026). Föräldern tycker att striderna är för lätta och att läsfrågorna hade svaret direkt i texten.
    - [x] Läsfrågor med förståelse och matte i två led. ✅ v109
-   - [ ] Strider: samma svårighet för båda barnen. Mål ungefär 1 förlust per ledare, ibland 2. Bärskogen till Klocktornet höjs tydligt, resten lite. Ledarna byter Pokémon när barnet har övertag och dricker en dryck en gång. Inte alla nivåer lika mycket: +10 % överallt gör Isgrottan dubbelt så svår men lämnar mitten lätt. Väntar på att föräldern berättar var barnen är och vilken nivå lagen har.
+   - [x] Strider: samma svårighet för båda barnen. ✅ v111. Bärskogen till Virvelöarna har högre nivåer, Isgrottan till Nattborgen är oförändrade. Ledarna byter en gång och dricker en dryck en gång (`leaderTrick` i `aventyr-strid.js`), men inte efter två förluster. Simulerat med bra drag (förluster per ledare, före → efter): Färjestad 1,0 → 1,0, Bärskogen 0,3 → 0,8, Ruinerna 0,5 → 1,0, Lyktstaden 0,3 → 1,3, Klocktornet 0,4 → 1,3, Virvelöarna 1,4 → 1,5, Isgrottan 2,2 → 1,9, Stålberget 0,9 → 1,3, Nattborgen 1,3 → 1,6. Den äldre simulatorn räknade för lågt, eftersom trötta Pokémon vaknade när de gick upp i nivå.
+   - [ ] Fråga föräldern hur det går mot ledarna och justera nivåerna i `MORGON` vid behov.
 
 Varje steg är ett eget bygge med test och push. Akt 2 är stor, minst lika stor som akt 1, och tar många omgångar.
 

@@ -101,7 +101,7 @@
     if (f[a.id] < 2) return;
     // I Nattborgen är det Sam som viskar tipset (Nattskuggan ger inga tips).
     const sam = a.id === 'natt', who = sam ? 'Sam' : a.leader[0], look = sam ? AV.SAM_LOOK : AV.TRAINER_LOOK[who];
-    await modal({ title: sam ? 'Sam viskar ett tips' : `${who} ger dig ett tips`, fig: look ? PR.avatar(look, 120) : '', text: `Bra kämpat, ${ME.name}! ${TIPS[a.id]} Glöm inte att vila på Center.`, buttons: [['ok', 'Tack!', 'yellow']] });
+    await modal({ title: sam ? 'Sam viskar ett tips' : `${who} ger dig ett tips`, fig: look ? PR.avatar(look, 120) : '', text: `Bra kämpat, ${ME.name}! ${TIPS[a.id]} ${sam ? 'Nattskuggan har ingen dryck kvar nu.' : 'Nästa gång använder jag ingen dryck.'} Glöm inte att vila på Center.`, buttons: [['ok', 'Tack!', 'yellow']] });
   };
 
   // ---------- Isgrottan: Isbron ----------

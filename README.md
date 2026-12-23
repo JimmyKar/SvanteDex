@@ -4,7 +4,7 @@ En Pokédex med spel för Svante (6 år) och Selma (9 år) på iPad. Allt är p�
 
 **Appen:** https://jimmykar.github.io/SvanteDex/. Öppna den i Safari och välj Dela → Lägg till på hemskärmen.
 
-> **Senast uppdaterad den 23 december 2026** (v110). Tryggare sparningar: "Börja om äventyret" finns bara på föräldrarsidan och går att ångra, spelet påminner om säkerhetskopia, och skadade sparningar skrivs aldrig över. Senaste granskningen: [GRANSKNING-HELA-SPELET-V108.md](GRANSKNING-HELA-SPELET-V108.md).
+> **Senast uppdaterad den 23 december 2026** (v111). Svårare strider i akt 2: högre nivåer från Bärskogen till Virvelöarna, och ledarna byter Pokémon en gång och dricker en dryck en gång. Senaste granskningen: [GRANSKNING-HELA-SPELET-V108.md](GRANSKNING-HELA-SPELET-V108.md).
 
 ---
 
@@ -117,6 +117,7 @@ En Pokédex med spel för Svante (6 år) och Selma (9 år) på iPad. Allt är p�
 - **Läsfrågor när man fångar** (v109): varje Pokémon har en lätt och en svår fråga i `fragor.js`. Lässteg 0–1 får mest den lätta, där svaret är omformulerat. Steg 2 får mest den svåra, och steg 3–4 den svåra, där man måste förstå eller dra en slutsats. "Vem handlar det om?" och en typfråga utan svaret i texten kommer ibland. Samma läsfråga ställs inte två gånger om samma vilda Pokémon. Var tredje fråga är matte, och från mattesteg 2 är ungefär var tredje av dem i två led. Läsläxan i Skolan använder samma läsfrågor.
 - **Den gula knappen** säger vad momentet på stigen är (`label` i `MO_BLOCK`, till exempel "Hitta bären"), och texten under kartan (`hint`) berättar vad som har hänt. Carl säger samma sak först i sina tips.
 - **Ledartips:** efter två förluster mot samma ledare i Morgonlandet ger ledaren ett konkret tips om vilken typ som hjälper (Vera: Mareep i gräset och Blixt). I Nattborgen viskar Sam tipset. Räknas i `extra.forlust`.
+- **Kluriga ledare** (v111): ledarna i Morgonlandet byter Pokémon en gång när barnet har övertag och dricker en dryck en gång. Båda kostar deras tur. Efter två förluster mot samma ledare gör hen inget av det. Gäller inte när ledarna kämpar igen efter slutet.
 - **Lilla båten** på Virvelöarna ligger kvar vid bryggan tills skattkistan är tagen, så man kan styra en gång till längs den nedre raden.
 - **Önska ett ägg:** när alla åtta bebisar har kläckts en gång frågar Per-Arne vilken bebis nästa ägg ska bli (eller "Överraska mig"). Sparas i `extra.agg.want` tills ägget kläcks.
 - **Efter Vera:** en kort läskig scen när fyren slocknar och någon med gula ögon står på klipporna. Sedan varm choklad med Lotta och Stefan.
@@ -338,7 +339,7 @@ Knappen **Tillsammans** på startsidan syns när det finns minst två tränare. 
 
 ## Test av sparningar
 
-Kör `python3 tests/kopia.py` med Playwright och Chromium. Testet använder en lokal provsida och påhittade tränare. Det provar bland annat full lagring, avbrott och återställning av en äldre kopia. Kör `node tests/fragor.js` när en text i `data.js` eller en fråga ändras. Kör även `python3 -B tests/flikar.py` för kistan i Bärskogen, olika tränare, omladdning och läsfel under båtresan. `python3 -B tests/final.py` provar plånboken och skrivfel mitt i slutbelöningen. `python3 -B tests/trygg.py` provar skadade nycklar, börja om och ångra, påminnelsen om kopia, skadad tränarlista och julklappen.
+Kör `python3 tests/kopia.py` med Playwright och Chromium. Testet använder en lokal provsida och påhittade tränare. Det provar bland annat full lagring, avbrott och återställning av en äldre kopia. Kör `node tests/fragor.js` när en text i `data.js` eller en fråga ändras. Kör även `python3 -B tests/flikar.py` för kistan i Bärskogen, olika tränare, omladdning och läsfel under båtresan. `python3 -B tests/final.py` provar plånboken och skrivfel mitt i slutbelöningen. `python3 -B tests/trygg.py` provar skadade nycklar, börja om och ångra, påminnelsen om kopia, skadad tränarlista och julklappen. `python3 -B tests/ledare.py` provar ledarnas dryck och byte. `node tests/strider.js` simulerar alla strider i akt 2 och visar hur ofta man förlorar mot varje ledare.
 
 ## Granskning av akt 2
 

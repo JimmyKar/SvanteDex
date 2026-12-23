@@ -299,7 +299,36 @@
       if (e > 1) await say('Det var superbra!', 1100);
       else if (e < 1) await say('Det gick inte så bra…', 1100);
     };
+    // Ledarna i Morgonlandet tänker mer (v111): en dryck och ett byte per strid. Båda kostar ledarens tur.
+    // Efter två förluster mot samma ledare gör hen inget av det (se AV.leaderLoss). Simulera med node tests/strider.js.
+    const clever = cfg.kind === 'leader' && AV.inMorgon() && !cfg.onWin && !(((state.extra || {}).forlust || {})[area().id] >= 2)
+      ? { drink: 1, swap: 1 } : { drink: 0, swap: 0 };
+    const bestEff = (a, b) => Math.max(...movesFor(a.id).map((m) => effect(m.type, BY_ID.get(b.id).types)));
+    const leaderTrick = async () => {
+      const foe = foes[fi];
+      if (clever.swap && bestEff(me, foe) >= 2) {
+        // Byt till den som tål barnets Pokémon bäst. Den starkaste sparas till sist.
+        const rank = (f) => bestEff(me, f) / bestEff(f, me);
+        const next = foes.slice(fi + 1, -1).filter((f) => bestEff(me, f) < 2).sort((x, y) => rank(x) - rank(y))[0];
+        if (next) {
+          clever.swap--;
+          foes[foes.indexOf(next)] = foe; foes[fi] = next;
+          draw(`${cfg.who} byter till ${name(next)}!`);
+          lock(true); await wait(reduced() ? 700 : 1600);
+          return true;
+        }
+      }
+      if (clever.drink && foe.hp < maxHp(foe) * 0.35) {
+        clever.drink--;
+        foe.hp = Math.min(maxHp(foe), foe.hp + Math.round(maxHp(foe) / 2));
+        refresh();
+        await say(`${cfg.who} ger ${name(foe)} en dryck!`, 1600);
+        return true;
+      }
+      return false;
+    };
     const enemyTurn = async () => {
+      if (await leaderTrick()) return true;
       const foe = foes[fi];
       const foeMoves = movesFor(foe.id);
       const smart = !wildFight && Math.random() < (isBig(cfg.kind) ? 0.75 : 0.6);
