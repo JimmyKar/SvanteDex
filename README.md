@@ -4,7 +4,7 @@ En Pokédex med spel för Svante (6 år) och Selma (9 år) på iPad. Allt är p�
 
 **Appen:** https://jimmykar.github.io/SvanteDex/. Öppna den i Safari och välj Dela → Lägg till på hemskärmen.
 
-> **Senast uppdaterad den 25 december 2026** (v116). Grunden till akt 3 finns i koden men syns inte för barnen: tre länder, och Pokémon 252–386 med texter och läsfrågor. Tränare och ledare i Morgonlandet får högre nivå om laget är starkt, och nivån låses vid första mötet. Pokémon-bilder som inte kommer fram hämtas igen av sig själva, och annars visas en reservbild. **Nästa:** akt 3, Väderlandet, byggs enligt PLAN.md (Plan 24). Steg 1 och 2 är klara, Pölbyn är nästa. Senaste granskningen: [GRANSKNING-HELA-SPELET-V108.md](GRANSKNING-HELA-SPELET-V108.md).
+> **Senast uppdaterad den 25 december 2026** (v117). Lotta och Stefans Dagens uppdrag syns nu i alla områden i Morgonlandet. Grunden till akt 3 finns i koden men syns inte för barnen: tre länder, och Pokémon 252–386 med texter och läsfrågor. Tränare och ledare i Morgonlandet får högre nivå om laget är starkt, och nivån låses vid första mötet. Pokémon-bilder som inte kommer fram hämtas igen av sig själva, och annars visas en reservbild. **Nästa:** akt 3, Väderlandet, byggs enligt PLAN.md (Plan 24). Steg 1 och 2 är klara, Pölbyn är nästa. Senaste granskningen: [GRANSKNING-HELA-SPELET-V108.md](GRANSKNING-HELA-SPELET-V108.md).
 
 ---
 
@@ -110,7 +110,7 @@ En Pokédex med spel för Svante (6 år) och Selma (9 år) på iPad. Allt är p�
 - **Sidospår i Färjestad:**
   - **Willys:** fem stjärnbollar (20 mynt), en dryck (8 mynt) eller drakfruktsjuice (15 mynt, hela laget blir piggt).
   - **Skolan:** en läxa om dagen med tre frågor. Fröken Anna har läsläxor (läs texten och gissa vilken Pokémon det är) och fröken Sara räkneläxor, varannan dag. Svårigheten följer läs- och räknestegen. Ger mynt och stjärnbollar.
-  - **Lotta och Stefan:** Dagens uppdrag, att fånga en viss Pokémon som är lätt att hitta. Ger 20 mynt och 3 stjärnbollar. Det räknas även om man hinner utveckla den fångade Pokémon innan man kommer tillbaka.
+  - **Lotta och Stefan:** Dagens uppdrag, att fånga en viss Pokémon som är lätt att hitta. Knappen syns på kartan i alla områden (v117), och Pokémon väljs helst från området där man frågar. Ger 20 mynt och 3 stjärnbollar. Det räknas även om man hinner utveckla den fångade Pokémon innan man kommer tillbaka.
   - **Hamnen:** fiske med havets Pokémon (Remoraid, Chinchou, Qwilfish, Corsola, Mantine …). Fiskeboken i Morgonlandet är egen: den visar bara Morgonlandets tre fiskeplatser (med fiskar som bara nappar på kvällen), rekord och fisketävling från Morgonlandet, och utmaningen gäller alla tre platserna.
   - **Fyren:** efter den läskiga kvällen är fyren släckt. Fyrvaktaren Gösta behöver en Pokémon av typen Elektrisk (till exempel Mareep) för att tända den igen.
 - **Uppdragsboken** (knappen Uppdrag) visar först ett gult kort med **Nästa steg** (`nextGoal()` i `aventyr-morgon.js`: momentet på stigen, berättelsen som väntar, ledaren, kartbitarna eller Nattborgen) som läses upp automatiskt. Under "Fler saker att göra" finns dagens läxa, dagens uppdrag, ägget, insektstävlingen (på tävlingsdagar), fyren, kartan och resten, öppna först. Siffran på knappen visar hur många som är kvar.
@@ -353,6 +353,7 @@ Alla ligger i `tests/` och använder påhittade sparningar. De med Python kräve
 | `ledare.py` | Ledarnas byte, dryck och tips i riktiga strider | Strider |
 | `node tests/strider.js` | Simulerar akt 2 och visar hur ofta man förlorar mot varje ledare | Nivåer, `regler.js` |
 | `node tests/fragor.js` | Läsfrågorna till alla 386 | `data.js`, `fragor.js` |
+| `dagens.py` | Lotta och Stefans Dagens uppdrag i alla områden | Morgonlandet |
 | `skarmar.py [mapp]` | Alla skärmar och kartor i tre storlekar (cirka 4 minuter), med skärmbilder om man anger en mapp | Utseende, kartor |
 | `bilder.py` | Bilder som inte kommer fram hämtas igen eller får en reservbild | Bilder, `sw.js` |
 | `lander.py` | Resor mellan de tre länderna, skadat Väderland, kopia, och att 252–386 är dolda | `aventyr.js`, `goLand()`, akt 3 |

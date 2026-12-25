@@ -385,9 +385,11 @@
   // Lotta och Stefan: dagens uppdrag (fånga en viss Pokémon)
   const dayTarget = () => {
     // Bara Pokémon som är lätta att hitta (inte de ovanligaste), helst en man inte har fångat.
-    const pool = [...new Set(MORGON.filter((a) => unlocked(a)).flatMap((a) => [...a.wild, ...(a.night || [])].filter(([, w]) => w >= 8).map(([id]) => id)))];
-    const fresh = pool.filter((id) => !state.caught.includes(id) && !(a0night(id) && !AV.isNight()));
-    const list = fresh.length ? fresh : pool.filter((id) => !a0night(id) || AV.isNight());
+    // Helst en som finns i området där man frågar (v117), annars någonstans dit man kan resa.
+    const easy = (areas) => [...new Set(areas.flatMap((a) => [...a.wild, ...(a.night || [])].filter(([, w]) => w >= 8).map(([id]) => id)))].filter((id) => !a0night(id) || AV.isNight());
+    const near = easy([AV.area()]), pool = near.length ? near : easy(MORGON.filter((a) => unlocked(a)));
+    const fresh = pool.filter((id) => !state.caught.includes(id));
+    const list = fresh.length ? fresh : pool;
     const h = [...today()].reduce((x, c) => x * 31 + c.charCodeAt(0), 7);
     return list[Math.abs(h) % list.length];
   };
@@ -395,6 +397,18 @@
   // Samma art, eller en utveckling av den (om barnet hann utveckla fångsten innan det kom tillbaka).
   const family = (id) => { const out = new Set([id]); for (const x of out) for (const [to] of AV.EVOLVE[x] || []) out.add(to); return out; };
   const caughtSince = (id, uid0) => { const f = family(id); return [...state.team, ...state.box].some((m) => f.has(m.id) && m.uid >= uid0); };
+  // Var dagens Pokémon finns: området man är i först, annars det första man kan resa till
+  const targetPlace = (id) => {
+    const has = (a) => [...(a.wild || []), ...(a.night || [])].some(([x]) => x === id), here = AV.area();
+    const a = has(here) ? here : MORGON.find((x) => !x.soon && unlocked(x) && has(x));
+    return !a ? '' : a === here ? ` Den finns här i ${a.name}.` : ` Den finns i ${a.name}.`;
+  };
+  // Knappen på kartan i alla områden i Morgonlandet (v117). Försvinner när dagens uppdrag är klart.
+  const dagBtn = () => {
+    const d = dag(), same = d.day === today();
+    if (same && d.done) return '';
+    return `<button type="button" class="btn daily-btn" id="dagBtn">${PR.face(LOTTA_LOOK, 30)}${same && caughtSince(d.id, d.uid0) ? 'Visa Lotta och Stefan!' : 'Dagens uppdrag'}</button>`;
+  };
   const visitGast = async () => {
     const fig = both(100);
     let d = dag();
@@ -415,7 +429,7 @@
       renderMap(); return;
     }
     const ans = await modal({ title: 'Dagens uppdrag', html: fig, pic: d.id,
-      text: `Hej ${ME.name}! I dag vill vi gärna se en ${nm}. Fånga en ny och kom hit och visa oss, så får du en present.${a0night(d.id) ? ' Den syns bara på kvällen.' : ''}`,
+      text: `Hej ${ME.name}! I dag vill vi gärna se en ${nm}. Fånga en ny och visa oss, så får du en present.${targetPlace(d.id)}${a0night(d.id) ? ' Den syns bara på kvällen.' : ''}`,
       buttons: MO().beats.helpers ? [['hjalp', 'Mina hjälpare'], ['ok', 'Okej!', 'yellow']] : [['ok', 'Okej!', 'yellow']] });
     if (ans === 'hjalp') renderHelpers();
   };
@@ -699,7 +713,7 @@
   const quests = () => {
     const d = dag(), out = [];
     out.push([lexDone(), 'Dagens läxa', lexDone() ? 'Klar för i dag. Ny läxa i morgon!' : 'Gå till Skolan i Färjestad.']);
-    out.push([d.day === today() && d.done, 'Dagens uppdrag', d.day === today() ? (d.done ? 'Klart för i dag!' : `Fånga en ${BY_ID.get(d.id).name} och visa Lotta och Stefan.`) : 'Gå till Lotta och Stefan i Färjestad.']);
+    out.push([d.day === today() && d.done, 'Dagens uppdrag', d.day === today() ? (d.done ? 'Klart för i dag!' : `Fånga en ${BY_ID.get(d.id).name} och visa Lotta och Stefan.`) : 'Tryck på Dagens uppdrag på kartan.']);
     if (MO().beats['arrive-bar']) {
       const g = agg();
       const kinds = BABIES.filter((id) => g.hatched.includes(id)).length;
@@ -752,6 +766,6 @@
   Object.assign(SIDES, { willys: visitWillys, skola: visitSkola, fyren: visitFyren, gast: visitGast, fritids: visitFritids, loppis: visitLoppis, tavling: visitTavling, helgedom: visitHelgedom });
   Object.assign(AV, { SAM_LOOK: SAM, MO_TRAINER: TRAINER, DIMMA_LOOK: DIMMA, moTravel: sail, MO_DELIVER: DELIVER, MO, MO_SIDES: SIDES, MO_SHOW: SHOW, MO_EXTRA: EXTRA, MO_BLOCK: BLOCK, MO_ARRIVE: ARRIVE, MO_WIN: WIN, MO_ICONS: ICONS, MO_COLOR: COLOR, MO_QUESTS: QUESTS,
     moShow, moExtra, moBlocked, moBlock, helpers, helperWith, helperIs, helperImgs, renderHelpers, rnd,
-    morgonArrive: arrive, goMorgon, goHome, renderMorgonStart: renderStart, renderMorgonWorld: renderWorld, renderKarta, kartaBtn, kantoCard, morgonLeaderWin: leaderWin, morgonLeaderStory: leaderStory, morgonHint,
+    morgonArrive: arrive, goMorgon, goHome, renderMorgonStart: renderStart, renderMorgonWorld: renderWorld, renderKarta, kartaBtn, dagBtn, visitGast, kantoCard, morgonLeaderWin: leaderWin, morgonLeaderStory: leaderStory, morgonHint,
     moStop, visitMo, questBtn, renderQuests, nextGoal });
 })();

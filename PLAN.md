@@ -792,3 +792,4 @@ Varje område släpps först när det går att spela från början till slut, ä
 
 - [x] Slowking (199) saknade bild på iPaden. Bilden finns hos PokéAPI, men spelet försökte bara en gång. Nu görs två nya försök, sedan visas en reservbild. ✅ v113
 - [x] Adde på fritids hette Abbe. Namnet är rättat överallt. ✅ v114
+- [x] Selma: Dagens uppdrag i Morgonlandet fanns bara i Färjestad. Nu finns knappen i alla områden, och det står var Pokémon finns. ✅ v117
