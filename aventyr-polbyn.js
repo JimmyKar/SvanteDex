@@ -138,8 +138,8 @@
   VA_MISS.push(
     ['Zigzagoon', 263, 'Hade lappen på ryggen.', () => !!VA().beats.zigzag, () => VA().bok.solved.includes('pol')],
     ['Moln-Malte', MALTE_LOOK, 'Har fel om allt. Ljuger han?', () => !!VA().beats.zigzag, () => false],
-    ['Mannen i gula stövlar', REGN_LOOK, 'Skriver brev men får inget svar.', () => VA().bok.solved.includes('pol'), () => false],
-    ['Kvinnan i solglasögon', SOL_LOOK, 'Blev arg när hon hörde om lappen.', () => !!VA().beats.tora, () => false]
+    ['Mannen i gula stövlar', REGN_LOOK, 'Skriver brev men får inget svar.', () => VA().bok.solved.includes('pol') && !VA().bok.solved.includes('svamp'), () => false],
+    ['Kvinnan i solglasögon', SOL_LOOK, 'Blev arg när hon hörde om lappen.', () => !!VA().beats.tora, () => VA().bok.solved.includes('halva')]
   );
 
   // ---------- Pölhoppet: hoppa i rätt pölar ----------

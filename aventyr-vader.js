@@ -171,6 +171,9 @@
   // ---------- Brevbitarna ----------
   // Högra halvan av brevet, en rad i taget. Vänstra halvan har Kapten Solbritt (visas i Åskstaden).
   const BITAR = { b1: 'bråka med dig.', b2: 'du är min bästa vän.', b3: 'utan vår flöjt.' };
+  // Vänstra halvan visas i Åskstaden (beats.halva). Då läggs raderna bredvid varandra i Detektivboken.
+  const HALVA = [['Jag vill aldrig mer', 'b1'], ['Du är inte min vän,', 'b2'], ['Kom inte till tornet', 'b3']];
+  const brevHtml = () => `<div class="va-hela">${HALVA.map(([l, id]) => `<span class="va-left">${esc(l)}</span><span class="va-bit${VA().bitar.includes(id) ? '' : ' va-none'}">${VA().bitar.includes(id) ? esc(BITAR[id]) : '?'}</span>`).join('')}</div>`;
   const bitHtml = (ids = VA().bitar) => `<div class="va-brev">${ids.map((id) => `<span class="va-bit">${esc(BITAR[id])}</span>`).join('') || '<span class="va-bit va-none">Inga lappar än</span>'}</div>`;
 
   // ---------- Detektivboken ----------
@@ -189,7 +192,7 @@
     view.innerHTML = `<div class="bar"><button type="button" class="btn" id="vaBack">${I.back}Stigen</button>${stats()}</div>
       <section class="panel mo-box va-book"><h1>Detektivboken</h1>
         <div class="mo-say"><p class="read-text">${esc(lead)}</p><button type="button" class="btn round" id="vaRead" aria-label="Läs upp">${I.speaker}</button></div>
-        ${e.bitar.length ? `<h2>Lappar</h2>${bitHtml()}` : ''}
+        ${e.bitar.length ? `<h2>${e.beats.halva ? 'Brevet' : 'Lappar'}</h2>${e.beats.halva ? brevHtml() : bitHtml()}` : ''}
         ${list.length ? `<h2>Fall</h2><div class="va-cases">${list.map((c) => `<button type="button" class="btn va-case${solved(c) ? ' done' : ' yellow'}" data-c="${c.id}"><b>${esc(c.title)}</b><span>${solved(c) ? 'Löst!' : 'Lös fallet'}</span></button>`).join('')}</div>` : ''}
         ${list.some(solved) ? `<h2>Ledtrådar</h2><ul class="mo-quests">${list.filter(solved).map((c) => `<li class="ok"><span class="mo-q-mark">${ICON.check}</span><span>${esc(c.clue)}</span></li>`).join('')}</ul>` : ''}
         ${miss.length ? `<h2>Misstänkta</h2><div class="va-miss">${miss.map(([n, pic, t, , out]) => `<div class="${out() ? 'out' : ''}">${typeof pic === 'number' ? `<img src="${img(pic)}" alt="">` : PR.avatar(pic, 64)}<b>${esc(n)}</b><small>${out() ? 'Struken' : esc(t)}</small></div>`).join('')}</div>` : ''}
@@ -292,6 +295,22 @@
       const ans = await modal({ title: 'Moln-Malte', fig, text: `Oj då! Tack, ${ME.name}. Vad skulle radion göra utan dig? Du får ${coins} mynt och ${miss ? 'en stjärnboll' : '3 stjärnbollar'}. Titta, någon ovanlig lyssnar på radion!`, buttons: [['nej', 'Till stigen'], ['ja', 'Smyg dit!', 'yellow']] });
       if (ans === 'ja') AV.renderWild({ id, w, lvl: a.base + 3, chance: 0.9, label: 'Lyssnar på radion' }); else renderMap();
     }));
+  };
+
+  // ---------- En bod: bollar, dryck och mat till hela laget. more: [[nyckel, knapp, async () => {}]] ----------
+  const shop = async ({ who, look, hello, food, foodPrice, foodText, more = [] }) => {
+    const fig = PR.avatar(look, 120), W = [['bollar', 'Fem stjärnbollar', 20], ['dryck', 'En dryck', 8], ['mat', food, foodPrice]];
+    for (;;) {
+      const ans = await modal({ title: who, fig, text: `${hello} Du har ${PR.wallet().coins} mynt.`, buttons: [['nej', 'Hejdå!'], ...W.map(([k, n, p]) => [k, `${n} (${p})`, 'yellow']), ...more.map(([k, n]) => [k, n])] });
+      const x = more.find(([k]) => k === ans), it = W.find(([k]) => k === ans);
+      if (x) { await x[2](fig); continue; }
+      if (!it) { renderMap(); return; }
+      if (!PR.spend(it[2])) { await modal({ title: who, fig, text: `Det kostar ${it[2]} mynt. Kom tillbaka när du har samlat lite mer!` }); continue; }
+      if (ans === 'bollar') state.balls += 5; else if (ans === 'dryck') state.potions += 1; else AV.healAll();
+      save();
+      if (window.Sfx) window.Sfx.play('coin');
+      await modal({ title: 'Tack för köpet!', fig, text: ans === 'mat' ? foodText : `Du köpte ${it[1].toLowerCase()}.` });
+    }
   };
 
   // ---------- Kecleon gömmer sig i varje område ----------
@@ -416,6 +435,6 @@
   MO_COLOR.malte = '#5A8FC4';
   MO_SIDES.malte = playMalte;
 
-  Object.assign(AV, { VA, VA_CASES: CASES, VA_MISS: MISS, VA_STORY: STORY, VA_QUESTS: QUESTS, VA_KECLEON: KECLEON, VA_CATCH: [], VA_PROGNOS: PROGNOS, bitHtml, plufs, plufsImg, kecleonHtml,
+  Object.assign(AV, { VA, VA_CASES: CASES, VA_MISS: MISS, VA_STORY: STORY, VA_QUESTS: QUESTS, VA_KECLEON: KECLEON, VA_CATCH: [], VA_PROGNOS: PROGNOS, vaShop: shop, brevHtml, bitHtml, plufs, plufsImg, kecleonHtml,
     goVader, vaderCard, bindVaderCard, renderVaderStart: renderStart, renderVaderWorld: renderWorld, vaderBtns, vaderBind, vaderHint, renderBook, vaQuests: quests, vaNextGoal: nextGoal, MALTE_LOOK: MALTE, SOL_LOOK: SOL, REGN_LOOK: REGN });
 })();
