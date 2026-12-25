@@ -228,7 +228,7 @@
       if (nbW) add(`Morgonlandet: ${nb.name}${tag(nbW[1])}`);
       for (const [ids, where] of AV.MO_CATCH || []) if (ids.includes(id)) add(`Morgonlandet: ${where}`);
       if ([152, 155, 158].includes(id)) add('Välj den som första Pokémon i Morgonlandet');
-      for (const [f, l] of Object.entries(EVOLVE)) if (+f > 151) for (const [t, lv] of l) if (t === id) add(`Utvecklas från ${BY_ID.get(+f).name} på nivå ${lv}`);
+      for (const [f, l] of Object.entries(EVOLVE)) if (+f > 151 && +f <= PR.dexMax()) for (const [t, lv] of l) if (t === id) add(`Utvecklas från ${BY_ID.get(+f).name} på nivå ${lv}`);
     }
     if ([1, 4, 7].includes(id)) add('Välj den som första Pokémon i äventyret');
     if (id === 150) add('Mörka djupet: Den hemliga dörren, när du har fem märken');

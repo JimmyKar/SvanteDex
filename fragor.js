@@ -1,4 +1,4 @@
-// Läsfrågor till alla 251 Pokémon (v109). En rad per Pokémon, byggd på texten i data.js:
+// Läsfrågor till alla 386 Pokémon (v109, akt 3 v116). En rad per Pokémon, byggd på texten i data.js:
 // id|mening|lätt fråga|rätt|fel|fel||svår fråga|rätt|fel|fel|fel
 // "mening" är numret på meningen där svaret till den lätta frågan finns. Den svåra frågan kräver att man förstår
 // eller drar en slutsats: svaret ska inte stå ordagrant i texten, och felsvaren ska vara ungefär lika långa som det rätta.
@@ -255,6 +255,141 @@ const FRAGOR = new Map(`
 249|2|Vad händer när den slår med vingarna?|Det blåser hårt|Det blir varmt|Det blir tyst||Varför stannar den nog mest på havets botten?|Så att den inte gör storm|För att den är rädd för fiskar|För att den inte har vingar|Så att den kan värma sig
 250|2|När flyger den?|På morgonen|Mitt i natten|På kvällen||Du vill se Ho-Oh. Vad ska du göra?|Gå upp tidigt och titta upp|Stanna uppe hela kvällen|Dyka ner i havet|Leta i en mörk grotta
 251|2|Vart kommer den?|Till fina skogar|Till smutsiga städer|Till havet||Varför är det viktigt att ta hand om skogen?|Annars kommer inte Celebi|Annars blir Celebi stor|Då kan man resa i tiden själv|Celebi äter alla löv
+252|1|Vad har den på fötterna?|Klister|Päls|Hjul||Treecko tar på sig regnrocken fast solen skiner. Varför?|Den känner att det snart regnar|Den har blivit rädd för något|Den ska klättra på en vägg|Den tycker att solen är för kall
+253|1|Hur är den i träden?|Snabb|Sömnig|Klumpig||Var är det nog lättast att fånga Grovyle?|På en öppen strand|Högt upp i en ek|Mitt i en tät skog|Bakom stora blad
+254|2|Vad växer på ryggen?|Frön|Svampar|Hår||Skogen ser trött ut. Varför är det bra att Sceptile flyttar dit?|Den hjälper träden att må bra|Den hugger ner de trötta träden|Den skrämmer bort alla fåglar|Den äter upp gamla löv
+255|2|Hur känns den att krama?|Varm|Hal|Vass||Det är kallt i tältet. Vem vill du ha bredvid dig?|Torchic, för den värmer|Torchic, för den är tyst|En isbit, för den är liten|Ingen, för tältet är varmt
+256|2|Vad tränar den?|Benen|Vingarna|Öronen||Combusken ropar jättehögt före en tävling. Hur känner den sig nog?|Lite nervös|Väldigt sömnig|Helt lugn|Mätt och nöjd
+257|2|Vad kan den hoppa över?|Ett högt hus|En stjärna|Ett hav||Blazikens eld är jätteliten i dag. Vad tror du om motståndaren?|Den är nog ganska svag|Den är nog väldigt stark|Den är nog gjord av eld|Den är nog högre än ett hus
+258|1|Vad har den på huvudet?|En fena|En mössa|Ett horn||Lampan slocknar i grottan. Varför är det bra att ha Mudkip med?|Den hittar vägen utan att se|Den lyser upp hela grottan|Den ropar så att det ekar|Den vågar inte gå vidare
+259|1|Var trivs den bäst?|I lera|I sand|I snö||Varför vill Marshtomp nog inte bo i en öken?|Huden skulle torka|Den skulle simma för fort|Leran där är för djup|Det regnar för ofta där
+260|1|Vad kan den dra?|Ett skepp|En måne|En sjö||Swampert samlar plötsligt massor av sten. Vad ska du göra?|Gå in, för det blir oväder|Gå och bada i havet|Ta på dig solhatten|Hjälpa den att bygga en båt
+261|1|Varför biter den i saker?|Det är roligt|Den är sjuk|Den är blind||Din mössa är borta men den luktar jordgubb. Varför kan Poochyena hjälpa?|Den följer lukten tills den hittar|Den kan sy en ny mössa|Den tycker om att äta jordgubbar|Den blir arg på alla mössor
+262|1|Vem bestämmer i flocken?|Ledaren|Den minsta|Ingen||Tio Mightyena sätter sig ner precis samtidigt. Vad har nog hänt?|Ledaren har sagt till|Alla blev hungriga|Någon har sprungit bort|De har glömt vem som leder
+263|1|Hur går den?|I sicksack|Baklänges|Rakt fram||Varför hittar Zigzagoon så många borttappade saker?|Den tittar åt alla håll|Den har glasögon på sig|Den ber andra om hjälp|Den tappar sina egna saker
+264|2|Vad är den dålig på?|Att svänga|Att springa|Att äta||Vilken väg skulle Linoone vinna ett lopp på?|En lång och rak väg|En väg med många kurvor|En stig mellan täta träd|En trappa som snurrar
+265|1|Vad gillar den?|Löv|Stenar|Snö||Du har två Wurmple. Varför kan de bli olika när de växer?|De kan bli två olika sorter|De äter alltid olika mat|Den ena är nog en fågel|De har fått olika namn
+266|2|Vad dricker den?|Regnvatten|Mjölk|Saft||Det har varit torrt i flera veckor. Hur mår Silcoon nog?|Den är törstig|Den är mätt|Den är blöt|Den fryser
+267|2|Vad äter den?|Nektar|Gräs|Fisk||Hur lockar du Beautifly till din trädgård?|Du planterar blommor|Du klipper ner allt|Du målar huset svart|Du lägger ut stenar
+268|2|Vad gör den när någon stör?|Låtsas som ingenting|Springer iväg|Skrattar högt||Du petade på Cascoon i går. Vad händer nog när den har fått vingar?|Den känner igen dig|Den har glömt allting|Den tror att du är ett löv|Den vill ha tillbaka skalet
+269|1|Vad flyger den runt?|Lampor|Tåg|Berg||Dustox flyger i ett kolsvart rum utan att krocka. Hur går det till?|Antennerna känner var saker är|Vingarna lyser upp rummet|Den har tänt en lampa|Den flyger bara på dagen
+270|2|Vad gör den med små vänner?|Bär dem|Jagar dem|Målar dem||Varför är Lotad som en liten båt?|Andra kan åka på den|Den har ett segel|Den är gjord av trä|Den tutar när den kommer
+271|1|När vaknar den?|På kvällen|På morgonen|Vid lunch||Fiskaren drar upp linan, men kroken är tom. Någon fnissar i vassen. Vem?|Lombre, som har busat|En jättefisk, som är ledsen|En annan fiskare|Solen, som gick ner
+272|1|Vad gör den av glad musik?|Dansar|Somnar|Gråter||Ludicolo är trött inför en strid. Vad ska du göra?|Sätta på en glad låt|Stänga av all musik|Be den att sitta still|Läsa en sorglig bok
+273|1|Vad ser den ut som?|Ett ekollon|En banan|En boll||Du ser ett ekollon som blänker mer än de andra. Varför gör det nog det?|Det är en Seedot som har putsat sig|Det är ett mycket gammalt ekollon|Det har legat länge i gyttjan|Någon fågel har byggt bo i det
+274|1|Vad spelar den på?|Ett blad|En trumma|En sten||Folk säger att det spökar i skogen på kvällen. Vad kan det vara?|Nuzleaf som spelar|Nuzleaf som sover|En trasig trumma|Ett blad som faller
+275|2|Vad händer när den viftar?|Det blåser|Det snöar|Det blir natt||Du har glömt drakens snöre och det finns ingen vind. Vem kan få draken att flyga?|Shiftry, med sina händer|Ett mycket gammalt träd|Någon som står stilla|Ett blad på marken
+276|2|Vem vågar den möta?|En större fågel|En liten mygga|Ingen alls||Varför kan man vara både modig och ledsen, som Taillow?|Man kan känna olika saker|Man måste alltid välja en|Bara stora fåglar är ledsna|Modiga gråter aldrig
+277|2|Vad hjälps de åt med?|Att putsa|Att gräva|Att räkna||Swellow har fått lera på vingarna. Vad gör den först?|Tvättar sig|Flyger ett varv|Tar en tupplur|Letar efter mer lera
+278|1|Var bygger den bo?|På klippor|I en grotta|Under vatten||Du hittar en fisk uppe på taket. Hur kom den dit?|En Wingull har gömt den|Den hoppade upp själv|Den blåste dit från havet|Taket är egentligen en båt
+279|1|Vad bär den saker i?|Näbben|Svansen|Fötterna||Varför är Pelipper bra på att vara brevbärare?|Mycket får plats i näbben|Den kan läsa alla brev|Den bor i en brevlåda|Den är rädd för havet
+280|2|Vad händer när du är glad?|Den blir glad|Den blir röd|Den blir mätt||Du hittar inte Ralts någonstans. Vad ska du fråga dig själv?|Är jag på dåligt humör?|Är jag för liten?|Är jag för glad?|Är jag hungrig?
+281|1|När dansar den?|När den är lycklig|När den är arg|När den är sjuk||Hur kan du hjälpa Kirlia att dansa mer?|Genom att själv vara glad|Genom att spela sorgligt|Genom att gå hem|Genom att vara tyst
+282|1|Vem skyddar den?|Sin tränare|Sin mat|Sitt hus||Gardevoir drar plötsligt bort dig från trädet. Vad har den nog känt?|Att en gren ska falla|Att trädet är vackert|Att du är för tung|Att det är läggdags
+283|1|Var kan den springa?|På vattnet|På molnen|I elden||Någon har tvättat bort oljan från Surskits fötter. Vad händer på sjön?|Den blir blöt|Den springer fortare|Den börjar flyga|Sjön blir till is
+284|2|Vad tror fåglarna att de ser?|Ett argt ansikte|En god maskros|En stor lampa||Varför äter fåglar nog sällan Masquerain?|De vågar inte|De är för mätta|Den smakar sirap|Den är osynlig
+285|1|Hur är marken där den bor?|Fuktig|Torr|Het||Hur gör du bäst om du träffar en Shroomish?|Pratar lugnt och går sakta|Skriker och stampar högt|Skakar den fram och tillbaka|Lyfter upp alla löven snabbt
+286|1|Vad är snabbt på den?|Fötterna|Öronen|Ögonen||Breloom står långt bort men når ändå bollen. Hur?|Armarna blir längre|Svansen växer ut|Bollen rullar själv|Den blåser på den
+287|2|Hur många löv äter den?|Tre|Hundra|Noll||Det är läggdags men du är pigg. Vad kan du göra?|Titta på Slakoth en stund|Springa runt huset|Äta hundra löv|Väcka Slakoth med musik
+288|1|Vad kan den inte?|Sitta still|Springa|Hoppa||Vad skulle vara jobbigast för Vigoroth?|En lång kö|En löpartävling|En studsmatta|En snabb lek
+289|2|När flyttar den sig?|När gräset är slut|Varje minut|När det regnar||Runt Slaking är marken helt kal. Vad händer nog snart?|Den går till en ny plats|Den planterar nytt gräs|Den börjar springa lopp|Den sover i tio år till
+290|1|Var bor den?|Under jorden|I ett moln|I en bil||Varför gör det inget att Nincada ser dåligt?|Det är ändå mörkt där nere|Den har starka glasögon|Den bor mitt i solen|Någon annan leder den
+291|2|Vad hör man?|Ett surr|En sång|Ett skall||Det surrar runt huvudet men du ser ingenting. Vad är det nog?|En Ninjask som far förbi|En Ninjask som sover|En trasig klocka|Någon som sjunger
+292|1|Vad finns inuti skalet?|Ingenting|Godis|Ett ägg||En vetenskapsman ritar ett frågetecken på Shedinja. Varför?|Den är ett mysterium|Den är väldigt hungrig|Den kan inte stava|Den heter Frågetecken
+293|1|Hur pratar den oftast?|Tyst|Argt|Snabbt||Hela skogen hörde ett skrik, och sedan blev det tyst. Vad gör Whismur nu?|Sover|Flyger flygplan|Skriker igen|Äter middag
+294|1|Vad gör den när den ropar?|Stampar|Sover|Simmar||Du frågar något precis efter ropet, men Loudred svarar inte. Varför?|Den hör dig inte|Den är arg på dig|Den kan inte prata|Den har gått hem
+295|1|Vad har den på kroppen?|Rör|Löv|Fjädrar||Varför behöver Exploud ingen telefon?|Den hörs ändå överallt|Den har inga vänner|Den är för liten|Den gillar bara brev
+296|1|Vad gör den när den ramlar?|Reser sig|Ger upp|Gråter||Vad kan man lära sig av Makuhita?|Att försöka en gång till|Att aldrig träna alls|Att alltid springa bort|Att träd är farliga
+297|1|Vad är stort på den?|Händerna|Näsan|Svansen||Varför ska du nog inte göra high five med Hariyama?|Det kan göra ont|Den blir ledsen|Den har inga fingrar|Den vill hellre sova
+298|1|Vad studsar den på?|Svansen|Huvudet|Magen||Vad händer med en Azurill som aldrig får leka?|Den blir inte så stark|Den studsar högre|Den blir en boll|Den blir jättelång
+299|2|Vart pekar näsan?|Norrut|Neråt|Mot maten||Du har gått vilse och solen är borta. Varför frågar du Nosepass?|Den visar vart norr är|Den springer och hämtar hjälp|Den lyser i mörkret|Den kan ringa hem
+300|1|Vad jagar den?|Sin svans|Ett hus|En sten||Skitty vinglar och sätter sig med en duns. Varför?|Den har snurrat för mycket|Den har sett en stor hund|Den är arg på sin svans|Den har ätit för lite
+301|1|Hur länge bor den på en plats?|Bara kort|Hela livet|Hundra år||Du har byggt ett fint hus åt Delcatty. Varför är det tomt i dag?|Den ville vidare|Huset var för mjukt|Den är rädd för dig|Den har glömt sin päls
+302|2|Vad äter den?|Ädelstenar|Pannkakor|Löv||Mammas ring är borta. Varför tittar alla på Sableye?|Den tycker om sådan mat|Den har stora händer|Den brukar gifta sig|Den ser så ledsen ut
+303|2|Var sitter den stora käken?|Bak på huvudet|På foten|På magen||Varför blir många lurade av Mawile?|De ser bara framsidan|De tror att den är ett tåg|Den säger att den är farlig|Den gömmer sig i järnet
+304|1|Vad äter den?|Järn|Gräs|Bröd||Tåget kan inte åka vidare för att en bit av spåret är borta. Vem ska man leta efter?|En mätt Aron|En törstig fisk|En snabb fågel|En trött lokförare
+305|1|Vad smakar vattnet?|Järn|Jordgubb|Choklad||Det smäller högt uppe på berget. Vad händer nog?|Två Lairon mäter sina krafter|En Lairon dricker vatten|En källa har torkat ut|Det snöar på toppen
+306|3|Vad planterar den?|Träd|Stenar|Lampor||Varför är berget grönt igen några år efter branden?|Aggron har tagit hand om det|Elden målade det grönt|Träden brann aldrig upp|Någon har lagt ut en matta
+307|1|Hur tränar den?|Den sitter still|Den springer|Den simmar||Meditite svävar en bit ovanför golvet. Vad vet du om den?|Den har tränat länge|Den har ätit mycket|Den har fått vingar|Den är helt ny på det
+308|2|Vad liknar dess rörelser?|En dans|En krock|En trappa||Du leker kull med Medicham och missar varje gång. Varför?|Den vet vart du ska|Den står helt stilla|Du har för långa armar|Den kan inte reglerna
+309|1|Vad samlar den i pälsen?|Ström|Bär|Snö||Du klappar Electrike och ditt hår står rakt upp. Varför?|Den är full av elektricitet|Den tycker illa om ditt hår|Den är blöt av regnet|Den har blåst på dig
+310|1|Vad gör den med sin man?|Åskmoln|Kakor|En filt||Var skulle du leta efter Manectric?|Vid ett träd som blixten träffat|På en strand där det alltid är sol|I ett hus med många människor|Under snön på vintern
+311|1|Vad hejar den med?|Gnistor|Flaggor|Blommor||Det hörs hög gråt från planen efter matchen. Vad har nog hänt?|Plusles lag förlorade|Plusles lag vann stort|Matchen har inte börjat|Plusle har tappat tofsen
+312|1|Vad gör den helst?|Hejar|Sover|Äter||Varför är Minun en bra lagkamrat fast den inte kämpar?|Den ger de andra ny kraft|Den vinner alla matcher själv|Den gömmer sig bakom laget|Den säger åt alla att gå hem
+313|2|Vad ritar de på himlen?|Mönster|Bokstäver|Kartor||Du ser små ljus som bildar en stjärna, men de rör på sig. Vad är det?|En grupp Volbeat|En lampa som är trasig|Ett flygplan som sover|Stjärnor som faller
+314|2|Hur visar den vägen?|Med doft|Med en karta|Med en flöjt||Illumise är förkyld och doftar ingenting i kväll. Hur går det med ljusspelet?|Det blir rörigt|Det blir finare|Det blir mycket ljusare|Det blir som vanligt
+315|1|Vad har den i händerna?|Rosor|Bär|Svärd||Roselias blommor är bleka i år. Vad är nog fel?|Vattnet är smutsigt|Den har ätit för mycket|Taggarna är för vassa|Den har fått nya vänner
+316|1|Vad är det mest av på den?|Mage|Päls|Ben||Gulpin är dubbelt så stor som i morse. Vad har nog hänt?|Den har ätit något stort|Den har sovit hela dagen|Den har simmat för länge|Den har fått en ny päls
+317|1|Vad saknar den?|Tänder|Mun|Mage||Varför behöver Swalot aldrig gå till tandläkaren?|Det finns inget att laga|Den är rädd för stolen|Den borstar varje dag|Den äter bara mjuk mat
+318|3|Hur är den när den är ensam?|Blyg|Arg|Hungrig||En Carvanha gömmer sig bakom en sten. Vad saknar den nog?|Sina kompisar|Sina tänder|Vattnet|Stenen
+319|2|Vad händer om den tappar en tand?|Den får en ny|Den gråter|Den slutar äta||Vem vinner om Sharpedo tävlar mot Wailmer en hel dag?|Kanske Wailmer, som orkar längre|Säkert Sharpedo, som har tänder|Ingen, för de kan inte simma|Sharpedo, för den har en båt
+320|1|Vad kan den studsa som?|En boll|En fjäder|En sten||Alla barn på stranden blir plötsligt blöta. Vad har nog hänt?|Wailmer har busat|Wailmer har somnat|Havet har torkat|Barnen har sprungit hem
+321|2|Vad blir det när den landar?|Stora vågor|En regnbåge|Is||Wailord hoppar nära din båt. Vad är smartast?|Att hålla i sig hårt|Att ställa sig upp|Att bada bredvid den|Att ta en tupplur
+322|1|Vad finns i puckeln?|Lava|Vatten|Godis||Numel går väldigt sakta i dag. Vad ska du ge den?|Något att äta|En kall dusch|En ny puckel|En tyngre väska
+323|1|Vad har den på ryggen?|Vulkaner|Vingar|En sadel||Varför är det dumt att reta Camerupt?|Det kan komma lava|Den kan börja gråta|Den kan bli en kamel|Det kan börja snöa
+324|2|Vad kommer ur skalet?|Rök|Vatten|Musik||Det syns nästan ingen rök i dag. Vad ska du göra?|Ge den mer kol|Berömma den|Öppna ett fönster|Hälla på vatten
+325|2|Vad hjälper studsandet?|Hjärtat|Ögonen|Pärlan||Varför stannar Spoink aldrig?|Den måste studsa för att må bra|Den är rädd för sin pärla|Den vill bli längre|Den hittar inte bromsen
+326|1|Vad gör den?|Dansar|Sover|Målar||Hela byn dansar på torget utan att veta varför. Vem är nog där?|Grumpig|En trött borgmästare|Någon som säljer pärlor|En som inte kan dansa
+327|2|Vad är olika på alla Spinda?|Prickarna|Maten|Namnet||Hur kan du känna igen just din Spinda?|På dess mönster|På att den går rakt|På att den aldrig vinglar|På att den är störst
+328|1|Vad gräver den?|En grop|En sjö|En tunnel till havet||Varför har Trapinch inte bråttom?|Den har mycket tålamod|Den har redan ätit|Den är rädd för sand|Gropen gräver sig själv
+329|2|Vad kan man få av ljudet?|Huvudvärk|Skratt|Feber||Varför tar Vibrava ofta en paus när den ska långt?|Vingarna håller på att växa|Den tappar bort kartan|Den gillar inte öknen|Den hör inte vart den ska
+330|2|Hur låter vingarna?|Som en sång|Som en hund|Som regn||Du hör vacker sång mitt i en sandstorm. Vad är det nog?|En Flygon som flyger|En person som är vilse|En radio i sanden|Vind som har blivit trött
+331|2|Vad sparar den i kroppen?|Vatten|Sand|Mynt||Varför ska man nog inte vattna Cacnea varje dag?|Den trivs när det är torrt|Den är gjord av papper|Den är rädd för kannan|Den dricker bara saft
+332|1|Vad ser den ut som på dagen?|En kaktus|En hund|En bil||I går stod det fem kaktusar här. I dag är det fyra. Vad har nog hänt?|En av dem var Cacturne|Någon räknade till hundra|Solen har ätit en|Det har kommit en ny
+333|2|Vad gillar den att vara?|En hatt|En sko|En kudde||Varför är Swablu bra att ha när man ska städa?|Den tar bort smuts|Den är jättestark|Den gömmer sakerna|Den vaktar dörren
+334|2|Vad gör den med sin röst?|Nynnar|Skriker|Hostar||Du har haft en mardröm. Hur kan Altaria hjälpa dig?|Den sjunger för dig|Den tänder en lampa|Den väcker alla|Den flyger bort med sängen
+335|2|Vad händer med pälsen?|Den reser sig|Den blir blå|Den trillar av||Varför är det svårt för dem att bli sams?|De vet inte vad bråket handlar om|De bor för långt från varandra|De har alltid varit bästa vänner|De pratar med varandra varje dag
+336|1|Vad slipar den?|Svansen|Tänderna|Pennan||Du hör ett ljud som när man vässar en kniv. Vad gör Seviper?|Gör svansen vassare|Äter sin middag|Leker med Zangoose|Sover i gräset
+337|2|När blir den stark?|Vid fullmåne|Vid lunch|Vid regn||När är Lunatone nog som svagast?|När månen inte syns|När månen är rund|När natten är klar|När alla är vakna
+338|1|Varifrån får den kraft?|Solen|Månen|Havet||Solrock är trött efter en vecka i en mörk grotta. Vad behöver den?|Komma ut i dagsljuset|Få en djupare grotta|Titta på månen|Sluta att snurra
+339|1|Hur är kroppen?|Hal|Sträv|Taggig||Varför behöver Barboach inte se bra?|Den känner sig fram|Vattnet är genomskinligt|Någon matar den|Maten lyser i mörkret
+340|1|Vad bestämmer den över?|En sjö|En skola|En skog||Whiscash hoppar oroligt i sjön hela morgonen. Vad kan det betyda?|Marken kommer nog att skaka|Den vill ha mer solsken|Sjön är full av godis|Den har fått en ny kompis
+341|2|Vad gör den med saker i klon?|Släpper inte|Kastar dem|Målar dem||Corphish har tagit din penna. Vad blir svårt?|Att få tillbaka den|Att hitta Corphish|Att se pennan|Att köpa papper
+342|2|Vad använder den för att jaga?|Klorna|En pinne|Rösten||Varför har Crawdaunt så få vänner?|Den kör bort alla|Den bor för högt upp|Den är för liten|Den flyttar varje dag
+343|1|Hur rör den sig?|Den snurrar|Den kryper|Den gräver||Hur vet man att Baltoy har funnits länge?|Folk ritade den förr|Den har grått skägg|Den säger det själv|Den är väldigt lång
+344|2|Var sitter ögonen?|Runt hela huvudet|På fötterna|På magen||Du smyger dig på Claydol bakifrån. Hur går det?|Den har redan sett dig|Den blir överraskad|Den hör dig men ser dig inte|Den somnar direkt
+345|3|Vad ser den ut som?|En blomma|En fisk|Ett skepp||Varför simmar små fiskar ändå fram till Lileep?|De tror att den är ofarlig|De vill väcka den|De är starkare än den|De har sett dess tänder
+346|1|Var går den?|På havets botten|På en vägg|På isen||Det stormar och allt flyter runt utom Cradily. Varför?|Den väger mycket|Den håller i en båt|Den är inte i vattnet|Den gillar stormar
+347|2|Hur många vingar har den?|Åtta|Två|Hundra||Varför har ingen människa sett en Anorith i gamla tider?|Det fanns inga människor då|Den gömde sig för snabbt|Den var genomskinlig|Alla sov på dagen
+348|2|Vad kan klorna göra hål i?|Stål|Luft|Vatten||Vad är annorlunda med Armaldo nu mot förr?|Den lever inte bara i vattnet|Den har blivit mjuk och liten|Den har glömt hur man går|Den kan bara simma
+349|3|Vad behöver den?|Kärlek|Pengar|En båt||Vad kan man lära sig av Feebas?|Man ska inte döma någon på ytan|Man ska bara ha vackra vänner|Man ska aldrig simma ensam|Man ska byta kompis ofta
+350|2|Vad slutar folk att göra?|Bråka|Äta|Sjunga||Två syskon skriker på varandra vid sjön. Sedan blir det helt tyst. Vad har nog hänt?|De har fått syn på Milotic|De har börjat bråka mer|Sjön har torkat ut|De har glömt var de bor
+351|1|När byter den form?|När vädret ändras|När den äter|När den sover||Du är inomhus och ser Castform bli en droppe vid fönstret. Vad ska du ta med dig ut?|Ett paraply|Ett par solglasögon|En snöspade|En badboll
+352|2|Vad syns alltid?|Randen|Öronen|Skuggan||Du ser en röd sicksackrand mitt på en grön buske. Vad ska du säga?|Hej, jag ser dig!|Vilken fin blomma!|Någon har målat!|Busken är sjuk!
+353|2|Vem dras den till?|Den som är sur|Den som är mätt|Den som är lång||En Shuppet svävar över din säng. Hur blir du av med den?|Du tänker på något roligt|Du blir ännu surare|Du släcker lampan|Du bjuder in fler
+354|1|Vad var den förut?|En leksak|En sten|En fisk||Hur känner sig Banette nog innerst inne?|Ensam|Mätt|Stolt|Kall
+355|2|Vad kan den gå igenom?|Väggar|Eld|Tiden||Du låser dörren så att Duskull inte ska komma in. Varför hjälper det inte?|Den behöver ingen dörr|Den har en egen nyckel|Den är redan snäll|Den kommer på dagen
+356|2|Hur många ögon har den?|Ett|Tio|Inget||Varför är det svårt att prata med Dusclops?|Den svarar inte|Den pratar för fort|Den har för många ögon|Den skrattar åt allt
+357|1|Vad växer på halsen?|Frukt|Hår|Svamp||Varför följer barnen gärna efter Tropius?|De hoppas få något gott|De vill klippa bladen|De är rädda för den|De tror att den är vilse
+358|1|Vad låter den som?|En klocka|En motor|En katt||Det plingar i trädet, men ingen har hängt upp något. Vad är det?|En Chimecho|Ett tåg som kommer|En fågel som är hes|En telefon som ringer
+359|2|Vad vill den göra?|Varna|Skrämma|Leka||Varför var det orättvist att folk var rädda för Absol?|Den försökte ju hjälpa dem|Den var ju jätteliten|Den bodde ju i deras hus|Den kunde ju inte gå
+360|2|Vad äter den?|Frukt|Sand|Ost||Hur sover Wynaut varmt på vintern utan filt?|De ligger nära varandra|De eldar en brasa|De sover på dagen|De bor i en frukt
+361|1|Vad äter den?|Snö|Bröd|Bär||Varför vill Snorunt nog inte bo på en varm ö?|Den hittar ingen mat där|Den är rädd för palmer|Den får för mycket is|Den har redan ett hus där
+362|2|Vad kan den frysa?|Luften|Tiden|Ljudet||Du vill värma upp Glalie med en brasa. Hur går det?|Isen är kvar|Isen blir vatten|Glalie blir en sten|Brasan blir större
+363|2|När klappar den?|När den ser mat|När den sover|När den fryser||Spheal ska nerför ett snöigt berg. Hur kommer den nog ner?|Som en snöboll|Med en skidlift|Med små steg|Den simmar ner
+364|1|Var snurrar den saker?|På nosen|På svansen|På tungan||Vilken present blir Sealeo nog gladast för?|En boll den aldrig sett|Samma boll som i går|En låda som är tom|En sak som sitter fast
+365|1|Vad krossar isen?|Tänderna|Fenorna|Rösten||Båten har fastnat i isen. Varför ropar kaptenen på Walrein?|Den kan göra en väg|Den kan värma kaffet|Den kan blåsa hårt|Den kan köra båten
+366|1|Hur många pärlor gör den?|En|Tusen|Tolv||Varför är Clamperl nog så rädd om sin pärla?|Den får aldrig en till|Den är väldigt ful|Den ska äta upp den|Den är gjord av glas
+367|2|Vad liknar svansen?|En fisk|En båt|En krok||Varför har Huntail nog en svans som ser ut så?|För att locka andra nära|För att den är förkyld|För att simma baklänges|För att lysa upp havet
+368|3|När blir den mer rosa?|På våren|På julafton|På natten||Hur kan du gissa vilken årstid det är i havet?|Man tittar på Gorebyss färg|Man räknar alla fiskar|Man frågar en sten|Man mäter dess mun
+369|2|Vem hittade den?|En dykare|En bagare|En fågel||Varför blev dykaren så förvånad?|Ingen trodde att den fanns kvar|Den hade fått helt nya färger|Den var väldigt ung|Den bad om en intervju
+370|1|Vad ser den ut som?|Ett hjärta|En stjärna|En fot||Vilket kort skulle Luvdisc passa bäst på?|Ett kort till någon man gillar|Ett kort till tandläkaren|Ett kort över vägar|Ett kort om fotboll
+371|1|Vad drömmer den om?|Att flyga|Att sova|Att läsa||Varför har Bagon fått så hårt huvud?|Den har landat på det många gånger|Den har ätit en massa stål|Den bär alltid en tung hatt|Den har aldrig lämnat marken
+372|1|Vad gör den i skalet?|Väntar|Dansar|Lagar mat||Bagon drömde om att flyga. Vad är det nog som växer inne i Shelgons skal?|Vingar|Hjul|Fenor|Horn
+373|1|Vad fick den till slut?|Vingar|En cykel|Ett slott||Vad kan man säga till någon som övar på något svårt?|Ge inte upp, det tar tid|Sluta, du kan ändå inte|Bara stora kan lyckas|Drömmar är till för natten
+374|2|Hur pratar de?|Utan ljud|Med sång|Med brev||Hundra Beldum svänger samtidigt, men ingen har ropat. Hur gick det till?|De pratade tyst med varandra|De råkade bara göra lika|Vinden blåste dem åt sidan|En av dem viftade med en flagga
+375|2|Hur många hjärnor har den?|Två|Noll|Nio||Varför är Metang nog bättre på matte än en Beldum?|Två kan tänka tillsammans|Den har större klor|Den har gått i skolan|Den väger mer
+376|1|Vad räknar den snabbare än?|En dator|En snigel|En klocka||Metagross ler redan innan striden har börjat. Varför?|Den vet hur den ska vinna|Den har hört ett skämt|Den tänker inte vara med|Den har glömt att räkna
+377|1|Vad är den gjord av?|Sten|Is|Trä||Regirocks ena arm har en annan färg. Varför?|Den har lagat sig själv|Den har målat om sig|Den har bränt sig i solen|Den har lånat ut sin arm
+378|2|Vad smälter inte isen?|Lava|Saft|Sand||Du ser din andedräkt mitt i sommaren. Vem är nog nära?|Regice|Regirock|Någon som eldar|En glassbil
+379|3|Vad har den gjort länge?|Sovit|Simmat|Sjungit||En forskare vill borra ett hål i Registeel. Hur går det?|Borren går sönder|Det blir ett stort hål|Registeel skrattar|Den visar vad den äter
+380|2|Vad kan den göra sig?|Osynlig|Jättestor|Rutig||Någon knuffar till dig snällt, men där är ingen. Vem kan det vara?|Latias, som vill leka|Din egen skugga|Ett träd som växer|En vind som är arg
+381|2|Vad är det den visar liknar?|En film|En bok|En sång||Varför behöver Latios inte berätta med ord?|Den kan visa bilder i stället|Den har aldrig sett något|Den skriver långa brev|Den flyger för långsamt
+382|1|Vad händer när den ropar?|Det regnar|Det blir tyst|Solen går upp||Åkrarna är torra och bönderna är ledsna. Vad kan Kyogre göra?|Ropa en liten stund|Dricka upp sjön|Göra solen varmare|Flytta till berget
+383|2|Vad gjorde den förr?|Land|Moln|Snö||Byn har varit översvämmad i en vecka. Varför är det bra att Groudon vaknar en liten stund?|Vattnet torkar bort|Det regnar ännu mer|Havet blir djupare|Alla somnar
+384|1|Var bor den?|Ovanför molnen|Under sängen|I havet||Vem i en familj är mest lik Rayquaza?|Den som får andra att sluta bråka|Den som bråkar allra mest|Den som sover hela dagen|Den som äter upp all glass
+385|2|Vad kan den uppfylla?|En önskan|En kasse|En läxa||Varför har nästan ingen träffat Jirachi?|Den sover nästan alltid|Den bor på en ö utan namn|Den är rädd för önskningar|Den flyger för högt upp
+386|1|Hur kom den hit?|Med en meteor|Med tåg|I en brevlåda||Deoxys tittar länge på en vanlig sked. Varför?|Allt här är nytt för den|Den vill gärna ha soppa|Den har tappat sin meteor|Den kan inte byta form
 `.trim().split('\n').map((row) => {
   const [a, b] = row.split('||').map((x) => x.split('|'));
   return [+a[0], { mening: +a[1], latt: { q: a[2], right: a[3], wrong: a.slice(4) }, svar: { q: b[0], right: b[1], wrong: b.slice(2) } }];

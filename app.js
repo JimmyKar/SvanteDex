@@ -70,8 +70,10 @@ if (window.Profiles) {
   const DEX_TYPES = TYPE_ORDER.filter((t) => PR.dexList().some((p) => p.types.includes(t)));
   // Familjen för den som är Mästare (v109): de nya Pokémon (152–251) räknas med, till exempel Onix → Steelix.
   // data.js har bara Kanto-familjen på 1–151. Läs alltid familjen med fam(p).
-  const FAM2 = new Map(POKEMON.filter((p) => p.id > 151).flatMap((p) => p.evo.flat().filter((id) => id <= 151).map((id) => [id, p])));
-  const fam = (p) => { const q = PR.dexMax() > 151 && FAM2.get(p.id); return q ? { evo: q.evo, more: q.more } : { evo: p.evo, more: p.more }; };
+  // Familjer som får en ny bebis i akt 3 (Azurill och Wynaut) visas först när de Pokémon syns.
+  const FAM3 = new Map(POKEMON.filter((p) => p.id > 251).flatMap((p) => p.evo.flat().filter((id) => id <= 251).map((id) => [id, p])));
+  const FAM2 = new Map(POKEMON.filter((p) => p.id > 151 && p.id <= 251).flatMap((p) => p.evo.flat().filter((id) => id <= 151).map((id) => [id, p])));
+  const fam = (p) => { const m = PR.dexMax(), q = (m > 251 && FAM3.get(p.id)) || (m > 151 && FAM2.get(p.id)); return q ? { evo: q.evo, more: q.more } : { evo: p.evo, more: p.more }; };
   const img = (id) => `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${id}.png`;
   const num = (id) => '#' + String(id).padStart(3, '0');
   const tint = (t, pct = 22) => {

@@ -4,7 +4,7 @@ En Pokédex med spel för Svante (6 år) och Selma (9 år) på iPad. Allt är p�
 
 **Appen:** https://jimmykar.github.io/SvanteDex/. Öppna den i Safari och välj Dela → Lägg till på hemskärmen.
 
-> **Senast uppdaterad den 25 december 2026** (v115). Tränare och ledare i Morgonlandet får högre nivå om laget är starkt, och nivån låses vid första mötet. Pokémon-bilder som inte kommer fram hämtas igen av sig själva, och annars visas en reservbild. **Nästa:** akt 3, Väderlandet, är planerad i PLAN.md (Plan 24) men inte byggd. Senaste granskningen: [GRANSKNING-HELA-SPELET-V108.md](GRANSKNING-HELA-SPELET-V108.md).
+> **Senast uppdaterad den 25 december 2026** (v116). Grunden till akt 3 finns i koden men syns inte för barnen: tre länder, och Pokémon 252–386 med texter och läsfrågor. Tränare och ledare i Morgonlandet får högre nivå om laget är starkt, och nivån låses vid första mötet. Pokémon-bilder som inte kommer fram hämtas igen av sig själva, och annars visas en reservbild. **Nästa:** akt 3, Väderlandet, byggs enligt PLAN.md (Plan 24). Steg 1 och 2 är klara, Pölbyn är nästa. Senaste granskningen: [GRANSKNING-HELA-SPELET-V108.md](GRANSKNING-HELA-SPELET-V108.md).
 
 ---
 
@@ -335,7 +335,7 @@ Knappen **Tillsammans** på startsidan syns när det finns minst två tränare. 
 
 **Så hänger äventyrets filer ihop:** de tjugoett `aventyr`-filerna läses in i ordningen i `index.html` (`aventyr.js`, `-sidostigar`, `-fiske`, `-carl`, `-strid`, `-pussel`, `-drak`, `-mastar`, `-morgon`, `-ruinerna`, `-lyktstaden`, `-klocktornet`, `-virvel`, `-isgrottan`, `-stalberget`, `-nattborgen`, `-efter`, `-fortsatt`, `-huvudvag`, `-stuga`, `-karta`). Nya områden i Morgonlandet kan läggas i egna filer efter `-morgon` och fylla i krokarna där (se `index.html`). Var och en är en egen funktion som hämtar det den behöver från `window.AventyrInre` och lägger dit det som andra filer använder (`Object.assign(AV, {...})` sist i filen). Funktioner som finns i en fil längre fram hämtas med `fwd('namn')`. Det sparade läget (`state`) är ett och samma objekt i alla filer. Därför byts det aldrig ut: `resetState()` tömmer det i stället.
 
-**Två länder:** `state` är antingen Kanto (`svantedex-p<id>-adventure`) eller Morgonlandet (`svantedex-p<id>-morgon`). `goLand()` i `aventyr.js` sparar det land man lämnar och lägger in det andra i samma `state`-objekt. `inMorgon()` och `landAreas()` säger vilket land som gäller. Morgonlandets områden ligger i `MORGON` (med `land: 'morgon'`, och `soon: true` för de som inte är byggda). `Aventyr.edit` ändrar alltid Kanto.
+**Länder:** (från v116 klarar koden också Väderlandet, `svantedex-p<id>-vader`, som ännu saknar områden. `AV.land()` ger landet, `AV.away()` är sant utanför Kanto och `AV.landKey()` ger sparnyckeln.) `state` är antingen Kanto (`svantedex-p<id>-adventure`) eller Morgonlandet (`svantedex-p<id>-morgon`). `goLand()` i `aventyr.js` sparar det land man lämnar och lägger in det andra i samma `state`-objekt. `inMorgon()` och `landAreas()` säger vilket land som gäller. Morgonlandets områden ligger i `MORGON` (med `land: 'morgon'`, och `soon: true` för de som inte är byggda). `Aventyr.edit` ändrar alltid Kanto.
 
 ---
 
@@ -352,9 +352,10 @@ Alla ligger i `tests/` och använder påhittade sparningar. De med Python kräve
 | `final.py` | Plånboken och skrivfel mitt i slutbelöningen | Slutet, mynt |
 | `ledare.py` | Ledarnas byte, dryck och tips i riktiga strider | Strider |
 | `node tests/strider.js` | Simulerar akt 2 och visar hur ofta man förlorar mot varje ledare | Nivåer, `regler.js` |
-| `node tests/fragor.js` | Läsfrågorna till alla 251 | `data.js`, `fragor.js` |
+| `node tests/fragor.js` | Läsfrågorna till alla 386 | `data.js`, `fragor.js` |
 | `skarmar.py [mapp]` | Alla skärmar och kartor i tre storlekar (cirka 4 minuter), med skärmbilder om man anger en mapp | Utseende, kartor |
 | `bilder.py` | Bilder som inte kommer fram hämtas igen eller får en reservbild | Bilder, `sw.js` |
+| `lander.py` | Resor mellan de tre länderna, skadat Väderland, kopia, och att 252–386 är dolda | `aventyr.js`, `goLand()`, akt 3 |
 | `slump.py [första] [sista]` | Trycker på måfå och letar efter fel och saker som försvinner | Större ändringar |
 
 `hjalp.py` och `sparningar.json` delas av testerna.

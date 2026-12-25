@@ -113,6 +113,33 @@ def main():
         p.context.close()
         print('Kopia och börja om med Väderland OK')
 
+        # Pokémon 252–386 syns bara när akt 3 är öppen och tränaren har klarat akt 2
+        tr = (h.t.ROOT / 'tranare.js').read_text()
+        opened = 'AKT3 = true' in tr
+        for akt3, slut, top in ((False, True, 251), (True, False, 251), (True, True, 386)):
+            if opened and not akt3:
+                continue
+            data = h.saving('morgon')
+            data[KEYS['morgon']]['extra']['beats']['slut'] = slut
+            orig = h.t.route
+            h.t.route = lambda r: r.fulfill(content_type='application/javascript', body=tr.replace('AKT3 = false', f"AKT3 = {str(akt3).lower()}")) if r.request.url.split('?')[0].endswith('/tranare.js') else orig(r)
+            try:
+                p = h.start(b, data)
+            finally:
+                h.t.route = orig
+            assert p.evaluate('[Profiles.dexMax(), SD.DEXMAX, Profiles.dexList().length]') == [top] * 3
+            p.evaluate("location.hash = '#p-183'")
+            p.wait_for_timeout(200)
+            assert ('Azurill' in p.inner_html('#view')) == (top == 386)
+            for i in range(252, 387, 1 if top == 386 else 40):
+                p.evaluate('i => { location.hash = `#p-${i}`; }', i)
+                p.wait_for_timeout(30)
+                name = p.evaluate('i => SD.BY_ID.get(i).name', i)
+                assert (name in p.inner_text('body')) == (top == 386), (i, name)
+            assert not p.errors, p.errors
+            p.context.close()
+        print('Pokémon 252–386 syns bara när de ska OK')
+
 
 if __name__ == '__main__':
     main()

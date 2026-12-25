@@ -685,7 +685,7 @@ Inte bestämt än:
 - Hur alla nya personer ser ut (frågas när de byggs).
 - Senare kanske: utveckling av vänskap (Crobat, Espeon, Umbreon) och av byte med syskonet (Steelix, Scizor, Kingdra).
 
-# Plan 24: Akt 3 – Väderlandet (planerad 25 december 2026, inget byggt än)
+# Plan 24: Akt 3 – Väderlandet (byggs, steg 1–2 klara i v116)
 
 **Förälderns önskemål:** bra historia och kul spel går först, med roliga extrauppdrag och sidospel. Vädertemat är okej tills vidare. Selma klarade akt 2 på juldagen och striderna var ganska enkla, så akt 3 ska vara lite svårare. Inga nya familjefigurer nu. Hitta inte på utseenden på dem som väntar på beskrivning.
 
@@ -770,14 +770,14 @@ Varje område har ett väder som har blivit tokigt, en egen sak att skratta åt,
 ## Tekniskt
 
 - Egen sparnyckel `svantedex-p<id>-vader`, samma form som `-morgon`. Akt 1 och 2 rörs inte.
-- Koden räknar i dag med två länder (`inMorgon()` finns på cirka 30 ställen, `LAND`, `LOCKED`, `goLand`, `validAdventure`, `readCaught`). Det måste klara tre länder innan något annat byggs.
+- Kvar att göra när området byggs: `renderVaderWorld`, `renderVaderStart`, resan dit, `whereIs` (Var finns den?) för Väderlandet, och texter som säger 251 (`party251`, albumet, `MO_CATCH`).
 - Säkerhetskopior från före akt 3 ska fortfarande gå att läsa in.
 - Väder och två mot två läggs i `regler.js`, så att simulatorn får med dem.
 
 ## Ordning att bygga
 
-1. [ ] **Grunden:** tre länder, sparning, kopia och tester. Inget syns för barnen.
-2. [ ] **Pokémon 252–386:** fakta, texter, utveckling och två läsfrågor var. Syns inte förrän akt 3 öppnar.
+1. [x] **Grunden:** tre länder, sparning, kopia och tester. Inget syns för barnen. ✅ v116 (`LANDS`, `VADER` och `goLand` i `aventyr.js`, `tests/lander.py`)
+2. [x] **Pokémon 252–386:** fakta, texter, utveckling och två läsfrågor var. Syns inte förrän `AKT3` i `tranare.js` sätts till true. ✅ v116
 3. [ ] **Pölbyn** med resan dit, Plufs, startvalet, Detektivboken och väder i strider.
 4. [ ] **Svampskogen** med kojan. **Första släppet: område 1 och 2.** Fråga barnen vad som var roligast innan resten byggs.
 5. [ ] Torrhavet och Åskstaden.
