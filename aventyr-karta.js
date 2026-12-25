@@ -155,14 +155,14 @@
       text: `Hurra, ${ME.name}! Alla jublar. Det regnar blommor! Du får Celebi-kransen. Den finns i din garderob i byn.`,
       buttons: [['ok', 'Hurra!', 'yellow']] });
   };
-  // Liggande iPad (v109): gör kartan lägre om den gula knappen annars hamnar under skärmkanten.
+  // iPad (v109, även stående sedan v119): gör kartan lägre om den gula knappen annars hamnar under skärmkanten.
   const fitMap = () => {
     const map = $('.adv-map', view), go = $('#go', view);
     if (!map || !go) return;
     map.style.height = ''; map.style.minHeight = '';
-    if (innerWidth <= innerHeight || innerHeight < 600) return;
+    if (innerHeight < 600 || innerWidth < 700) return; // telefoner får rulla
     const over = go.getBoundingClientRect().bottom + scrollY + 10 - innerHeight;
-    if (over > 0) { map.style.minHeight = '0'; map.style.height = `${Math.max(320, map.offsetHeight - over)}px`; }
+    if (over > 0) { map.style.minHeight = '0'; map.style.height = `${Math.max(innerWidth > innerHeight ? 320 : 440, map.offsetHeight - over)}px`; }
   };
   // Figuren står ovanför stoppet. Högst upp på kartan får den inte plats där och ställs i stället bredvid, in mot mitten (v112).
   const placeMe = () => {

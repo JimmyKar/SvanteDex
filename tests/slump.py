@@ -1,6 +1,7 @@
 """Kör python3 -B tests/slump.py [första] [sista]. Trycker på måfå i spelet och letar efter fel, konstiga texter och saker som försvinner."""
 import sys
 import hjalp as h
+from skarmar import vader
 
 START = ['aventyr', 'aventyr', 'aventyr', 'hus', 'tradgard', 'byn', 'tillsammans', 'spel', 'berattelser', 'matte']
 STEP = r"""async (cfg)=>{ const w=ms=>new Promise(r=>setTimeout(r,ms)); let s=cfg.seed; const rnd=()=>{s=(s*1664525+1013904223)%4294967296;return s/4294967296;};
@@ -25,8 +26,8 @@ def main():
     fel = 0
     with h.chrome() as b:
         for seed in range(first, last):
-            name, where = ('ny', 'kanto', 'mastare', 'morgon')[seed % 4], START[(seed // 4) % len(START)]
-            p = h.start(b, h.saving(name), where)
+            name, where = ('ny', 'kanto', 'mastare', 'morgon', 'vader')[seed % 5], START[(seed // 5) % len(START)]
+            p = h.start(b, vader() if name == 'vader' else h.saving(name), where)
             p.clock.resume()
             p.on('dialog', lambda d: d.accept())
             n, bad = 0, []

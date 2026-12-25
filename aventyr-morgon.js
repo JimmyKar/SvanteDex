@@ -347,7 +347,7 @@
   };
   // Läsläxan använder samma läsfrågor som i äventyret (fragor.js, lasQuestion i aventyr-strid.js). asked = redan ställda i dag.
   const readQ = (asked) => {
-    const ids = PR.dexList().filter((p) => p.id > 151 && !asked.has(p.id)).map((p) => p.id);
+    const ids = PR.dexList().filter((p) => p.id > 151 && p.id <= PR.MORGON_MAX && !asked.has(p.id)).map((p) => p.id);
     const id = ids.length ? ids[rnd(ids.length)] : 152, st = PR.step('read'), f = AV.lasQuestion(id, st, st >= 3 ? 4 : st === 2 ? 3 : 2);
     asked.add(id);
     return { q: `${f.text} ${f.q}`, right: f.answer, choices: f.options, kind: 'read', pic: id };

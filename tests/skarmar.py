@@ -24,7 +24,22 @@ MAP = r"""() => { const out = [], map = document.querySelector('.adv-map'); if (
 
 def ids(name):
     src = (h.t.ROOT / 'aventyr.js').read_text()
-    return re.findall(r"^    \{ id: '(\w+)'", re.search(rf'  const {name} = \[.*?\n  \];', src, re.S).group(0), re.M)
+    rows = re.search(rf'  const {name} = \[.*?\n  \];', src, re.S).group(0)
+    return [i for i, rest in re.findall(r"^    \{ id: '(\w+)'(.*)", rows, re.M) if 'soon: true' not in rest]
+
+
+def vader():
+    """En tränare som är klar med akt 2 och mitt i Väderlandet."""
+    d = h.saving('morgon')
+    m = d[h.P + 'morgon']
+    m['here'] = False
+    m['extra'].setdefault('beats', {})['slut'] = True
+    s = json.loads(json.dumps(m))
+    beats = {k: True for k in ['ulla', 'ek', 'brev', 'tora'] + ['arrive-' + a for a in ids('VADER')]}
+    s.update(land='vader', here=True, area='pol', areas={}, badges=[], extra=dict(intro=True, start=252, plufs=dict(namn='Plufs'), bitar=[], beats=beats))
+    s['team'] = [dict(s['team'][0], id=253, lvl=30)]
+    d[h.P + 'vader'] = s
+    return d
 
 
 def main():
@@ -34,8 +49,8 @@ def main():
     bad, n = [], 0
     with h.chrome() as b:
         for size in h.SIZES:
-            for name in ('ny', 'kanto', 'mastare', 'morgon'):
-                p = h.start(b, h.saving(name), '', size, (2026, 12, 24, 8))
+            for name in ('ny', 'kanto', 'mastare', 'morgon', 'vader'):
+                p = h.start(b, vader() if name == 'vader' else h.saving(name), '', size, (2026, 12, 24, 8))
                 for where in PAGES:
                     p.evaluate('w => { location.hash = w; }', where)
                     p.wait_for_timeout(300)
@@ -45,11 +60,11 @@ def main():
                         p.screenshot(path=shots / f'{size}-{name}-{where or "hem"}.png')
                 bad += [f'{size} {name}: {e}' for e in p.errors]
                 p.context.close()
-            for land, areas in (('adventure', ids('AREAS') + ['djupet', 'safari', 'mastar']), ('morgon', ids('MORGON') + ['natt'])):
+            for land, areas in (('adventure', ids('AREAS') + ['djupet', 'safari', 'mastar']), ('morgon', ids('MORGON') + ['natt']), ('vader', ids('VADER'))):
                 for a in areas:
                     # först i området, mitt på stigen och framme hos ledaren
                     for pos in ((3,) if a in ('djupet', 'safari') else (4,) if a == 'mastar' else (0, 5, 11)):
-                        data = h.saving('morgon' if land == 'morgon' else 'mastare')
+                        data = vader() if land == 'vader' else h.saving('morgon' if land == 'morgon' else 'mastare')
                         s = data[h.P + land]
                         s['area'] = a
                         s['areas'][a] = dict(pos=pos, beaten=[x for x in (3, 4, 7, 8, 11) if x <= pos] if pos else [], opened=[2])

@@ -4,7 +4,7 @@ En Pokédex med spel för Svante (6 år) och Selma (9 år) på iPad. Allt är p�
 
 **Appen:** https://jimmykar.github.io/SvanteDex/. Öppna den i Safari och välj Dela → Lägg till på hemskärmen.
 
-> **Senast uppdaterad den 25 december 2026** (v118). Pölbyn, det första området i akt 3, är byggt men dolt. Lotta och Stefans Dagens uppdrag syns nu i alla områden i Morgonlandet. Grunden till akt 3 finns i koden men syns inte för barnen: tre länder, och Pokémon 252–386 med texter och läsfrågor. Tränare och ledare i Morgonlandet får högre nivå om laget är starkt, och nivån låses vid första mötet. Pokémon-bilder som inte kommer fram hämtas igen av sig själva, och annars visas en reservbild. **Nästa:** akt 3, Väderlandet, byggs enligt PLAN.md (Plan 24). Steg 1–3 är klara, Svampskogen med kojan är nästa. Sedan öppnas akt 3 (`AKT3` i `tranare.js`). Senaste granskningen: [GRANSKNING-HELA-SPELET-V108.md](GRANSKNING-HELA-SPELET-V108.md).
+> **Senast uppdaterad den 25 december 2026** (v119). **Akt 3, Väderlandet, är öppen** för den som har klarat akt 2. Två områden går att spela: Pölbyn och Svampskogen. Efter dem står det att vägen lagas. SvanteDex går då till 386. På stående iPad syns den gula knappen nu alltid på kartan. **Nästa:** fråga barnen vad som var roligast i Väderlandet, sedan Torrhavet och Åskstaden (PLAN.md, Plan 24, steg 5). Senaste granskningen: [GRANSKNING-HELA-SPELET-V108.md](GRANSKNING-HELA-SPELET-V108.md).
 
 ---
 
@@ -188,6 +188,15 @@ En Pokédex med spel för Svante (6 år) och Selma (9 år) på iPad. Allt är p�
   - **Morfar Anders och Lillemor** kommer till lyktfesten i Lyktstaden en gång. Morfar ger 50 mynt och Lillemor ett drakfruktsfrö.
 - Julklappar, byten och trädgården lägger alltid saker i Kanto, även om man är i Morgonlandet.
 
+### Akt 3: Väderlandet (öppen sedan v119, se PLAN.md Plan 24)
+- **Öppnas** för den som har klarat akt 2. Kortet **Väderlandet** finns under Områden, och Piloten Kim flyger dit och hem. SvanteDex visar då 386 Pokémon.
+- **Man börjar om** med Treecko, Torchic eller Mudkip och får en liten molnvän som man döper själv. Lagen i Kanto och Morgonlandet rörs inte.
+- **I hela landet:** Detektivboken med fall att lösa, Maltes prognos (hitta felet, en om dagen), Kecleon som gömmer sig på varje karta och regn eller sol i striderna.
+- **Pölbyn** (Torgledaren Tora, Pölmärket): Sicksackjakten, Pölhoppet, Rolles regnbod och fallet Lappen från ingenstans.
+- **Svampskogen** (Svampledaren Frans, Svampmärket): Svamptrappan upp till **den hemliga kojan**. Barnet väljer lösenord och ställer in saker. Syskonet får en gåta, gissar lösenordet och kan skriva en hälsning på dörren. Där finns också Slakoths göra-ingenting-tävling, Leta Shroomish på kartan och Karl-Johans bod.
+- **Svårighet:** ungefär 1–2 förluster per ledare. Motståndarna passar lagets nivå, som i Morgonlandet.
+- **Resten av landet** visar att vägen lagas.
+
 ### Lillemors trädgård
 Lillemor är Morfar Anders fru. Hon älskar att odla och är duktig på slöjd. Hon är lång och smal, har runda glasögon och grått hår ner mot axlarna.
 - **Vägen dit:** en blomstig i Skogen (från den första kistan) leder till hennes grind. När man har varit där en gång finns också en knapp i Mitt hus.
@@ -317,6 +326,7 @@ Knappen **Tillsammans** på startsidan syns när det finns minst två tränare. 
 | `aventyr-nattborgen.js` | Akt 2: Nattborgen, dörren, slutstriden, Morgonklockan, festen, slutet och Ho-Oh, Lugia och Celebi efteråt |
 | `aventyr-stuga.js` | Stugan, boende, inredning, akvarium och odling. Egen nyckel `svantedex-p<id>-stuga`, köp i plånboken. |
 | `aventyr-vader.js` | Akt 3, hela Väderlandet: vykortet, flyget, startvalet, Plufs, Detektivboken, Uppdragsboken, Maltes prognos, Kecleon och berättelsens fortsättning efter avbrott |
+| `aventyr-svampskogen.js` | Akt 3, Svampskogen: Svamptrappan, den hemliga kojan med syskonbesök, Slakoths göra-ingenting-tävling, Leta Shroomish, Karl-Johans bod och fallet S + R |
 | `aventyr-polbyn.js` | Akt 3, Pölbyn: Sicksackjakten, fallet Lappen från ingenstans, Pölhoppet, Regnboden, Sam och bråket på torget |
 | `aventyr-karta.js` | Välj första Pokémon, områden, kartan och stigen, festerna för 151 och 251, Safariparken, Mörka djupet och `window.Aventyr` |
 | `byn.js` | Byarnas affärer och garderoben |
@@ -335,9 +345,9 @@ Knappen **Tillsammans** på startsidan syns när det finns minst två tränare. 
 | `GRANSKNING-SPEL-V100.md` | Spelmekanik, upplevelse och svårighet i Kanto och Morgonlandet, med provkörda strider |
 | `PLAN.md` | Allt som har byggts och idéer för nästa steg |
 
-**Så hänger äventyrets filer ihop:** de tjugoett `aventyr`-filerna läses in i ordningen i `index.html` (`aventyr.js`, `-sidostigar`, `-fiske`, `-carl`, `-strid`, `-pussel`, `-drak`, `-mastar`, `-morgon`, `-ruinerna`, `-lyktstaden`, `-klocktornet`, `-virvel`, `-isgrottan`, `-stalberget`, `-nattborgen`, `-efter`, `-fortsatt`, `-huvudvag`, `-stuga`, `-karta`). Nya områden i Morgonlandet kan läggas i egna filer efter `-morgon` och fylla i krokarna där (se `index.html`). Var och en är en egen funktion som hämtar det den behöver från `window.AventyrInre` och lägger dit det som andra filer använder (`Object.assign(AV, {...})` sist i filen). Funktioner som finns i en fil längre fram hämtas med `fwd('namn')`. Det sparade läget (`state`) är ett och samma objekt i alla filer. Därför byts det aldrig ut: `resetState()` tömmer det i stället.
+**Så hänger äventyrets filer ihop:** `aventyr`-filerna läses in i ordningen i `index.html` (`aventyr.js`, `-sidostigar`, `-fiske`, `-carl`, `-strid`, `-pussel`, `-drak`, `-mastar`, `-morgon`, `-ruinerna`, `-lyktstaden`, `-klocktornet`, `-virvel`, `-isgrottan`, `-stalberget`, `-nattborgen`, `-efter`, `-fortsatt`, `-huvudvag`, `-stuga`, `-karta`). Nya områden i Morgonlandet kan läggas i egna filer efter `-morgon` och fylla i krokarna där (se `index.html`). Var och en är en egen funktion som hämtar det den behöver från `window.AventyrInre` och lägger dit det som andra filer använder (`Object.assign(AV, {...})` sist i filen). Funktioner som finns i en fil längre fram hämtas med `fwd('namn')`. Det sparade läget (`state`) är ett och samma objekt i alla filer. Därför byts det aldrig ut: `resetState()` tömmer det i stället.
 
-**Länder:** (från v116 klarar koden också Väderlandet, `svantedex-p<id>-vader`, som ännu saknar områden. `AV.land()` ger landet, `AV.away()` är sant utanför Kanto och `AV.landKey()` ger sparnyckeln.) `state` är antingen Kanto (`svantedex-p<id>-adventure`) eller Morgonlandet (`svantedex-p<id>-morgon`). `goLand()` i `aventyr.js` sparar det land man lämnar och lägger in det andra i samma `state`-objekt. `inMorgon()` och `landAreas()` säger vilket land som gäller. Morgonlandets områden ligger i `MORGON` (med `land: 'morgon'`, och `soon: true` för de som inte är byggda). `Aventyr.edit` ändrar alltid Kanto.
+**Länder:** (från v116 klarar koden också Väderlandet, `svantedex-p<id>-vader`, med Pölbyn och Svampskogen. `AV.land()` ger landet, `AV.away()` är sant utanför Kanto och `AV.landKey()` ger sparnyckeln.) `state` är antingen Kanto (`svantedex-p<id>-adventure`) eller Morgonlandet (`svantedex-p<id>-morgon`). `goLand()` i `aventyr.js` sparar det land man lämnar och lägger in det andra i samma `state`-objekt. `inMorgon()` och `landAreas()` säger vilket land som gäller. Morgonlandets områden ligger i `MORGON` (med `land: 'morgon'`, och `soon: true` för de som inte är byggda). `Aventyr.edit` ändrar alltid Kanto.
 
 ---
 
@@ -353,13 +363,13 @@ Alla ligger i `tests/` och använder påhittade sparningar. De med Python kräve
 | `flikar.py` | Samma tränare i två flikar, omladdning, läsfel under båtresan | `save()`, resor |
 | `final.py` | Plånboken och skrivfel mitt i slutbelöningen | Slutet, mynt |
 | `ledare.py` | Ledarnas byte, dryck och tips i riktiga strider | Strider |
-| `node tests/strider.js` | Simulerar akt 2 och visar hur ofta man förlorar mot varje ledare | Nivåer, `regler.js` |
+| `node tests/strider.js` | Simulerar akt 2 och 3 och visar hur ofta man förlorar mot varje ledare | Nivåer, `regler.js` |
 | `node tests/fragor.js` | Läsfrågorna till alla 386 | `data.js`, `fragor.js` |
 | `dagens.py` | Lotta och Stefans Dagens uppdrag i alla områden | Morgonlandet |
 | `skarmar.py [mapp]` | Alla skärmar och kartor i tre storlekar (cirka 4 minuter), med skärmbilder om man anger en mapp | Utseende, kartor |
 | `bilder.py` | Bilder som inte kommer fram hämtas igen eller får en reservbild | Bilder, `sw.js` |
 | `vader.py [mapp]` | Spelar akt 3 från vykortet med alla sidospel, scener och avbrott | Väderlandet |
-| `lander.py` | Resor mellan de tre länderna, skadat Väderland, kopia, och att 252–386 är dolda | `aventyr.js`, `goLand()`, akt 3 |
+| `lander.py` | Resor mellan de tre länderna, skadat Väderland, kopia, och att 252–386 bara syns efter akt 2 | `aventyr.js`, `goLand()`, akt 3 |
 | `slump.py [första] [sista]` | Trycker på måfå och letar efter fel och saker som försvinner | Större ändringar |
 
 `hjalp.py` och `sparningar.json` delas av testerna.

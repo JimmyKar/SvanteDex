@@ -71,6 +71,159 @@ def fight(p):
     raise AssertionError('striden tog aldrig slut')
 
 
+def pos_in(p, area, pos, beaten=()):
+    state(p, f"s.area = '{area}'; s.areas.{area} = {{ pos: {pos}, beaten: {json.dumps(list(beaten))}, opened: [2, 10] }}")
+
+
+def side(p, sid):
+    p.evaluate(f"document.querySelector('[data-side={sid}]').click()")
+
+
+def svamp(b, s):
+    """Svampskogen: Svamptrappan, kojan, syskonbesök, Slakoth, Leta Shroomish, fallet, ledaren och slutet."""
+    d = fresh()
+    d[h.P + 'morgon']['here'] = False
+    d[K] = {**s, 'here': True}
+    other = json.loads(json.dumps(d[K]).replace('"namn": "Droppe"', '"namn": "Tuss"'))
+    other['extra'].update(koja=dict(ord=2, vagg=1, saker={'0': 'lykta', '4': 'finns-inte'}, hej={'1': dict(t=3, day='2026-12-20')}))
+    other['extra']['beats']['ek'] = True
+    P2 = 'svantedex-p2-'
+    d[P2 + 'vader'] = other
+    d[P2 + 'adventure'] = d[h.P + 'adventure']
+    d[P2 + 'morgon'] = d[h.P + 'morgon']
+    p = boot(b, d)
+    p.wait_for_selector('#go')
+    assert 'Svampskogen' in p.inner_text('#go')
+    p.click('#go')
+    assert 'PLOFF' in ' '.join(scenes(p, 'sv-hej'))
+    shot(p, 'sv-karta')
+
+    # trappan: lämna, fel, hjälp och ända upp
+    pos_in(p, 'svamp', 5, [4])
+    p.click('#go'); ok(p, 'ja')
+    p.wait_for_selector('.va-trappa')
+    shot(p, 'sv-trappa')
+    p.click('#vaBack')
+    p.click('#go'); ok(p, 'ja')
+    p.locator('.va-svamp').nth((p.evaluate('Aventyr.trappa') + 1) % 3).click()
+    p.wait_for_timeout(300)
+    p.click('#trHelp')
+    assert p.locator('.va-svamp.gone').count() == 1
+    for _ in range(5):
+        p.locator('.va-svamp').nth(p.evaluate('Aventyr.trappa')).click()
+        p.wait_for_timeout(300)
+    assert 'S + R' in ' '.join(scenes(p, 'sv-koja'))
+    assert save(p)['extra']['beats']['ek']
+
+    # kojan: lösenord, ställa in, köpa, flytta, byta färg
+    side(p, 'svamp-koja')
+    ok(p, '5', 'sv-ord'); ok(p)
+    assert save(p)['extra']['koja']['ord'] == 5 and 'Du är bäst!' in p.inner_text('.va-hej')
+    p.click('[data-p="0"]')
+    shot(p, 'sv-saker')
+    p.click('[data-t="lykta"]')
+    p.click('[data-p="1"]'); p.click('[data-t="lykta"]')
+    assert save(p)['extra']['koja']['saker'] == {'1': 'lykta'}
+    p.evaluate("Profiles.earn(200, 'adv')")
+    p.click('[data-p="2"]'); p.click('[data-t="tunna"]'); ok(p, 'ja')
+    p.click('[data-p="4"]'); p.click('[data-t="pall"]')
+    p.click('[data-p="5"]'); p.click('[data-t="medalj"]')
+    assert p.locator('.va-saker').count()  # låst sak går inte att ställa dit
+    p.click('#vaBack')
+    p.click('#koVagg')
+    k = save(p)['extra']['koja']
+    assert k['saker'] == {'1': 'lykta', '2': 'tunna', '4': 'pall'} and k['kopt'] == ['tunna'] and k['vagg'] == 1
+    shot(p, 'sv-minkoja')
+
+    # besök hos syskonet: fel ord, rätt ord och en hälsning. Syskonets sparning ändras aldrig.
+    sib = h.t.get(p, P2 + 'vader')
+    p.click('[data-sib="2"]')
+    p.locator('.adv-modal [data-k]:not([data-k="STÖVEL"]):not([data-k="nej"])').first.click()
+    ok(p)
+    p.click('[data-sib="2"]'); ok(p, 'STÖVEL', 'sv-losen'); ok(p)
+    shot(p, 'sv-syskon')
+    p.click('[data-h="2"]')
+    assert save(p)['extra']['koja']['hej']['2']['t'] == 2 and h.t.get(p, P2 + 'vader') == sib
+    p.click('#vaBack'); p.click('[data-sib="2"]')
+    p.wait_for_selector('[data-h]')  # redan insläppt
+    p.click('#vaBack'); p.click('#vaBack')
+
+    # Slakoth: röra sig, sedan vinna
+    side(p, 'svamp-slak'); ok(p, 'ja')
+    p.evaluate("() => { window.NOW = 0; }")
+    p.wait_for_timeout(1200)
+    p.locator('.va-slak').click(position=dict(x=60, y=300), force=True)
+    assert 'rörde dig' in ok(p, 'nej', 'sv-slakfel')
+    p.evaluate("() => { const S = window.setInterval; window.setInterval = (f, ms, ...a) => S(f, 40, ...a); }")
+    side(p, 'svamp-slak'); ok(p, 'ja')
+    p.wait_for_timeout(260)
+    shot(p, 'sv-slak')
+    assert 'ingenting' in ok(p)
+    s2 = save(p)['extra']['slak']
+    assert s2 == {'n': 1, 'best': 20, 'day': '2026-12-23'}, s2
+
+    # Leta Shroomish
+    pos_in(p, 'svamp', 6, [4])
+    side(p, 'svamp-leta'); ok(p, 'ja')
+    shot(p, 'sv-leta')
+    for i in (1, 2):
+        p.locator('.va-ruta').nth((p.evaluate('Aventyr.leta') + i) % 9).click()
+    assert p.locator('.va-ruta.lys').count() == 3
+    for _ in range(5):
+        p.locator('.va-ruta').nth(p.evaluate('Aventyr.leta')).click()
+        p.wait_for_timeout(350)
+    assert 'Alla fem' in ok(p)
+
+    # fallet
+    p.click('#vaBok'); p.click('[data-c="svamp"]')
+    shot(p, 'sv-fall')
+    for right in ('De var bästa vänner', 'De är vuxna', 'Solbritt och Regnar'):
+        p.click(f'.pick[data-o="{right}"]')
+        p.wait_for_timeout(700)
+    ok(p); p.click('#vaBack')
+    p.evaluate("document.querySelector('[data-side=svamp-bod]').click()")
+    ok(p, 'prat'); ok(p); ok(p, 'nej')
+    p.click('#vaKec'); ok(p)
+
+    # ledaren och slutet med avbrott
+    state(p, "s.team = [1, 2, 3, 4].map(() => A.make(257, 50))")
+    pos_in(p, 'svamp', 11, [4, 8])
+    p.click('#go'); fight(p)
+    for _ in range(9):
+        if 'Under eken' in ok(p):
+            break
+    p.reload(); p.evaluate(FAST)
+    p.wait_for_selector('#go')
+    assert 'Fortsätt' in p.inner_text('#go')
+    p.click('#go')
+    text = ' '.join(scenes(p, 'sv-slut'))
+    assert 'hela havet' in text and save(p)['extra']['beats']['frans'] and 'svamp' in save(p)['badges']
+    p.click('#vaQuest'); shot(p, 'sv-uppdrag'); p.click('#vaBack')
+    assert not p.errors, p.errors
+
+    # reglerna i Svamptrappan och ledtrådarna har alltid ett entydigt svar
+    assert p.evaluate('''() => { const V = AventyrInre.vaSvamp;
+      for (const lv of ['latt', 'mellan', 'svar']) for (let i = 0; i < 600; i++) { const s = V.makeStep(lv); if (s.opts.length !== 3 || s.opts.some((x) => !x) || s.opts.filter((x) => x === s.right).length !== 1) return 'trappa ' + JSON.stringify(s);
+        const g = [...V.PLACES].sort(() => Math.random() - .5), c = V.makeClue(g, lv); if (!c.text || /undefined/.test(c.text)) return 'karta ' + lv; }
+      return 'ok'; }''') == 'ok'
+    p.context.close()
+
+    # skadad koja och skadat syskon stoppar ingenting
+    d[K]['extra'].update(koja='trasig', slak=[1], leta=3)
+    d[K]['extra']['beats'].update({'ek': True, 'arrive-svamp': True})
+    d[K]['area'] = 'svamp'
+    d[K]['areas']['svamp'] = dict(pos=7, beaten=[4], opened=[2])
+    d[P2 + 'vader'] = h.t.FEL
+    for size in h.SIZES:
+        p = boot(b, d, size)
+        shot(p, f'sv-{size}-karta')
+        side(p, 'svamp-koja'); ok(p, '0'); ok(p)
+        assert 'ingen koja än' in p.inner_text('#view')
+        shot(p, f'sv-{size}-koja')
+        assert p.evaluate('document.documentElement.scrollWidth <= innerWidth') and h.t.get(p, P2 + 'vader') == h.t.FEL and not p.errors, p.errors
+        p.context.close()
+
+
 def fresh():
     d = h.saving('morgon')
     d[h.P + 'morgon']['here'] = False
@@ -229,7 +382,7 @@ def main():
         assert 'faller' not in (text := ' '.join(scenes(p, 'torg'))) and 'uppåt' in text
         assert save(p)['extra']['beats']['tora']
         shot(p, 'karta-efter')
-        assert p.locator('#go').is_disabled() and p.locator('.va-regn.up').count() == 1
+        assert 'Svampskogen' in p.inner_text('#go') and p.locator('.va-regn.up').count() == 1
 
         # 10. Områden, tips, Var finns den? och hem
         p.click('#tipBtn')
@@ -248,6 +401,8 @@ def main():
         assert not p.errors, p.errors
         p.context.close()
 
+        svamp(b, now[K])
+
         # 11. Alla lästa nivåer och storlekar: karta, fall och hopp får plats
         for size in h.SIZES:
             for level in ('latt', 'mellan', 'svar'):
@@ -265,7 +420,7 @@ def main():
                 shot(p, f'{size}-{level}-hopp')
                 assert p.evaluate('document.documentElement.scrollWidth <= innerWidth') and not p.errors, p.errors
                 p.context.close()
-    print('Akt 3: Pölbyn från vykort till slut OK')
+    print('Akt 3: Pölbyn och Svampskogen från vykort till slut OK')
 
 
 if __name__ == '__main__':

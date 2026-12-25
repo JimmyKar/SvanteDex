@@ -217,7 +217,7 @@
   const KANTO = 151;
   const isChampion = (id) => { const adv = readJSON(keyFor(id, 'adventure'), null); return !!(adv && adv.extra && adv.extra.master && adv.extra.master.champ > 0); };
   // Akt 3 (252 och uppåt) syns först när AKT3 är true och tränaren har klarat akt 2 (beats.slut i Morgonlandet).
-  const MORGON_MAX = 251, AKT3 = false;
+  const MORGON_MAX = 251, AKT3 = true;
   const vaderOpen = (id = activeId()) => { if (!AKT3 || !id || !isChampion(id)) return false; const m = readJSON(keyFor(id, 'morgon'), null); return !!(m && m.extra && m.extra.beats && m.extra.beats.slut); };
   const dexMax = (id = activeId()) => !id || !isChampion(id) ? KANTO : vaderOpen(id) ? Math.max(...POKEMON.map((p) => p.id)) : MORGON_MAX;
   const dexList = (id) => { const m = dexMax(id); return POKEMON.filter((p) => p.id <= m); };

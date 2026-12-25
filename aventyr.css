@@ -652,3 +652,41 @@
 .va-wx-regn::before { background: repeating-linear-gradient(100deg, transparent 0 22px, rgba(61,120,190,.30) 22px 25px); }
 .va-wx-sol::before { background: radial-gradient(circle at 85% 0, rgba(255,201,60,.55), transparent 60%); }
 @media (prefers-reduced-motion: reduce) { .va-regn i { animation: none; top: var(--t); } .va-jump { transition: none; } }
+/* Svampskogen (aventyr-svampskogen.js) */
+.va-svampsno { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.va-svampsno i { position: absolute; top: -26px; animation: va-sno 11s linear infinite; opacity: .8; }
+@keyframes va-sno { from { transform: translateY(0) rotate(-20deg); } to { transform: translateY(620px) rotate(200deg); } }
+.va-ristat { width: 230px; margin: 0 auto; padding: 24px 0; border-radius: 14px; background: repeating-linear-gradient(92deg, #A9743F 0 14px, #B5804A 14px 27px); color: #4A2C10; font-size: 44px; font-weight: 800; letter-spacing: .06em; }
+.va-trappa { display: flex; justify-content: center; align-items: flex-end; flex-wrap: wrap; gap: 14px; min-height: 150px; margin: 14px 0; }
+.va-svamp { width: 158px; height: 148px; border: 0; border-radius: 22px; background: #F4F7FD; display: grid; place-items: center; align-content: end; padding: 12px; }
+.va-svamp.right { background: #CDEFD2; }
+.va-svamp.wrong { background: #FFD9D5; }
+.va-svamp.gone { visibility: hidden; }
+.va-koja { position: relative; max-width: 720px; margin: 46px auto 8px; height: 330px; border: 10px solid #7A4E27; border-radius: 8px; background: linear-gradient(var(--w) 0 64%, #A9743F 64%); }
+.va-tak { position: absolute; left: -26px; right: -26px; top: -48px; height: 44px; background: #5B8C46; clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.va-plats { position: absolute; width: 92px; height: 92px; display: grid; place-items: center; border: 0; background: none; padding: 0; }
+button.va-plats:has(b) { border: 3px dashed rgba(29,35,66,.45); border-radius: 20px; background: rgba(255,255,255,.35); }
+.va-plats b { font-size: 36px; color: #1D2342; }
+.va-plats.p0 { left: 5%; top: 14px; } .va-plats.p1 { left: 42%; top: 12px; } .va-plats.p2 { left: 4%; bottom: 14px; }
+.va-plats.p3 { right: 5%; bottom: 14px; } .va-plats.p4 { left: 36%; bottom: 6px; } .va-plats.p5 { right: 6%; top: 14px; }
+.va-koj-me { position: absolute; left: 60%; bottom: 14px; pointer-events: none; }
+.va-hej { background: #FFF4CC; border-radius: 16px; padding: 6px 16px; margin: 0 auto 12px; max-width: 640px; font-size: 20px; }
+.va-hej p { margin: 6px 0; }
+.va-saker { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; margin-bottom: 14px; }
+.va-sak { border: 0; border-radius: 18px; background: #F4F7FD; padding: 12px 8px; display: flex; flex-direction: column; align-items: center; gap: 4px; font: inherit; font-size: 18px; color: #1D2342; min-height: 150px; }
+.va-sak small { font-size: 15px; font-weight: 600; color: #5A6180; }
+.va-sak.locked svg { opacity: .4; }
+.va-slak { touch-action: none; user-select: none; -webkit-user-select: none; min-height: 560px; position: relative; }
+.va-slakpic img { width: 240px; height: 240px; object-fit: contain; }
+.va-slakt { font-size: 26px; font-weight: 700; margin: 4px 0; }
+.va-slakt b { font-size: 44px; }
+.va-lur { position: relative; height: 150px; max-width: 760px; margin: 0 auto; }
+.va-lur .btn { position: absolute; }
+.va-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; max-width: 640px; margin: 10px auto; }
+.va-ruta { position: relative; height: 104px; border: 4px solid transparent; border-radius: 20px; background: var(--c); font: inherit; font-size: 21px; color: #10204A; display: grid; place-items: center; }
+.va-ruta b { background: rgba(255,255,255,.86); border-radius: 10px; padding: 3px 10px; }
+.va-ruta.lys { border-color: #F5B400; }
+.va-ruta.wrong { opacity: .4; }
+.va-ruta.right { border-color: #3FA34D; }
+.va-ruta img { position: absolute; width: 74px; height: 74px; object-fit: contain; bottom: 0; right: 0; }
+@media (prefers-reduced-motion: reduce) { .va-svampsno i { animation: none; top: var(--t); } }
