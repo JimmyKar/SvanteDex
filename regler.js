@@ -75,6 +75,15 @@ const Regler = (BY_ID) => {
     const g = Math.max(1, Math.round(foe.lvl * 7 * weakXp(m.lvl, foe.lvl)));
     return role === 'tired' ? Math.ceil(g / 4) : role === 'active' ? g : Math.ceil(g / 2);
   };
+  // Hur många nivåer motståndaren på stigen i Morgonlandet höjs för att passa laget (v115). Aldrig sänkt, högst 20.
+  // Laget räknas som sex platser, så ett ojämnt eller litet lag möter nästan samma nivåer som förut.
+  // Ledarens starkaste hamnar ungefär tre nivåer över lagets medel, tränarnas starkaste på lagets medel.
+  const matchLift = (spec, team, kind) => {
+    const mean = team.map((m) => m.lvl).sort((a, b) => b - a).slice(0, 6).reduce((s, l) => s + l, 0) / 6;
+    return Math.max(0, Math.min(20, Math.round(mean + (isBig(kind) ? 3 : 0) - Math.max(...spec.map(([, l]) => l)))));
+  };
+  // Från andra förlusten mot samma ledare sjunker höjningen med tre nivåer per förlust, så att ingen fastnar.
+  const easedLift = (lift, losses) => Math.max(0, lift - 3 * Math.max(0, losses - 1));
   // Ledarna i Morgonlandet (v111): ett byte och en dryck per strid. Båda kostar ledarens tur.
   // Svaret är { swap: nästa Pokémon }, { drink: nya liv } eller null. left = { swap, drink } räknas ner här.
   const leaderTrick = (left, foes, fi, me) => {
@@ -89,6 +98,6 @@ const Regler = (BY_ID) => {
     return null;
   };
 
-  return { SUPER, effect, movesFor, EVOLVE, maxHp, atkStat, defStat, xpNeed, weakXp, isBig, foeBoost, damage, bestMove, bestEff, foeMove, potionHp, xpGain, leaderTrick };
+  return { SUPER, effect, movesFor, EVOLVE, maxHp, atkStat, defStat, xpNeed, weakXp, isBig, foeBoost, damage, bestMove, bestEff, foeMove, potionHp, xpGain, matchLift, easedLift, leaderTrick };
 };
 if (typeof module !== 'undefined') module.exports = Regler; else window.Regler = Regler;

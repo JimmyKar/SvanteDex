@@ -5,15 +5,16 @@ from playwright.sync_api import sync_playwright
 import trygg as t
 
 
-def fight(browser, forlust, lvl, pick, mon=155):
-    mo = {**t.morgon, 'area': 'bar', 'team': [dict(uid=1, id=mon, lvl=lvl, xp=0, hp=999)], 'badges': ['farje'],
+def fight(browser, forlust, lvl, pick, mon=155, n=1, niva=None):
+    mo = {**t.morgon, 'area': 'bar', 'team': [dict(uid=k + 1, id=mon, lvl=lvl, xp=0, hp=999) for k in range(n)], 'badges': ['farje'],
           'areas': {'farje': dict(pos=11, beaten=[4, 8, 11], opened=[2, 10]), 'bar': dict(pos=10, beaten=[4, 8], opened=[2, 10])},
-          'extra': dict(beats=dict(barspar=True), intro=True, forlust=dict(bar=forlust), karta=dict(got=['farje']))}
+          'extra': dict(beats=dict(barspar=True), intro=True, forlust=dict(bar=forlust), karta=dict(got=['farje']), **({} if niva is None else {'niva': niva}))}
     page = t.start(browser, {**t.base, t.P + 'morgon': mo}, '#aventyr')
     page.clock.resume()
     page.emulate_media(reduced_motion='reduce')
     page.evaluate("""() => { window.LOG = []; new MutationObserver(() => { const m = document.getElementById('msg'), s = m && m.textContent;
       if (s && LOG[LOG.length - 1] !== s) LOG.push(s); }).observe(document.body, { childList: true, subtree: true, characterData: true }); }""")
+    page.evaluate("() => { window.FOE = []; new MutationObserver(() => { const e = document.querySelector('.fighter.foe .f-top span'); if (e) FOE.push(+e.textContent.replace(/\\D/g, '')); }).observe(document.body, { childList: true, subtree: true }); }")
     page.evaluate("() => { const S = window.setTimeout; window.setTimeout = (f, ms, ...a) => S(f, Math.min(ms || 0, 15), ...a); }")
     for _ in range(12):  # gå till ledaren och börja striden
         if page.locator('.move').count():
@@ -35,6 +36,7 @@ def fight(browser, forlust, lvl, pick, mon=155):
         page.wait_for_timeout(300)
         text += page.inner_text('body')
     log = page.evaluate('LOG')
+    fight.foe = page.evaluate('Math.max(...FOE)')  # högsta nivån hos ledaren som syntes
     assert not page.errors, page.errors
     data = json.loads(t.get(page, t.P + 'morgon'))
     page.context.close()
@@ -70,4 +72,25 @@ if __name__ == '__main__':
         log, data, text = fight(b, 1, 6, 0)
         assert data['extra']['forlust']['bar'] == 2 and 'ingen dryck' in text and 'bar' not in data['badges'], text[:600]
         print('Förlust räknas och tipset visas OK')
+        # Nivåer som passar laget (v115): starkt lag, svagt lag, låst nivå, lättnad och äldre förlust
+        base = [18, 20, 20, 22]
+        def first(expect):  # första Pokémon ut
+            assert fight.foe in expect, (fight.foe, expect)
+        _, data, _ = fight(b, 0, 36, 0, 129, 6)
+        assert data['extra']['niva'] == {'bar': {'11': 17}}, data['extra'].get('niva')
+        first([x + 17 for x in base])
+        _, data, _ = fight(b, 0, 36, 0, 129, 1)
+        assert data['extra']['niva'] == {'bar': {'11': 0}}
+        first(base)
+        _, data, _ = fight(b, 0, 50, 0, 129, 6, {'bar': {'11': 5}, 'farje': {'4': 1}})  # tränat sedan sist: samma nivå
+        assert data['extra']['niva'] == {'bar': {'11': 5}, 'farje': {'4': 1}}
+        first([x + 5 for x in base])
+        fight(b, 3, 50, 0, 129, 6, {'bar': {'11': 10}})
+        first([x + 4 for x in base])
+        _, data, _ = fight(b, 1, 50, 0, 129, 6)
+        assert data['extra']['niva'] == {'bar': {'11': 0}}
+        first(base)
+        fight(b, 0, 36, 0, 129, 6, 'trasig')
+        first([x + 17 for x in base])
+        print('Nivån passar laget, låses och sjunker efter förluster OK')
         b.close()

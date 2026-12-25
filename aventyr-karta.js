@@ -454,7 +454,7 @@
 
   const stopBattle = (i) => {
     const s = stopsOf(area())[i];
-    return { kind: s.kind, who: s.who, team: s.team, stopIndex: i, badge: s.badge, look: TRAINER_LOOK[s.who] };
+    return { kind: s.kind, who: s.who, team: AV.matched(area(), i, s, true).team, stopIndex: i, badge: s.badge, look: TRAINER_LOOK[s.who] };
   };
 
   // Mästarön: taktikrutan före varje vakt (aventyr-mastar.js). Annars startar striden direkt.
@@ -486,7 +486,7 @@
     } else if (s.kind === 'trainer' || s.kind === 'leader') {
       const lk = TRAINER_LOOK[s.who];
       if (area().master && AV.masterPlan) { await fightAt(i); return; }
-      await modal({ title: `${s.who} vill kämpa!`, fig: lk ? (lk.svg ? lk.svg(130) : PR.avatar(lk, 130)) : '', cls: lk && lk.svg ? 'mo-dark-card' : '', text: s.kind === 'leader' ? (s.badge ? `Vinn för att få ${s.badge}!` : 'Det här är den sista striden!') : '', buttons: [['ok', 'Kör!', 'yellow']] });
+      await modal({ title: `${s.who} vill kämpa!`, fig: lk ? (lk.svg ? lk.svg(130) : PR.avatar(lk, 130)) : '', cls: lk && lk.svg ? 'mo-dark-card' : '', text: s.kind === 'leader' ? `${s.badge ? `Vinn för att få ${s.badge}!` : 'Det här är den sista striden!'}${AV.matched(area(), i, s, false).lift ? ' Ditt lag är starkt, så det här blir en tuff strid.' : ''}` : '', buttons: [['ok', 'Kör!', 'yellow']] });
       startBattle(stopBattle(i));
     }
   };

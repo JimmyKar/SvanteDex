@@ -512,7 +512,8 @@ Ordning (ett steg i taget):
 28. **Lagom svårt i akt 2** (båda barnen är där, december 2026). Föräldern tycker att striderna är för lätta och att läsfrågorna hade svaret direkt i texten.
    - [x] Läsfrågor med förståelse och matte i två led. ✅ v109
    - [x] Strider: samma svårighet för båda barnen. ✅ v111. Bärskogen till Virvelöarna har högre nivåer, Isgrottan till Nattborgen är oförändrade. Ledarna byter en gång och dricker en dryck en gång (`leaderTrick` i `regler.js`), men inte efter två förluster. Simulerat med bra drag (förluster per ledare, före → efter): Färjestad 1,0 → 1,0, Bärskogen 0,3 → 0,8, Ruinerna 0,5 → 1,0, Lyktstaden 0,3 → 1,3, Klocktornet 0,4 → 1,3, Virvelöarna 1,4 → 1,5, Isgrottan 2,2 → 1,9, Stålberget 0,9 → 1,3, Nattborgen 1,3 → 1,6. Den äldre simulatorn räknade för lågt, eftersom trötta Pokémon vaknade när de gick upp i nivå.
-   - [ ] Fråga föräldern hur det går mot ledarna och justera nivåerna i `MORGON` vid behov.
+   - [x] Selma var på nivå 50–53 vid Isgrottan (Tove har 40–44). Motståndarna passar nu laget och nivån låses vid första mötet. Simulerat för ett sådant lag: 1–2 förluster per ledare (tidigare 0,5–1). ✅ v115
+   - [ ] Fråga hur det går för Selma mot Tove, och var Svante är.
 
 Varje steg är ett eget bygge med test och push. Akt 2 är stor, minst lika stor som akt 1, och tar många omgångar.
 

@@ -6,6 +6,7 @@
 // - Isgrottan (stopp 5): Isbron. Glid över isen till flaggan med Topis lånade skridskor (isglidet i aventyr-isgrottan.js).
 // (Virvelöarna har Överfarten i aventyr-virvel.js.)
 // - Ledartips: efter två förluster mot samma ledare ger ledaren ett konkret tips om vilken Pokémon som hjälper.
+// - Motståndare som passar laget: extra.niva (se AV.matched).
 // Sparas i Morgonlandets state.extra.beats: barspar, lyktbro, isbro (klara), och extra.forlust = { <område-id>: antal förluster } (standard tomt).
 // Den som redan har gått förbi stoppet märker ingenting (MO_BLOCK gäller bara just det stoppet).
 // Del av äventyret. Delar på saker med de andra aventyr-filerna via window.AventyrInre (se aventyr.js).
@@ -102,6 +103,22 @@
     // I Nattborgen är det Sam som viskar tipset (Nattskuggan ger inga tips).
     const sam = a.id === 'natt', who = sam ? 'Sam' : a.leader[0], look = sam ? AV.SAM_LOOK : AV.TRAINER_LOOK[who];
     await modal({ title: sam ? 'Sam viskar ett tips' : `${who} ger dig ett tips`, fig: look ? PR.avatar(look, 120) : '', text: `Bra kämpat, ${ME.name}! ${TIPS[a.id]} ${sam ? 'Nattskuggan har ingen dryck kvar nu.' : 'Nästa gång använder jag ingen dryck.'} Glöm inte att vila på Center.`, buttons: [['ok', 'Tack!', 'yellow']] });
+  };
+
+  // ---------- Motståndare som passar laget (v115) ----------
+  // Höjningen låses första gången man möter någon och sparas i extra.niva = { <område-id>: { <stopp>: nivåer } } (standard {}).
+  // Därför lönar det sig att träna efter en förlust. Den som redan hade förlorat mot ledaren före v115 får ingen höjning.
+  // lock = false visar bara vad som skulle gälla nu (Professor Carls tips).
+  const isObj = (o) => !!o && typeof o === 'object' && !Array.isArray(o);
+  AV.matched = (a, i, s, lock) => {
+    if (a.land !== 'morgon' || !['trainer', 'leader'].includes(s.kind)) return { team: s.team, lift: 0, locked: true };
+    const ex = MO(), all = isObj(ex.niva) ? ex.niva : {}, mine = isObj(all[a.id]) ? all[a.id] : {};
+    const boss = s.kind === 'leader', losses = boss && isObj(ex.forlust) ? +ex.forlust[a.id] || 0 : 0;
+    const locked = Number.isFinite(mine[i]);
+    const lift = locked ? mine[i] : losses ? 0 : AV.RULES.matchLift(s.team, state.team, s.kind);
+    if (lock && !locked) { ex.niva = { ...all, [a.id]: { ...mine, [i]: lift } }; save(); }
+    const now = AV.RULES.easedLift(lift, losses);
+    return { team: s.team.map(([id, l]) => [id, l + now]), lift: now, locked };
   };
 
   // ---------- Isgrottan: Isbron ----------

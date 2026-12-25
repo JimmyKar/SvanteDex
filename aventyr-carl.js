@@ -37,15 +37,16 @@
     if (a.deep) lines.push('Du är i Mörka djupet! Utgången är längst bort på stigen. Vinn mot den som vaktar den, så kommer du upp.');
     const nextFight = STOPS.findIndex((st, i) => i >= pos && isFight(st.kind) && !P.beaten.includes(i));
     if (nextFight >= 0) {
-      const st = STOPS[nextFight];
-      const foeMax = Math.max(...st.team.map(([, l]) => l));
+      const st = STOPS[nextFight], match = AV.matched(a, nextFight, st, false);
+      const foeMax = Math.max(...match.team.map(([, l]) => l));
+      const train = !match.lift || match.locked; // annars följer nivån laget, och då hjälper det inte att träna först
       const myBest = Math.max(...state.team.map((m) => m.lvl));
       const foeTypes = [...new Set(st.team.flatMap(([id]) => BY_ID.get(id).types))];
       const good = strongAgainst(foeTypes).filter((t) => t !== 'normal');
       const fit = state.team.find((m) => movesFor(m.id).some((mv) => good.includes(mv.type)));
       if (isBig(st.kind) || myBest < foeMax) {
         let t = `${st.who} har Pokémon av typen ${typeList(foeTypes)}, upp till nivå ${foeMax}.`;
-        if (myBest < foeMax) t += ` Träna först! Tryck på Kämpa i stället när en vild Pokémon dyker upp, tills din bästa Pokémon är nivå ${foeMax}.`;
+        if (train && myBest < foeMax) t += ` Träna först! Tryck på Kämpa i stället när en vild Pokémon dyker upp, tills din bästa Pokémon är nivå ${foeMax}.`;
         if (good.length) t += fit ? ` ${name(fit)} är bra mot dem. Sätt den först i laget!` : ` ${typeList(good.slice(0, 2))} är bra mot dem. Försök fånga en sådan Pokémon.`;
         lines.push(t);
       }

@@ -9,7 +9,7 @@ vm.createContext(ctx);
 const run = (code, name) => { vm.runInContext(code.replace(/^\s*const (\w+)/, '$1'), ctx); return ctx[name]; };
 vm.runInContext(read('data.js').replace(/^const POKEMON/m, 'POKEMON'), ctx);
 const BY = new Map(ctx.POKEMON.map((p) => [p.id, p]));
-const { EVOLVE, maxHp, xpNeed: need, movesFor, damage, foeBoost, bestMove: best, foeMove, potionHp, xpGain, leaderTrick } = require('../regler.js')(BY);
+const { EVOLVE, maxHp, xpNeed: need, movesFor, damage, foeBoost, bestMove: best, foeMove, potionHp, xpGain, matchLift, easedLift, leaderTrick } = require('../regler.js')(BY);
 const AREAS = [...run(cut(/ {2}const MORGON = \[[\s\S]*?\n {2}\];/), 'MORGON'), run(cut(/ {2}const NATTBORG = \{[\s\S]*?\};/), 'NATTBORG')];
 
 let R = Math.random;
@@ -55,7 +55,13 @@ const STOPS = ['start', 'grass', 'chest', 'grass', 'trainer', 'grass', 'center',
 function play(start, o) {
   const s = { team: [make(start, 5)], box: [], caught: new Set([start]), balls: 5, potions: 1 };
   return AREAS.map((a) => {
-    const r = { id: a.id, tr: 0, ld: 0 }, chest = new Set();
+    const r = { id: a.id, tr: 0, ld: 0 }, chest = new Set(), lift = {};
+    // Ett lag som har tränat långt över områdets nivå (o.over från och med Isgrottan)
+    if (o.over && ['is', 'stal', 'natt'].includes(a.id)) for (const m of s.team) {
+      m.lvl = Math.max(m.lvl, o.over + Math.floor(R() * 4));
+      for (let e; (e = (EVOLVE[m.id] || []).find(([, l]) => m.lvl >= l));) m.id = e[0];
+      m.hp = maxHp(m);
+    }
     for (let pos = 1, n = 0; pos < STOPS.length && n < 600; n++) {
       const k = STOPS[pos]; let step = 1;
       if (k === 'grass') {
@@ -71,7 +77,10 @@ function play(start, o) {
       } else if (k === 'chest') { if (!chest.has(pos)) { chest.add(pos); if (R() < 0.6) s.balls += 3; else s.potions++; } }
       else if (k === 'center') { healAll(s); s.balls = Math.max(s.balls, 3); }
       else {
-        const boss = k === 'leader', won = battle(s, boss ? a.leader[1] : a.trainers[pos === 4 ? 0 : 1][1], k, o.good, boss && r.ld < 2);
+        const boss = k === 'leader', spec = boss ? a.leader[1] : a.trainers[pos === 4 ? 0 : 1][1];
+        if (!(pos in lift)) lift[pos] = matchLift(spec, s.team, k); // låses vid första mötet, som AV.matched
+        if (boss) r.lift = lift[pos];
+        const now = easedLift(lift[pos], boss ? r.ld : 0), won = battle(s, spec.map(([id, l]) => [id, l + now]), k, o.good, boss && r.ld < 2);
         if (!won) { r[boss ? 'ld' : 'tr']++; healAll(s); step = -1; }
         else if (boss) { s.balls += 4; healAll(s); }
         else { s.balls += 2; s.team.forEach((m) => { if (m.hp > 0) m.hp = Math.min(maxHp(m), m.hp + Math.round(maxHp(m) * 0.3)); }); }
@@ -83,9 +92,9 @@ function play(start, o) {
 }
 
 const N = +process.argv[2] || 200;
-for (const [label, o] of [['Bästa draget, starkaste först', { good: 1, train: 0.3 }], ['Bästa draget varannan gång', { good: 0.5, train: 0.3 }], ['Slumpat drag, startvännen först', { good: 0, train: 0.3, starter: true }]]) {
+for (const [label, o] of [['Bästa draget, starkaste först', { good: 1, train: 0.3 }], ['Bästa draget varannan gång', { good: 0.5, train: 0.3 }], ['Slumpat drag, startvännen först', { good: 0, train: 0.3, starter: true }], ['Laget på nivå 50–53 från Isgrottan, bästa draget', { good: 1, train: 0.3, over: 50 }], ['Laget på nivå 60–63 från Isgrottan, bästa draget', { good: 1, train: 0.3, over: 60 }]]) {
   const sum = {};
-  for (const st of [152, 155, 158]) for (let i = 0; i < N; i++) { seed(st * 999 + i * 7); for (const r of play(st, o)) { const g = sum[r.id] = sum[r.id] || { ld: 0, tr: 0, many: 0 }; g.ld += r.ld; g.tr += r.tr; g.many += r.ld >= 4; } }
-  console.log(`\n${label}\nområde  förluster ledare  förluster tränare  minst 4 mot ledaren`);
-  for (const [id, g] of Object.entries(sum)) console.log(`${id.padEnd(8)}${(g.ld / N / 3).toFixed(1).padEnd(18)}${(g.tr / N / 3).toFixed(1).padEnd(19)}${Math.round(100 * g.many / N / 3)} %`);
+  for (const st of [152, 155, 158]) for (let i = 0; i < N; i++) { seed(st * 999 + i * 7); for (const r of play(st, o)) { const g = sum[r.id] = sum[r.id] || { ld: 0, tr: 0, many: 0, lift: 0 }; g.ld += r.ld; g.tr += r.tr; g.many += r.ld >= 4; g.lift += r.lift; } }
+  console.log(`\n${label}\nområde  förluster ledare  förluster tränare  minst 4 mot ledaren  höjning ledare`);
+  for (const [id, g] of Object.entries(sum)) console.log(`${id.padEnd(8)}${(g.ld / N / 3).toFixed(1).padEnd(18)}${(g.tr / N / 3).toFixed(1).padEnd(19)}${`${Math.round(100 * g.many / N / 3)} %`.padEnd(21)}+${(g.lift / N / 3).toFixed(0)}`);
 }

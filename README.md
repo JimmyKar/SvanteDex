@@ -4,7 +4,7 @@ En Pokédex med spel för Svante (6 år) och Selma (9 år) på iPad. Allt är p�
 
 **Appen:** https://jimmykar.github.io/SvanteDex/. Öppna den i Safari och välj Dela → Lägg till på hemskärmen.
 
-> **Senast uppdaterad den 25 december 2026** (v114). Adde på fritids är rättstavad. Pokémon-bilder som inte kommer fram hämtas igen av sig själva, och annars visas en reservbild. Senaste granskningen: [GRANSKNING-HELA-SPELET-V108.md](GRANSKNING-HELA-SPELET-V108.md).
+> **Senast uppdaterad den 25 december 2026** (v115). Tränare och ledare i Morgonlandet får högre nivå om laget är starkt, och nivån låses vid första mötet. Pokémon-bilder som inte kommer fram hämtas igen av sig själva, och annars visas en reservbild. Senaste granskningen: [GRANSKNING-HELA-SPELET-V108.md](GRANSKNING-HELA-SPELET-V108.md).
 
 ---
 
@@ -118,6 +118,7 @@ En Pokédex med spel för Svante (6 år) och Selma (9 år) på iPad. Allt är p�
 - **Den gula knappen** säger vad momentet på stigen är (`label` i `MO_BLOCK`, till exempel "Hitta bären"), och texten under kartan (`hint`) berättar vad som har hänt. Carl säger samma sak först i sina tips.
 - **Ledartips:** efter två förluster mot samma ledare i Morgonlandet ger ledaren ett konkret tips om vilken typ som hjälper (Vera: Mareep i gräset och Blixt). I Nattborgen viskar Sam tipset. Räknas i `extra.forlust`.
 - **Kluriga ledare** (v111): ledarna i Morgonlandet byter Pokémon en gång när barnet har övertag och dricker en dryck en gång. Båda kostar deras tur. Efter två förluster mot samma ledare gör hen inget av det. Gäller inte när ledarna kämpar igen efter slutet.
+- **Motståndare som passar laget** (v115): är laget starkt och jämnt höjs tränarna och ledarna på stigen i Morgonlandet, högst 20 nivåer (`matchLift` i `regler.js`). Nivån blir aldrig lägre än i `MORGON`. Den låses vid första mötet (`extra.niva`), så det lönar sig att träna. Från andra förlusten mot en ledare sjunker höjningen med tre nivåer per förlust. De vilda ändras inte.
 - **Lilla båten** på Virvelöarna ligger kvar vid bryggan tills skattkistan är tagen, så man kan styra en gång till längs den nedre raden.
 - **Önska ett ägg:** när alla åtta bebisar har kläckts en gång frågar Per-Arne vilken bebis nästa ägg ska bli (eller "Överraska mig"). Sparas i `extra.agg.want` tills ägget kläcks.
 - **Efter Vera:** en kort läskig scen när fyren slocknar och någon med gula ögon står på klipporna. Sedan varm choklad med Lotta och Stefan.
