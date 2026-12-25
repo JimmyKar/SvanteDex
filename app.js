@@ -1,3 +1,30 @@
+// Bilder som inte kommer fram (v113): försök igen efter 1,5 och 5 sekunder och visa sedan en annan bild på samma Pokémon.
+// Lyssnar på hela sidan, så att det gäller alla skärmar. ?ny= får sw.js att hämta bilden på nytt i stället för att läsa en sparad.
+(() => {
+  const BASE = 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/';
+  const idOf = (im) => (String(im.src).match(/\/other\/(?:official-artwork|home)\/(\d+)\.png/) || [])[1];
+  const retry = (im) => {
+    const id = idOf(im);
+    if (!id) return;
+    if (im.dataset.nyId !== id) { im.dataset.nyId = id; im.dataset.ny = '0'; }
+    const n = +im.dataset.ny + 1;
+    if (n > 3) return;
+    im.dataset.ny = n;
+    setTimeout(() => {
+      if (idOf(im) !== id || !im.isConnected) return; // rutan visar något annat nu
+      im.loading = 'eager'; // en dold bild med lazy hämtas aldrig
+      im.src = n < 3 ? `${BASE}official-artwork/${id}.png?ny=${n}` : `${BASE}home/${id}.png`;
+    }, [0, 1500, 5000, 0][n]);
+  };
+  document.addEventListener('error', (e) => { if (e.target instanceof HTMLImageElement) retry(e.target); }, true);
+  document.addEventListener('load', (e) => {
+    if (e.target instanceof HTMLImageElement && e.target.dataset.ny) e.target.parentElement.classList.remove('broken');
+  }, true);
+  window.addEventListener('online', () => document.querySelectorAll('img[data-ny]').forEach((im) => {
+    if (!im.naturalWidth) { im.dataset.ny = '0'; retry(im); }
+  }));
+})();
+
 // Vänta om en avbruten import inte gick att återställa.
 if (window.Profiles) {
   // ---------- Spelare ----------

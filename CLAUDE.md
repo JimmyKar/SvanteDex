@@ -70,7 +70,7 @@ README.md är det som används för att fortsätta i en ny session, så den mås
 - **Höj `APP`-versionen i `sw.js`** vid varje ändring, och lägg till nya filer i `SHELL`, annars får iPaden inte den nya koden.
 - **Äventyrets filer:** om en ny sak i en `aventyr`-fil används i en annan fil måste den läggas till i `Object.assign(AV, {...})` sist i filen och hämtas i den andra. Skriv aldrig `state = ...`, använd `resetState()`.
 - **Klassnamn i CSS** får inte krocka mellan skärmarna. Kontrollera att ett nytt klassnamn inte redan används någon annanstans.
-- **Bilder** hämtas från PokéAPI:s sprites på GitHub när appen körs. Kopiera inte in Pokémon-bilder i repot.
+- **Bilder** hämtas från PokéAPI:s sprites på GitHub när appen körs. Överst i `app.js` hämtas en bild som inte kom fram igen, och till sist visas reservbilden från `other/home` (v113). Kopiera inte in Pokémon-bilder i repot.
 - **Föräldrarsidans lösenord** finns bara som SHA-256-kontrollsumma i `tranare.js`. Skriv aldrig in själva lösenordet i koden.
 - **Personer:** Lillemor är Morfar Anders fru och speciell för barnen. Hon älskar att odla och kan slöjd. Hon är lång och smal, har runda glasögon och grått hår ner mot axlarna. Kalla henne bara Lillemor.
 - **Moster Signe** (Varma källan i Vulkanen) är lång och smal och har långt, rakt, ljust hår ända ner till rumpan (`hairStyle: 'rakt'`, `tall: true`). Hon är inte samma person som kompisen Signe.

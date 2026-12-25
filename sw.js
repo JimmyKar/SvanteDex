@@ -1,5 +1,5 @@
 // SvanteDex – sparar appen och bilderna så att den fungerar utan internet.
-const APP = 'svantedex-app-v112';
+const APP = 'svantedex-app-v113';
 const IMG = 'svantedex-img-v1';
 const FONT = 'svantedex-font-v1';
 const SHELL = ['./', 'index.html', 'style.css', 'tranare.js', 'app.js', 'data.js', 'fragor.js', 'regler.js', 'aventyr.js', 'aventyr-sidostigar.js', 'aventyr-fiske.js', 'aventyr-carl.js', 'aventyr-strid.js', 'aventyr-pussel.js', 'aventyr-drak.js', 'aventyr-mastar.js', 'aventyr-morgon.js', 'aventyr-ruinerna.js', 'aventyr-lyktstaden.js', 'aventyr-klocktornet.js', 'aventyr-virvel.js', 'aventyr-isgrottan.js', 'aventyr-stalberget.js', 'aventyr-nattborgen.js', 'aventyr-efter.js', 'aventyr-fortsatt.js', 'aventyr-huvudvag.js', 'aventyr-stuga.js', 'aventyr-karta.js', 'aventyr.css', 'byn.js', 'berattelser.js', 'hus.js', 'sfx.js', 'matte.js', 'syskon.js', 'jul.js', 'tradgard.js', 'album.js', 'manifest.webmanifest', 'icon-180.png', 'icon-512.png'];
@@ -41,10 +41,11 @@ const appFile = async (req) => {
 // Bilder: använd sparad bild direkt, annars hämta och spara.
 const image = async (req) => {
   const cache = await caches.open(IMG);
-  const hit = await cache.match(req.url);
+  const again = req.url.includes('?ny='), key = req.url.split('?')[0]; // nytt försök från app.js: hoppa över den sparade
+  const hit = !again && await cache.match(key);
   if (hit) return hit;
-  const res = await fetch(req.url, { mode: 'cors' });
-  if (res.ok) cache.put(req.url, res.clone());
+  const res = await fetch(key, { mode: 'cors', cache: again ? 'reload' : 'default' });
+  if (res.ok) cache.put(key, res.clone());
   return res;
 };
 
@@ -61,6 +62,6 @@ self.addEventListener('fetch', (e) => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin === self.location.origin) e.respondWith(appFile(req));
-  else if (url.hostname === 'raw.githubusercontent.com' && (url.pathname.includes('/official-artwork/') || url.pathname.includes('/sprites/pokemon/201'))) e.respondWith(image(req));
+  else if (url.hostname === 'raw.githubusercontent.com' && (url.pathname.includes('/official-artwork/') || url.pathname.includes('/other/home/') || url.pathname.includes('/sprites/pokemon/201'))) e.respondWith(image(req));
   else if (url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com') e.respondWith(font(req));
 });

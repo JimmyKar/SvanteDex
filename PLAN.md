@@ -682,3 +682,7 @@ Inte bestämt än:
 - Hur gänget ser ut. Ledaren heter **Kapten Dimma**, en sömnig typ i nattmössa som gäspar hela tiden.
 - Hur alla nya personer ser ut (frågas när de byggs).
 - Senare kanske: utveckling av vänskap (Crobat, Espeon, Umbreon) och av byte med syskonet (Steelix, Scizor, Kingdra).
+
+## Småfel från barnen
+
+- [x] Slowking (199) saknade bild på iPaden. Bilden finns hos PokéAPI, men spelet försökte bara en gång. Nu görs två nya försök, sedan visas en reservbild. ✅ v113

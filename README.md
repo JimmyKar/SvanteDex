@@ -4,7 +4,7 @@ En Pokédex med spel för Svante (6 år) och Selma (9 år) på iPad. Allt är p�
 
 **Appen:** https://jimmykar.github.io/SvanteDex/. Öppna den i Safari och välj Dela → Lägg till på hemskärmen.
 
-> **Senast uppdaterad den 23 december 2026** (v112). Hela granskningen av v108 är åtgärdad. Figuren och namnet syns alltid på kartan, orden är lättare att träffa, och jämförelser som "längre än du" stämmer för båda barnen. Stridsreglerna ligger i `regler.js`. Senaste granskningen: [GRANSKNING-HELA-SPELET-V108.md](GRANSKNING-HELA-SPELET-V108.md).
+> **Senast uppdaterad den 25 december 2026** (v113). Pokémon-bilder som inte kommer fram hämtas igen av sig själva, och annars visas en reservbild. Senaste granskningen: [GRANSKNING-HELA-SPELET-V108.md](GRANSKNING-HELA-SPELET-V108.md).
 
 ---
 
@@ -353,6 +353,7 @@ Alla ligger i `tests/` och använder påhittade sparningar. De med Python kräve
 | `node tests/strider.js` | Simulerar akt 2 och visar hur ofta man förlorar mot varje ledare | Nivåer, `regler.js` |
 | `node tests/fragor.js` | Läsfrågorna till alla 251 | `data.js`, `fragor.js` |
 | `skarmar.py [mapp]` | Alla skärmar och kartor i tre storlekar (cirka 4 minuter), med skärmbilder om man anger en mapp | Utseende, kartor |
+| `bilder.py` | Bilder som inte kommer fram hämtas igen eller får en reservbild | Bilder, `sw.js` |
 | `slump.py [första] [sista]` | Trycker på måfå och letar efter fel och saker som försvinner | Större ändringar |
 
 `hjalp.py` och `sparningar.json` delas av testerna.
