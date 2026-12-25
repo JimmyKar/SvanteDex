@@ -4,7 +4,7 @@ En Pokédex med spel för Svante (6 år) och Selma (9 år) på iPad. Allt är p�
 
 **Appen:** https://jimmykar.github.io/SvanteDex/. Öppna den i Safari och välj Dela → Lägg till på hemskärmen.
 
-> **Senast uppdaterad den 25 december 2026** (v120). **Akt 3, Väderlandet, är öppen** för den som har klarat akt 2. Fyra av åtta områden går att spela: Pölbyn, Svampskogen, Torrhavet och Åskstaden. Efter dem står det att vägen lagas. **Nästa:** Snövulkanen (två mot två) och Blomöknen (PLAN.md, Plan 24, steg 6). Föräldern vill ha en grund först och justera när barnen har spelat. Senaste granskningen: [GRANSKNING-HELA-SPELET-V108.md](GRANSKNING-HELA-SPELET-V108.md).
+> **Senast uppdaterad den 25 december 2026** (v121). **Akt 3, Väderlandet, är öppen** för den som har klarat akt 2. Fem av åtta områden går att spela: Pölbyn, Svampskogen, Torrhavet, Åskstaden och Snövulkanen. Nytt är strider två mot två med Sam. **Nästa:** Blomöknen (nivåerna finns redan i `VADER`), sedan Korallstaden och Molntoppen (PLAN.md, Plan 24). Senaste granskningen: [GRANSKNING-HELA-SPELET-V108.md](GRANSKNING-HELA-SPELET-V108.md).
 
 ---
 
@@ -196,6 +196,8 @@ En Pokédex med spel för Svante (6 år) och Selma (9 år) på iPad. Allt är p�
 - **Svampskogen** (Svampledaren Frans, Svampmärket): Svamptrappan upp till **den hemliga kojan**. Barnet väljer lösenord och ställer in saker. Syskonet får en gåta, gissar lösenordet och kan skriva en hälsning på dörren. Där finns också Slakoths göra-ingenting-tävling, Leta Shroomish på kartan och Karl-Johans bod.
 - **Torrhavet** (Kampledaren Ylva, Snäckmärket): havet är borta. **Wailmer-rullen** (vänd plankor så att Wailmer rullar till vattnet, med rätt antal hinkar på högre räknenivå), **Krabbornas kö** (logik med ledtrådar), **Fula fisken** (var snäll mot Feebas i fyra dagar, så blir den Milotic) och fallet Vem stal havet?
 - **Åskstaden** (Blixtledaren Volta, Blixtmärket): **Mellan blixtarna** (klockan och minuter), **Pokémon-showen** (välj nummer som passar publiken, träffa strålkastaren och samla fem band), **Spindas danskurs** (minne, tvärtom när Spinda är yr), **Plus och minus** (tänd lampan med rätt summa) och fallet Halva brevet. Detektivboken visar brevets båda halvor bredvid varandra.
+- **Snövulkanen** (Lavaledaren Ingeborg, Lavamärket): **Skidliften** (vem kan åka med vem?), **två mot två** med Sam mot Glöd och Droppen, **Parstriden** (ett nytt par varje dag), **Lavaskidor** (kör genom rätt port, ord eller tal), **Kakaoköket** (dubbla, halvera och gör om recept) och fallet Vantarna.
+- **Två mot två:** barnet väljer vem som ska träffas och vilken attack. Sam slår alltid på samma motståndare, extra hårt om den fortfarande är pigg (samarbete).
 - **Svårighet:** ungefär 1–2 förluster per ledare. Motståndarna passar lagets nivå, som i Morgonlandet.
 - **Resten av landet** visar att vägen lagas.
 
@@ -330,6 +332,8 @@ Knappen **Tillsammans** på startsidan syns när det finns minst två tränare. 
 | `aventyr-vader.js` | Akt 3, hela Väderlandet: vykortet, flyget, startvalet, Plufs, Detektivboken, Uppdragsboken, Maltes prognos, Kecleon och berättelsens fortsättning efter avbrott |
 | `aventyr-torrhavet.js` | Akt 3, Torrhavet: Wailmer-rullen, Krabbornas kö, Fula fisken, skepparens båt, Sam och fallet Vem stal havet? |
 | `aventyr-askstaden.js` | Akt 3, Åskstaden: Mellan blixtarna, Pokémon-showen, Spindas danskurs, Plus och minus, Prylboden och fallet Halva brevet |
+| `aventyr-par.js` | Skärmen för strider två mot två med Sam. Reglerna finns i `regler.js` (`pairRound`) |
+| `aventyr-snovulkanen.js` | Akt 3, Snövulkanen: Skidliften, Lavaskidor, Kakaoköket, Parstriden, fallet Vantarna och istappen |
 | `aventyr-svampskogen.js` | Akt 3, Svampskogen: Svamptrappan, den hemliga kojan med syskonbesök, Slakoths göra-ingenting-tävling, Leta Shroomish, Karl-Johans bod och fallet S + R |
 | `aventyr-polbyn.js` | Akt 3, Pölbyn: Sicksackjakten, fallet Lappen från ingenstans, Pölhoppet, Regnboden, Sam och bråket på torget |
 | `aventyr-karta.js` | Välj första Pokémon, områden, kartan och stigen, festerna för 151 och 251, Safariparken, Mörka djupet och `window.Aventyr` |
@@ -351,7 +355,7 @@ Knappen **Tillsammans** på startsidan syns när det finns minst två tränare. 
 
 **Så hänger äventyrets filer ihop:** `aventyr`-filerna läses in i ordningen i `index.html` (`aventyr.js`, `-sidostigar`, `-fiske`, `-carl`, `-strid`, `-pussel`, `-drak`, `-mastar`, `-morgon`, `-ruinerna`, `-lyktstaden`, `-klocktornet`, `-virvel`, `-isgrottan`, `-stalberget`, `-nattborgen`, `-efter`, `-fortsatt`, `-huvudvag`, `-stuga`, `-karta`). Nya områden i Morgonlandet kan läggas i egna filer efter `-morgon` och fylla i krokarna där (se `index.html`). Var och en är en egen funktion som hämtar det den behöver från `window.AventyrInre` och lägger dit det som andra filer använder (`Object.assign(AV, {...})` sist i filen). Funktioner som finns i en fil längre fram hämtas med `fwd('namn')`. Det sparade läget (`state`) är ett och samma objekt i alla filer. Därför byts det aldrig ut: `resetState()` tömmer det i stället.
 
-**Länder:** (från v116 klarar koden också Väderlandet, `svantedex-p<id>-vader`, med fyra områden. `AV.land()` ger landet, `AV.away()` är sant utanför Kanto och `AV.landKey()` ger sparnyckeln.) `state` är antingen Kanto (`svantedex-p<id>-adventure`) eller Morgonlandet (`svantedex-p<id>-morgon`). `goLand()` i `aventyr.js` sparar det land man lämnar och lägger in det andra i samma `state`-objekt. `inMorgon()` och `landAreas()` säger vilket land som gäller. Morgonlandets områden ligger i `MORGON` (med `land: 'morgon'`, och `soon: true` för de som inte är byggda). `Aventyr.edit` ändrar alltid Kanto.
+**Länder:** (från v116 klarar koden också Väderlandet, `svantedex-p<id>-vader`, med fem områden. `AV.land()` ger landet, `AV.away()` är sant utanför Kanto och `AV.landKey()` ger sparnyckeln.) `state` är antingen Kanto (`svantedex-p<id>-adventure`) eller Morgonlandet (`svantedex-p<id>-morgon`). `goLand()` i `aventyr.js` sparar det land man lämnar och lägger in det andra i samma `state`-objekt. `inMorgon()` och `landAreas()` säger vilket land som gäller. Morgonlandets områden ligger i `MORGON` (med `land: 'morgon'`, och `soon: true` för de som inte är byggda). `Aventyr.edit` ändrar alltid Kanto.
 
 ---
 

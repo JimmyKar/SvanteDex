@@ -113,6 +113,36 @@ const Regler = (BY_ID) => {
     return null;
   };
 
-  return { SUPER, effect, movesFor, EVOLVE, maxHp, atkStat, defStat, xpNeed, weakXp, isBig, foeBoost, WEATHER, weatherMul, damage, bestMove, bestEff, foeMove, potionHp, xpGain, matchLift, easedLift, leaderTrick };
+  // ---------- Två mot två (akt 3): barnet och Sam mot två åt gången ----------
+  // st = { team, me, sam, pal, foes, on: [de två som är ute], weather }. act = { mv, target } eller {} när barnet bytte eller drack.
+  // Räknar en hel omgång och ger en lista med händelser som skärmen spelar upp: hit, faint, in, win eller lose.
+  // Sam attackerar alltid samma som barnet. Gör båda det blir Sams slag starkare (samarbete).
+  const PAIR = { together: 1.25, foe: 1.35 };
+  const pairRound = (st, act, rnd) => {
+    const ev = [], up = (m) => !!m && m.hp > 0;
+    const hit = (att, def, mv, boost, who) => {
+      def.hp = Math.max(0, def.hp - damage(att, def, mv, boost, rnd, st.weather));
+      ev.push({ t: 'hit', att, def, mv, who, eff: effect(mv.type, typesOf(def)), hp: def.hp, together: who === 'pal' && boost > 1 });
+      if (!up(def)) ev.push({ t: 'faint', m: def, foe: who !== 'foe' });
+    };
+    const target = up(act.target) ? act.target : st.on.find(up);
+    if (act.mv) hit(st.me, target, act.mv, 1, 'me');
+    const next = up(target) ? target : st.on.find(up);
+    if (up(st.pal) && next) hit(st.pal, next, bestMove(st.pal, next, st.weather), act.mv && next === target ? PAIR.together : 1, 'pal');
+    for (const f of st.on) {
+      const ours = [st.me, st.pal].filter(up);
+      if (!up(f) || !ours.length) continue;
+      const d = ours[Math.floor(rnd() * ours.length)];
+      hit(f, d, foeMove(f, d, 'trainer', rnd, st.weather), PAIR.foe, 'foe');
+    }
+    // De som är trötta byts ut när omgången är slut
+    if (!st.foes.some(up)) { ev.push({ t: 'win' }); return ev; }
+    st.on = st.on.map((f) => { if (up(f)) return f; const n = st.foes.find((x) => up(x) && !st.on.includes(x)); if (n) { ev.push({ t: 'in', m: n, side: 'foe' }); st.on = st.on.map((x) => (x === f ? n : x)); } return n; }).filter(Boolean);
+    if (!up(st.me)) { const n = st.team.find(up); if (!n) { ev.push({ t: 'lose' }); return ev; } st.me = n; ev.push({ t: 'in', m: n, side: 'me' }); }
+    if (!up(st.pal)) { const n = st.sam.find(up) || null; if (n || st.pal) ev.push(n ? { t: 'in', m: n, side: 'pal' } : { t: 'palOut' }); st.pal = n; }
+    return ev;
+  };
+
+  return { pairRound, SUPER, effect, movesFor, EVOLVE, maxHp, atkStat, defStat, xpNeed, weakXp, isBig, foeBoost, WEATHER, weatherMul, damage, bestMove, bestEff, foeMove, potionHp, xpGain, matchLift, easedLift, leaderTrick };
 };
 if (typeof module !== 'undefined') module.exports = Regler; else window.Regler = Regler;

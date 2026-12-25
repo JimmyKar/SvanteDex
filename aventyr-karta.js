@@ -458,7 +458,8 @@
 
   const stopBattle = (i) => {
     const s = stopsOf(area())[i];
-    return { kind: s.kind, who: s.who, team: AV.matched(area(), i, s, true).team, weather: (area().weather || {})[i], stopIndex: i, badge: s.badge, look: TRAINER_LOOK[s.who] };
+    const m = AV.matched(area(), i, s, true), pair = (area().double || {})[i]; // två mot två med Sam (akt 3)
+    return { kind: s.kind, who: s.who, team: m.team, double: pair && { sam: pair.sam(state.extra).map(([id, l]) => [id, l + m.lift]) }, weather: (area().weather || {})[i], stopIndex: i, badge: s.badge, look: TRAINER_LOOK[s.who] };
   };
 
   // Mästarön: taktikrutan före varje vakt (aventyr-mastar.js). Annars startar striden direkt.

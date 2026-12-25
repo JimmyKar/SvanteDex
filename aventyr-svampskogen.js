@@ -131,6 +131,7 @@
     rand: ['Kecleons flagga', S('<path d="M12 6v48"/><path d="M12 10h38l-8 11 8 11H12z" fill="#7DBB5E"/><path d="M16 23l5-6 5 6 5-6 5 6 5-6" fill="none" stroke="#C8453B" stroke-width="3"/>'), null, 'Hitta Kecleon två gånger', () => VA().kecleon.length >= 2],
     stovel: ['Pölhoppspokal', S('<path d="M20 8h14v26c10 2 16 6 16 14H20z" fill="#FFC93C"/><path d="M20 48h30v5H20z" fill="#B8861B"/>'), null, 'Hoppa hela Pölhoppet helt torr', () => ((VA().hopp || {}).best || 0) >= 8],
     snacka: ['Havssnäcka', S('<path d="M30 50C10 46 6 26 18 14c12-10 34-4 36 14 0 12-10 18-18 14s-6-16 4-14" fill="#F7C9A9"/><path d="M14 22l12 8M12 34l12-2"/>'), null, 'Hjälp Wailmer hem', () => !!VA().beats.wailmer],
+    skidor: ['Guldskidor', S('<path d="M18 6v44c0 5 8 5 8 0M36 6v44c0 5 8 5 8 0" fill="none" stroke="#D9A514" stroke-width="6"/><path d="M10 20h40"/>'), null, 'Åk Lavaskidor utan ett enda fel', () => (+(VA().skidor || {}).best || 0) >= 8],
     rosett: ['Showens rosett', S('<path d="M30 26L10 14v24zM30 26l20-12v24z" fill="#E8679E"/><circle cx="30" cy="26" r="6" fill="#FFC93C"/><path d="M27 32l-6 20M33 32l6 20" fill="none"/>'), null, 'Samla alla fem band i Pokémon-showen', () => ((VA().show || {}).band || []).length >= 5]
   };
   const SPOTS = ['Vid fönstret', 'På väggen', 'I hörnet', 'Vid dörren', 'Mitt på golvet', 'Under taket'];

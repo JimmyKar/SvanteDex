@@ -411,7 +411,8 @@ def ask(b, s):
     p.click('#go')
     assert 'gråter' in ' '.join(scenes(p, 'as-slut'))
     s = save(p)
-    assert s['extra']['beats']['volta'] and 'ask' in s['badges'] and p.locator('#go').is_disabled()
+    done = json.loads(json.dumps(s))
+    assert s['extra']['beats']['volta'] and 'ask' in s['badges'] and 'Snövulkanen' in p.inner_text('#go')
     shot(p, 'as-karta3')
     p.click('#vaQuest'); shot(p, 'as-uppdrag'); p.click('#vaBack')
     pos_in(p, 'torr', 8, [4, 8]); shot(p, 'to-hav')
@@ -441,6 +442,134 @@ def ask(b, s):
             side(p, 'torr-ko'); ok(p, 'ja'); fits('ko'); p.click('#vaBack')
             side(p, 'torr-rulle'); ok(p, 'ja'); fits('rulle')
             p.context.close()
+    return done
+
+
+def pair_fight(p, name=None):
+    """Två mot två: sikta på den andra ibland och slå tills striden är slut."""
+    for n in range(600):
+        if p.locator('.adv-modal [data-k]').count():
+            if 'samarbete' in p.inner_text('.adv-modal'):
+                ok(p); continue
+            return
+        if not p.locator('.pa-arena').count():
+            return
+        if p.locator('.move').first.is_enabled():
+            if n % 3 == 0 and p.locator('.pa-foe').count() > 1:
+                p.locator('.pa-foe:not(.mal)').first.click()
+                assert p.locator('.pa-foe.mal').count() == 1
+            if name and p.locator('.pa-foe').count() > 1:
+                shot(p, name); name = None
+            p.locator('.move').first.click()
+        p.wait_for_timeout(25)
+    raise AssertionError('parstriden tog aldrig slut')
+
+
+def snovul(b, s):
+    """Snövulkanen: skidliften, två mot två, Lavaskidor, Kakaoköket, Parstriden, fallet, ledaren och istappen."""
+    d = fresh()
+    d[h.P + 'morgon']['here'] = False
+    d[K] = {**s, 'here': True, 'area': 'snovul'}
+    p = boot(b, d)
+    assert 'glassbil' in ' '.join(scenes(p, 'sn-hej'))
+    pos_in(p, 'snovul', 5, [4])
+    p.click('#go'); ok(p, 'ja')
+    shot(p, 'sn-lift')
+    p.click('[data-k="v"]'); shot(p, 'sn-lift-korg'); p.click('#liGo'); p.wait_for_timeout(300)  # då bråkar syskonen
+    p.click('[data-k="s"]'); p.click('#liGo'); p.wait_for_timeout(300)  # då äter Regnar
+    assert p.locator('.va-pass.lys').count() == 1  # hjälpen kommer av sig själv efter två missar
+    for _ in range(7):
+        k = p.evaluate('Aventyr.lift')
+        if k != 'ensam':
+            p.click(f'[data-k="{k}"]')
+        p.click('#liGo'); p.wait_for_timeout(200)
+    text = ' '.join(scenes(p, 'sn-lift-slut'))
+    assert 'vantar' in text and save(p)['extra']['beats']['lift']
+    p.click('#vaBok'); p.click('[data-c="sno"]'); shot(p, 'sn-fall')
+    for right in ('Molnet på tummen', 'Mormor Molly', 'Syskon'):
+        p.click(f'.pick[data-o="{right}"]'); p.wait_for_timeout(700)
+    ok(p); p.click('#vaBack')
+
+    # två mot två på stigen: förlust, sedan vinst och avbruten scen
+    pos_in(p, 'snovul', 8, [4])
+    state(p, "s.team = [1, 2].map(() => A.make(270, 5)); s.potions = 2")
+    p.click('#go'); pair_fight(p, 'sn-par')
+    assert 'trötta' in ok(p) and save(p)['areas']['snovul']['pos'] == 6
+    pos_in(p, 'snovul', 8, [4])
+    state(p, "s.team = [1, 2, 3, 4].map(() => A.make(260, 45)); s.team[0].hp = 10; s.potions = 3; s.extra.niva = {}")
+    p.click('#go')
+    p.wait_for_function("document.querySelector('.move') && !document.querySelector('.move').disabled")
+    p.click('#potion'); p.wait_for_function("document.querySelector('.adv-modal') || (document.querySelector('.move') && !document.querySelector('.move').disabled)", timeout=20000)
+    assert save(p)['potions'] == 2
+    xp = [(m['lvl'], m['xp']) for m in save(p)['team']]
+    p.click('#swap'); p.locator('.adv-modal [data-k]').first.click()
+    pair_fight(p)
+    text = ' '.join(scenes(p, 'sn-lagom'))
+    now = save(p)
+    assert 'Gänget Lagom' in text and now['extra']['beats']['lagom'] and 8 in now['areas']['snovul']['beaten'] and [(m['lvl'], m['xp']) for m in now['team']] != xp
+    shot(p, 'sn-karta')
+
+    # Lavaskidor: susa, ett fel åk och ett perfekt
+    for kind in ('ord', 'tal'):
+        side(p, 'sno-skidor'); ok(p, kind)
+        for g in range(8):
+            p.wait_for_selector('.va-port')
+            p.evaluate("(bad) => [...document.querySelectorAll('.va-port')].find((x) => (x.dataset.o === Aventyr.skidor) !== bad).click()", kind == 'ord' and g > 2)
+            if g == 1: p.wait_for_timeout(600); shot(p, f'sn-skidor-{kind}')
+            old = p.inner_text('#skM'); p.click('#skF')
+            p.wait_for_function('(o) => { const m = document.getElementById("skM"); return !m || document.querySelector(".adv-modal") || (m.textContent !== o && m.textContent.startsWith("Port")); }', arg=old, timeout=8000)
+        assert ('Fem rätt' in ok(p, 'nej')) == (kind == 'ord')
+    assert save(p)['extra']['skidor'] == {'n': 2, 'best': 8, 'day': '2026-12-23'}
+
+    side(p, 'sno-kok'); ok(p, 'ja'); shot(p, 'sn-kok')
+    p.click('#kaGo'); assert 'Blä' in p.inner_text('#kaMsg'); shot(p, 'sn-kok-fel')
+    for _ in range(3):
+        p.click('#kaHelp')
+        for i, w in enumerate(p.evaluate('Aventyr.kakao')):
+            for _ in range(int(w - int(p.locator('.va-kok strong').nth(i).inner_text()))):
+                p.click(f'[data-p="{i}"]')
+        p.click('#kaGo'); p.wait_for_timeout(300)
+    assert 'mustasch' in ok(p) and save(p)['extra']['kakao'] == {'n': 1, 'day': '2026-12-23'}
+
+    state(p, "s.team = [1, 2, 3, 4].map(() => A.make(260, 60))")
+    side(p, 'sno-par'); ok(p, 'ja', 'sn-utmaning'); pair_fight(p, 'sn-par2')
+    assert 'High five' in ok(p) and save(p)['extra']['par'] == {'n': 1, 'wins': 1, 'day': '2026-12-23'} and save(p)['areas']['snovul']['pos'] == 8
+    side(p, 'sno-par'); assert 'vila' in ok(p)
+    side(p, 'sno-stuga'); ok(p, 'prat'); ok(p); ok(p, 'nej')
+    p.click('#vaKec'); ok(p)
+
+    pos_in(p, 'snovul', 11, [4, 8])
+    p.click('#go'); fight(p)
+    for _ in range(9):
+        if 'hoppat ur mössan' in ok(p):
+            break
+    p.reload(); p.evaluate(FAST); p.wait_for_selector('#go'); p.click('#go')
+    assert 'utan vår flöjt' in ' '.join(scenes(p, 'sn-slut'))
+    s = save(p)
+    assert s['extra']['bitar'] == ['b1', 'b2', 'b3'] and s['extra']['beats']['ingeborg'] and 'snovul' in s['badges']
+    p.click('#vaQuest'); shot(p, 'sn-uppdrag'); p.click('#vaBack')
+    assert p.evaluate("""() => { const V = AventyrInre.vaSno;
+      let x = { me: 0, s: 0, r: 0, v: 0 }, n = 0; while (V.nextRide(x) && n < 20) { x = V.ride(x, V.nextRide(x).k); n++; if (V.trouble(x)) return 'bråk'; } if (n !== 7) return 'lift ' + n;
+      for (const lv of ['latt', 'mellan', 'svar']) for (let i = 0; i < 100; i++) for (const g of V.wordGates(lv, 8)) if (new Set([g.right, ...g.wrong]).size !== 3) return 'ord ' + JSON.stringify(g);
+      for (let st = 0; st <= 5; st++) for (let i = 0; i < 200; i++) { for (const g of V.numGates(st, 8)) if (new Set([g.right, ...g.wrong]).size !== 3) return 'tal ' + JSON.stringify(g); const r = V.makeRecept(st, i % 3); if (!Number.isInteger(r.guests) || r.want.some((w) => !Number.isInteger(w) || w < 1 || w > 60)) return 'recept ' + JSON.stringify(r); }
+      return 'ok'; }""") == 'ok'
+    assert not p.errors, p.errors
+    p.context.close()
+    s['extra'].update(skidor=[1], kakao='x', par=None)
+    for size in h.SIZES:
+        for level in ('latt', 'svar'):
+            d[K] = json.loads(json.dumps({**s, 'here': True, 'area': 'snovul'}))
+            d[K]['extra']['beats']['lift'] = False; d[K]['areas']['snovul'] = dict(pos=8, beaten=[4, 8], opened=[2])
+            p = boot(b, d, size, level)
+            p.wait_for_selector('#go')
+            def fits(name):
+                shot(p, f'{size}-{level}-{name}')
+                assert p.evaluate('document.documentElement.scrollWidth <= innerWidth') and not p.errors, (size, level, name, p.errors)
+            side(p, 'sno-kok'); ok(p, 'ja'); fits('kok'); p.click('#vaBack')
+            side(p, 'sno-skidor'); ok(p, 'ord'); fits('skidor'); p.click('#vaBack')
+            side(p, 'sno-par'); ok(p, 'ja'); p.wait_for_function("document.querySelector('.move') && !document.querySelector('.move').disabled"); fits('par')
+            p.context.close()
+    return s
 
 
 def fresh():
@@ -620,7 +749,7 @@ def main():
         assert not p.errors, p.errors
         p.context.close()
 
-        ask(b, torr(b, svamp(b, now[K])))
+        snovul(b, ask(b, torr(b, svamp(b, now[K]))))
 
         # 11. Alla lästa nivåer och storlekar: karta, fall och hopp får plats
         for size in h.SIZES:
@@ -639,7 +768,7 @@ def main():
                 shot(p, f'{size}-{level}-hopp')
                 assert p.evaluate('document.documentElement.scrollWidth <= innerWidth') and not p.errors, p.errors
                 p.context.close()
-    print('Akt 3: fyra områden från vykort till slut OK')
+    print('Akt 3: fem områden från vykort till slut OK')
 
 
 if __name__ == '__main__':

@@ -1,8 +1,8 @@
 // SvanteDex – sparar appen och bilderna så att den fungerar utan internet.
-const APP = 'svantedex-app-v120';
+const APP = 'svantedex-app-v121';
 const IMG = 'svantedex-img-v1';
 const FONT = 'svantedex-font-v1';
-const SHELL = ['./', 'index.html', 'style.css', 'tranare.js', 'app.js', 'data.js', 'fragor.js', 'regler.js', 'aventyr.js', 'aventyr-sidostigar.js', 'aventyr-fiske.js', 'aventyr-carl.js', 'aventyr-strid.js', 'aventyr-pussel.js', 'aventyr-drak.js', 'aventyr-mastar.js', 'aventyr-morgon.js', 'aventyr-ruinerna.js', 'aventyr-lyktstaden.js', 'aventyr-klocktornet.js', 'aventyr-virvel.js', 'aventyr-isgrottan.js', 'aventyr-stalberget.js', 'aventyr-nattborgen.js', 'aventyr-efter.js', 'aventyr-fortsatt.js', 'aventyr-huvudvag.js', 'aventyr-stuga.js', 'aventyr-vader.js', 'aventyr-polbyn.js', 'aventyr-svampskogen.js', 'aventyr-torrhavet.js', 'aventyr-askstaden.js', 'aventyr-karta.js', 'aventyr.css', 'byn.js', 'berattelser.js', 'hus.js', 'sfx.js', 'matte.js', 'syskon.js', 'jul.js', 'tradgard.js', 'album.js', 'manifest.webmanifest', 'icon-180.png', 'icon-512.png'];
+const SHELL = ['./', 'index.html', 'style.css', 'tranare.js', 'app.js', 'data.js', 'fragor.js', 'regler.js', 'aventyr.js', 'aventyr-sidostigar.js', 'aventyr-fiske.js', 'aventyr-carl.js', 'aventyr-strid.js', 'aventyr-pussel.js', 'aventyr-drak.js', 'aventyr-mastar.js', 'aventyr-morgon.js', 'aventyr-ruinerna.js', 'aventyr-lyktstaden.js', 'aventyr-klocktornet.js', 'aventyr-virvel.js', 'aventyr-isgrottan.js', 'aventyr-stalberget.js', 'aventyr-nattborgen.js', 'aventyr-efter.js', 'aventyr-fortsatt.js', 'aventyr-huvudvag.js', 'aventyr-stuga.js', 'aventyr-vader.js', 'aventyr-polbyn.js', 'aventyr-svampskogen.js', 'aventyr-torrhavet.js', 'aventyr-askstaden.js', 'aventyr-par.js', 'aventyr-snovulkanen.js', 'aventyr-karta.js', 'aventyr.css', 'byn.js', 'berattelser.js', 'hus.js', 'sfx.js', 'matte.js', 'syskon.js', 'jul.js', 'tradgard.js', 'album.js', 'manifest.webmanifest', 'icon-180.png', 'icon-512.png'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(APP).then((c) => c.addAll(SHELL.map((u) => new Request(u, { cache: 'no-cache' })))).then(() => self.skipWaiting()));

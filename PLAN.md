@@ -685,7 +685,7 @@ Inte bestämt än:
 - Hur alla nya personer ser ut (frågas när de byggs).
 - Senare kanske: utveckling av vänskap (Crobat, Espeon, Umbreon) och av byte med syskonet (Steelix, Scizor, Kingdra).
 
-# Plan 24: Akt 3 – Väderlandet (öppen sedan v119, steg 1–5 klara)
+# Plan 24: Akt 3 – Väderlandet (öppen sedan v119, steg 1–5 och Snövulkanen klara)
 
 **Förälderns önskemål:** bra historia och kul spel går först, med roliga extrauppdrag och sidospel. Vädertemat är okej tills vidare. Selma klarade akt 2 på juldagen och striderna var ganska enkla, så akt 3 ska vara lite svårare. Inga nya familjefigurer nu. Hitta inte på utseenden på dem som väntar på beskrivning.
 
@@ -782,6 +782,8 @@ Varje område har ett väder som har blivit tokigt, en egen sak att skratta åt,
 4. [x] **Svampskogen** med kojan. **Första släppet: område 1 och 2.** ✅ v119 (`aventyr-svampskogen.js`): Svamptrappan, kojan med lösenord och syskonbesök, Slakoths tävling, Leta Shroomish, fallet S + R och Svampledaren Frans (1,0–1,7 förluster i simulatorn). `AKT3` är true. **Fråga barnen vad som var roligast innan resten byggs.**
 5. [x] **Torrhavet och Åskstaden.** ✅ v120 (`aventyr-torrhavet.js`, `aventyr-askstaden.js`). Föräldern ville bygga vidare utan att vänta på barnens åsikter och justera senare. Havet hänger i ett moln över Åskstaden och kommer tillbaka efter Volta. Brevbit 2 finns i Wailmer, Solbritts halva syns bakom scenen. **Brevbit 3 ("utan vår flöjt.") ska hittas i Snövulkanen eller Blomöknen.** Simulatorn: 1–2 förluster per ledare.
 6. [ ] Snövulkanen (två mot två) och Blomöknen.
+   - [x] **Två mot två** och **Snövulkanen** ✅ v121 (`aventyr-par.js`, `aventyr-snovulkanen.js`). Sista brevbiten finns i istappen. Plufs visste var den satt. Fallet Vantarna visar att kaptenerna nog är syskon. Simulatorn: 0,5–1,7 förluster mot Ingeborg med bra drag.
+   - [ ] **Blomöknen:** fotot med två syskon, en flöjt och (nytt) ett litet grått moln i hörnet: Plufs var deras Pokémon och skulle lämna brevet.
 7. [ ] Korallstaden och Molntoppen.
 8. [ ] Himmelstornet, slutet och efterspelet.
 9. [ ] Album, kläder, möbler, kapitelbok och en granskning av hela akten.

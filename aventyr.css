@@ -759,3 +759,43 @@ button.va-plats:has(b) { border: 3px dashed rgba(29,35,66,.45); border-radius: 2
 .va-ladd img { width: 70px; height: 70px; object-fit: contain; }
 .va-ladd.on { border-color: #F5B400; background: #FFF6D8; } .va-ladd.lys { box-shadow: 0 0 0 4px #3FA34D; }
 @media (prefers-reduced-motion: reduce) { .va-jattemoln b, .va-scen img.hopp, .va-scen img.skak, .va-yr .va-spinda img { animation: none; } .va-jattemoln b { opacity: 1; } .va-wail { transition: none; } }
+/* Två mot två (aventyr-par.js). Klasser med pa- */
+.pa-arena { display: flex; flex-direction: column; justify-content: space-between; gap: 10px; padding: 14px; height: auto; min-height: 320px; }
+.pa-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; position: relative; }
+.pa-foe, .pa-vi { display: flex; align-items: center; gap: 6px; min-width: 0; border: 4px solid transparent; border-radius: 22px; background: rgba(255,255,255,.42); padding: 6px 8px; font: inherit; color: #1D2342; text-align: left; }
+.pa-foe.mal { border-color: #E8483B; background: rgba(255,255,255,.75); }
+.pa-foe.trott, .pa-vi.trott { opacity: .4; }
+.pa-info { flex: 1; min-width: 0; background: #fff; border-radius: 16px; padding: 8px 12px; display: flex; flex-direction: column; gap: 5px; }
+.pa-info .f-top { flex-wrap: wrap; } .pa-info .f-top b { font-size: 20px; }
+.pa-pic { width: min(110px, 14vw); height: min(110px, 14vw); flex: none; }
+.pa-pic img { width: 100%; height: 100%; object-fit: contain; }
+.pa-vi .pa-pic img { transform: scaleX(-1); }
+.pa-pic.hit { animation: hit .42s; }
+.pa-fig { flex: none; align-self: flex-end; }
+@media (max-width: 899px) { .pa-fig svg { width: 40px; height: auto; } .pa-foe, .pa-vi { flex-wrap: wrap; justify-content: center; } .pa-info { flex-basis: 100%; order: 3; } }
+/* Snövulkanen (aventyr-snovulkanen.js) */
+.va-snovul { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.va-snovul i { position: absolute; top: -26px; font-style: normal; font-size: 20px; color: #fff; text-shadow: 0 0 3px #B48FA0; animation: va-sno 12s linear infinite; }
+.va-snovul b { position: absolute; left: 0; right: 0; bottom: 0; height: 6%; background: radial-gradient(circle at 30px 100%, #F28C28 18px, transparent 19px) 0 0 / 60px 100% repeat-x, linear-gradient(#E8602F, #C8453B); opacity: .75; }
+.va-regel { font-size: 21px !important; }
+.va-lift { display: grid; gap: 8px; max-width: 680px; margin: 4px auto; }
+.va-bank { display: flex; align-items: center; gap: 14px; min-height: 100px; border-radius: 20px; background: #EAF3FB; padding: 6px 16px; }
+.va-bank.b1 { background: #FBE3DB; } .va-bank > b { width: 62px; font-size: 19px; }
+.va-bank > div { display: flex; gap: 10px; }
+.va-pass { border: 4px solid transparent; border-radius: 18px; background: rgba(255,255,255,.8); padding: 4px 10px; font: inherit; font-size: 16px; font-weight: 700; color: #1D2342; display: flex; flex-direction: column; align-items: center; }
+.va-pass:disabled { opacity: .75; } .va-pass.lys { border-color: #F5B400; background: #FFF6D8; }
+.va-korg { display: flex; align-items: center; justify-content: center; gap: 14px; border: 4px solid #5A6180; border-radius: 18px; background: #F4F7FD; padding: 4px 14px; min-height: 96px; transition: transform .9s; }
+.va-korg.k0.aker { transform: translateY(-36px); } .va-korg.k1.aker { transform: translateY(36px); }
+.va-tomt { width: 86px; height: 78px; border: 3px dashed #A9B2CC; border-radius: 16px; display: grid; place-items: center; font-size: 15px; font-weight: 700; color: #5A6180; text-align: center; }
+.va-backe { position: relative; height: 330px; max-width: 700px; margin: 6px auto; border-radius: 24px; overflow: hidden; background: linear-gradient(100deg, #E8602F 0 3%, transparent 3% 97%, #E8602F 97%), repeating-linear-gradient(#FFFFFF 0 26px, #EDF4FB 26px 52px); }
+.va-portar { position: absolute; left: 0; right: 0; top: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; padding: 8px 30px; }
+.va-port { height: 82px; border: 0; border-top: 14px solid #E8483B; border-radius: 12px; background: #FFF6D8; font: inherit; font-size: 25px; font-weight: 800; color: #1D2342; box-shadow: 0 3px 8px rgba(29,35,66,.25); overflow-wrap: anywhere; }
+.va-port.vald { background: #FFE27A; } .va-port.right { background: #BDE5B5; } .va-port.wrong { background: #F6C6BF; }
+.va-akare { position: absolute; bottom: 4px; left: 50%; transform: translateX(-50%); transition: left .3s; pointer-events: none; }
+.va-akare i { position: absolute; left: -14px; right: -14px; bottom: 0; height: 7px; border-radius: 6px; background: #3D8BEA; }
+.va-akare.poff { rotate: 90deg; }
+.va-kok { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; max-width: 820px; margin: 10px auto; }
+.va-kok > div { background: var(--c); border: 4px solid transparent; border-radius: 20px; padding: 12px; display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 21px; color: #1D2342; }
+.va-kok > div.bad { border-color: #E8483B; } .va-kok small { font-size: 18px; font-weight: 700; }
+.va-kok > div > div { display: flex; align-items: center; gap: 16px; } .va-kok strong { font-size: 36px; min-width: 48px; text-align: center; } .va-kok .btn { font-size: 28px; }
+@media (prefers-reduced-motion: reduce) { .va-snovul i { animation: none; top: var(--t); } .va-korg, .va-akare { transition: none; } }

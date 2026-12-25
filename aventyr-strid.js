@@ -479,6 +479,8 @@
       if (cfg.kind === 'leader' && AV.away() && AV.leaderLoss) await AV.leaderLoss(area()); // tips efter två förluster (aventyr-huvudvag.js)
       renderMap();
     };
+    // Två mot två har en egen skärm (aventyr-par.js) men samma erfarenhet, vinst och förlust.
+    if (cfg.double) { AV.playPair({ cfg, foes, me, setMe: (m) => { me = m; took.add(m); }, gainXp, win, lose, wx }); return; }
     draw(wildFight ? `${name(me)} vill kämpa mot ${name(foes[0])}!` : cfg.kind === 'mewtwo' ? 'Mewtwo svävar fram ur mörkret!' : `${cfg.who} skickar ut ${name(foes[0])}!`);
     lock(true);
     setTimeout(async () => {

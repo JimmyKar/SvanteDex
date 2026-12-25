@@ -9,7 +9,7 @@ vm.createContext(ctx);
 const run = (code, name) => { vm.runInContext(code.replace(/^\s*const (\w+)/, '$1'), ctx); return ctx[name]; };
 vm.runInContext(read('data.js').replace(/^const POKEMON/m, 'POKEMON'), ctx);
 const BY = new Map(ctx.POKEMON.map((p) => [p.id, p]));
-const { EVOLVE, maxHp, xpNeed: need, movesFor, damage, foeBoost, bestMove: best, foeMove, potionHp, xpGain, matchLift, easedLift, leaderTrick } = require('../regler.js')(BY);
+const { EVOLVE, maxHp, xpNeed: need, movesFor, damage, foeBoost, bestMove: best, foeMove, pairRound, potionHp, xpGain, matchLift, easedLift, leaderTrick } = require('../regler.js')(BY);
 const AREAS = [...run(cut(/ {2}const MORGON = \[[\s\S]*?\n {2}\];/), 'MORGON'), run(cut(/ {2}const NATTBORG = \{[\s\S]*?\};/), 'NATTBORG')];
 run(cut(/ {2}const SAM_START = .*;/), 'SAM_START');
 const VADER = run(cut(/ {2}const VADER = \[[\s\S]*?\n {2}\];/), 'VADER').filter((a) => !a.soon); // akt 3
@@ -53,6 +53,26 @@ function battle(s, spec, kind, good, clever, weather) {
   return false;
 }
 
+// Två mot två med Sam (akt 3). Samma regler som i aventyr-par.js.
+function pair(s, spec, sam, good, weather) {
+  const foes = spec.map(([id, l]) => make(id, l)), us = sam.map(([id, l]) => make(id, l)), took = new Set();
+  if (!s.team.some((m) => m.hp > 0)) healAll(s);
+  const st = { team: s.team, me: s.team.find((m) => m.hp > 0), sam: us, pal: us[0], foes, on: foes.slice(0, 2), weather };
+  for (let n = 0; n < 300; n++) {
+    took.add(st.me);
+    let act = {};
+    if (s.potions > 0 && st.me.hp < maxHp(st.me) * 0.3) { s.potions--; st.me.hp = potionHp(st.me); }
+    else { const target = R() < good ? [...st.on].sort((a, b) => a.hp - b.hp)[0] : any(st.on); act = { target, mv: R() < good ? best(st.me, target, weather) : any(movesFor(st.me.id)) }; }
+    const me = st.me;
+    for (const e of pairRound(st, act, R)) {
+      if (e.t === 'faint' && e.foe) for (const m of s.team) { const tired = m.hp <= 0; if (tired && !took.has(m)) continue; m.xp += xpGain(m, e.m, tired ? 'tired' : m === me ? 'active' : 'team'); while (m.xp >= need(m)) { m.xp -= need(m); const b = maxHp(m); m.lvl++; if (!tired) m.hp = Math.min(maxHp(m), m.hp + maxHp(m) - b + 3); } }
+      if (e.t === 'win') return true;
+      if (e.t === 'lose') return false;
+    }
+  }
+  return false;
+}
+
 const STOPS = ['start', 'grass', 'chest', 'grass', 'trainer', 'grass', 'center', 'grass', 'trainer', 'grass', 'chest', 'leader'];
 function play(start, o, areas = AREAS) {
   const s = { team: [make(start, 5)], box: [], caught: new Set([start]), balls: 5, potions: 1 };
@@ -82,7 +102,7 @@ function play(start, o, areas = AREAS) {
         const boss = k === 'leader', team = boss ? a.leader[1] : a.trainers[pos === 4 ? 0 : 1][1], spec = typeof team === 'function' ? team({ start }) : team;
         if (!(pos in lift)) lift[pos] = matchLift(spec, s.team, k); // låses vid första mötet, som AV.matched
         if (boss) r.lift = lift[pos];
-        const now = easedLift(lift[pos], boss ? r.ld : 0), won = battle(s, spec.map(([id, l]) => [id, l + now]), k, o.good, boss && r.ld < 2, (a.weather || {})[pos]);
+        const now = easedLift(lift[pos], boss ? r.ld : 0), won = (a.double || {})[pos] ? pair(s, spec.map(([id, l]) => [id, l + now]), a.double[pos].sam({ start }).map(([id, l]) => [id, l + now]), o.good, (a.weather || {})[pos]) : battle(s, spec.map(([id, l]) => [id, l + now]), k, o.good, boss && r.ld < 2, (a.weather || {})[pos]);
         if (!won) { r[boss ? 'ld' : 'tr']++; healAll(s); step = -1; }
         else if (boss) { s.balls += 4; healAll(s); }
         else { s.balls += 2; s.team.forEach((m) => { if (m.hp > 0) m.hp = Math.min(maxHp(m), m.hp + Math.round(maxHp(m) * 0.3)); }); }
