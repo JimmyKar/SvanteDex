@@ -109,7 +109,7 @@ README.md är det som används för att fortsätta i en ny session, så den mås
 - **Isledaren Tove** är ledare i Isgrottan (Ismärket). **Topi** har bastun där; han har tillfälligt utseende tills föräldern har beskrivit honom.
 - **Vattenledaren Nora** är ledare på Virvelöarna (Vågmärket). **Piloten Kim** flyger dit. Öarna har `island: true`, så tåget går inte dit.
 - **Lyktledaren Linh** är ledare i Lyktstaden (Lyktmärket, eld). **Tobias** kör Morgontåget; hans barn **Judith och Siw** nämns bara i text än så länge. **Sam** är en liten kille med brun pottfrisyr (`hairStyle: 'pott'`, `SAM_LOOK`). Han hjälpte Nattskuggan men ångrar sig i Isgrottan och blir barnens vän.
-- **Abbe och Per-Arne** (fritids i Bärskogen), **Store starke Macke** (Ruinerna) och **Tobias** (Lyktstaden) har tillfälligt utseende tills föräldern har beskrivit dem. Väntar också på utseende: fröken Anna, fröken Sara, Topi, Ruth och Nathanael (se PLAN.md).
+- **Adde och Per-Arne** (fritids i Bärskogen), **Store starke Macke** (Ruinerna) och **Tobias** (Lyktstaden) har tillfälligt utseende tills föräldern har beskrivit dem. Väntar också på utseende: fröken Anna, fröken Sara, Topi, Ruth och Nathanael (se PLAN.md).
 - **Antal Pokémon:** skriv inte 151 i ny kod för det som visas i SvanteDex. Använd `PR.dexMax()`/`PR.dexList()` eller `SD.DEX`/`SD.DEXMAX`. De nya Pokémon (152–251, akt 2) syns bara för den som är Mästare. 151 betyder Kanto: "Alla 151", Mew-kronan och albummärkena räknar bara 1–151.
 - **Figurer:** `tall: true` i ett utseende gör figuren lång och smal. Det används för vuxna (Lillemor, Moster Signe).
 - **Texter** ska vara korta och lätta att läsa. Allt viktigt ska kunna läsas upp med Läs högt.

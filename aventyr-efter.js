@@ -23,7 +23,7 @@
   const nb = () => (state.badges || []).length;
   const LETTERS = [
     [() => !!MO().intro, 'Hej {namn}! Lotta och Stefan skriver att du har kommit fram till Morgonlandet. Där finns Pokémon som jag aldrig har sett! Skriv upp alla i SvanteDex. Här är fem stjärnbollar.', { balls: 5 }],
-    [() => nb() >= 1, 'Grattis till ditt första märke! Visste du att vissa Pokémon kläcks ur ägg? Fråga Abbe och Per-Arne på fritids i Bärskogen. Här är två drycker.', { potions: 2 }],
+    [() => nb() >= 1, 'Grattis till ditt första märke! Visste du att vissa Pokémon kläcks ur ägg? Fråga Adde och Per-Arne på fritids i Bärskogen. Här är två drycker.', { potions: 2 }],
     [() => nb() >= 2, 'Jag har läst om Unown. De ser ut som bokstäver, och det finns 26 olika. Kan du läsa vad de skriver i Ruinerna? Här är tre stjärnbollar.', { balls: 3 }],
     [() => nb() >= 3, 'I Lyktstaden äter man stekt ris och dricker drakfruktsjuice. Ta med ett drakfruktsfrö hem till Lillemor, så kan hon odla det! Här är lite mynt.', { coins: 20 }],
     [() => nb() >= 4, 'En gammal saga säger att Ho-Oh har fjädrar i alla regnbågens färger. Den flyger bara när Morgonklockan ringer. Här är tre stjärnbollar.', { balls: 3 }],

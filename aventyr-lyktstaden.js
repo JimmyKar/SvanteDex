@@ -235,9 +235,13 @@
   // Paket att lämna på en plats i ett annat område
   // [plats-id, vem, var]
   const STOPS = [['farje-willys', 'Willys', 'i Färjestad'], ['farje-skola', 'fröken Anna', 'i Skolan i Färjestad'], ['farje-fyren', 'Fyrvaktaren Gösta', 'vid fyren i Färjestad'],
-    ['bar-fritids', 'Abbe och Per-Arne', 'på fritids i Bärskogen'], ['bar-loppis', 'Loppis', 'i Bärskogen'], ['ruin-unown', 'Arkeologen Elsa', 'vid Unown-väggen i Ruinerna']];
+    ['bar-fritids', 'Adde och Per-Arne', 'på fritids i Bärskogen'], ['bar-loppis', 'Loppis', 'i Bärskogen'], ['ruin-unown', 'Arkeologen Elsa', 'vid Unown-väggen i Ruinerna']];
   const been = (a) => !!(a && unlocked(a) && MO().beats['arrive-' + a.id]);
-  const paket = () => MO().paket || {};
+  const paket = () => {
+    const p = MO().paket || {};
+    if (p.who === 'Abbe och Per-Arne') p.who = 'Adde och Per-Arne'; // felstavat i sparade paket före v114
+    return p;
+  };
   const newPaket = () => {
     const open = STOPS.filter(([sid]) => been(AREA[sid.split('-')[0]]));
     const [to, who, where] = open[rnd(open.length)];

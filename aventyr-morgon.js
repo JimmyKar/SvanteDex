@@ -446,7 +446,7 @@
   const SAM = { skin: '#F6D2B8', hairStyle: 'pott', hair: '#6B4423', head: null, shirt: '#8A90A8', pants: '#1D2342' };
   TRAINER_LOOK.Sam = SAM;
   const DIMMA = { skin: '#F1C7A8', hairStyle: 'kort', hair: '#A86B3C', head: 'tomte', headColor: '#3D5A8A', shirt: '#BFD6F2', shirtPattern: 'rand', pants: '#BFD6F2' };
-  const ABBE = { skin: '#E3B08B', hairStyle: 'kort', hair: '#2B2B2B', head: 'keps', headColor: '#F28C28', shirt: '#F28C28', pants: '#3D5A8A', tall: true };
+  const ADDE = { skin: '#E3B08B', hairStyle: 'kort', hair: '#2B2B2B', head: 'keps', headColor: '#F28C28', shirt: '#F28C28', pants: '#3D5A8A', tall: true };
   const PERARNE = { skin: '#F6D2B8', hairStyle: 'kort', hair: '#A86B3C', head: null, face: 'glasogon', shirt: '#5FAE48', pants: '#5A4632', tall: true };
   const IVAR = { skin: '#E3B08B', hairStyle: 'langt', hair: '#6B4423', head: 'solhatt', headColor: '#5FAE48', shirt: '#7AC74C', shirtPattern: 'rand', pants: '#5A4632' };
   Object.assign(TRAINER_LOOK, {
@@ -483,7 +483,7 @@
     }
   };
 
-  // Fritids: Abbe och Per-Arne passar Pokémon-ägg
+  // Fritids: Adde och Per-Arne passar Pokémon-ägg
   const agg = () => { const g = MO().agg = MO().agg || {}; g.warm = Array.isArray(g.warm) ? g.warm : []; g.hatched = Array.isArray(g.hatched) ? g.hatched : []; return g; };
   // Vilka ägg som finns: först bebisarna, sedan de startfamiljer man inte har, sedan valfri bebis igen.
   const eggPool = () => {
@@ -494,15 +494,15 @@
   };
   const eggsDone = () => BABIES.every((id) => agg().hatched.includes(id)) && START_IDS.every((id) => [id, id + 1, id + 2].some((x) => state.caught.includes(x)));
   const visitFritids = async () => {
-    const fig = `<div class="mo-pair">${PR.avatar(ABBE, 110)}${PR.avatar(PERARNE, 110)}</div>`, g = agg();
+    const fig = `<div class="mo-pair">${PR.avatar(ADDE, 110)}${PR.avatar(PERARNE, 110)}</div>`, g = agg();
     const ans = await modal({ title: 'Fritids', html: fig,
-      text: `Hej ${ME.name}! Vi är Abbe och Per-Arne. Här på fritids passar vi Pokémon-ägg och leker. Vad vill du göra?`,
+      text: `Hej ${ME.name}! Vi är Adde och Per-Arne. Här på fritids passar vi Pokémon-ägg och leker. Vad vill du göra?`,
       buttons: [['nej', 'Hejdå'], ['lek', 'Leka', 'yellow'], ['agg', g.has ? 'Värma ägget' : 'Få ett ägg', 'yellow']] });
     if (ans === 'lek') return playHide();
     if (ans !== 'agg') return;
     if (!g.has) {
       if (eggsDone()) {
-        const more = await modal({ title: 'Abbe', html: fig, text: 'Du har kläckt alla sorters ägg! Vilken fin samling. Vill du ha ett ägg till ändå?', buttons: [['nej', 'Nej tack'], ['ja', 'Ja!', 'yellow']] });
+        const more = await modal({ title: 'Adde', html: fig, text: 'Du har kläckt alla sorters ägg! Vilken fin samling. Vill du ha ett ägg till ändå?', buttons: [['nej', 'Nej tack'], ['ja', 'Ja!', 'yellow']] });
         if (more !== 'ja') return;
       }
       if (g.lastHatch === today()) { await modal({ title: 'Per-Arne', html: fig, text: 'Ett ägg kläcktes ju nyss! Kom tillbaka i morgon, så har vi ett nytt ägg åt dig.' }); return; }
@@ -514,7 +514,7 @@
         if (BABIES.includes(+wish)) g.want = +wish;
       }
       g.has = true; g.warm = []; save();
-      await modal({ title: 'Ett Pokémon-ägg!', html: `<div class="mo-egg"></div>`, big: true, text: 'Abbe ger dig ett prickigt ägg. Något rör sig där inne! Värm det här på fritids en gång om dagen. Efter tre dagar kläcks det.' });
+      await modal({ title: 'Ett Pokémon-ägg!', html: `<div class="mo-egg"></div>`, big: true, text: 'Adde ger dig ett prickigt ägg. Något rör sig där inne! Värm det här på fritids en gång om dagen. Efter tre dagar kläcks det.' });
     }
     if (g.warm.includes(today())) { await modal({ title: 'Ägget', html: `<div class="mo-egg"></div>`, text: `Du har redan värmt ägget i dag. Det har fått värme ${g.warm.length} av 3 dagar. Kom tillbaka i morgon!` }); renderMap(); return; }
     g.warm.push(today()); save();
@@ -528,7 +528,7 @@
     if (!state.caught.includes(id)) state.caught.push(id);
     save(); markSeen(id);
     if (window.Sfx) window.Sfx.play('catch');
-    await modal({ title: `Det blev en ${BY_ID.get(id).name}!`, pic: id, big: true, text: `${START_IDS.includes(id) ? 'En liten startpokémon från Morgonlandet!' : 'En liten bebis-Pokémon!'} ${toTeam ? 'Den följer med i ditt lag.' : 'Laget är fullt, så den vilar i lådan.'} Abbe och Per-Arne har fler ägg. Kom tillbaka i morgon!`, buttons: [['ok', 'Hej lilla vän!', 'yellow']] });
+    await modal({ title: `Det blev en ${BY_ID.get(id).name}!`, pic: id, big: true, text: `${START_IDS.includes(id) ? 'En liten startpokémon från Morgonlandet!' : 'En liten bebis-Pokémon!'} ${toTeam ? 'Den följer med i ditt lag.' : 'Laget är fullt, så den vilar i lådan.'} Adde och Per-Arne har fler ägg. Kom tillbaka i morgon!`, buttons: [['ok', 'Hej lilla vän!', 'yellow']] });
     renderMap();
   };
   // Kurragömma: en gång om dagen
@@ -705,7 +705,7 @@
       const kinds = BABIES.filter((id) => g.hatched.includes(id)).length;
       out.push([g.has ? g.warm.includes(today()) : eggsDone(), 'Ägget på fritids', g.has ? `Värm ägget en gång om dagen (${g.warm.length} av 3).`
         : eggsDone() ? 'Alla sorters ägg är kläckta! Du kan få fler ägg om du vill.'
-        : kinds < BABIES.length ? `Hämta ett ägg hos Abbe och Per-Arne. Du har kläckt ${kinds} av ${BABIES.length} bebisar.` : 'Abbe och Per-Arne har ägg med nya startpokémon åt dig!']);
+        : kinds < BABIES.length ? `Hämta ett ägg hos Adde och Per-Arne. Du har kläckt ${kinds} av ${BABIES.length} bebisar.` : 'Adde och Per-Arne har ägg med nya startpokémon åt dig!']);
       if (contestDay()) out.push([tav().day === today() && !!tav().score, 'Insektstävlingen', 'I dag är det tävling i Bärskogen!']);
     }
     if (MO().beats.helpers) out.push([helpers().length > 0, 'Hjälpare', helpers().length ? `${helpers().map((x) => BY_ID.get(x.id).name).join(', ')} hjälper dig. Byt hos Lotta och Stefan.` : 'Välj gamla Pokémon som hjälpare hos Lotta och Stefan i Färjestad.']);

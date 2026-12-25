@@ -4,7 +4,7 @@ En Pokédex med spel för Svante (6 år) och Selma (9 år) på iPad. Allt är p�
 
 **Appen:** https://jimmykar.github.io/SvanteDex/. Öppna den i Safari och välj Dela → Lägg till på hemskärmen.
 
-> **Senast uppdaterad den 25 december 2026** (v113). Pokémon-bilder som inte kommer fram hämtas igen av sig själva, och annars visas en reservbild. Senaste granskningen: [GRANSKNING-HELA-SPELET-V108.md](GRANSKNING-HELA-SPELET-V108.md).
+> **Senast uppdaterad den 25 december 2026** (v114). Adde på fritids är rättstavad. Pokémon-bilder som inte kommer fram hämtas igen av sig själva, och annars visas en reservbild. Senaste granskningen: [GRANSKNING-HELA-SPELET-V108.md](GRANSKNING-HELA-SPELET-V108.md).
 
 ---
 
@@ -124,7 +124,7 @@ En Pokédex med spel för Svante (6 år) och Selma (9 år) på iPad. Allt är p�
 - **Bärskogen** (område 2, nivå 9–15): insekter och gräs-Pokémon, på kvällen även Gastly och Murkrow. Lysande ögon blinkar i buskarna.
   - **Bärspåret** (på stigen, stopp 5): Kapten Dimma har tappat bär. Barnet hittar och trycker på alla bären (5–7 efter läsnivån; på mellan och svår finns blommor som inte är bär). ”Visa mig” ska få bären att lysa, men markeringen syns inte i Chromium. Spåret leder till Dimmas gömma i en stubbe med 2 drycker.
   - **Kapten Dimma** visar sig första gången: en sömnig figur i nattmössa och pyjamas som har plockat alla bär.
-  - **Fritids:** Abbe och Per-Arne ger ett Pokémon-ägg. Man värmer det en gång om dagen, och efter tre dagar kläcks en bebis (Pichu, Cleffa, Igglybuff, Togepi, Tyrogue, Smoochum, Elekid eller Magby, alla olika). När alla bebisar är kläckta finns ägg med de startpokémon man inte valde, och sedan kan man få fler ägg om man vill (till exempel en ny Tyrogue för en annan utveckling). Man kan också leka kurragömma en gång om dagen (10 mynt).
+  - **Fritids:** Adde och Per-Arne ger ett Pokémon-ägg. Man värmer det en gång om dagen, och efter tre dagar kläcks en bebis (Pichu, Cleffa, Igglybuff, Togepi, Tyrogue, Smoochum, Elekid eller Magby, alla olika). När alla bebisar är kläckta finns ägg med de startpokémon man inte valde, och sedan kan man få fler ägg om man vill (till exempel en ny Tyrogue för en annan utveckling). Man kan också leka kurragömma en gång om dagen (10 mynt).
   - **Loppis:** tre begagnade saker varje dag (två kläder eller frisyrer och en möbel) till halva priset.
   - **Insektstävlingen** (tisdag, torsdag och lördag): fånga en insekt. Ovanliga och starka ger fler poäng. Man tävlar mot Tim och Lisa om mynt och stjärnbollar.
   - **Den gamla stenen:** Celebis helgedom. Efter slutet på akt 2 lyser den, och Celebi kan fångas.

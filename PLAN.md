@@ -523,7 +523,7 @@ Varje steg är ett eget bygge med test och push. Akt 2 är stor, minst lika stor
 
 **Åtta områden med nya ledare** (ordningen kan ändras):
 1. **Färjestad**, hamnstaden. Vindledaren Vera (flygande). Skolan där **fröken Anna och fröken Sara** har läs- och mattefrågor som ger belöningar. Fröken Sara är inte samma person som Kapten Sara.
-2. **Bärskogen**. Skogsledaren Ivar (insekt och gräs). **Fritids** där **Abbe och Per-Arne** passar Pokémon-ägg. Där kläcks babyformerna.
+2. **Bärskogen**. Skogsledaren Ivar (insekt och gräs). **Fritids** där **Adde och Per-Arne** passar Pokémon-ägg. Där kläcks babyformerna.
 3. **Ruinerna**. Stenledaren Greta. En jättesten spärrar vägen tills **Store starke Macke** lyfter bort den.
 4. **Lyktstaden**, en blinkning till Vietnam: lyktor, risterrasser och en flytande marknad med **drakfruktsjuice** (läker laget) och **stekt ris** (middag i Mitt hus). Lyktledaren Linh (eld).
 5. **Klocktornet**. Klockledaren Holger. Raikou, Entei och Suicune visar sig här.
@@ -576,7 +576,7 @@ Varje steg är ett eget bygge med test och push. Akt 2 är stor, minst lika stor
 
 ## Sidospår per område
 1. **Färjestad:** skolan (läxor av fröken Anna och fröken Sara), hamnen (fiske med nya fiskar) och fyren som ska tändas igen (Mareep).
-2. **Bärskogen:** fritids (ägg och lekar med Abbe och Per-Arne), insektstävlingen och Celebis helgedom (stängd till slutet).
+2. **Bärskogen:** fritids (ägg och lekar med Adde och Per-Arne), insektstävlingen och Celebis helgedom (stängd till slutet).
 3. **Ruinerna:** Unown-kammaren och Mackes styrkeprov.
 4. **Lyktstaden:** den flytande marknaden (stekt ris och drakfruktsjuice), risterrasserna och lyktfesten.
 5. **Klocktornet:** det brända tornet (Raikou, Entei och Suicune) och klockspelet.
@@ -676,7 +676,7 @@ Utrustning sparas som vanliga saker i `owned` (nya sak-id:n i `ITEMS`).
 - Nya sidor i albumet och nya sagor (till exempel om nattväktaren). Kapitelboken fortsätter.
 - Professor Carl ger tips per brev, och båten går hem till de gamla områdena.
 
-**Väntar på utseende** (föräldern beskriver dem senare, tills dess tillfälligt utseende): fröken Anna, fröken Sara, Abbe, Per-Arne, Store starke Macke, Tobias, Topi. Judith och Siw nämns bara i text. Sam är klar (liten kille med brun pottfrisyr). Ruth och Nathanael är inte med än. Vänta på beskrivning innan Ruth och Nathanael läggs in.
+**Väntar på utseende** (föräldern beskriver dem senare, tills dess tillfälligt utseende): fröken Anna, fröken Sara, Adde, Per-Arne, Store starke Macke, Tobias, Topi. Judith och Siw nämns bara i text. Sam är klar (liten kille med brun pottfrisyr). Ruth och Nathanael är inte med än. Vänta på beskrivning innan Ruth och Nathanael läggs in.
 
 Inte bestämt än:
 - Hur gänget ser ut. Ledaren heter **Kapten Dimma**, en sömnig typ i nattmössa som gäspar hela tiden.
@@ -686,3 +686,4 @@ Inte bestämt än:
 ## Småfel från barnen
 
 - [x] Slowking (199) saknade bild på iPaden. Bilden finns hos PokéAPI, men spelet försökte bara en gång. Nu görs två nya försök, sedan visas en reservbild. ✅ v113
+- [x] Adde på fritids hette Abbe. Namnet är rättat överallt. ✅ v114

@@ -256,8 +256,8 @@
       [152, "{namn} får en ny vän.", "{namn} får en ny Pokémon. Nu börjar äventyret!", "{namn} väljer en ny Pokémon som vän. Tillsammans ska de hitta alla kartbitarna och ta reda på vad som har hänt med klockan."]
     ], questions: [["Vem körde båten?", "Kapten Sara", "Farfar Stefan", "Sam"], ["Hur många bitar var kartan riven i?", "Åtta", "Två", "Tjugo"]] },
     { title: "Ägget på fritids", need: (m) => moBadges(m) >= 1, pages: [
-      [175, "På fritids finns ett ägg.", "I Bärskogen finns ett fritids. Där får {namn} ett ägg.", "Mitt i Bärskogen ligger ett fritids. Abbe och Per-Arne ger {namn} ett Pokémon-ägg som är varmt och prickigt."],
-      [175, "Ägget ska vara varmt.", "Ägget måste vara varmt varje dag. {namn} kramar det.", "Ett ägg behöver värme varje dag, säger Abbe. {namn} lindar in det i en filt och kramar det försiktigt."],
+      [175, "På fritids finns ett ägg.", "I Bärskogen finns ett fritids. Där får {namn} ett ägg.", "Mitt i Bärskogen ligger ett fritids. Adde och Per-Arne ger {namn} ett Pokémon-ägg som är varmt och prickigt."],
+      [175, "Ägget ska vara varmt.", "Ägget måste vara varmt varje dag. {namn} kramar det.", "Ett ägg behöver värme varje dag, säger Adde. {namn} lindar in det i en filt och kramar det försiktigt."],
       [175, "Krack! Ägget spricker!", "En dag hörs ett krack. Ut kommer en liten bebis!", "På tredje dagen hörs ett litet krack. Skalet spricker, och ut tittar en liten Pokémon-bebis med stora ögon."],
       [163, "Någon har tagit bären.", "Men i skogen är alla bär borta. Vem har tagit dem?", "Men i skogen är något fel. Alla bär är borta från buskarna, och bland träden syns lysande ögon."],
       [163, "Det är Kapten Dimma.", "Det är Kapten Dimma! Han gäspar och har nattmössa.", "Det är Kapten Dimma, en sömnig figur i nattmössa och pyjamas. Han gäspar stort och smyger iväg med en korg full av bär."]
