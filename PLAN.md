@@ -513,7 +513,8 @@ Ordning (ett steg i taget):
    - [x] Läsfrågor med förståelse och matte i två led. ✅ v109
    - [x] Strider: samma svårighet för båda barnen. ✅ v111. Bärskogen till Virvelöarna har högre nivåer, Isgrottan till Nattborgen är oförändrade. Ledarna byter en gång och dricker en dryck en gång (`leaderTrick` i `regler.js`), men inte efter två förluster. Simulerat med bra drag (förluster per ledare, före → efter): Färjestad 1,0 → 1,0, Bärskogen 0,3 → 0,8, Ruinerna 0,5 → 1,0, Lyktstaden 0,3 → 1,3, Klocktornet 0,4 → 1,3, Virvelöarna 1,4 → 1,5, Isgrottan 2,2 → 1,9, Stålberget 0,9 → 1,3, Nattborgen 1,3 → 1,6. Den äldre simulatorn räknade för lågt, eftersom trötta Pokémon vaknade när de gick upp i nivå.
    - [x] Selma var på nivå 50–53 vid Isgrottan (Tove har 40–44). Motståndarna passar nu laget och nivån låses vid första mötet. Simulerat för ett sådant lag: 1–2 förluster per ledare (tidigare 0,5–1). ✅ v115
-   - [ ] Fråga hur det går för Selma mot Tove, och var Svante är.
+   - [x] Selma klarade hela akt 2 den 25 december. Striderna var ganska enkla.
+   - [ ] Fråga var Svante är.
 
 Varje steg är ett eget bygge med test och push. Akt 2 är stor, minst lika stor som akt 1, och tar många omgångar.
 
@@ -684,7 +685,110 @@ Inte bestämt än:
 - Hur alla nya personer ser ut (frågas när de byggs).
 - Senare kanske: utveckling av vänskap (Crobat, Espeon, Umbreon) och av byte med syskonet (Steelix, Scizor, Kingdra).
 
-## Småfel från barnen
+# Plan 24: Akt 3 – Väderlandet (planerad 25 december 2026, inget byggt än)
+
+**Förälderns önskemål:** bra historia och kul spel går först, med roliga extrauppdrag och sidospel. Vädertemat är okej tills vidare. Selma klarade akt 2 på juldagen och striderna var ganska enkla, så akt 3 ska vara lite svårare. Inga nya familjefigurer nu. Hitta inte på utseenden på dem som väntar på beskrivning.
+
+**Namnen på platser och nya figurer är förslag** och kan bytas tills området är byggt.
+
+## Historien
+
+**Grundtanken:** ett brev gick itu, och ingen läste hela. Därför bråkar två syskon, och därför har vädret blivit tokigt.
+
+**Början:** ett vykort från Väderlandet kommer till festen i Morgonlandet. Halva är genomblött och halva är blekt av solen. "Hjälp! Här regnar det uppåt!" Piloten Kim flyger barnet och Sam dit.
+
+**Figurerna:**
+- **Plufs**, en ensam liten Castform (351), följer med från första området. Den byter form med vädret, blir rädd för åska och gömmer sig i mössan. Barnet väljer namn på den bland några förslag (Plufs är standard).
+- **Sam** är med från början som vän och rival. Han blir starkare för varje gång och vill alltid ha revansch.
+- **Moln-Malte** läser väderprognosen i radion och har alltid fel. Ett återkommande skämt, och en läsuppgift: vad är det som inte stämmer?
+- **Kapten Solbritt** leder Gänget Sol (solglasögon även på natten). Hon vill ha sol jämt.
+- **Kapten Regnar** leder Gänget Regn (gummistövlar även i sängen). Han vill ha regn jämt.
+
+**Hemligheterna, i den ordning barnen upptäcker dem:**
+1. Solbritt och Regnar är **syskon**. Som barn spelade de på en flöjt som lugnade vädret. Nu har de varsin halva.
+2. Regnar skrev ett brev för att bli sams. Solbritt fick bara vänstra halvan och blev jätteledsen. Regnar fick aldrig något svar.
+3. **Plufs** rev brevet av misstag när det blåste. Den har skämts sedan dess och försökt visa barnet var bitarna finns.
+
+**Brevet** är aktens stora läsgåta. Halvan betyder något helt annat än hela brevet:
+
+| Solbritts halva | Den borttappade halvan |
+|---|---|
+| Jag vill aldrig mer | bråka med dig. |
+| Du är inte min vän, | du är min bästa vän. |
+| Kom inte till tornet | utan vår flöjt. |
+
+Ett barn som läser noga kan lista ut det före figurerna i spelet. Rätt gissning ger ett hemligt klistermärke.
+
+**Slutet:** syskonens vädermaskiner väcker Groudon och Kyogre. Barnet läser upp hela brevet. Syskonen spelar flöjten tillsammans och Rayquaza vaknar. Den vill veta om barnet är modigt nog att bli lyssnat på, och det blir den sista striden. Sedan kommer Väderlandets första regnbåge. Plufs får förlåtelse: "Alla gör fel. Man kan laga det."
+
+**Ton:** roligare än akt 2, men med lite spänning. Ingen blir skadad. Ingen är elak på riktigt.
+
+## Områdena
+
+Varje område har ett väder som har blivit tokigt, en egen sak att skratta åt, en ny ledtråd, ett stort sidospel och två små uppdrag.
+
+| # | Område och väder | Ledare | Det händer | Stort sidospel |
+|---|---|---|---|---|
+| 1 | **Pölbyn:** det regnar bara på torget | Normal | Plufs gömmer sig i barnets mössa. Första brevbiten sitter fast på en Zigzagoon | **Pölhoppet:** hoppa i rätt pölar, stava eller räkna |
+| 2 | **Svampskogen:** det snöar svampar | Gräs | Gängen bråkar om ett träd. Man bygger en egen koja | **Kojan:** hemlig bas som syskonet kan besöka |
+| 3 | **Torrhavet:** havet är borta | Kamp | Man går på havets botten och hjälper en strandad Wailmer hem | **Wailmer-rullen:** luta banan och rulla den till vattnet |
+| 4 | **Åskstaden:** blixtar varje kvart | Elektrisk | Solbritts tårar i en studio: hon har sparat sin brevhalva | **Pokémon-showen:** uppträd, välj rätt nummer till rätt publik och samla band |
+| 5 | **Snövulkanen:** en vulkan med snö på | Eld | De två gängen tvingas dela en skidlift. Två mot två med Sam | **Lavaskidor:** åk ner och välj rätt väg efter skyltar |
+| 6 | **Blomöknen:** öknen svämmar över av blommor | Psykisk | Ett gammalt foto visar två syskon med en flöjt | **Fossilverkstaden:** gräv fram och pussla ihop Lileep eller Anorith |
+| 7 | **Korallstaden:** under vattnet, i en luftbubbla | Vatten | Barnet förstår vem som rev brevet. Plufs springer bort, och man hittar den genom att läsa ledtrådar | **Ubåten:** styr med väderstreck och hitta skatter |
+| 8 | **Molntoppen:** molnen är så tjocka att man kan gå på dem | Drake | Båda maskinerna startar. Groudon och Kyogre vaknar | **Molnhoppet:** hoppa mellan moln med Altaria |
+| ★ | **Himmelstornet** | – | Brevet läses, flöjten spelas och Rayquaza vaknar | – |
+
+**Avslut på varje område:** en kort scen som slutar spännande, så att man vill vidare.
+
+## Roliga extrauppdrag
+
+- **Detektivboken "Vem rev brevet?":** misstänkta, alibin och ledtrådar från hela landet. Man stryker misstänkta genom att jämföra texter. Falska spår: en hungrig Zigzagoon, Moln-Malte och de osams Zangoose och Seviper.
+- **Maltes tokiga prognos:** hitta felet i dagens väderprognos. En om dagen.
+- **Spindas danskurs:** kom ihåg stegen. Den snurrar åt fel håll ibland.
+- **Kecleons kurragömma:** en osynlig Kecleon gömmer sig i varje område. Bara den randiga magen syns.
+- **Fotosafari:** ta en bild som stämmer med beskrivningen ("en blå Pokémon bredvid något som är varmt").
+- **Slakoths göra-ingenting-tävling:** rör inte skärmen på 20 sekunder, medan spelet försöker lura dig.
+- **Bärköket:** läs receptet i rätt ordning och räkna ut dubbla mängden. Pokémon har olika favoritsmaker.
+- **Den fulaste fisken:** alla skrattar åt Feebas. Tar man hand om den i flera dagar blir den Milotic.
+- **Önskestjärnan:** varje kväll får man skriva en önskan. Efter slutet svarar Jirachi.
+
+## Spelet: nytt mot akt 2
+
+- **Vädret i strider:** regn gör vatten starkare och eld svagare, sol gör tvärtom. Ledaren kan byta väder en gång. Visas alltid med bild och kort text.
+- **Två mot två:** först med Sam som hjälp, senare med två egna.
+- **Svårare än akt 2:** målet är ungefär 2 förluster per ledare. Nivåer som passar laget gäller från första området, låses vid första mötet och sjunker efter förluster. Lika svårt för båda barnen, bara läsning och räkning skiljer.
+- **Man börjar om** med Treecko, Torchic eller Mudkip på låg nivå. De gamla lagen kan hjälpa till utanför striderna, som i akt 2.
+- **Läsning:** att dra slutsatser, jämföra två texter och hitta fel, inte att hitta samma ord i texten. Lätt nivå har korta meningar men samma historia.
+- **Räkning för den som ligger långt fram:** multiplikation, dubbelt och hälften, väderstreck och enkla diagram över vädret.
+
+## Pokémon
+
+- 135 nya, 252–386. SvanteDex går då till 386 för den som har klarat akt 2. Bilder från PokéAPI, som förut.
+- **Efter slutet:** Groudon, Kyogre och Rayquaza, Regirock, Regice och Registeel (tre låsta rum med gåtor), Latias och Latios, Jirachi och Deoxys. Alla ska gå att fånga med ett enda spel.
+
+## Tekniskt
+
+- Egen sparnyckel `svantedex-p<id>-vader`, samma form som `-morgon`. Akt 1 och 2 rörs inte.
+- Koden räknar i dag med två länder (`inMorgon()` finns på cirka 30 ställen, `LAND`, `LOCKED`, `goLand`, `validAdventure`, `readCaught`). Det måste klara tre länder innan något annat byggs.
+- Säkerhetskopior från före akt 3 ska fortfarande gå att läsa in.
+- Väder och två mot två läggs i `regler.js`, så att simulatorn får med dem.
+
+## Ordning att bygga
+
+1. [ ] **Grunden:** tre länder, sparning, kopia och tester. Inget syns för barnen.
+2. [ ] **Pokémon 252–386:** fakta, texter, utveckling och två läsfrågor var. Syns inte förrän akt 3 öppnar.
+3. [ ] **Pölbyn** med resan dit, Plufs, startvalet, Detektivboken och väder i strider.
+4. [ ] **Svampskogen** med kojan. **Första släppet: område 1 och 2.** Fråga barnen vad som var roligast innan resten byggs.
+5. [ ] Torrhavet och Åskstaden.
+6. [ ] Snövulkanen (två mot två) och Blomöknen.
+7. [ ] Korallstaden och Molntoppen.
+8. [ ] Himmelstornet, slutet och efterspelet.
+9. [ ] Album, kläder, möbler, kapitelbok och en granskning av hela akten.
+
+Varje område släpps först när det går att spela från början till slut, är simulerat och är testat med gamla sparningar. Området efter det sista färdiga visar "Vägen lagas", som i akt 2.
+
+# Småfel från barnen
 
 - [x] Slowking (199) saknade bild på iPaden. Bilden finns hos PokéAPI, men spelet försökte bara en gång. Nu görs två nya försök, sedan visas en reservbild. ✅ v113
 - [x] Adde på fritids hette Abbe. Namnet är rättat överallt. ✅ v114
