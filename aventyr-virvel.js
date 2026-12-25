@@ -21,6 +21,7 @@
     'Surfaren Leo': { skin: '#E3B08B', hairStyle: 'langt', hair: '#E0A43A', head: null, shirt: '#F28C28', pants: '#3D8BEA', back: '#F2C318', backType: 'surf' },
     'Dykaren Ines': { skin: '#F6D2B8', hairStyle: 'knut', hair: '#6B4423', head: null, face: 'dykmask', shirt: '#2E2A48', pants: '#2E2A48' }
   });
+  AV.KIM_LOOK = PILOT; // flyger också till Väderlandet
   const PLANE = '<svg aria-hidden="true" width="80" height="80" viewBox="0 0 24 24" fill="#fff"><path d="M2 13l8-1 5-8h2l-2 8 5 .5 2-2.5h1.5l-1 4 1 4H21l-2-2.5-5 .5 2 8h-2l-5-8-8-1z"/></svg>';
 
   // ---------- Ankomst: man flyger dit ----------

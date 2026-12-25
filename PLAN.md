@@ -685,7 +685,7 @@ Inte bestämt än:
 - Hur alla nya personer ser ut (frågas när de byggs).
 - Senare kanske: utveckling av vänskap (Crobat, Espeon, Umbreon) och av byte med syskonet (Steelix, Scizor, Kingdra).
 
-# Plan 24: Akt 3 – Väderlandet (byggs, steg 1–2 klara i v116)
+# Plan 24: Akt 3 – Väderlandet (byggs, steg 1–3 klara i v118)
 
 **Förälderns önskemål:** bra historia och kul spel går först, med roliga extrauppdrag och sidospel. Vädertemat är okej tills vidare. Selma klarade akt 2 på juldagen och striderna var ganska enkla, så akt 3 ska vara lite svårare. Inga nya familjefigurer nu. Hitta inte på utseenden på dem som väntar på beskrivning.
 
@@ -770,7 +770,7 @@ Varje område har ett väder som har blivit tokigt, en egen sak att skratta åt,
 ## Tekniskt
 
 - Egen sparnyckel `svantedex-p<id>-vader`, samma form som `-morgon`. Akt 1 och 2 rörs inte.
-- Kvar att göra när området byggs: `renderVaderWorld`, `renderVaderStart`, resan dit, `whereIs` (Var finns den?) för Väderlandet, och texter som säger 251 (`party251`, albumet, `MO_CATCH`).
+- Kvar innan akt 3 öppnas: texter och belöningar som räknar till 251 (`party251`, albumet), och att barnens SvanteDex går till 386.
 - Säkerhetskopior från före akt 3 ska fortfarande gå att läsa in.
 - Väder och två mot två läggs i `regler.js`, så att simulatorn får med dem.
 
@@ -778,7 +778,7 @@ Varje område har ett väder som har blivit tokigt, en egen sak att skratta åt,
 
 1. [x] **Grunden:** tre länder, sparning, kopia och tester. Inget syns för barnen. ✅ v116 (`LANDS`, `VADER` och `goLand` i `aventyr.js`, `tests/lander.py`)
 2. [x] **Pokémon 252–386:** fakta, texter, utveckling och två läsfrågor var. Syns inte förrän `AKT3` i `tranare.js` sätts till true. ✅ v116
-3. [ ] **Pölbyn** med resan dit, Plufs, startvalet, Detektivboken och väder i strider.
+3. [x] **Pölbyn** med resan dit, Plufs, startvalet, Detektivboken och väder i strider. Även Maltes prognos (dagens uppdrag, syns i alla områden), Sicksackjakten, Pölhoppet, Rolles regnbod och Kecleon. ✅ v118 (`aventyr-vader.js`, `aventyr-polbyn.js`, `tests/vader.py`). Fortfarande dolt (`AKT3`).
 4. [ ] **Svampskogen** med kojan. **Första släppet: område 1 och 2.** Fråga barnen vad som var roligast innan resten byggs.
 5. [ ] Torrhavet och Åskstaden.
 6. [ ] Snövulkanen (två mot två) och Blomöknen.

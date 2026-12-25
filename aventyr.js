@@ -251,7 +251,28 @@
     trainers: [['Skuggvakten Mörk', [[198, 50], [228, 51], [93, 52]]], ['Skuggvakten Natt', [[215, 51], [200, 52], [229, 53]]]],
     leader: ['Nattskuggan', [[198, 52], [229, 53], [197, 54], [94, 55], [248, 57]]], badge: null };
   // Akt 3: områdena i Väderlandet (Plan 24 i PLAN.md). Tom tills det första området är byggt.
-  const VADER = [];
+  // team kan vara en funktion som får state.extra: Sams lag beror på vilken Pokémon barnet valde (extra.start).
+  // weather: { <stopp>: 'regn' | 'sol' } ger väder i striden vid stoppet.
+  const SAM_START = { 252: 255, 255: 258, 258: 252 }; // Sam tar den som är bra mot barnets
+  const VADER = [
+    { id: 'pol', land: 'vader', name: 'Pölbyn', base: 3, layout: LAYOUT_A, mirror: false, bg: '#DCEBE3', deco: '#A9CDB9', road: '#F3E9D2', sky: '#C5D6E2',
+      wildLabel: 'Gräs', wildColor: '#4C9A6A', wildIcon: 'leaf',
+      wild: [[263, 30], [261, 20], [265, 20], [276, 14], [278, 12], [270, 12], [273, 12], [293, 8], [283, 7], [280, 4]],
+      night: [[261, 20], [293, 10], [280, 4]],
+      trainers: [['Paraplytanten Ulla', [[263, 5], [270, 6]]], ['Rivalen Sam', (e) => [[276, 6], [261, 7], [SAM_START[(e && e.start) || 252], 8]]]],
+      leader: ['Torgledaren Tora', [[293, 9], [276, 9], [263, 10], [264, 12]]], badge: 'Pölmärket',
+      weather: { 11: 'regn' },
+      sides: [{ id: 'pol-bod', type: 'mo', kind: 'polbod', from: 0, x: 4, y: 46, label: 'Regnboden' },
+        { id: 'pol-malte', type: 'mo', kind: 'malte', from: 1, x: 17, y: 28, label: 'Maltes radiobil' },
+        { id: 'pol-hopp', type: 'mo', kind: 'polhopp', from: 6, x: 55, y: 82, label: 'Pölhoppet' }] },
+    { id: 'svamp', land: 'vader', soon: true, name: 'Svampskogen', base: 9, bg: '#EADCEB', wildColor: '#8E5EA8', wildIcon: 'leaf', badge: 'Svampmärket' },
+    { id: 'torr', land: 'vader', soon: true, name: 'Torrhavet', base: 15, bg: '#F3E3BE', wildColor: '#D39B3A', wildIcon: 'drop', badge: 'Snäckmärket' },
+    { id: 'ask', land: 'vader', soon: true, name: 'Åskstaden', base: 21, bg: '#E4E2F2', wildColor: '#6C63B8', wildIcon: 'cloud', badge: 'Blixtmärket' },
+    { id: 'snovul', land: 'vader', soon: true, name: 'Snövulkanen', base: 27, bg: '#F2DCD6', wildColor: '#C65A3E', wildIcon: 'flame', badge: 'Lavamärket' },
+    { id: 'blom', land: 'vader', soon: true, name: 'Blomöknen', base: 33, bg: '#F8E3E3', wildColor: '#D8688C', wildIcon: 'leaf', badge: 'Sandmärket' },
+    { id: 'korall', land: 'vader', soon: true, name: 'Korallstaden', base: 39, bg: '#CFEAF0', wildColor: '#2F93A8', wildIcon: 'drop', badge: 'Pärlmärket' },
+    { id: 'moln', land: 'vader', soon: true, name: 'Molntoppen', base: 45, bg: '#E6EEF8', wildColor: '#6F9BD1', wildIcon: 'cloud', badge: 'Molnmärket' }
+  ];
   const AREA = Object.fromEntries([...AREAS, DEEP, SAFARI, MASTER, ...MORGON, NATTBORG, ...VADER].map((a) => [a.id, a]));
   const listOf = (land) => land === 'morgon' ? MORGON : land === 'vader' ? VADER : AREAS;
   const landAreas = () => listOf(LAND);
@@ -481,7 +502,7 @@
   const TYPE_ROWS = [['water', 'fire'], ['fire', 'grass'], ['grass', 'water'], ['electric', 'water'], ['flying', 'grass'], ['rock', 'fire'], ['ground', 'electric'], ['psychic', 'fighting'], ['ice', 'dragon']];
 
   Object.assign(AV, {
-    MASTER, MORGON, NATTBORG, VADER, KEY, MKEY, VKEY, landKey, LOCKED, locked, rawOf, inMorgon, inVader, away, land: () => LAND, readVader, longNight, landAreas, goLand, readMorgon, editKanto,
+    MASTER, MORGON, NATTBORG, VADER, SAM_START, KEY, MKEY, VKEY, landKey, LOCKED, locked, rawOf, inMorgon, inVader, away, land: () => LAND, readVader, longNight, landAreas, goLand, readMorgon, editKanto,
     MAIN, puzzleDone, secretOpen, badgeTotal,
     SD, ME, PR, fmt, LV, BY_ID, TYPES, img, tint, esc, speak, stopSpeaking, I, wordsHtml, shuffle, markSeen,
     view, toast, heightText, heightCmp, $, wait, reduced, pick, SUPER, effect, movesFor, EVOLVE, RULES, maxHp, make,

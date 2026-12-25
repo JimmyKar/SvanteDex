@@ -245,6 +245,7 @@
     // Alla som har varit ute i striden. Den som har blivit trött får ändå en fjärdedel av erfarenheten (v102),
     // så att den som står först i laget inte fastnar på låg nivå.
     const took = new Set(), toldRest = new Set();
+    const wx = RULES.WEATHER[cfg.weather]; // väder i striden (akt 3)
 
     const side = (m, who) => `
       <div class="fighter ${who}">
@@ -261,7 +262,7 @@
           <span class="adv-pill">${ICON.person('#1D2342', 24)}${esc(cfg.who)}${wildFight ? '' : ` · ${foes.filter((f) => f.hp > 0).length} kvar`}</span>
           <div class="adv-foot-btns"><button type="button" class="btn tipbtn" id="tipBtn">${ICON.bulb}Tips</button>${stats()}</div>
         </div>
-        <div class="arena" style="background:${area().bg}">${side(foe, 'foe')}${side(me, 'mine')}</div>
+        <div class="arena${wx ? ` va-wx va-wx-${cfg.weather}` : ''}" style="background:${area().bg}">${wx ? `<span class="va-wxchip">${esc(wx.name)}</span>` : ''}${side(foe, 'foe')}${side(me, 'mine')}</div>
         <div class="panel msg"><p id="msg">${esc(msg || `Vad ska ${name(me)} göra?`)}</p>
           <button type="button" class="btn round" id="sayMsg" aria-label="Läs högt">${I.speaker}</button></div>
         <div class="actions">
@@ -291,7 +292,7 @@
     const attack = async (att, def, mv, defWho) => {
       await say(`${name(att)} använder ${mv.name}!`, 1000);
       const e = effect(mv.type, BY_ID.get(def.id).types);
-      const dmg = RULES.damage(att, def, mv, defWho === 'mine' ? RULES.foeBoost(cfg.kind) : 1, Math.random);
+      const dmg = RULES.damage(att, def, mv, defWho === 'mine' ? RULES.foeBoost(cfg.kind) : 1, Math.random, cfg.weather);
       await hit(defWho);
       def.hp = Math.max(0, def.hp - dmg);
       refresh();
@@ -319,7 +320,7 @@
     const enemyTurn = async () => {
       if (await leaderTrick()) return true;
       const foe = foes[fi];
-      const mv = RULES.foeMove(foe, me, cfg.kind, Math.random);
+      const mv = RULES.foeMove(foe, me, cfg.kind, Math.random, cfg.weather);
       await attack(foe, me, mv, 'mine');
       if (me.hp <= 0) {
         await say(`${name(me)} är trött och behöver vila.`, 1500);
@@ -480,7 +481,11 @@
     };
     draw(wildFight ? `${name(me)} vill kämpa mot ${name(foes[0])}!` : cfg.kind === 'mewtwo' ? 'Mewtwo svävar fram ur mörkret!' : `${cfg.who} skickar ut ${name(foes[0])}!`);
     lock(true);
-    setTimeout(() => { if ($('#msg', view)) { ready(); lock(false); } }, reduced() ? 300 : 1500);
+    setTimeout(async () => {
+      if (!$('#msg', view)) return;
+      if (wx) { speak(wx.text); await say(wx.text, 2600); if (!$('#msg', view)) return; }
+      ready(); lock(false);
+    }, reduced() ? 300 : 1500);
   };
 
   // ---------- Vila i lådan ----------

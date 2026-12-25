@@ -95,6 +95,7 @@
     stal: 'Eld och mark biter på stål. Prova en eld-Pokémon!',
     natt: 'Psst! Kamp, mark och vatten är bra mot Nattskuggans mörker. Psykisk är bra mot Gengar. Sätt din starkaste först!'
   };
+  AV.LEADER_TIPS = TIPS; // Väderlandet lägger till sina
   AV.leaderLoss = async (a) => {
     if (!TIPS[a.id]) return;
     const f = MO().forlust = MO().forlust && typeof MO().forlust === 'object' ? MO().forlust : {};

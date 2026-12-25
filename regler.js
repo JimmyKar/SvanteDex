@@ -70,11 +70,17 @@ const Regler = (BY_ID) => {
   const typesOf = (m) => BY_ID.get(m.id).types;
   // Motståndaren slår lite hårdare i strider mot tränare (1,35) och ledare (1,2), men inte vilda.
   const foeBoost = (kind) => kind === 'wild' ? 1 : isBig(kind) ? 1.2 : 1.35;
-  const damage = (att, def, mv, boost, rnd) => Math.max(2, Math.round((4 + att.lvl * 1.2) * mv.power * effect(mv.type, typesOf(def)) * boost * Math.sqrt(atkStat(att) / defStat(def)) * (0.85 + rnd() * 0.15)));
-  const bestMove = (a, b) => movesFor(a.id).map((m) => ({ m, v: effect(m.type, typesOf(b)) * m.power })).sort((x, y) => y.v - x.v)[0].m;
+  // Väder i strider (akt 3). Inget väder ger 1. Texten visas och läses upp när striden börjar.
+  const WEATHER = {
+    regn: { name: 'Regn', mul: { water: 1.3, fire: 0.7 }, text: 'Det regnar! Vatten blir starkare och eld blir svagare.' },
+    sol: { name: 'Stark sol', mul: { fire: 1.3, water: 0.7 }, text: 'Solen gassar! Eld blir starkare och vatten blir svagare.' }
+  };
+  const weatherMul = (weather, type) => (WEATHER[weather] && WEATHER[weather].mul[type]) || 1;
+  const damage = (att, def, mv, boost, rnd, weather) => Math.max(2, Math.round((4 + att.lvl * 1.2) * mv.power * effect(mv.type, typesOf(def)) * weatherMul(weather, mv.type) * boost * Math.sqrt(atkStat(att) / defStat(def)) * (0.85 + rnd() * 0.15)));
+  const bestMove = (a, b, weather) => movesFor(a.id).map((m) => ({ m, v: effect(m.type, typesOf(b)) * m.power * weatherMul(weather, m.type) })).sort((x, y) => y.v - x.v)[0].m;
   const bestEff = (a, b) => Math.max(...movesFor(a.id).map((m) => effect(m.type, typesOf(b))));
-  const foeMove = (foe, me, kind, rnd) => {
-    if (kind !== 'wild' && rnd() < (isBig(kind) ? 0.75 : 0.6)) return bestMove(foe, me);
+  const foeMove = (foe, me, kind, rnd, weather) => {
+    if (kind !== 'wild' && rnd() < (isBig(kind) ? 0.75 : 0.6)) return bestMove(foe, me, weather);
     const l = movesFor(foe.id);
     return l[Math.floor(rnd() * l.length)];
   };
@@ -107,6 +113,6 @@ const Regler = (BY_ID) => {
     return null;
   };
 
-  return { SUPER, effect, movesFor, EVOLVE, maxHp, atkStat, defStat, xpNeed, weakXp, isBig, foeBoost, damage, bestMove, bestEff, foeMove, potionHp, xpGain, matchLift, easedLift, leaderTrick };
+  return { SUPER, effect, movesFor, EVOLVE, maxHp, atkStat, defStat, xpNeed, weakXp, isBig, foeBoost, WEATHER, weatherMul, damage, bestMove, bestEff, foeMove, potionHp, xpGain, matchLift, easedLift, leaderTrick };
 };
 if (typeof module !== 'undefined') module.exports = Regler; else window.Regler = Regler;

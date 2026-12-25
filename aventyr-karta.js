@@ -20,7 +20,7 @@
     return (a.kinds || KINDS).map((kind, i) => {
       const [x, y] = a.layout[i];
       const s = { kind, x: a.mirror ? 100 - x : x, y };
-      if (kind === 'trainer') { const [who, team] = a.trainers[t++]; s.who = who; s.team = team; }
+      if (kind === 'trainer') { const [who, team] = a.trainers[t++]; s.who = who; s.team = typeof team === 'function' ? team(state.extra || {}) : team; }
       if (kind === 'leader') { s.who = a.leader[0]; s.team = a.leader[1]; s.badge = a.badge; }
       if (kind === 'boss') { s.who = a.boss[0]; s.team = a.boss[1]; }
       return s;
@@ -115,7 +115,8 @@
         <span class="area-sub">${AV.masterReady && !AV.masterReady() ? `Fånga ${AV.MASTER_NEED} Pokémon först · du har ${caughtCount()}` : 'Turneringen · Nivå 52–62'}</span>
         <span class="area-badge">${AV.isChamp() ? `${ICON.crown('#C9A227', 22)} Du är Mästaren!` : 'Fyra vakter och Mästaren'}</span>
       </button>` : ''}
-      ${AV.kantoCard()}`;
+      ${AV.kantoCard()}${AV.vaderCard()}`;
+    AV.bindVaderCard();
     if ($('#morgonBtn', view)) $('#morgonBtn', view).addEventListener('click', () => AV.goMorgon());
     $('#toMap', view).addEventListener('click', renderMap);
     $('#safariBtn', view).addEventListener('click', enterSafari);
@@ -284,7 +285,7 @@
         <a class="btn" href="#spel">${I.back}Spel</a>
         <div class="adv-foot-btns">${dailyOpen(a) ? `<button type="button" class="btn daily-btn" id="dailyBtn">${PR.face(ANDERS_LOOK, 30)}Dagens spår</button>` : ''}${inMorgon() ? AV.dagBtn() : ''}<button type="button" class="btn tipbtn" id="tipBtn">${ICON.bulb}Tips</button>${stats()}</div>
       </div>
-      <div class="adv-head"><h1>${a.name}${isNight() && !a.deep ? ' <span class="night-chip">Kväll</span>' : ''}</h1>${a.safari ? `<div class="adv-foot-btns">${pill(`${ICON.ball(24)}<span>${(state.safari || {}).balls || 0} safaribollar</span>`)}<button type="button" class="btn" id="safariOut">Gå ut</button></div>` : a.deep ? '<span>Kämpa dig ut!</span>' : `<div class="adv-foot-btns">${inMorgon() ? AV.kartaBtn() + AV.questBtn() + (AV.brevBtn ? AV.brevBtn() : '') : puzzleBtn()}<a class="btn" href="#byn">${SD.coinIcon(24)}Byn</a><button type="button" class="btn" id="worldBtn">${ICON.world}Områden</button></div>`}</div>
+      <div class="adv-head"><h1>${a.name}${isNight() && !a.deep ? ' <span class="night-chip">Kväll</span>' : ''}</h1>${a.safari ? `<div class="adv-foot-btns">${pill(`${ICON.ball(24)}<span>${(state.safari || {}).balls || 0} safaribollar</span>`)}<button type="button" class="btn" id="safariOut">Gå ut</button></div>` : a.deep ? '<span>Kämpa dig ut!</span>' : `<div class="adv-foot-btns">${AV.inVader() ? AV.vaderBtns() : inMorgon() ? AV.kartaBtn() + AV.questBtn() + (AV.brevBtn ? AV.brevBtn() : '') : puzzleBtn()}<a class="btn" href="#byn">${SD.coinIcon(24)}Byn</a><button type="button" class="btn" id="worldBtn">${ICON.world}Områden</button></div>`}</div>
       <div class="adv-map${a.deep ? ' deep-map' : ''}${isNight() && !a.deep ? ' night-map' : ''}" style="background:${a.bg}">
         ${deco}${holeBtn}
         <svg class="road" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
@@ -304,7 +305,7 @@
             </button>`;
         }).join('')}
         ${a.land ? AV.moExtra(a, STOPS, mx, my) : ''}${sides}${gardenBtn}${palmBtn}${spotHtml(a.id, mx, my)}${berries}${doorBtn}${glitterBtn}
-        <span class="me" style="left:${mx(cur.x)}%;top:${my(cur.y)}%"><span class="me-name">${esc(ME.name)}</span><span class="me-row">${PR.avatar(ME.look, 44)}${ME.look.companion ? `<img class="me-pet" src="${img(ME.look.companion)}" alt="">` : ''}${inMorgon() ? AV.helperImgs() : ''}</span></span>
+        <span class="me" style="left:${mx(cur.x)}%;top:${my(cur.y)}%"><span class="me-name">${esc(ME.name)}</span><span class="me-row">${PR.avatar(ME.look, 44)}${ME.look.companion ? `<img class="me-pet" src="${img(ME.look.companion)}" alt="">` : ''}${inMorgon() ? AV.helperImgs() : AV.inVader() ? AV.plufsImg() : ''}</span></span>
       </div>
       <div class="adv-foot">
         ${leadTired ? `<p class="tired-note">${esc(name(state.team[0]))} är trött och står först i laget. ${STOPS.some((s, i) => s.kind === 'center' && i <= pos) ? 'Tryck på Center för att vila, eller' : 'Ge en dryck under Laget, eller'} sätt en pigg Pokémon först under Laget.</p>` : ''}
@@ -329,6 +330,7 @@
     if ($('#questBtn', view)) $('#questBtn', view).addEventListener('click', () => AV.renderQuests());
     if ($('#brevBtn', view)) $('#brevBtn', view).addEventListener('click', () => AV.openBrev());
     view.querySelectorAll('[data-piece]').forEach((b) => b.addEventListener('click', () => visitPiece(b.dataset.piece)));
+    if (AV.inVader()) AV.vaderBind();
     if (a.land) AV.morgonArrive(a);
     if (a.id === 'drak' && !(EX().drak && EX().drak.met)) {
       EX().drak = Object.assign(EX().drak || {}, { met: true }); save();
@@ -456,7 +458,7 @@
 
   const stopBattle = (i) => {
     const s = stopsOf(area())[i];
-    return { kind: s.kind, who: s.who, team: AV.matched(area(), i, s, true).team, stopIndex: i, badge: s.badge, look: TRAINER_LOOK[s.who] };
+    return { kind: s.kind, who: s.who, team: AV.matched(area(), i, s, true).team, weather: (area().weather || {})[i], stopIndex: i, badge: s.badge, look: TRAINER_LOOK[s.who] };
   };
 
   // Mästarön: taktikrutan före varje vakt (aventyr-mastar.js). Annars startar striden direkt.

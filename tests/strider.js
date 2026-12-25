@@ -1,4 +1,4 @@
-// Simulerar striderna i Morgonlandet. Kör: node tests/strider.js [omgångar per startvän]
+// Simulerar striderna i Morgonlandet och Väderlandet. Kör: node tests/strider.js [omgångar per startvän]
 // Reglerna kommer från regler.js och lagen från aventyr.js, så simulatorn följer spelet av sig själv.
 // Siffrorna är en jämförelse mellan versioner, inte ett facit för hur det går för barnen.
 const fs = require('fs'), vm = require('vm'), path = require('path');
@@ -11,6 +11,8 @@ vm.runInContext(read('data.js').replace(/^const POKEMON/m, 'POKEMON'), ctx);
 const BY = new Map(ctx.POKEMON.map((p) => [p.id, p]));
 const { EVOLVE, maxHp, xpNeed: need, movesFor, damage, foeBoost, bestMove: best, foeMove, potionHp, xpGain, matchLift, easedLift, leaderTrick } = require('../regler.js')(BY);
 const AREAS = [...run(cut(/ {2}const MORGON = \[[\s\S]*?\n {2}\];/), 'MORGON'), run(cut(/ {2}const NATTBORG = \{[\s\S]*?\};/), 'NATTBORG')];
+run(cut(/ {2}const SAM_START = .*;/), 'SAM_START');
+const VADER = run(cut(/ {2}const VADER = \[[\s\S]*?\n {2}\];/), 'VADER').filter((a) => !a.soon); // akt 3
 
 let R = Math.random;
 const seed = (s) => { R = () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; };
@@ -18,16 +20,16 @@ const make = (id, lvl) => { const m = { id, lvl, xp: 0 }; m.hp = maxHp(m); retur
 const healAll = (s) => s.team.forEach((m) => { m.hp = maxHp(m); });
 const any = (l) => l[Math.floor(R() * l.length)];
 
-function battle(s, spec, kind, good, clever) {
+function battle(s, spec, kind, good, clever, weather) {
   const foes = spec.map(([id, l]) => make(id, l)), took = new Set(), left = { drink: clever ? 1 : 0, swap: clever ? 1 : 0 };
   let fi = 0, me = s.team.find((m) => m.hp > 0);
   if (!me) { healAll(s); me = s.team[0]; }
-  const hit = (a, d, mv, boost) => { d.hp = Math.max(0, d.hp - damage(a, d, mv, boost, R)); };
+  const hit = (a, d, mv, boost) => { d.hp = Math.max(0, d.hp - damage(a, d, mv, boost, R, weather)); };
   const enemy = () => {
     const foe = foes[fi], t = leaderTrick(left, foes, fi, me);
     if (t && t.swap) { foes[foes.indexOf(t.swap)] = foe; foes[fi] = t.swap; return true; }
     if (t) { foe.hp = t.drink; return true; }
-    hit(foe, me, foeMove(foe, me, kind, R), foeBoost(kind));
+    hit(foe, me, foeMove(foe, me, kind, R, weather), foeBoost(kind));
     if (me.hp <= 0) me = s.team.find((m) => m.hp > 0);
     return !!me;
   };
@@ -35,7 +37,7 @@ function battle(s, spec, kind, good, clever) {
     took.add(me);
     if (s.potions > 0 && me.hp < maxHp(me) * 0.3) { s.potions--; me.hp = potionHp(me); if (!enemy()) return false; continue; }
     const foe = foes[fi];
-    hit(me, foe, R() < good ? best(me, foe) : any(movesFor(me.id)), 1);
+    hit(me, foe, R() < good ? best(me, foe, weather) : any(movesFor(me.id)), 1);
     if (foe.hp > 0) { if (!enemy()) return false; continue; }
     for (const m of s.team) {
       const tired = m.hp <= 0;
@@ -52,9 +54,9 @@ function battle(s, spec, kind, good, clever) {
 }
 
 const STOPS = ['start', 'grass', 'chest', 'grass', 'trainer', 'grass', 'center', 'grass', 'trainer', 'grass', 'chest', 'leader'];
-function play(start, o) {
+function play(start, o, areas = AREAS) {
   const s = { team: [make(start, 5)], box: [], caught: new Set([start]), balls: 5, potions: 1 };
-  return AREAS.map((a) => {
+  return areas.map((a) => {
     const r = { id: a.id, tr: 0, ld: 0 }, chest = new Set(), lift = {};
     // Ett lag som har tränat långt över områdets nivå (o.over från och med Isgrottan)
     if (o.over && ['is', 'stal', 'natt'].includes(a.id)) for (const m of s.team) {
@@ -77,10 +79,10 @@ function play(start, o) {
       } else if (k === 'chest') { if (!chest.has(pos)) { chest.add(pos); if (R() < 0.6) s.balls += 3; else s.potions++; } }
       else if (k === 'center') { healAll(s); s.balls = Math.max(s.balls, 3); }
       else {
-        const boss = k === 'leader', spec = boss ? a.leader[1] : a.trainers[pos === 4 ? 0 : 1][1];
+        const boss = k === 'leader', team = boss ? a.leader[1] : a.trainers[pos === 4 ? 0 : 1][1], spec = typeof team === 'function' ? team({ start }) : team;
         if (!(pos in lift)) lift[pos] = matchLift(spec, s.team, k); // låses vid första mötet, som AV.matched
         if (boss) r.lift = lift[pos];
-        const now = easedLift(lift[pos], boss ? r.ld : 0), won = battle(s, spec.map(([id, l]) => [id, l + now]), k, o.good, boss && r.ld < 2);
+        const now = easedLift(lift[pos], boss ? r.ld : 0), won = battle(s, spec.map(([id, l]) => [id, l + now]), k, o.good, boss && r.ld < 2, (a.weather || {})[pos]);
         if (!won) { r[boss ? 'ld' : 'tr']++; healAll(s); step = -1; }
         else if (boss) { s.balls += 4; healAll(s); }
         else { s.balls += 2; s.team.forEach((m) => { if (m.hp > 0) m.hp = Math.min(maxHp(m), m.hp + Math.round(maxHp(m) * 0.3)); }); }
@@ -92,9 +94,14 @@ function play(start, o) {
 }
 
 const N = +process.argv[2] || 200;
-for (const [label, o] of [['Bästa draget, starkaste först', { good: 1, train: 0.3 }], ['Bästa draget varannan gång', { good: 0.5, train: 0.3 }], ['Slumpat drag, startvännen först', { good: 0, train: 0.3, starter: true }], ['Laget på nivå 50–53 från Isgrottan, bästa draget', { good: 1, train: 0.3, over: 50 }], ['Laget på nivå 60–63 från Isgrottan, bästa draget', { good: 1, train: 0.3, over: 60 }]]) {
+const table = (label, o, areas, starts) => {
   const sum = {};
-  for (const st of [152, 155, 158]) for (let i = 0; i < N; i++) { seed(st * 999 + i * 7); for (const r of play(st, o)) { const g = sum[r.id] = sum[r.id] || { ld: 0, tr: 0, many: 0, lift: 0 }; g.ld += r.ld; g.tr += r.tr; g.many += r.ld >= 4; g.lift += r.lift; } }
+  for (const st of starts) for (let i = 0; i < N; i++) { seed(st * 999 + i * 7); for (const r of play(st, o, areas)) { const g = sum[r.id] = sum[r.id] || { ld: 0, tr: 0, many: 0, lift: 0 }; g.ld += r.ld; g.tr += r.tr; g.many += r.ld >= 4; g.lift += r.lift; } }
+  const T = N * starts.length;
   console.log(`\n${label}\nområde  förluster ledare  förluster tränare  minst 4 mot ledaren  höjning ledare`);
-  for (const [id, g] of Object.entries(sum)) console.log(`${id.padEnd(8)}${(g.ld / N / 3).toFixed(1).padEnd(18)}${(g.tr / N / 3).toFixed(1).padEnd(19)}${`${Math.round(100 * g.many / N / 3)} %`.padEnd(21)}+${(g.lift / N / 3).toFixed(0)}`);
+  for (const [id, g] of Object.entries(sum)) console.log(`${id.padEnd(8)}${(g.ld / T).toFixed(1).padEnd(18)}${(g.tr / T).toFixed(1).padEnd(19)}${`${Math.round(100 * g.many / T)} %`.padEnd(21)}+${(g.lift / T).toFixed(0)}`);
+};
+for (const [label, o] of [['Bästa draget, starkaste först', { good: 1, train: 0.3 }], ['Bästa draget varannan gång', { good: 0.5, train: 0.3 }], ['Slumpat drag, startvännen först', { good: 0, train: 0.3, starter: true }], ['Laget på nivå 50–53 från Isgrottan, bästa draget', { good: 1, train: 0.3, over: 50 }], ['Laget på nivå 60–63 från Isgrottan, bästa draget', { good: 1, train: 0.3, over: 60 }]]) {
+  table(label, o, AREAS, [152, 155, 158]);
+  if (VADER.length && !o.over) for (const st of [252, 255, 258]) table(`${label}, Väderlandet med ${BY.get(st).name}`, o, VADER, [st]);
 }

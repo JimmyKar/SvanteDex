@@ -4,7 +4,7 @@ En Pokédex med spel för Svante (6 år) och Selma (9 år) på iPad. Allt är p�
 
 **Appen:** https://jimmykar.github.io/SvanteDex/. Öppna den i Safari och välj Dela → Lägg till på hemskärmen.
 
-> **Senast uppdaterad den 25 december 2026** (v117). Lotta och Stefans Dagens uppdrag syns nu i alla områden i Morgonlandet. Grunden till akt 3 finns i koden men syns inte för barnen: tre länder, och Pokémon 252–386 med texter och läsfrågor. Tränare och ledare i Morgonlandet får högre nivå om laget är starkt, och nivån låses vid första mötet. Pokémon-bilder som inte kommer fram hämtas igen av sig själva, och annars visas en reservbild. **Nästa:** akt 3, Väderlandet, byggs enligt PLAN.md (Plan 24). Steg 1 och 2 är klara, Pölbyn är nästa. Senaste granskningen: [GRANSKNING-HELA-SPELET-V108.md](GRANSKNING-HELA-SPELET-V108.md).
+> **Senast uppdaterad den 25 december 2026** (v118). Pölbyn, det första området i akt 3, är byggt men dolt. Lotta och Stefans Dagens uppdrag syns nu i alla områden i Morgonlandet. Grunden till akt 3 finns i koden men syns inte för barnen: tre länder, och Pokémon 252–386 med texter och läsfrågor. Tränare och ledare i Morgonlandet får högre nivå om laget är starkt, och nivån låses vid första mötet. Pokémon-bilder som inte kommer fram hämtas igen av sig själva, och annars visas en reservbild. **Nästa:** akt 3, Väderlandet, byggs enligt PLAN.md (Plan 24). Steg 1–3 är klara, Svampskogen med kojan är nästa. Sedan öppnas akt 3 (`AKT3` i `tranare.js`). Senaste granskningen: [GRANSKNING-HELA-SPELET-V108.md](GRANSKNING-HELA-SPELET-V108.md).
 
 ---
 
@@ -316,6 +316,8 @@ Knappen **Tillsammans** på startsidan syns när det finns minst två tränare. 
 | `aventyr-efter.js` | Akt 2: Professor Carls brev, kusinerna i Färjestad, Morfar Anders och Lillemor på lyktfesten, ledarna som kämpar igen och cykelbanan |
 | `aventyr-nattborgen.js` | Akt 2: Nattborgen, dörren, slutstriden, Morgonklockan, festen, slutet och Ho-Oh, Lugia och Celebi efteråt |
 | `aventyr-stuga.js` | Stugan, boende, inredning, akvarium och odling. Egen nyckel `svantedex-p<id>-stuga`, köp i plånboken. |
+| `aventyr-vader.js` | Akt 3, hela Väderlandet: vykortet, flyget, startvalet, Plufs, Detektivboken, Uppdragsboken, Maltes prognos, Kecleon och berättelsens fortsättning efter avbrott |
+| `aventyr-polbyn.js` | Akt 3, Pölbyn: Sicksackjakten, fallet Lappen från ingenstans, Pölhoppet, Regnboden, Sam och bråket på torget |
 | `aventyr-karta.js` | Välj första Pokémon, områden, kartan och stigen, festerna för 151 och 251, Safariparken, Mörka djupet och `window.Aventyr` |
 | `byn.js` | Byarnas affärer och garderoben |
 | `hus.js` | Mitt hus |
@@ -356,6 +358,7 @@ Alla ligger i `tests/` och använder påhittade sparningar. De med Python kräve
 | `dagens.py` | Lotta och Stefans Dagens uppdrag i alla områden | Morgonlandet |
 | `skarmar.py [mapp]` | Alla skärmar och kartor i tre storlekar (cirka 4 minuter), med skärmbilder om man anger en mapp | Utseende, kartor |
 | `bilder.py` | Bilder som inte kommer fram hämtas igen eller får en reservbild | Bilder, `sw.js` |
+| `vader.py [mapp]` | Spelar akt 3 från vykortet med alla sidospel, scener och avbrott | Väderlandet |
 | `lander.py` | Resor mellan de tre länderna, skadat Väderland, kopia, och att 252–386 är dolda | `aventyr.js`, `goLand()`, akt 3 |
 | `slump.py [första] [sista]` | Trycker på måfå och letar efter fel och saker som försvinner | Större ändringar |
 

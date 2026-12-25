@@ -353,6 +353,7 @@
       : L.face === 'solglas' ? '<rect x="41" y="50" width="16" height="11" rx="5" fill="#1D2342"/><rect x="63" y="50" width="16" height="11" rx="5" fill="#1D2342"/><path d="M57 54h6" stroke="#1D2342" stroke-width="2.5"/><path d="M44 53h5" stroke="#fff" stroke-width="1.5" opacity=".6"/>' : '';
     const scarf = L.neck ? `<rect x="42" y="73" width="36" height="10" rx="5" fill="${L.neck}"/><rect x="66" y="78" width="9" height="20" rx="3" fill="${L.neck}"/>` : '';
     const shoes = L.feet === 'skridskor' ? '<ellipse cx="49" cy="146" rx="11" ry="5" fill="#FFFFFF" stroke="#1D2342" stroke-width="2"/><ellipse cx="71" cy="146" rx="11" ry="5" fill="#FFFFFF" stroke="#1D2342" stroke-width="2"/><path d="M37 153h24M59 153h24" stroke="#9A9AB8" stroke-width="3" stroke-linecap="round"/>'
+      : L.feet === 'stovlar' ? '<path d="M40 130h17v20H36q0-8 4-9zM63 130h17v11q4 1 4 9H63z" fill="#FFC93C" stroke="#B8861B" stroke-width="1.5" stroke-linejoin="round"/>'
       : L.feet === 'simfotter' ? '<ellipse cx="47" cy="150" rx="15" ry="5" fill="#2EC4B6"/><ellipse cx="73" cy="150" rx="15" ry="5" fill="#2EC4B6"/>' : '<ellipse cx="49" cy="149" rx="11" ry="5" fill="#2B2B2B"/><ellipse cx="71" cy="149" rx="11" ry="5" fill="#2B2B2B"/>';
     return `<svg aria-hidden="true" width="${w}" height="${Math.round(w * 160 / 120)}" viewBox="0 0 120 160" class="avatar">${L.tall ? '<g transform="translate(60 158) scale(.86 1.1) translate(-60 -158)">' : ''}
       <ellipse cx="60" cy="154" rx="34" ry="5" fill="#000" opacity=".1"/>
@@ -641,6 +642,11 @@
     { id: 'n-snacka', name: 'Snäckhalsband', slot: 'neck', price: 45, village: 'virvel', set: { neck: '#F4C2C2' } },
     // Akt 2: Topis bastubod i Isgrottan. Skridskorna behövs för isglidet.
     { id: 'ft-skridskor', name: 'Skridskor', slot: 'feet', price: 70, village: 'is', set: { feet: 'skridskor' } },
+    // Akt 3: Rolles regnbod i Pölbyn (aventyr-polbyn.js)
+    { id: 'h-sydvast', name: 'Gul sydväst', slot: 'head', price: 40, village: 'pol', set: { head: 'solhatt', headColor: '#FFC93C' } },
+    { id: 's-regnrock', name: 'Gul regnrock', slot: 'shirt', price: 50, village: 'pol', set: { shirt: '#FFC93C' } },
+    { id: 'ft-stovlar', name: 'Gula stövlar', slot: 'feet', price: 45, village: 'pol', set: { feet: 'stovlar' } },
+    { id: 'h-molnmossa', name: 'Molnmössa', slot: 'head', price: 60, village: 'pol', set: { head: 'mossa', headColor: '#C5D6E2' } },
     { id: 'h-vitmossa', name: 'Vit mössa', slot: 'head', price: 35, village: 'is', set: { head: 'mossa', headColor: '#F4F2FA' } },
     { id: 'n-bastuhandduk', name: 'Bastuhandduk', slot: 'neck', price: 30, village: 'is', set: { neck: '#FFFFFF' } },
     // Akt 2: Verkstaden på Stålberget och Lotte Marts tredje våning. Ficklampan är utrustning (slot 'gear', syns inte på figuren).

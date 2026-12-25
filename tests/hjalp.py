@@ -24,8 +24,15 @@ def chrome():
         b.close()
 
 
-def start(browser, data, page='', size='liggande', day=(2026, 12, 23, 12)):
-    p = t.start(browser, data, f'#{page}', day=day)
+def start(browser, data, page='', size='liggande', day=(2026, 12, 23, 12), akt3=False):
+    orig = t.route
+    if akt3:  # öppna akt 3 även om AKT3 är false i tranare.js
+        src = (t.ROOT / 'tranare.js').read_text().replace('AKT3 = false', 'AKT3 = true')
+        t.route = lambda r: r.fulfill(content_type='application/javascript', body=src) if r.request.url.split('?')[0].endswith('/tranare.js') else orig(r)
+    try:
+        p = t.start(browser, data, f'#{page}', day=day)
+    finally:
+        t.route = orig
     p.set_viewport_size(dict(zip(('width', 'height'), SIZES[size])))
     return p
 
