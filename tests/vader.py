@@ -546,6 +546,7 @@ def snovul(b, s):
     p.reload(); p.evaluate(FAST); p.wait_for_selector('#go'); p.click('#go')
     assert 'utan vår flöjt' in ' '.join(scenes(p, 'sn-slut'))
     s = save(p)
+    done = json.loads(json.dumps(s))
     assert s['extra']['bitar'] == ['b1', 'b2', 'b3'] and s['extra']['beats']['ingeborg'] and 'snovul' in s['badges']
     p.click('#vaQuest'); shot(p, 'sn-uppdrag'); p.click('#vaBack')
     assert p.evaluate("""() => { const V = AventyrInre.vaSno;
@@ -568,6 +569,116 @@ def snovul(b, s):
             side(p, 'sno-kok'); ok(p, 'ja'); fits('kok'); p.click('#vaBack')
             side(p, 'sno-skidor'); ok(p, 'ord'); fits('skidor'); p.click('#vaBack')
             side(p, 'sno-par'); ok(p, 'ja'); p.wait_for_function("document.querySelector('.move') && !document.querySelector('.move').disabled"); fits('par')
+            p.context.close()
+    return done
+
+
+def blom(b, s):
+    """Blomöknen: fotot, Blomskrift, Fotosafari, Fossilverkstaden två dagar, fallet, Sam, ledaren och hörnet på fotot."""
+    def start(s, day=(2026, 12, 23, 12), size='liggande', level=None):
+        d = fresh()
+        d[h.P + 'morgon']['here'] = False
+        d[K] = {**s, 'here': True, 'area': 'blom'}
+        if level:
+            for x in d['svantedex-profiles']['list']:
+                x['level'] = level
+            d.pop(h.P + 'skill', None)
+        p = h.start(b, d, 'aventyr', size, day, akt3=True)
+        p.clock.resume(); p.emulate_media(reduced_motion='reduce'); p.evaluate(FAST)
+        return p
+    p = start(s)
+    assert 'blommor' in ' '.join(scenes(p, 'bl-hej'))
+    pos_in(p, 'blom', 5, [4])
+    p.click('#go'); ok(p, 'ja')
+    shot(p, 'bl-pussel')
+    p.click('#puHelp')
+    for _ in range(12):
+        o = p.evaluate('Aventyr.pussel')
+        i = next((k for k, n in enumerate(o) if n != k), None)
+        if i is None:
+            break
+        p.click(f'.va-pbit[data-i="{i}"]'); p.click(f'.va-pbit[data-i="{o.index(i)}"]')
+    p.wait_for_timeout(200)
+    assert 'gula stövlar' in ' '.join(scenes(p, 'bl-foto')) and save(p)['extra']['beats']['foto']
+    p.click('#vaBok'); p.click('[data-c="blom"]'); shot(p, 'bl-fall')
+    for right in ('Vädret blev lagom', 'De har varsin halva', 'Deras lilla brevbärare'):
+        p.click(f'.pick[data-o="{right}"]'); p.wait_for_timeout(700)
+    ok(p); p.click('#vaBack')
+
+    pos_in(p, 'blom', 7, [4]); shot(p, 'bl-karta')
+    side(p, 'blom-kod'); ok(p, 'ja'); shot(p, 'bl-kod')
+    p.locator('.va-nyckel button').evaluate_all('l => l.find((x) => x.dataset.c !== Aventyr.kod[0]).click()')
+    assert 'färgen OCH formen' in p.inner_text('#koMsg')
+    p.click('#kdHelp'); p.click('#kdUt')
+    for _ in range(3):
+        for c in p.evaluate('Aventyr.kod'):
+            p.click(f'.va-nyckel [data-c="{c}"]')
+        p.wait_for_timeout(250)
+    assert 'blomma' in ok(p) and save(p)['extra']['kod'] == {'n': 1, 'day': '2026-12-23'}
+
+    side(p, 'blom-foto'); ok(p, 'ja'); shot(p, 'bl-safari')
+    for i in range(5):
+        p.locator('.va-safari button').evaluate_all("(l, bad) => l.find((x) => (+x.dataset.id === Aventyr.foto) !== bad).click()", i == 0)
+        if i == 0: shot(p, 'bl-safari-fel')
+        p.wait_for_timeout(300)
+    assert '4 av 5' in ok(p) and save(p)['extra']['foto'] == {'n': 1, 'day': '2026-12-23'}
+
+    # gräv: slut på borsttag, sedan hjälp och alla fem
+    side(p, 'blom-fossil'); ok(p, 'ja')
+    while p.locator('.va-sand button:not(:disabled)').count() and not p.locator('.adv-modal').count():
+        p.locator('.va-sand button:not(:disabled)').evaluate_all('l => l.find((x) => !Aventyr.ben.includes(+x.dataset.i)).click()')
+    assert '0 av 5' in ok(p, 'ja')
+    p.click('#foHelp'); assert p.locator('.va-sand .lys').count() == 3; shot(p, 'bl-sand')
+    def grav():
+        for i in p.evaluate('Aventyr.ben'):
+            p.click(f'.va-sand [data-i="{i}"]')
+        p.wait_for_timeout(300)
+    grav(); ok(p, '347', 'bl-val'); assert 'Anorith' in ok(p)
+    side(p, 'blom-fossil'); assert 'torka' in ok(p)
+    side(p, 'blom-bod'); ok(p, 'prat'); ok(p); ok(p, 'nej')
+    p.click('#vaKec'); ok(p)
+
+    state(p, "s.team = [1, 2, 3, 4, 5].map(() => A.make(262, 70)); s.areas.blom = { pos: 8, beaten: [4], opened: [2, 10] }")
+    p.click('#go'); fight(p)
+    assert 'nyser' in ' '.join(scenes(p, 'bl-sam'))
+    state(p, "s.team.forEach((m) => { m.lvl = 90; }); A.healAll()")
+    pos_in(p, 'blom', 11, [4, 8]); p.click('#go'); fight(p)
+    for _ in range(9):
+        if 'drömde' in ok(p):
+            break
+    p.reload(); p.evaluate(FAST); p.wait_for_selector('#go'); p.click('#go')
+    assert 'nickar' in ' '.join(scenes(p, 'bl-slut'))
+    s = save(p)
+    assert s['extra']['beats']['mira'] and 'blom' in s['badges'] and p.locator('#go').is_disabled()
+    p.click('#vaBok'); shot(p, 'bl-bok'); p.click('#vaBack')
+    r = p.evaluate("""() => { const V = AventyrInre.vaBlom, pool = V.safariPool();
+      if (pool.length < 30) return 'få foton ' + pool.length;
+      for (const q of pool) { const t = V.safariText(q); if (t.includes(q.name) || /[a-zåäö,] den här|[.!?] den här/.test(t) || !q.text.includes(q.name)) return 'text ' + t; }
+      for (const lv of ['latt', 'mellan', 'svar']) for (const w of V.ORD[lv]) for (let i = 0; i < 30; i++) { const k = V.makeKod(lv, w); if (k.set.length > 10 || new Set(k.set).size !== k.set.length || [...w.replace(/ /g, '')].some((c) => !k.set.includes(c))) return 'kod ' + w; }
+      for (let i = 0; i < 300; i++) { const d = V.makeDig(6, 5); if (new Set(d.bones).size !== 5 || d.bones.some((x) => d.steps(x) !== 0)) return 'ben'; }
+      return 'ok ' + pool.map((q) => q.id + ' ' + V.safariText(q)).join(' | '); }""")
+    assert r.startswith('ok'), r
+    if SHOTS: (SHOTS / 'safari.txt').write_text(r)
+    assert not p.errors, p.errors
+    p.context.close()
+    # nästa dag: det andra fossilet
+    p = start(s, (2026, 12, 24, 12)); p.wait_for_selector('#go')
+    side(p, 'blom-fossil'); ok(p, 'ja')
+    for i in p.evaluate('Aventyr.ben'):
+        p.click(f'.va-sand [data-i="{i}"]')
+    p.wait_for_timeout(300)
+    assert 'Lileep' in ok(p) and save(p)['extra']['fossil']['got'] == [347, 345] and {345, 347} <= set(save(p)['caught'])
+    s = save(p); p.context.close()
+    s2 = json.loads(json.dumps(s)); s2['extra'].update(kod='x', foto=[1], fossil=dict(got='nej'))
+    for size in h.SIZES:
+        for level in ('latt', 'svar'):
+            p = start(json.loads(json.dumps(s2)), size=size, level=level); p.wait_for_selector('#go')
+            def fits(name):
+                shot(p, f'{size}-{level}-{name}')
+                assert p.evaluate('document.documentElement.scrollWidth <= innerWidth') and not p.errors, (size, level, name, p.errors)
+            side(p, 'blom-kod'); ok(p, 'ja'); fits('kod'); p.click('#vaBack')
+            side(p, 'blom-foto'); ok(p, 'ja'); fits('safari'); p.click('#vaBack')
+            side(p, 'blom-fossil'); ok(p, 'ja'); fits('fossil')
             p.context.close()
     return s
 
@@ -749,7 +860,7 @@ def main():
         assert not p.errors, p.errors
         p.context.close()
 
-        snovul(b, ask(b, torr(b, svamp(b, now[K]))))
+        blom(b, snovul(b, ask(b, torr(b, svamp(b, now[K])))))
 
         # 11. Alla lästa nivåer och storlekar: karta, fall och hopp får plats
         for size in h.SIZES:
@@ -768,7 +879,7 @@ def main():
                 shot(p, f'{size}-{level}-hopp')
                 assert p.evaluate('document.documentElement.scrollWidth <= innerWidth') and not p.errors, p.errors
                 p.context.close()
-    print('Akt 3: fem områden från vykort till slut OK')
+    print('Akt 3: sex områden från vykort till slut OK')
 
 
 if __name__ == '__main__':

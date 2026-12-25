@@ -799,3 +799,24 @@ button.va-plats:has(b) { border: 3px dashed rgba(29,35,66,.45); border-radius: 2
 .va-kok > div.bad { border-color: #E8483B; } .va-kok small { font-size: 18px; font-weight: 700; }
 .va-kok > div > div { display: flex; align-items: center; gap: 16px; } .va-kok strong { font-size: 36px; min-width: 48px; text-align: center; } .va-kok .btn { font-size: 28px; }
 @media (prefers-reduced-motion: reduce) { .va-snovul i { animation: none; top: var(--t); } .va-korg, .va-akare { transition: none; } }
+/* Blomöknen (aventyr-blomoknen.js) */
+.va-blommor { position: absolute; inset: 0; pointer-events: none; } .va-blommor i { position: absolute; opacity: .8; }
+.va-foto { display: block; width: min(420px, 100%); margin: 4px auto 10px; border-radius: 6px; box-shadow: 0 4px 14px rgba(29,35,66,.3); }
+.va-book > .va-foto { width: min(270px, 100%); }
+.va-pussel { display: grid; grid-template-columns: repeat(var(--c), 1fr); gap: 5px; max-width: 600px; margin: 10px auto; }
+.va-pbit { border: 4px solid transparent; border-radius: 10px; padding: 0; background: none; aspect-ratio: var(--a); overflow: hidden; }
+.va-pbit svg { display: block; width: 100%; height: 100%; }
+.va-pbit.vald { border-color: #F5B400; transform: scale(.95); } .va-pbit.ratt { border-color: #3FA34D; opacity: 1; }
+.va-kod { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 30px; margin: 10px 0; } .va-kod span { display: flex; gap: 5px; }
+.va-kod i { width: 58px; font-style: normal; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.va-kod b { width: 50px; height: 50px; border: 3px solid #A9B2CC; border-radius: 12px; background: #fff; font-size: 30px; display: grid; place-items: center; }
+.va-kod .nu b { border-color: #F5B400; background: #FFF6D8; }
+.va-nyckel { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; max-width: 660px; margin: 0 auto; }
+.va-nyckel button { width: 74px; border: 0; border-radius: 16px; background: #F4F7FD; padding: 8px 4px; font: inherit; font-size: 25px; color: #1D2342; display: flex; flex-direction: column; align-items: center; }
+.va-safari { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 10px 0; }
+.va-safari button { width: min(196px, 42vw); height: 180px; border: 10px solid #fff; border-bottom-width: 26px; border-radius: 6px; background: #DCEBF7; box-shadow: 0 3px 10px rgba(29,35,66,.28); padding: 0; display: grid; place-items: center; }
+.va-safari img { width: 136px; height: 136px; object-fit: contain; }
+.va-safari .right { border-color: #BDE5B5; } .va-safari .wrong { border-color: #F6C6BF; }
+.va-sand { display: grid; grid-template-columns: repeat(var(--c), 1fr); gap: 6px; max-width: 560px; margin: 10px auto; }
+.va-sand button { height: 74px; border: 4px solid transparent; border-radius: 14px; background: #E3BF7E; font: inherit; font-size: 28px; font-weight: 800; color: #5A4632; display: grid; place-items: center; padding: 0; }
+.va-sand .tom { background: #F7EBCF; } .va-sand .ben { background: #B98E54; } .va-sand .lys { border-color: #F5B400; background: #FFE27A; }

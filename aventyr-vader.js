@@ -177,6 +177,7 @@
   const bitHtml = (ids = VA().bitar) => `<div class="va-brev">${ids.map((id) => `<span class="va-bit">${esc(BITAR[id])}</span>`).join('') || '<span class="va-bit va-none">Inga lappar än</span>'}</div>`;
 
   // ---------- Detektivboken ----------
+  // html: en funktion som ger en bild över texterna (till exempel ett foto).
   // CASES: { id, after: händelsen (beats) som öppnar fallet, title, intro, texts: [[vem, lätt text, längre text]], qs: [{ q, right, wrong, why }], clue }
   // Frågorna går inte att svara på med en enda text: man måste jämföra. Fel svar kostar inget, men man får läsa igen.
   const CASES = [];
@@ -209,7 +210,7 @@
       const q = c.qs[qi];
       opts = opts || shuffle([q.right, ...(easy ? q.wrong.slice(0, 2) : q.wrong)]);
       view.innerHTML = `<div class="bar"><button type="button" class="btn" id="vaBack">${I.back}Boken</button>${stats()}</div>
-        <section class="panel mo-box va-book"><h1>${esc(c.title)}</h1>
+        <section class="panel mo-box va-book"><h1>${esc(c.title)}</h1>${c.html ? c.html() : ''}
           <div class="va-fall"><div class="va-wit">${c.texts.map(([who, latt, long], i) => `<div><b>${esc(who)}</b><p class="read-text">${AV.wordsHtml(easy ? latt : long)}</p><button type="button" class="btn round" data-r="${i}" aria-label="Läs upp ${esc(who)}">${I.speaker}</button></div>`).join('')}</div>
           <div><div class="mo-say"><p class="ask-q">${esc(q.q)}</p><button type="button" class="btn round" id="vaRead" aria-label="Läs upp frågan">${I.speaker}</button></div>
           <div class="ask-opts">${opts.map((o) => `<button type="button" class="pick" data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div>
