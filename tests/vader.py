@@ -649,7 +649,7 @@ def blom(b, s):
     p.reload(); p.evaluate(FAST); p.wait_for_selector('#go'); p.click('#go')
     assert 'nickar' in ' '.join(scenes(p, 'bl-slut'))
     s = save(p)
-    assert s['extra']['beats']['mira'] and 'blom' in s['badges'] and p.locator('#go').is_disabled()
+    assert s['extra']['beats']['mira'] and 'blom' in s['badges'] and 'Korallstaden' in p.inner_text('#go')
     p.click('#vaBok'); shot(p, 'bl-bok'); p.click('#vaBack')
     r = p.evaluate("""() => { const V = AventyrInre.vaBlom, pool = V.safariPool();
       if (pool.length < 30) return 'få foton ' + pool.length;
@@ -681,6 +681,159 @@ def blom(b, s):
             side(p, 'blom-fossil'); ok(p, 'ja'); fits('fossil')
             p.context.close()
     return s
+
+
+def korall(b, s):
+    """Korallstaden: fallet på posten, Plufs försvinner, spåren, pärlan, meningarna, ubåten, två mot två, ledaren och skuggan."""
+    d = fresh(); d[h.P + 'morgon']['here'] = False
+    d[K] = {**s, 'here': True, 'area': 'korall'}
+    p = boot(b, d)
+    assert 'luftbubbla' in ' '.join(scenes(p, 'ko-hej'))
+    pos_in(p, 'korall', 5, [4])
+    assert 'posten' in p.inner_text('#go')
+    p.click('#go'); ok(p, 'ja')
+    shot(p, 'ko-fall')
+    for right in ('Lilla Molnet', 'Den blev rädd för åskan', 'Droppe'):
+        p.click(f'.pick[data-o="{right}"]'); p.wait_for_timeout(700)
+    ok(p)
+    assert 'det var jag' in ' '.join(scenes(p, 'ko-borta'))
+    s1 = save(p)
+    assert s1['extra']['beats']['plufsborta'] and 'korall' in s1['extra']['bok']['solved'] and 'Leta efter Droppe' in p.inner_text('#go') and not p.locator('.va-plufs').count()
+    p.reload(); p.evaluate(FAST); p.wait_for_selector('#go'); p.click('#go')
+    p.wait_for_selector('.va-stad'); shot(p, 'ko-spar')
+    p.locator('.va-stad button').evaluate_all('l => l.find((x) => x.dataset.o !== Aventyr.spar).click()')
+    p.click('#spHelp'); assert p.locator('.va-stad button:not(:disabled)').count() <= 3
+    p.locator('.va-stad button').evaluate_all('l => l.find((x) => x.dataset.o === Aventyr.spar).click()'); p.wait_for_timeout(300)
+    p.click('#vaBack'); assert save(p)['extra']['plufsspar'] == 1
+    p.click('#go')
+    for _ in range(3):
+        p.locator('.va-stad button').evaluate_all('l => l.find((x) => x.dataset.o === Aventyr.spar).click()'); p.wait_for_timeout(300)
+    assert 'Alla gör fel' in ' '.join(scenes(p, 'ko-hittad')) and save(p)['extra']['beats']['erkant'] and p.locator('.va-plufs').count() == 1
+    p.click('#vaBok'); assert p.locator('.va-miss > div:not(.out)').count() == 1; shot(p, 'ko-bok'); p.click('#vaBack')
+
+    pos_in(p, 'korall', 7, [4]); shot(p, 'ko-karta')
+    side(p, 'kor-parla'); ok(p, 'ja')
+    turn = "() => { const m = document.getElementById('paMsg'); return document.querySelector('.adv-modal') || (m && m.textContent === 'Var är pärlan?'); }"
+    for i in range(7):
+        p.wait_for_function(turn, timeout=20000)
+        if i == 1: shot(p, 'ko-parla')
+        p.locator('.va-snacka').nth((p.evaluate('Aventyr.parla') + (i >= 5)) % 3).evaluate('e => e.click()'); p.wait_for_timeout(60)
+    assert '5 gånger' in ok(p, 'nej') and save(p)['extra']['parla'] == {'n': 1, 'best': 5, 'day': '2026-12-23'}
+    side(p, 'kor-ord'); ok(p, 'ja'); shot(p, 'ko-ord')
+    p.locator('.va-bubb button').evaluate_all('l => l.find((x) => x.dataset.i === "1").click()'); assert 'stor bokstav' in p.inner_text('#boMsg')
+    p.click('#boHelp'); p.click('#boUt')
+    for _ in range(4):
+        for i in range(len(p.evaluate('Aventyr.bubbel'))):
+            p.locator(f'.va-bubb [data-i="{i}"]').evaluate('e => e.click()')
+        p.wait_for_timeout(250)
+    assert 'fiskspråk' in ok(p) and save(p)['extra']['bubbel'] == {'n': 1, 'day': '2026-12-23'}
+    side(p, 'kor-ubat'); ok(p, 'ja'); shot(p, 'ko-ubat')
+    p.click('#ubDyk'); assert 'Bara sand' in p.inner_text('#ubMsg'); p.click('#ubHelp'); shot(p, 'ko-ubat-hjalp')
+    for _ in range(4):
+        u = p.evaluate('Aventyr.ubat')
+        (x, y), (gx, gy) = u['sub'], u['goal']
+        for k, n in (('O', gx - x), ('V', x - gx), ('S', gy - y), ('N', y - gy)):
+            for _ in range(max(0, n)):
+                p.click(f'[data-d="{k}"]')
+        p.click('#ubDyk'); p.wait_for_timeout(300)
+    assert 'tårar' in ok(p) and save(p)['extra']['ubat'] == {'n': 1, 'day': '2026-12-23'}
+    side(p, 'kor-bar'); ok(p, 'prat'); ok(p); ok(p, 'nej')
+    p.click('#vaKec'); ok(p)
+
+    pos_in(p, 'korall', 8, [4]); state(p, "s.team = [1, 2, 3, 4].map(() => A.make(310, 75))")
+    p.click('#go'); pair_fight(p, 'ko-par'); scenes(p)
+    state(p, "A.healAll()"); pos_in(p, 'korall', 11, [4, 8]); p.click('#go'); fight(p)
+    for _ in range(9):
+        if 'tio valar' in ok(p):
+            break
+    p.reload(); p.evaluate(FAST); p.wait_for_selector('#go'); p.click('#go')
+    assert 'Kyogre' in ' '.join(scenes(p, 'ko-slut'))
+    s = save(p)
+    assert s['extra']['beats']['marina'] and 'korall' in s['badges'] and 'Molntoppen' in p.inner_text('#go')
+    r = p.evaluate("""() => { const V = AventyrInre.vaKorall;
+      for (const l of Object.values(V.MENING)) for (const m of l) if (!/^[A-ZÅÄÖ].*\\.$/.test(m)) return m;
+      for (const lv of ['latt', 'mellan', 'svar']) for (let i = 0; i < 300; i++) { const c = Array.from({ length: 5 }, (_, k) => [k, (k * 2 + i) % 6]), marks = V.MARK.map(([name], k) => ({ name, at: c[k] })), k = V.makeKurs(lv, c[4], marks); if (k.goal.some((x) => x < 0 || x > 5) || c.some((q) => q[0] === k.goal[0] && q[1] === k.goal[1]) || !k.text) return JSON.stringify(k); }
+      return 'ok'; }""")
+    assert r == 'ok', r
+    assert not p.errors, p.errors
+    p.context.close()
+    return s
+
+
+def moln(b, s):
+    """Molntoppen: vågen, tavlan, stjärnan, hoppet, kaptenerna två mot två, Kecleon, ledaren och tornet."""
+    d = fresh(); d[h.P + 'morgon']['here'] = False
+    s['extra']['kecleon'] = [a for a in ('pol', 'svamp', 'torr', 'ask', 'snovul', 'blom', 'korall')]
+    d[K] = {**s, 'here': True, 'area': 'moln'}
+    p = boot(b, d)
+    assert 'hoppborg' in ' '.join(scenes(p, 'mo-hej'))
+    pos_in(p, 'moln', 5, [4]); p.click('#go'); ok(p, 'ja'); shot(p, 'mo-vag')
+    p.locator('.va-tyngd').first.click(); shot(p, 'mo-vag2'); p.click('#vgHelp')
+    for _ in range(3):
+        for _ in range(8):
+            if p.locator('.adv-modal').count() or not p.locator('#vgHelp').count() or 'Pling' in p.inner_text('#vgMsg'):
+                break
+            p.click('#vgHelp')
+        p.wait_for_timeout(300)
+    assert 'Solmaskinen' in ' '.join(scenes(p, 'mo-maskin')) and save(p)['extra']['beats']['maskin']
+    pos_in(p, 'moln', 7, [4]); shot(p, 'mo-karta')
+    side(p, 'mol-karta'); ok(p, 'ja'); shot(p, 'mo-tavla')
+    for i in range(5):
+        if i == 0:
+            p.locator('.pick').evaluate_all('l => l.find((x) => x.dataset.o !== Aventyr.tavla).click()'); assert 'staplarna' in p.inner_text('#fb')
+        p.locator('.pick').evaluate_all('l => l.find((x) => x.dataset.o === Aventyr.tavla).click()'); p.wait_for_timeout(250)
+    assert 'HÖGA' in ok(p) and save(p)['extra']['tavla'] == {'n': 1, 'day': '2026-12-23'}
+    side(p, 'mol-stjarna'); shot(p, 'mo-stjarna'); p.locator('.adv-modal .btn.yellow').first.click(); p.wait_for_timeout(60); p.locator('.adv-modal .btn.yellow').first.click()
+    assert 'Jag önskar att' in ok(p); side(p, 'mol-stjarna'); assert 'minns' in ok(p) and save(p)['extra']['onskan']['n'] == 1
+    side(p, 'mol-hopp'); ok(p, 'ja')
+    for i in range(9):
+        p.evaluate("(bad) => new Promise((r) => { const t = setInterval(() => { const b = document.getElementById('mhGo'); if (!b || (bad ? Aventyr.moln > 2 : Aventyr.moln < .8)) { clearInterval(t); if (b) b.click(); r(); } }, 5); })", i >= 6)
+        p.wait_for_timeout(120)
+        if i == 2: shot(p, 'mo-hopp')
+    assert '6 moln' in ok(p, 'nej') and save(p)['extra']['moln']['best'] == 6
+    side(p, 'mol-bod'); ok(p, 'prat'); ok(p); ok(p, 'nej')
+    p.click('#vaKec'); assert 'följer med' in ' '.join(scenes(p, 'mo-kec')) and 352 in save(p)['caught']
+
+    pos_in(p, 'moln', 8, [4]); state(p, "s.team = [1, 2, 3, 4].map(() => A.make(260, 85))")
+    p.click('#go'); pair_fight(p, 'mo-par')
+    assert 'kämpade ju ihop' in ' '.join(scenes(p, 'mo-kapt')) and save(p)['extra']['beats']['kampat']
+    state(p, "s.team = [1, 2, 3, 4].map(() => A.make(365, 95))"); pos_in(p, 'moln', 11, [4, 8]); p.click('#go'); fight(p)
+    for _ in range(9):
+        if 'eldröd' in ok(p):
+            break
+    p.reload(); p.evaluate(FAST); p.wait_for_selector('#go'); p.click('#go')
+    assert 'Groudon' in ' '.join(scenes(p, 'mo-slut'))
+    s = save(p)
+    assert s['extra']['beats']['idun'] and len(s['badges']) == 8 and p.locator('#go').is_disabled()
+    shot(p, 'mo-karta2'); p.click('#vaQuest'); shot(p, 'mo-uppdrag'); p.click('#vaBack')
+    p.click('#worldBtn'); shot(p, 'mo-omraden'); p.click('#toMap')
+    r = p.evaluate("""() => { const V = AventyrInre.vaMoln;
+      for (let st = 0; st <= 5; st++) for (let i = 0; i < 300; i++) { const k = V.makeVag(st), S = (x) => k.w.reduce((t, v, j) => t + (k.sol[j] === x ? v : 0), 0); if (S(0) !== S(1) || !S(0) || k.w.some((v) => v < 1)) return 'våg';
+        const t = V.makeTavla(st); if (t.qs.length !== 5 || new Set(t.t).size !== 5 || t.qs.some((q) => new Set([q.right, ...q.wrong]).size !== 3)) return 'tavla ' + JSON.stringify(t.qs); }
+      return 'ok'; }""")
+    assert r == 'ok', r
+    assert not p.errors, p.errors
+    p.context.close()
+    done = json.loads(json.dumps(s))
+    s['extra'].update(parla='x', bubbel=[1], ubat=3, tavla=None, onskan='x', moln=[2], plufsspar='x')
+    s['extra']['beats'].update(erkant=False)
+    for size in h.SIZES:
+        for level in ('latt', 'svar'):
+            d[K] = json.loads(json.dumps({**s, 'here': True, 'area': 'moln'}))
+            d[K]['areas']['korall'] = dict(pos=5, beaten=[4], opened=[2])
+            p = boot(b, d, size, level); p.wait_for_selector('#go')
+            def fits(name):
+                shot(p, f'{size}-{level}-{name}')
+                assert p.evaluate('document.documentElement.scrollWidth <= innerWidth') and not p.errors, (size, level, name, p.errors)
+            side(p, 'mol-karta'); ok(p, 'ja'); fits('tavla'); p.click('#vaBack')
+            side(p, 'mol-hopp'); ok(p, 'ja'); fits('hopp'); p.click('#vaBack')
+            p.evaluate("AventyrInre.state.area = 'korall'; AventyrInre.renderMap()")
+            p.click('#go'); p.wait_for_selector('.va-stad'); fits('spar'); p.click('#vaBack')
+            side(p, 'kor-ord'); ok(p, 'ja'); fits('ord'); p.click('#vaBack')
+            p.evaluate("AventyrInre.state.areas.korall.pos = 7; AventyrInre.renderMap()")
+            side(p, 'kor-ubat'); ok(p, 'ja'); fits('ubat')
+            p.context.close()
+    return done
 
 
 def fresh():
@@ -860,7 +1013,7 @@ def main():
         assert not p.errors, p.errors
         p.context.close()
 
-        blom(b, snovul(b, ask(b, torr(b, svamp(b, now[K])))))
+        moln(b, korall(b, blom(b, snovul(b, ask(b, torr(b, svamp(b, now[K])))))))
 
         # 11. Alla lästa nivåer och storlekar: karta, fall och hopp får plats
         for size in h.SIZES:
@@ -879,7 +1032,7 @@ def main():
                 shot(p, f'{size}-{level}-hopp')
                 assert p.evaluate('document.documentElement.scrollWidth <= innerWidth') and not p.errors, p.errors
                 p.context.close()
-    print('Akt 3: sex områden från vykort till slut OK')
+    print('Akt 3: alla åtta områden från vykort till slut OK')
 
 
 if __name__ == '__main__':

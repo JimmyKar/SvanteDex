@@ -820,3 +820,50 @@ button.va-plats:has(b) { border: 3px dashed rgba(29,35,66,.45); border-radius: 2
 .va-sand { display: grid; grid-template-columns: repeat(var(--c), 1fr); gap: 6px; max-width: 560px; margin: 10px auto; }
 .va-sand button { height: 74px; border: 4px solid transparent; border-radius: 14px; background: #E3BF7E; font: inherit; font-size: 28px; font-weight: 800; color: #5A4632; display: grid; place-items: center; padding: 0; }
 .va-sand .tom { background: #F7EBCF; } .va-sand .ben { background: #B98E54; } .va-sand .lys { border-color: #F5B400; background: #FFE27A; }
+/* Korallstaden (aventyr-korallstaden.js) */
+.va-bubblor { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.va-bubblor i { position: absolute; bottom: -34px; width: var(--s); height: var(--s); border-radius: 50%; border: 2px solid rgba(255,255,255,.95); background: rgba(255,255,255,.35); animation: va-bubbla 11s linear infinite; }
+@keyframes va-bubbla { to { transform: translateY(-640px); } }
+.va-stad { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; max-width: 760px; margin: 10px auto; }
+.va-stad button { border: 4px solid transparent; border-radius: 18px; background: #EAF7FA; color: #1D2342; font: inherit; font-size: 18px; padding: 8px 4px; display: flex; flex-direction: column; align-items: center; gap: 4px; min-height: 100px; overflow-wrap: anywhere; }
+.va-stad button:disabled { opacity: .3; } .va-stad .right { border-color: #3FA34D; background: #DDF3DA; }
+.va-snackor { position: relative; height: 230px; max-width: 660px; margin: 10px auto; border-radius: 24px; background: linear-gradient(#A5DCEB, #F3E3BE 78%); }
+.va-snacka { position: absolute; bottom: 30px; width: 124px; height: 100px; margin-left: -62px; border: 0; background: none; padding: 0; transition: left .5s ease-in-out; }
+.va-snacka svg { position: relative; transition: transform .25s; } .va-snacka.opp svg { transform: translateY(-74px) rotate(-8deg); }
+.va-snacka .va-parla { display: none; position: absolute; left: 44px; bottom: 6px; width: 36px; height: 36px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff, #D9E6F2); border: 2px solid #8FA6BD; }
+.va-snacka.har.opp .va-parla { display: block; }
+.va-snacka.right svg path:first-child { fill: #BDE5B5; } .va-snacka.wrong svg path:first-child { fill: #C9CEDB; }
+.va-mening { min-height: 66px; max-width: 800px; margin: 8px auto; border-radius: 18px; background: #FFF9E3; padding: 12px 18px; font-size: 27px; } .va-mening span { color: #5A6180; font-size: 20px; }
+.va-bubb { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; padding: 16px 0 30px; }
+.va-bubb button { min-width: 92px; min-height: 78px; border: 3px solid #7FC1D6; border-radius: 999px; background: radial-gradient(circle at 32% 24%, #fff 0 9%, #D8F1F7 30%, #B5E1EC); font: inherit; font-size: 24px; font-weight: 800; color: #10204A; padding: 0 20px; translate: 0 var(--d); animation: va-gupp 3s ease-in-out infinite; }
+@keyframes va-gupp { 50% { transform: translateY(-7px); } }
+.va-bubb button:disabled { opacity: .18; } .va-bubb .fel { border-color: #E8483B; }
+.va-djup { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 26px; margin: 8px 0; }
+.va-sjo { display: grid; grid-template-columns: repeat(6, 56px); grid-auto-rows: 56px; border: 4px solid #2F93A8; border-radius: 18px; overflow: hidden; background: #BFE5EE; }
+.va-sjo span { position: relative; border: 1px solid rgba(47,147,168,.35); display: grid; place-items: center; } .va-sjo i { font-style: normal; font-size: 28px; }
+.va-sjo .lys { background: #FFE27A; } .va-sjo .start { box-shadow: inset 0 0 0 4px rgba(242,195,24,.7); }
+.va-sub { position: absolute; width: 50px; height: 36px; }
+.va-kompass { display: grid; grid-template-columns: repeat(3, 76px); grid-template-areas: '. n .' 'v d o' '. s .'; gap: 8px; }
+.va-kompass .btn { min-height: 72px; justify-content: center; padding: 0; font-size: 26px; } .k-N { grid-area: n; } .k-S { grid-area: s; } .k-O { grid-area: o; } .k-V { grid-area: v; } .va-kompass .k-dyk { grid-area: d; font-size: 21px; }
+/* Molntoppen (aventyr-molntoppen.js) */
+.va-molnhav { position: absolute; inset: 0; overflow: hidden; pointer-events: none; } .va-molnhav i { opacity: .4; }
+.va-molnhav i { position: absolute; left: 0; animation: va-segla 30s linear infinite; }
+@keyframes va-segla { from { transform: translateX(-140px); } to { transform: translateX(1080px); } }
+.va-torn { position: absolute; left: 1.5%; bottom: 2%; }
+.va-vagen { position: relative; height: 230px; max-width: 700px; margin: 0 auto; }
+.va-balk { position: absolute; left: 0; right: 0; bottom: 74px; display: flex; justify-content: space-between; border-bottom: 12px solid #8E5A2B; border-radius: 6px; transition: rotate .5s; }
+.va-skal { width: 46%; min-height: 96px; display: flex; flex-wrap: wrap-reverse; justify-content: center; align-content: flex-start; gap: 2px; }
+.va-fot { position: absolute; left: 50%; bottom: 0; width: 76px; height: 76px; margin-left: -38px; background: #B5793F; clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.va-tyngder { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; min-height: 66px; }
+.va-tyngd { position: relative; border: 0; background: none; padding: 4px; width: 86px; height: 58px; } .va-tyngd b { position: absolute; inset: 14px 0 0; text-align: center; font-size: 25px; color: #1D2342; }
+.va-tavla { display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; height: 210px; max-width: 640px; margin: 26px auto 0; padding: 0 16px; border-bottom: 4px solid #1D2342; background: repeating-linear-gradient(to top, #D5DEEE 0 2px, transparent 2px calc(100% / var(--n))); }
+.va-tavla > div { display: flex; align-items: flex-end; } .va-stapel { position: relative; width: 100%; border-radius: 10px 10px 0 0; background: linear-gradient(#F28C28, #FFC93C); }
+.va-stapel b { position: absolute; left: 0; right: 0; top: -28px; text-align: center; font-size: 22px; }
+.va-dagar { display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; max-width: 640px; margin: 4px auto 10px; padding: 0 16px; font-size: 26px; } .va-dagar span { display: flex; flex-direction: column; align-items: center; } .va-dagar b { font-size: 16px; }
+.va-onske { font-size: 110px; line-height: 1; color: #FFC93C; text-shadow: 0 0 26px #FFE27A; }
+.va-himmel { position: relative; height: 350px; max-width: 700px; margin: 6px auto; border-radius: 24px; overflow: hidden; background: linear-gradient(#7FA9E0, #E6EEF8); }
+.va-hmoln { position: absolute; top: 110px; transform: translateX(-50%); } .va-hmoln.bas { top: 262px; }
+.va-hopp { position: absolute; top: 196px; transform: translateX(-50%); transition: top .4s ease-out; z-index: 2; } .va-hopp.upp { top: 44px; } .va-hopp.faller { top: 340px; }
+.va-himmel.ner .va-hmoln, .va-himmel.ner .va-hopp { transition: top .36s; } .va-himmel.ner #mhT { top: 262px; } .va-himmel.ner #mhG { top: 420px; } .va-himmel.ner .va-hopp { top: 196px; }
+@media (max-width: 899px) { .va-bank > div { flex-wrap: wrap; } .va-sjo { grid-template-columns: repeat(6, 52px); grid-auto-rows: 52px; } }
+@media (prefers-reduced-motion: reduce) { .va-bubblor i { animation: none; bottom: auto; top: var(--t); } .va-bubb button { animation: none; } .va-molnhav i { animation: none; left: var(--x); } .va-balk { transition: none; } }

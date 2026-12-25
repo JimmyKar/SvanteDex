@@ -132,6 +132,8 @@
     stovel: ['Pölhoppspokal', S('<path d="M20 8h14v26c10 2 16 6 16 14H20z" fill="#FFC93C"/><path d="M20 48h30v5H20z" fill="#B8861B"/>'), null, 'Hoppa hela Pölhoppet helt torr', () => ((VA().hopp || {}).best || 0) >= 8],
     snacka: ['Havssnäcka', S('<path d="M30 50C10 46 6 26 18 14c12-10 34-4 36 14 0 12-10 18-18 14s-6-16 4-14" fill="#F7C9A9"/><path d="M14 22l12 8M12 34l12-2"/>'), null, 'Hjälp Wailmer hem', () => !!VA().beats.wailmer],
     skidor: ['Guldskidor', S('<path d="M18 6v44c0 5 8 5 8 0M36 6v44c0 5 8 5 8 0" fill="none" stroke="#D9A514" stroke-width="6"/><path d="M10 20h40"/>'), null, 'Åk Lavaskidor utan ett enda fel', () => (+(VA().skidor || {}).best || 0) >= 8],
+    parla: ['Clamperls pärla', S('<path d="M10 40c0-12 40-12 40 0-4 12-36 12-40 0z" fill="#F6B8C8"/><circle cx="30" cy="30" r="11" fill="#fff"/><circle cx="26" cy="26" r="3" fill="#CFEAF0" stroke="none"/>'), null, 'Hitta pärlan sju gånger i rad', () => (+(VA().parla || {}).best || 0) >= 7],
+    molnlampa: ['Molnlampa', S('<path d="M16 36c-12 0-12-16-1-17 0-12 18-14 21-4 12-3 16 8 10 13 4 4 0 8-5 8z" fill="#FFF6CF"/><path d="M22 42v6M32 42v10M42 42v5"/>'), null, 'Hoppa tio moln högt i Molnhoppet', () => (+(VA().moln || {}).best || 0) >= 10],
     rosett: ['Showens rosett', S('<path d="M30 26L10 14v24zM30 26l20-12v24z" fill="#E8679E"/><circle cx="30" cy="26" r="6" fill="#FFC93C"/><path d="M27 32l-6 20M33 32l6 20" fill="none"/>'), null, 'Samla alla fem band i Pokémon-showen', () => ((VA().show || {}).band || []).length >= 5]
   };
   const SPOTS = ['Vid fönstret', 'På väggen', 'I hörnet', 'Vid dörren', 'Mitt på golvet', 'Under taket'];

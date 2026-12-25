@@ -32,7 +32,7 @@
     return e;
   };
   const plufs = () => VA().plufs.namn || 'Plufs';
-  const plufsImg = () => VA().plufs.namn ? `<img class="me-pet va-plufs" src="${img(351)}" alt="${esc(plufs())}">` : '';
+  const plufsImg = () => VA().plufs.namn && !(VA().beats.plufsborta && !VA().beats.erkant) ? `<img class="me-pet va-plufs" src="${img(351)}" alt="${esc(plufs())}">` : '';
   // Samma knapp eller händelse i två länder: i Väderlandet körs fn, annars det som fanns förut.
   const inVaderDo = (n, fn) => { const old = AV[n]; AV[n] = (...x) => inVader() ? fn(...x) : old ? old(...x) : undefined; };
 
@@ -196,7 +196,7 @@
         ${e.bitar.length ? `<h2>${e.beats.halva ? 'Brevet' : 'Lappar'}</h2>${e.beats.halva ? brevHtml() : bitHtml()}` : ''}
         ${list.length ? `<h2>Fall</h2><div class="va-cases">${list.map((c) => `<button type="button" class="btn va-case${solved(c) ? ' done' : ' yellow'}" data-c="${c.id}"><b>${esc(c.title)}</b><span>${solved(c) ? 'Löst!' : 'Lös fallet'}</span></button>`).join('')}</div>` : ''}
         ${list.some(solved) ? `<h2>Ledtrådar</h2><ul class="mo-quests">${list.filter(solved).map((c) => `<li class="ok"><span class="mo-q-mark">${ICON.check}</span><span>${esc(c.clue)}</span></li>`).join('')}</ul>` : ''}
-        ${miss.length ? `<h2>Misstänkta</h2><div class="va-miss">${miss.map(([n, pic, t, , out]) => `<div class="${out() ? 'out' : ''}">${typeof pic === 'number' ? `<img src="${img(pic)}" alt="">` : PR.avatar(pic, 64)}<b>${esc(n)}</b><small>${out() ? 'Struken' : esc(t)}</small></div>`).join('')}</div>` : ''}
+        ${miss.length ? `<h2>Misstänkta</h2><div class="va-miss">${miss.map(([n, pic, t, , cleared]) => [n, pic, t, 0, () => cleared() || (e.bok.solved.includes('korall') && n !== 'Lilla Molnet')]).map(([n, pic, t, , out]) => `<div class="${out() ? 'out' : ''}">${typeof pic === 'number' ? `<img src="${img(pic)}" alt="">` : PR.avatar(pic, 64)}<b>${esc(n)}</b><small>${out() ? 'Struken' : esc(t)}</small></div>`).join('')}</div>` : ''}
       </section>`;
     speak(lead);
     $('#vaBack', view).addEventListener('click', renderMap);
@@ -232,7 +232,7 @@
         if (!solved(c)) { VA().bok.solved.push(c.id); save(); }
         const coins = AV.SD.earn(25, 'adv');
         await modal({ title: 'Fallet är löst!', big: true, text: `${c.clue} Du får ${coins} mynt.`, buttons: [['ok', 'Smart!', 'yellow']] });
-        if (c.done) await c.done();
+        if (c.done && await c.done() === 'keep') return; // fallet går över i en scen på kartan
         renderBook();
       }));
     };
@@ -324,9 +324,14 @@
   const findKecleon = async () => {
     const a = AV.area(), k = VA().kecleon;
     if (k.includes(a.id)) return;
-    k.push(a.id); save(); markSeen(352);
+    k.push(a.id);
+    // Åttonde gången följer den med. Allt sparas på en gång.
+    const joined = k.length >= VADER.length && !state.caught.includes(352), toTeam = state.team.length < 6;
+    if (joined) { (toTeam ? state.team : state.box).push(make(352, 45)); state.caught.push(352); }
+    save(); markSeen(352);
     const coins = AV.SD.earn(15, 'adv'), left = VADER.length - k.length;
     await modal({ title: 'Kecleon!', pic: 352, big: true, text: `Du såg randen på magen! Kecleon trodde att den var osynlig. Den skrattar, ger dig ${coins} mynt och springer iväg för att gömma sig igen.${left ? ` Den finns i varje område. Du har hittat den ${k.length} av ${VADER.length} gånger.` : ''}` });
+    if (joined) await modal({ title: 'Kecleon följer med!', pic: 352, big: true, text: `Du har hittat Kecleon på alla ${VADER.length} kartor. Den ger upp och vill hellre vara din vän! ${toTeam ? 'Den är nu med i ditt lag.' : 'Laget är fullt, så den vilar i lådan. Om du kan se den.'}`, buttons: [['ok', 'Hej, Kecleon!', 'yellow']] });
     renderMap();
   };
 
@@ -436,6 +441,6 @@
   MO_COLOR.malte = '#5A8FC4';
   MO_SIDES.malte = playMalte;
 
-  Object.assign(AV, { VA, VA_CASES: CASES, VA_MISS: MISS, VA_STORY: STORY, VA_QUESTS: QUESTS, VA_KECLEON: KECLEON, VA_CATCH: [], VA_PROGNOS: PROGNOS, vaShop: shop, brevHtml, bitHtml, plufs, plufsImg, kecleonHtml,
+  Object.assign(AV, { VA, VA_CASES: CASES, VA_MISS: MISS, VA_STORY: STORY, VA_QUESTS: QUESTS, VA_KECLEON: KECLEON, VA_CATCH: [[[352], 'hitta Kecleon på alla kartor']], VA_PROGNOS: PROGNOS, vaShop: shop, vaPlayCase: playCase, brevHtml, bitHtml, plufs, plufsImg, kecleonHtml,
     goVader, vaderCard, bindVaderCard, renderVaderStart: renderStart, renderVaderWorld: renderWorld, vaderBtns, vaderBind, vaderHint, renderBook, vaQuests: quests, vaNextGoal: nextGoal, MALTE_LOOK: MALTE, SOL_LOOK: SOL, REGN_LOOK: REGN });
 })();

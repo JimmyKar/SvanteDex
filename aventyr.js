@@ -320,8 +320,29 @@
         { id: 'blom-kod', type: 'mo', kind: 'blomkod', from: 3, x: 45, y: 88, label: 'Blomskrift' },
         { id: 'blom-foto', type: 'mo', kind: 'safari', from: 5, x: 30, y: 43, label: 'Fotosafari' },
         { id: 'blom-fossil', type: 'mo', kind: 'fossil', from: 6, x: 78, y: 10, label: 'Fossilverkstaden' }] },
-    { id: 'korall', land: 'vader', soon: true, name: 'Korallstaden', base: 39, bg: '#CFEAF0', wildColor: '#2F93A8', wildIcon: 'drop', badge: 'Pärlmärket' },
-    { id: 'moln', land: 'vader', soon: true, name: 'Molntoppen', base: 45, bg: '#E6EEF8', wildColor: '#6F9BD1', wildIcon: 'cloud', badge: 'Molnmärket' }
+    { id: 'korall', land: 'vader', name: 'Korallstaden', base: 39, layout: LAYOUT_A, mirror: true, bg: '#CFEAF0', deco: '#9FD3DE', road: '#F7E9CF', sky: '#7FC1D6',
+      wildLabel: 'Koraller', wildColor: '#2F93A8', wildIcon: 'drop',
+      wild: [[366, 22], [370, 20], [318, 14], [342, 10], [340, 10], [364, 9], [369, 8], [321, 4], [367, 4], [368, 4], [349, 3]],
+      night: [[319, 10], [356, 8], [302, 6]],
+      trainers: [['Ubåtskapten Sten', [[319, 48], [340, 48], [279, 49]]], ['Bubblan och Fenan', [[342, 53], [368, 53], [365, 54], [321, 55]]]],
+      leader: ['Pärlledaren Marina', [[370, 52], [367, 52], [369, 52], [319, 53], [321, 56]]], badge: 'Pärlmärket',
+      weather: { 11: 'regn' },
+      double: { 8: { sam: (e) => [[262, 49], [SAM_START[(e && e.start) || 252] + 2, 51]] } },
+      sides: [{ id: 'kor-bar', type: 'mo', kind: 'korbod', from: 0, x: 95, y: 46, label: 'Baren' },
+        { id: 'kor-parla', type: 'mo', kind: 'parlan', from: 1, x: 82, y: 27, label: 'Göm pärlan' },
+        { id: 'kor-ord', type: 'mo', kind: 'bubbelord', from: 3, x: 61, y: 85, label: 'Bubbelord' },
+        { id: 'kor-ubat', type: 'mo', kind: 'ubat', from: 6, x: 29, y: 12, label: 'Ubåten' }] },
+    { id: 'moln', land: 'vader', name: 'Molntoppen', base: 45, layout: LAYOUT_B, mirror: true, bg: '#E6EEF8', deco: '#FFFFFF', road: '#FFF6E0', sky: '#A9C4E6',
+      wildLabel: 'Moln', wildColor: '#6F9BD1', wildIcon: 'cloud',
+      wild: [[333, 20], [277, 16], [358, 14], [371, 12], [334, 10], [374, 9], [360, 9], [357, 6], [329, 6], [372, 5], [375, 4], [359, 4]],
+      night: [[337, 10], [356, 10], [354, 8]],
+      trainers: [['Vindfångaren Vidar', [[279, 54], [277, 54], [334, 55]]], ['Solbritt och Regnar', [[338, 59], [340, 59], [323, 60], [272, 61]]]],
+      leader: ['Molnledaren Idun', [[334, 54], [329, 54], [344, 55], [330, 55], [373, 58]]], badge: 'Molnmärket',
+      double: { 8: { sam: (e) => [[277, 55], [SAM_START[(e && e.start) || 252] + 2, 57]] } },
+      sides: [{ id: 'mol-bod', type: 'mo', kind: 'molbod', from: 1, x: 69, y: 14, label: 'Molnboden' },
+        { id: 'mol-karta', type: 'mo', kind: 'vaderkarta', from: 3, x: 55, y: 88, label: 'Vädertavlan' },
+        { id: 'mol-stjarna', type: 'mo', kind: 'onska', from: 5, x: 70, y: 43, label: 'Önskestjärnan' },
+        { id: 'mol-hopp', type: 'mo', kind: 'molnhopp', from: 6, x: 22, y: 10, label: 'Molnhoppet' }] }
   ];
   const AREA = Object.fromEntries([...AREAS, DEEP, SAFARI, MASTER, ...MORGON, NATTBORG, ...VADER].map((a) => [a.id, a]));
   const listOf = (land) => land === 'morgon' ? MORGON : land === 'vader' ? VADER : AREAS;
