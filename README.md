@@ -4,7 +4,7 @@ En Pokédex med spel för Svante (6 år) och Selma (9 år) på iPad. Allt är p�
 
 **Appen:** https://jimmykar.github.io/SvanteDex/. Öppna den i Safari och välj Dela → Lägg till på hemskärmen.
 
-> **Senast uppdaterad den 25 december 2026** (v115). Tränare och ledare i Morgonlandet får högre nivå om laget är starkt, och nivån låses vid första mötet. Pokémon-bilder som inte kommer fram hämtas igen av sig själva, och annars visas en reservbild. Senaste granskningen: [GRANSKNING-HELA-SPELET-V108.md](GRANSKNING-HELA-SPELET-V108.md).
+> **Senast uppdaterad den 25 december 2026** (v115). Tränare och ledare i Morgonlandet får högre nivå om laget är starkt, och nivån låses vid första mötet. Pokémon-bilder som inte kommer fram hämtas igen av sig själva, och annars visas en reservbild. **Nästa:** akt 3, Väderlandet, är planerad i PLAN.md (Plan 24) men inte byggd. Senaste granskningen: [GRANSKNING-HELA-SPELET-V108.md](GRANSKNING-HELA-SPELET-V108.md).
 
 ---
 

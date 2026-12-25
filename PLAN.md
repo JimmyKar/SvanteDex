@@ -732,7 +732,7 @@ Varje område har ett väder som har blivit tokigt, en egen sak att skratta åt,
 | 1 | **Pölbyn:** det regnar bara på torget | Normal | Plufs gömmer sig i barnets mössa. Första brevbiten sitter fast på en Zigzagoon | **Pölhoppet:** hoppa i rätt pölar, stava eller räkna |
 | 2 | **Svampskogen:** det snöar svampar | Gräs | Gängen bråkar om ett träd. Man bygger en egen koja | **Kojan:** hemlig bas som syskonet kan besöka |
 | 3 | **Torrhavet:** havet är borta | Kamp | Man går på havets botten och hjälper en strandad Wailmer hem | **Wailmer-rullen:** luta banan och rulla den till vattnet |
-| 4 | **Åskstaden:** blixtar varje kvart | Elektrisk | Solbritts tårar i en studio: hon har sparat sin brevhalva | **Pokémon-showen:** uppträd, välj rätt nummer till rätt publik och samla band |
+| 4 | **Åskstaden:** blixtar varje kvart | Elektrisk | Barnet ser Solbritt gråta bakom scenen. Hon har sparat sin brevhalva | **Pokémon-showen:** uppträd, välj rätt nummer till rätt publik och samla band |
 | 5 | **Snövulkanen:** en vulkan med snö på | Eld | De två gängen tvingas dela en skidlift. Två mot två med Sam | **Lavaskidor:** åk ner och välj rätt väg efter skyltar |
 | 6 | **Blomöknen:** öknen svämmar över av blommor | Psykisk | Ett gammalt foto visar två syskon med en flöjt | **Fossilverkstaden:** gräv fram och pussla ihop Lileep eller Anorith |
 | 7 | **Korallstaden:** under vattnet, i en luftbubbla | Vatten | Barnet förstår vem som rev brevet. Plufs springer bort, och man hittar den genom att läsa ledtrådar | **Ubåten:** styr med väderstreck och hitta skatter |
