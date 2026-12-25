@@ -116,7 +116,7 @@
     const wild = forced || rollWild();
     const p = BY_ID.get(wild.id);
     const sure = !!(forced && forced.sure), safari = !!area().safari && !forced;
-    const [rareText, chance] = sure ? ['Spårets Pokémon', 1] : forced && forced.chance ? [forced.label || rarity(wild.w)[0], forced.chance] : rarity(wild.w);
+    const [rareText, chance] = sure ? [forced.label || 'Spårets Pokémon', 1] : forced && forced.chance ? [forced.label || rarity(wild.w)[0], forced.chance] : rarity(wild.w);
     const isNew = !state.caught.includes(wild.id);
     markSeen(wild.id);
     const asked = new Set(); // samma läsfråga ställs inte två gånger om samma Pokémon

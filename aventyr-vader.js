@@ -152,6 +152,7 @@
           </button>`;
         }).join('')}
       </div>
+      ${AV.vaTorn.card()}
       <button type="button" class="area safari-card" id="homeBtn" style="background:#D6EEF7">
         <span class="area-icon" style="background:#3D8BEA">${MO_ICONS.flyg}</span>
         <span class="display">Flyget hem</span>
@@ -160,6 +161,7 @@
       </button>`;
     $('#toMap', view).addEventListener('click', renderMap);
     $('#homeBtn', view).addEventListener('click', goHome);
+    if ($('#tornBtn', view)) $('#tornBtn', view).addEventListener('click', () => AV.vaTorn.go());
     view.querySelectorAll('.area[data-a]').forEach((b) => b.addEventListener('click', () => {
       const a = AREA[b.dataset.a], prev = VADER[VADER.indexOf(a) - 1];
       const msg = a.soon ? `Vägen till ${a.name} byggs. Den blir klar snart!` : !unlocked(a) ? `Vinn ${prev.badge} i ${prev.name} först!` : '';
@@ -319,7 +321,7 @@
   const KECLEON = {};
   const kecleonHtml = (a, mx, my) => {
     const p = KECLEON[a.id];
-    return p && !VA().kecleon.includes(a.id) ? `<button type="button" class="va-kec" id="vaKec" style="left:${mx(p[0])}%;top:${my(p[1])}%" aria-label="En röd rand"><svg viewBox="0 0 40 20" width="40" height="20" aria-hidden="true"><path d="M2 14l6-9 6 9 6-9 6 9 6-9 6 9" fill="none" stroke="#C8453B" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/></svg></button>` : '';
+    return AV.vaRainbow() + (p && !VA().kecleon.includes(a.id) ? `<button type="button" class="va-kec" id="vaKec" style="left:${mx(p[0])}%;top:${my(p[1])}%" aria-label="En röd rand"><svg viewBox="0 0 40 20" width="40" height="20" aria-hidden="true"><path d="M2 14l6-9 6 9 6-9 6 9 6-9 6 9" fill="none" stroke="#C8453B" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/></svg></button>` : '');
   };
   const findKecleon = async () => {
     const a = AV.area(), k = VA().kecleon;
@@ -353,16 +355,17 @@
     const todo = VADER.find((x) => !x.soon && !state.badges.includes(x.id));
     if (todo) return [todo.name, todo === a ? `Följ stigen i ${todo.name} och vinn mot ${todo.leader[0]}.` : `Res till ${todo.name}. Där väntar ${todo.leader[0]}.`];
     if (openCases().length) return ['Detektivboken', 'Det finns ett fall att lösa!'];
+    if (AV.vaTorn.ready() && !VA().beats.fest) return ['Himmelstornet', a.castle ? 'Följ trappan upp till himlens väktare.' : 'Gå till tornet mellan molnen. Kaptenerna behöver hjälp!'];
     return null;
   };
   const renderQuests = () => {
     stopSpeaking();
     const list = quests(), goal = nextGoal(), open = list.filter(([ok]) => !ok), done = list.filter(([ok]) => ok);
     const li = ([ok, t, d]) => `<li class="${ok ? 'ok' : ''}"><span class="mo-q-mark">${ok ? ICON.check : ''}</span><span><b>${esc(t)}</b><br>${esc(d)}</span></li>`;
-    const goalText = goal ? `${goal[0]}. ${goal[1]}` : 'Så här långt är berättelsen klar. Vägen vidare byggs.';
+    const goalText = goal ? `${goal[0]}. ${goal[1]}` : 'Du räddade vädret i Väderlandet!';
     view.innerHTML = `<div class="bar"><button type="button" class="btn" id="vaBack">${I.back}Stigen</button>${stats()}</div>
       <section class="panel mo-box"><h1>Uppdragsboken</h1>
-        <div class="mo-next${goal ? '' : ' done'}"><div><span class="mo-next-tag">${goal ? 'Nästa steg' : 'Klart!'}</span><b>${esc(goal ? goal[0] : 'Bra jobbat')}</b><p class="read-text">${esc(goal ? goal[1] : 'Vägen vidare byggs. Under tiden kan du samla, hoppa i pölar och lösa Maltes prognoser.')}</p></div>
+        <div class="mo-next${goal ? '' : ' done'}"><div><span class="mo-next-tag">${goal ? 'Nästa steg' : 'Klart!'}</span><b>${esc(goal ? goal[0] : 'Bra jobbat')}</b><p class="read-text">${esc(goal ? goal[1] : 'Du räddade vädret! Nu kan du leta efter de legendariska, samla och slå dina rekord.')}</p></div>
           <button type="button" class="btn round" id="vaReadGoal" aria-label="Läs upp nästa steg">${I.speaker}</button></div>
         <h2 class="mo-more">Fler saker att göra <button type="button" class="btn round" id="vaRead" aria-label="Läs upp fler saker">${I.speaker}</button></h2>
         <ul class="mo-quests">${open.map(li).join('')}${done.map(li).join('')}</ul>
@@ -402,6 +405,7 @@
       if (state.badges.includes(a.id) && !e.beats[STORY[a.id].winBeat]) return { kind: 'leader', a };
       for (const [test, run] of STORY[a.id].more || []) if (test()) return { kind: 'more', run };
     }
+    if (AV.vaFinal.pending()) return { kind: 'more', run: AV.vaFinal.run };
     return null;
   };
   let busyStory = false;
@@ -415,6 +419,7 @@
   };
   const leaderWin = async (cfg, coins) => {
     const a = AV.area();
+    if (a.castle) { await AV.vaFinal.run(); return; } // Himmelstornet: finalen ritar egna skärmar
     await modal({ title: `Du fick ${cfg.badge}!`, big: true, fig: PR.avatar(TRAINER_LOOK[cfg.who] || {}, 120),
       text: `Du vann mot ${cfg.who} och fick 4 stjärnbollar och ${coins} mynt.`, buttons: [['ok', 'Hurra!', 'yellow']] });
     if (STORY[a.id] && !VA().beats[STORY[a.id].winBeat]) await STORY[a.id].win();
@@ -429,9 +434,10 @@
   inVaderDo('storyPending', vaderPending);
   inVaderDo('storyResume', resume);
   inVaderDo('morgonLeaderWin', leaderWin);
-  inVaderDo('morgonEndLabel', () => 'Vägen byggs');
-  inVaderDo('morgonEndReady', () => false);
-  inVaderDo('morgonEndHint', () => 'Du har klarat hela vägen hit!');
+  inVaderDo('morgonEndLabel', () => AV.vaTorn.label());
+  inVaderDo('morgonEndReady', () => AV.vaTorn.endReady());
+  inVaderDo('morgonEndGo', () => AV.vaTorn.go());
+  inVaderDo('morgonEndHint', () => AV.vaTorn.hint());
   const vaderHint = () => {
     if (openCases().length) return ' Det finns ett fall att lösa i Detektivboken.';
     return prognosDone() ? '' : ' Moln-Malte behöver hjälp med dagens prognos.';

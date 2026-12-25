@@ -4,7 +4,7 @@ En Pokédex med spel för Svante (6 år) och Selma (9 år) på iPad. Allt är p�
 
 **Appen:** https://jimmykar.github.io/SvanteDex/. Öppna den i Safari och välj Dela → Lägg till på hemskärmen.
 
-> **Senast uppdaterad den 25 december 2026** (v123). **Akt 3, Väderlandet, är öppen** för den som har klarat akt 2. Alla åtta områden går att spela. Berättelsen slutar spännande på Molntoppen: Himmelstornet syns, men vägen dit byggs. **Nästa:** Himmelstornet, slutet och efterspelet med de legendariska (PLAN.md, Plan 24, steg 8), sedan album, kläder, möbler, kapitelbok och en granskning (steg 9). Senaste granskningen: [GRANSKNING-HELA-SPELET-V108.md](GRANSKNING-HELA-SPELET-V108.md).
+> **Senast uppdaterad den 26 december 2026** (v124). **Akt 3, Väderlandet, är hel:** åtta områden, Himmelstornet, slutet och Stjärnkikaren med de tio legendariska. Öppen för den som har klarat akt 2. Alla Pokémon 252–386 går att få. **Nästa:** låt barnen spela och berätta vad som är roligt, för svårt eller för lätt. Sedan album, kläder, möbler, kapitelbok och en granskning av akt 3 (PLAN.md, Plan 24, steg 9). Senaste granskningen: [GRANSKNING-HELA-SPELET-V108.md](GRANSKNING-HELA-SPELET-V108.md).
 
 ---
 
@@ -203,7 +203,8 @@ En Pokédex med spel för Svante (6 år) och Selma (9 år) på iPad. Allt är p�
 - **Kecleon** följer med när man har hittat den på alla åtta kartor.
 - **Två mot två:** barnet väljer vem som ska träffas och vilken attack. Sam slår alltid på samma motståndare, extra hårt om den fortfarande är pigg (samarbete).
 - **Svårighet:** ungefär 1–2 förluster per ledare. Motståndarna passar lagets nivå, som i Morgonlandet.
-- **Himmelstornet** visar att vägen byggs. Då saknas bara Castform och de tio legendariska (377–386) bland de nya Pokémon.
+- **Himmelstornet** (efter alla åtta märken): brevet läses högt i stormen, flöjten spelas, och sedan väntar den sista striden mot Groudon, Kyogre och Rayquaza. Barnet målar den första regnbågen. Belöning: 300 mynt, 10 stjärnbollar, **Regnbågens mantel** (`r-regnbagsmantel`) och molnvännen i laget på riktigt. Regnbågen syns sedan på alla kartor i Väderlandet.
+- **Stjärnkikaren** (i tornet, efter slutet): gåtor som leder till tio legendariska. Först Groudon, Kyogre och Rayquaza, sedan Regirock, Regice och Registeel bakom dörrar som ställer frågor, sedan Latias och Latios, sedan Jirachi (efter tre önskningar vid Önskestjärnan) och sist Deoxys.
 
 ### Lillemors trädgård
 Lillemor är Morfar Anders fru. Hon älskar att odla och är duktig på slöjd. Hon är lång och smal, har runda glasögon och grått hår ner mot axlarna.
@@ -341,6 +342,7 @@ Knappen **Tillsammans** på startsidan syns när det finns minst två tränare. 
 | `aventyr-blomoknen.js` | Akt 3, Blomöknen: fotopusslet, Blomskrift, Fotosafari, Fossilverkstaden och fallet Fotot |
 | `aventyr-korallstaden.js` | Akt 3, Korallstaden: fallet Vem rev brevet?, spåren, Göm pärlan, Bubbelord och Ubåten |
 | `aventyr-molntoppen.js` | Akt 3, Molntoppen: Molnvågen, Vädertavlan, Önskestjärnan, Molnhoppet och striden mot kaptenerna |
+| `aventyr-himmelstornet.js` | Akt 3, Himmelstornet: brevet, flöjten, finalen med regnbågen, festen, slutet och Stjärnkikaren |
 | `aventyr-svampskogen.js` | Akt 3, Svampskogen: Svamptrappan, den hemliga kojan med syskonbesök, Slakoths göra-ingenting-tävling, Leta Shroomish, Karl-Johans bod och fallet S + R |
 | `aventyr-polbyn.js` | Akt 3, Pölbyn: Sicksackjakten, fallet Lappen från ingenstans, Pölhoppet, Regnboden, Sam och bråket på torget |
 | `aventyr-karta.js` | Välj första Pokémon, områden, kartan och stigen, festerna för 151 och 251, Safariparken, Mörka djupet och `window.Aventyr` |
@@ -362,7 +364,7 @@ Knappen **Tillsammans** på startsidan syns när det finns minst två tränare. 
 
 **Så hänger äventyrets filer ihop:** `aventyr`-filerna läses in i ordningen i `index.html` (`aventyr.js`, `-sidostigar`, `-fiske`, `-carl`, `-strid`, `-pussel`, `-drak`, `-mastar`, `-morgon`, `-ruinerna`, `-lyktstaden`, `-klocktornet`, `-virvel`, `-isgrottan`, `-stalberget`, `-nattborgen`, `-efter`, `-fortsatt`, `-huvudvag`, `-stuga`, `-karta`). Nya områden i Morgonlandet kan läggas i egna filer efter `-morgon` och fylla i krokarna där (se `index.html`). Var och en är en egen funktion som hämtar det den behöver från `window.AventyrInre` och lägger dit det som andra filer använder (`Object.assign(AV, {...})` sist i filen). Funktioner som finns i en fil längre fram hämtas med `fwd('namn')`. Det sparade läget (`state`) är ett och samma objekt i alla filer. Därför byts det aldrig ut: `resetState()` tömmer det i stället.
 
-**Länder:** (från v116 klarar koden också Väderlandet, `svantedex-p<id>-vader`, med åtta områden. `AV.land()` ger landet, `AV.away()` är sant utanför Kanto och `AV.landKey()` ger sparnyckeln.) `state` är antingen Kanto (`svantedex-p<id>-adventure`) eller Morgonlandet (`svantedex-p<id>-morgon`). `goLand()` i `aventyr.js` sparar det land man lämnar och lägger in det andra i samma `state`-objekt. `inMorgon()` och `landAreas()` säger vilket land som gäller. Morgonlandets områden ligger i `MORGON` (med `land: 'morgon'`, och `soon: true` för de som inte är byggda). `Aventyr.edit` ändrar alltid Kanto.
+**Länder:** (från v116 klarar koden också Väderlandet, `svantedex-p<id>-vader`, med åtta områden och Himmelstornet. `AV.land()` ger landet, `AV.away()` är sant utanför Kanto och `AV.landKey()` ger sparnyckeln.) `state` är antingen Kanto (`svantedex-p<id>-adventure`) eller Morgonlandet (`svantedex-p<id>-morgon`). `goLand()` i `aventyr.js` sparar det land man lämnar och lägger in det andra i samma `state`-objekt. `inMorgon()` och `landAreas()` säger vilket land som gäller. Morgonlandets områden ligger i `MORGON` (med `land: 'morgon'`, och `soon: true` för de som inte är byggda). `Aventyr.edit` ändrar alltid Kanto.
 
 ---
 

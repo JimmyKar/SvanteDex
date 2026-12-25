@@ -344,6 +344,7 @@
     let pack = '', straps = '';
     if (L.back && L.backType === 'cape') pack = `<path d="M38 80h44l14 62c-12 6-60 6-72 0z" fill="${L.back}"/>`;
     else if (L.back && L.backType === 'lyscape') pack = `<path d="M36 78h48l16 66c-13 7-67 7-80 0z" fill="#FFF3A0" opacity=".45"/><path d="M38 80h44l14 62c-12 6-60 6-72 0z" fill="${L.back}" stroke="#FFF3A0" stroke-width="2.5"/><circle cx="30" cy="120" r="2" fill="#FFF3A0"/><circle cx="92" cy="104" r="2" fill="#FFF3A0"/>`;
+    else if (L.back && L.backType === 'regnbage') pack = ['#E8483B', '#F28C28', '#F2C318', '#5FAE48', '#3D8BEA', '#8E5EA8'].map((c, i) => `<path d="M${38 + i * 44 / 6} 80h${44 / 6 + 0.4}l${(i - 2) * 4.67} ${i === 0 || i === 5 ? 62 : 65}h-12.4z" fill="${c}"/>`).join('');
     else if (L.back && L.backType === 'vingar') pack = `<path d="M38 84C18 66 4 80 8 112c8-10 18-14 30-16z" fill="${L.back}" stroke="#C9D6F0" stroke-width="2"/><path d="M82 84c20-18 34-4 30 28-8-10-18-14-30-16z" fill="${L.back}" stroke="#C9D6F0" stroke-width="2"/><path d="M14 98c6-6 14-8 22-8M106 98c-6-6-14-8-22-8" fill="none" stroke="#C9D6F0" stroke-width="2"/>`;
     else if (L.back && L.backType === 'surf') pack = `<g transform="rotate(14 96 92)"><rect x="86" y="36" width="22" height="112" rx="11" fill="${L.back}"/><rect x="95" y="40" width="4" height="104" fill="#fff" opacity=".7"/></g>`;
     else if (L.back) { pack = `<rect x="78" y="80" width="22" height="38" rx="8" fill="${L.back}"/><rect x="82" y="96" width="14" height="10" rx="3" fill="#000" opacity=".12"/>`; straps = '<path d="M44 80v40M76 80v40" stroke="#6B4423" stroke-width="3.5" opacity=".7"/>'; }
@@ -653,6 +654,7 @@
     { id: 'u-ficklampa', name: 'Ficklampa', slot: 'gear', price: 60, village: 'stal', set: {} },
     { id: 'b-ryggsack', name: 'Ryggsäck', slot: 'back', price: 50, village: 'stal', set: { back: '#E8483B', backType: 'pack' } },
     // Akt 2: belöning när morgonen är räddad (ges av aventyr-nattborgen.js)
+    { id: 'r-regnbagsmantel', name: 'Regnbågens mantel', slot: 'back', price: 0, reward: 'Rädda vädret i Väderlandet', set: { back: '#E8483B', backType: 'regnbage' } },
     { id: 'r-morgonmantel', name: 'Morgonsolens mantel', slot: 'back', price: 0, reward: 'Rädda morgonen i Morgonlandet', set: { back: '#F5B67A', backType: 'cape' } },
     // Kopplingar mellan akt 2 och akt 1
     { id: 'm-rismatta', name: 'Rismatta', slot: 'hem', price: 35, village: 'lykt', set: {} },

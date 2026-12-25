@@ -102,8 +102,8 @@
     f[a.id] = (+f[a.id] || 0) + 1; save();
     if (f[a.id] < 2) return;
     // I Nattborgen är det Sam som viskar tipset (Nattskuggan ger inga tips).
-    const sam = a.id === 'natt', who = sam ? 'Sam' : a.leader[0], look = sam ? AV.SAM_LOOK : AV.TRAINER_LOOK[who];
-    await modal({ title: sam ? 'Sam viskar ett tips' : `${who} ger dig ett tips`, fig: look ? PR.avatar(look, 120) : '', text: `Bra kämpat, ${ME.name}! ${TIPS[a.id]} ${sam ? 'Nattskuggan har ingen dryck kvar nu.' : 'Nästa gång använder jag ingen dryck.'} Glöm inte att vila på Center.`, buttons: [['ok', 'Tack!', 'yellow']] });
+    const sam = !!a.castle, who = sam ? 'Sam' : a.leader[0], look = sam ? AV.SAM_LOOK : AV.TRAINER_LOOK[who];
+    await modal({ title: sam ? 'Sam viskar ett tips' : `${who} ger dig ett tips`, fig: look ? PR.avatar(look, 120) : '', text: `Bra kämpat, ${ME.name}! ${TIPS[a.id]} ${a.id === 'torn' ? 'Himlens väktare vilar inte ens. Men du blir starkare varje gång!' : sam ? 'Nattskuggan har ingen dryck kvar nu.' : 'Nästa gång använder jag ingen dryck.'} Glöm inte att vila på Center.`, buttons: [['ok', 'Tack!', 'yellow']] });
   };
 
   // ---------- Motståndare som passar laget (v115) ----------

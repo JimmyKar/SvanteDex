@@ -804,7 +804,7 @@ def moln(b, s):
     p.reload(); p.evaluate(FAST); p.wait_for_selector('#go'); p.click('#go')
     assert 'Groudon' in ' '.join(scenes(p, 'mo-slut'))
     s = save(p)
-    assert s['extra']['beats']['idun'] and len(s['badges']) == 8 and p.locator('#go').is_disabled()
+    assert s['extra']['beats']['idun'] and len(s['badges']) == 8 and 'Himmelstornet' in p.inner_text('#go')
     shot(p, 'mo-karta2'); p.click('#vaQuest'); shot(p, 'mo-uppdrag'); p.click('#vaBack')
     p.click('#worldBtn'); shot(p, 'mo-omraden'); p.click('#toMap')
     r = p.evaluate("""() => { const V = AventyrInre.vaMoln;
@@ -834,6 +834,119 @@ def moln(b, s):
             side(p, 'kor-ubat'); ok(p, 'ja'); fits('ubat')
             p.context.close()
     return done
+
+
+def torn(b, s):
+    """Himmelstornet: resan dit, brevet, flöjten, slutstriden, avbrott i varje del av finalen, festen och Stjärnkikaren."""
+    d = fresh(); d[h.P + 'morgon']['here'] = False
+    s = json.loads(json.dumps(s))
+    d[K] = {**s, 'here': True, 'area': 'moln'}
+    p = boot(b, d); p.wait_for_selector('#go')
+    assert 'Till Himmelstornet' in p.inner_text('#go') and p.locator('#go').is_enabled()
+    p.click('#vaQuest'); assert 'Himmelstornet' in p.inner_text('.mo-next'); p.click('#vaBack')
+    p.click('#worldBtn'); assert p.locator('#tornBtn').count() == 1; p.click('#toMap')
+    p.click('#go')
+    assert 'balkongen' in ' '.join(scenes(p, 'to2-hej')) and save(p)['area'] == 'torn'
+    shot(p, 'to2-karta')
+    pos_in(p, 'torn', 5, [4]); assert 'Läs brevet' in p.inner_text('#go')
+    p.click('#go'); shot(p, 'to2-brev')
+    pick = "(l, ok) => l.find((x) => !x.disabled && (x.dataset.o === Aventyr.brev) === ok).click()"
+    p.locator('.pick').evaluate_all(pick, False); p.locator('.pick').evaluate_all(pick, False); assert p.locator('.va-tips').count() == 1
+    p.click('#brSe'); ok(p)
+    for i in range(6):
+        p.locator('.pick').evaluate_all(pick, True); p.wait_for_timeout(200)
+        if i == 3: shot(p, 'to2-brev2')
+    assert 'bästa vän' in ' '.join(scenes(p, 'to2-sys')) and save(p)['extra']['beats']['syskon']
+    pos_in(p, 'torn', 10, [4, 8]); assert 'flöjten' in p.inner_text('#go')
+    p.click('#go')
+    turn = "() => document.querySelector('.adv-modal') || (document.getElementById('flS') || {}).textContent === 'Nu spelar ni!'"
+    for i in range(5):  # två fel först
+        p.wait_for_function(turn, timeout=20000)
+        song = p.evaluate('Aventyr.flojt')
+        if i < 2:
+            p.locator(f'[data-t="{(song[0] + 1) % 5}"]').click(); p.wait_for_timeout(300); continue
+        if i == 2: shot(p, 'to2-flojt')
+        for k in song:
+            p.locator(f'[data-t="{k}"]').click()
+        p.wait_for_timeout(300)
+    p.wait_for_selector('.adv-modal', timeout=20000)
+    assert 'väktare' in ' '.join(scenes(p, 'to2-ray')) and save(p)['extra']['beats']['flojt']
+    state(p, "s.team = [1, 2, 3, 4, 5, 6].map(() => A.make(365, 95))"); pos_in(p, 'torn', 11, [4, 8])
+    coins = h.read(p)[h.P + 'wallet']['coins']; balls = save(p)['balls']
+    p.click('#go'); shot(p, 'to2-strid'); fight(p)
+    for _ in range(9):
+        if 'ännu svårare' in ok(p):
+            break
+    assert len(save(p)['badges']) == 8
+    def again():
+        p.reload(); p.evaluate(FAST); p.wait_for_selector('#go'); scenes(p); assert 'Fortsätt' in p.inner_text('#go'); p.click('#go')
+    again(); ok(p); ok(p)  # avbrott före regnbågen
+    p.wait_for_selector('.va-farg')
+    p.click('[data-f="3"]')
+    for i in range(6):
+        p.click(f'[data-f="{i}"]')
+        if i == 3: shot(p, 'to2-regnbage')
+    p.wait_for_selector('.adv-modal'); assert save(p)['extra']['beats']['regnbage']
+    again()  # avbrott före Plufs
+    for _ in range(3): ok(p, name='to2-plufs')
+    assert 'är din' in ok(p) and 351 in save(p)['caught']
+    p.wait_for_selector('#toNext'); shot(p, 'to2-fest')
+    w = h.read(p)[h.P + 'wallet']
+    assert 'r-regnbagsmantel' in w['owned'] and w['coins'] >= coins + 300 and save(p)['balls'] >= balls + 10
+    n, bb = w['coins'], save(p)['balls']
+    again()  # avbrott i festen: inget ges två gånger
+    p.wait_for_selector('#toNext'); p.click('#toNext'); shot(p, 'to2-slut'); p.click('#toNext'); p.wait_for_selector('#go')
+    s1 = save(p)
+    assert h.read(p)[h.P + 'wallet']['coins'] == n and s1['balls'] == bb and [m['id'] for m in s1['team'] + s1['box']].count(351) == 1 and s1['extra']['beats']['fest']
+    assert p.locator('#go').is_disabled() and p.locator('.va-regnb').count() == 1
+    shot(p, 'to2-karta2')
+
+    # Stjärnkikaren: fel svar, lås, önskningar och alla tio
+    order = [383, 382, 384, 377, 378, 379, 380, 381, 385, 386]
+    for i, lid in enumerate(order):
+        side(p, 'torn-kikare')
+        if i in (0, 5): shot(p, f'to2-kikare{i}')
+        if lid == 385:
+            p.click('[data-l="385"]')
+            if save(p)['extra']['onskan']['n'] < 3:
+                assert 'önska' in ok(p); p.click('#vaBack'); state(p, "s.extra.onskan.n = 3"); side(p, 'torn-kikare'); p.click('[data-l="385"]')
+        else:
+            p.click(f'[data-l="{lid}"]')
+        leg = p.evaluate('(id) => AventyrInre.vaHimmel.LEG.find((x) => x[0] === id)', lid)
+        if i == 0:
+            shot(p, 'to2-gata'); p.locator(f'.adv-modal [data-k]:not([data-k="{leg[1]}"]):not([data-k="nej"])').first.click(); p.wait_for_timeout(60)
+        ok(p, leg[1]); ok(p)
+        for q in (leg[6] if len(leg) > 6 else []):
+            ok(p, q[1], 'to2-las' if i == 3 else None)
+        if len(leg) > 6: ok(p)
+        p.wait_for_selector('#ball')
+        for _ in range(30):
+            if p.locator('.adv-modal').count():
+                break
+            p.locator('.pick').evaluate_all('l => { const b = l.find((x) => x.dataset.o === Aventyr.question.answer); if (b && !b.classList.contains("right")) b.click(); }')
+            p.wait_for_timeout(150)
+        assert 'Hurra' in ok(p, 'ok'); p.wait_for_selector('#go')
+    assert set(order) <= set(save(p)['caught'])
+    side(p, 'torn-kikare'); assert 'alla tio' in p.inner_text('#view'); shot(p, 'to2-kikare-klar'); p.click('#vaBack')
+    for i in range(252, 387):
+        assert p.evaluate('(i) => Aventyr.whereIs(i).length', i), i
+    p.click('#worldBtn'); p.click('.area[data-a="pol"]'); scenes(p); shot(p, 'to2-pol'); assert p.locator('.va-regnb').count() == 1 and not p.locator('.va-regn').count()
+    p.click('#worldBtn'); p.click('#tornBtn'); ok(p); p.wait_for_selector('[data-side=torn-kikare]')
+    assert not p.errors, p.errors
+    s = save(p); p.context.close()
+    for size in h.SIZES:
+        for level in ('latt', 'svar'):
+            d[K] = json.loads(json.dumps({**s, 'here': True, 'area': 'torn'}))
+            d[K]['areas']['torn'] = dict(pos=5, beaten=[4], opened=[2]); d[K]['extra']['beats'].update(syskon=False, flojt=False)
+            p = boot(b, d, size, level); p.wait_for_selector('#go')
+            def fits(name):
+                shot(p, f'{size}-{level}-{name}')
+                assert p.evaluate('document.documentElement.scrollWidth <= innerWidth') and not p.errors, (size, level, name, p.errors)
+            p.click('#go'); fits('brev'); p.click('#vaBack')
+            state(p, "s.extra.beats.syskon = true; s.areas.torn = { pos: 10, beaten: [4, 8], opened: [2, 10] }")
+            p.click('#go'); p.wait_for_selector('.va-flojt'); fits('flojt'); p.click('#vaBack')
+            pos_in(p, 'torn', 11, [4, 8, 11]); side(p, 'torn-kikare'); fits('kikare')
+            p.context.close()
 
 
 def fresh():
@@ -1013,7 +1126,7 @@ def main():
         assert not p.errors, p.errors
         p.context.close()
 
-        moln(b, korall(b, blom(b, snovul(b, ask(b, torr(b, svamp(b, now[K])))))))
+        torn(b, moln(b, korall(b, blom(b, snovul(b, ask(b, torr(b, svamp(b, now[K]))))))))
 
         # 11. Alla lästa nivåer och storlekar: karta, fall och hopp får plats
         for size in h.SIZES:
@@ -1032,7 +1145,7 @@ def main():
                 shot(p, f'{size}-{level}-hopp')
                 assert p.evaluate('document.documentElement.scrollWidth <= innerWidth') and not p.errors, p.errors
                 p.context.close()
-    print('Akt 3: alla åtta områden från vykort till slut OK')
+    print('Akt 3: hela vägen från vykort till slut OK')
 
 
 if __name__ == '__main__':

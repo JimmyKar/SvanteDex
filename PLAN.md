@@ -685,7 +685,7 @@ Inte bestämt än:
 - Hur alla nya personer ser ut (frågas när de byggs).
 - Senare kanske: utveckling av vänskap (Crobat, Espeon, Umbreon) och av byte med syskonet (Steelix, Scizor, Kingdra).
 
-# Plan 24: Akt 3 – Väderlandet (öppen sedan v119, steg 1–7 klara)
+# Plan 24: Akt 3 – Väderlandet (öppen sedan v119, steg 1–8 klara)
 
 **Förälderns önskemål:** bra historia och kul spel går först, med roliga extrauppdrag och sidospel. Vädertemat är okej tills vidare. Selma klarade akt 2 på juldagen och striderna var ganska enkla, så akt 3 ska vara lite svårare. Inga nya familjefigurer nu. Hitta inte på utseenden på dem som väntar på beskrivning.
 
@@ -786,8 +786,8 @@ Varje område har ett väder som har blivit tokigt, en egen sak att skratta åt,
    - [x] **Blomöknen** ✅ v122 (`aventyr-blomoknen.js`). Fotot visar syskonen, flöjten och ett litet grått moln i hörnet: Plufs var deras Pokémon och brevbärare. Flöjten är i två delar: Solbritt har sin runt halsen, Regnar rör i kakaon med sin. Plufs har erkänt att det är den på fotot, men inte vad som hände med brevet. **Det ska den berätta i Korallstaden.** Simulatorn: 1,4–1,7 förluster mot Mira med bra drag.
    - Kvar att använda: barnet har hela brevet men har inte fått tag i kaptenerna, för de har åkt åt varsitt håll. Sam har sagt att det svåraste är att berätta när man har gjort något dumt.
 7. [x] **Korallstaden och Molntoppen.** ✅ v123 (`aventyr-korallstaden.js`, `aventyr-molntoppen.js`). Plufs har erkänt och fått förlåtelse och ska själv lämna brevet. Solbritt och Regnar kämpade ihop två mot två utan att märka det, och Solbritt kände igen Lilla Molnet. Maskinerna går inte att stänga av. Groudon och Kyogre är vakna. Idun har sagt att bara en hel flöjt kan väcka himlens väktare. Simulatorn med bra drag: Marina 0,4–1,1 förluster, Idun 1,0–2,6.
-8. [ ] Himmelstornet, slutet och efterspelet. Att knyta ihop: brevet läses högt, flöjtens två halvor (halsbandet och kakaopinnen), Rayquaza, regnbågen, Önskestjärnan och Jirachi (`onskan`), Plufs kan bli fångad (351), Mormor Mollys vantar. Kvar att fånga: 351 och 377–386.
-9. [ ] Album, kläder, möbler, kapitelbok och en granskning av hela akten.
+8. [x] **Himmelstornet, slutet och efterspelet.** ✅ v124 (`aventyr-himmelstornet.js`). Alla 252–386 går nu att få. Slutstriden: 1,1–2,2 förluster i simulatorn med bra drag. Testat med avbrott i varje del av finalen. Rättade också vit text på vita knappar i mörka rutor (syntes i Nattborgen).
+9. [ ] Album (även det hemliga märket för den som löser brevet tidigt), kläder och möbler från Väderlandet, kapitelbok, belöning för alla 386 och en granskning av hela akten. **Fråga först barnen vad de tyckte.**
 
 Varje område släpps först när det går att spela från början till slut, är simulerat och är testat med gamla sparningar. Området efter det sista färdiga visar "Vägen lagas", som i akt 2.
 

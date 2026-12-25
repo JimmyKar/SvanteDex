@@ -22,7 +22,7 @@
 
   // ---------- Kartan: regnet över torget ----------
   // Före ledaren regnar det nedåt på torget. Efteråt har maskinerna gjort att det regnar uppåt.
-  MO_EXTRA.pol = (a, STOPS, mx, my) => `<span class="va-regn${VA().beats.tora ? ' up' : ''}" aria-hidden="true">${Array.from({ length: 14 }, (_, i) => `<i style="left:${(i * 37) % 100}%;--t:${(i * 29) % 80}%;animation-delay:${(i * 0.23) % 1.4}s"></i>`).join('')}</span>${AV.kecleonHtml(a, mx, my)}`;
+  MO_EXTRA.pol = (a, STOPS, mx, my) => VA().beats.regnbage ? AV.kecleonHtml(a, mx, my) : `<span class="va-regn${VA().beats.tora ? ' up' : ''}" aria-hidden="true">${Array.from({ length: 14 }, (_, i) => `<i style="left:${(i * 37) % 100}%;--t:${(i * 29) % 80}%;animation-delay:${(i * 0.23) % 1.4}s"></i>`).join('')}</span>${AV.kecleonHtml(a, mx, my)}`;
 
   MO_ARRIVE.pol = async () => {
     await modal({ title: 'Pölbyn', text: 'Titta på torget! Där öser regnet ner. Men bara där. Bredvid torget skiner solen, och en tant solar sig med stövlar på.' });

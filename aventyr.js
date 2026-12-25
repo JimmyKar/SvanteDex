@@ -344,7 +344,15 @@
         { id: 'mol-stjarna', type: 'mo', kind: 'onska', from: 5, x: 70, y: 43, label: 'Önskestjärnan' },
         { id: 'mol-hopp', type: 'mo', kind: 'molnhopp', from: 6, x: 22, y: 10, label: 'Molnhoppet' }] }
   ];
-  const AREA = Object.fromEntries([...AREAS, DEEP, SAFARI, MASTER, ...MORGON, NATTBORG, ...VADER].map((a) => [a.id, a]));
+  // Himmelstornet: finalen i akt 3. Ligger inte i VADER och ger inget märke, precis som Nattborgen. Öppnas av beats.idun.
+  const TORN = { id: 'torn', land: 'vader', castle: true, name: 'Himmelstornet', base: 51, layout: LAYOUT_BORG, mirror: false, bg: '#D9CFF0', deco: '#C3B4E4', road: '#FFF4D6', sky: '#8E86C9',
+    wildLabel: 'Trappor', wildColor: '#7A62B3', wildIcon: 'cloud',
+    wild: [[344, 18], [354, 16], [356, 14], [334, 12], [337, 10], [338, 10], [359, 8], [375, 8], [282, 6], [330, 6]],
+    trainers: [['Tornväktaren Klang', [[375, 60], [344, 60], [337, 61]]], ['Blixt och Dunder', [[310, 62], [295, 62], [354, 63], [306, 64]]]],
+    double: { 8: { sam: (e) => [[262, 61], [SAM_START[(e && e.start) || 252] + 2, 63]] } },
+    leader: ['Himlens väktare', [[383, 60], [382, 60], [384, 63]]], badge: null,
+    sides: [{ id: 'torn-kikare', type: 'mo', kind: 'kikaren', from: 11, x: 82, y: 17, label: 'Stjärnkikaren' }] };
+  const AREA = Object.fromEntries([...AREAS, DEEP, SAFARI, MASTER, ...MORGON, NATTBORG, ...VADER, TORN].map((a) => [a.id, a]));
   const listOf = (land) => land === 'morgon' ? MORGON : land === 'vader' ? VADER : AREAS;
   const landAreas = () => listOf(LAND);
 
@@ -471,7 +479,7 @@
   const secretOpen = () => puzzleDone() && MAIN.every((a) => state.badges.includes(a.id));
   const badgeTotal = () => away() ? landAreas().length : MAIN.length + (secretOpen() || state.badges.includes('drak') ? 1 : 0);
   const unlocked = (a) => {
-    if (a.castle) return !!(state.extra && state.extra.beats && state.extra.beats.kartahel);
+    if (a.castle) return !!(state.extra && state.extra.beats && state.extra.beats[a.land === 'vader' ? 'idun' : 'kartahel']);
     if (a.land) { const l = listOf(a.land), i = l.indexOf(a); return !a.soon && (i === 0 || state.badges.includes(l[i - 1].id)); }
     if (a.secret) return secretOpen(); const i = AREAS.indexOf(a); return i === 0 || state.badges.includes(AREAS[i - 1].id);
   };
@@ -573,7 +581,7 @@
   const TYPE_ROWS = [['water', 'fire'], ['fire', 'grass'], ['grass', 'water'], ['electric', 'water'], ['flying', 'grass'], ['rock', 'fire'], ['ground', 'electric'], ['psychic', 'fighting'], ['ice', 'dragon']];
 
   Object.assign(AV, {
-    MASTER, MORGON, NATTBORG, VADER, SAM_START, KEY, MKEY, VKEY, landKey, LOCKED, locked, rawOf, inMorgon, inVader, away, land: () => LAND, readVader, longNight, landAreas, goLand, readMorgon, editKanto,
+    MASTER, MORGON, NATTBORG, VADER, TORN, SAM_START, KEY, MKEY, VKEY, landKey, LOCKED, locked, rawOf, inMorgon, inVader, away, land: () => LAND, readVader, longNight, landAreas, goLand, readMorgon, editKanto,
     MAIN, puzzleDone, secretOpen, badgeTotal,
     SD, ME, PR, fmt, LV, BY_ID, TYPES, img, tint, esc, speak, stopSpeaking, I, wordsHtml, shuffle, markSeen,
     view, toast, heightText, heightCmp, $, wait, reduced, pick, SUPER, effect, movesFor, EVOLVE, RULES, maxHp, make,

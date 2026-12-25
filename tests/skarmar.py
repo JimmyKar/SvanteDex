@@ -35,7 +35,7 @@ def vader():
     m['here'] = False
     m['extra'].setdefault('beats', {})['slut'] = True
     s = json.loads(json.dumps(m))
-    beats = {k: True for k in ['ulla', 'ek', 'brev', 'tora'] + ['arrive-' + a for a in ids('VADER')]}
+    beats = {k: True for k in ['ulla', 'ek', 'brev', 'tora', 'idun', 'torn', 'syskon', 'flojt', 'regnbage', 'plufsfri', 'lon', 'slut', 'fest'] + ['arrive-' + a for a in ids('VADER')]}
     s.update(land='vader', here=True, area='pol', areas={}, badges=[], extra=dict(intro=True, start=252, plufs=dict(namn='Plufs'), bitar=[], beats=beats))
     s['team'] = [dict(s['team'][0], id=253, lvl=30)]
     d[h.P + 'vader'] = s
@@ -60,7 +60,7 @@ def main():
                         p.screenshot(path=shots / f'{size}-{name}-{where or "hem"}.png')
                 bad += [f'{size} {name}: {e}' for e in p.errors]
                 p.context.close()
-            for land, areas in (('adventure', ids('AREAS') + ['djupet', 'safari', 'mastar']), ('morgon', ids('MORGON') + ['natt']), ('vader', ids('VADER'))):
+            for land, areas in (('adventure', ids('AREAS') + ['djupet', 'safari', 'mastar']), ('morgon', ids('MORGON') + ['natt']), ('vader', ids('VADER') + ['torn'])):
                 for a in areas:
                     # först i området, mitt på stigen och framme hos ledaren
                     for pos in ((3,) if a in ('djupet', 'safari') else (4,) if a == 'mastar' else (0, 5, 11)):

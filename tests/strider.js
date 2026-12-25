@@ -12,7 +12,7 @@ const BY = new Map(ctx.POKEMON.map((p) => [p.id, p]));
 const { EVOLVE, maxHp, xpNeed: need, movesFor, damage, foeBoost, bestMove: best, foeMove, pairRound, potionHp, xpGain, matchLift, easedLift, leaderTrick } = require('../regler.js')(BY);
 const AREAS = [...run(cut(/ {2}const MORGON = \[[\s\S]*?\n {2}\];/), 'MORGON'), run(cut(/ {2}const NATTBORG = \{[\s\S]*?\};/), 'NATTBORG')];
 run(cut(/ {2}const SAM_START = .*;/), 'SAM_START');
-const VADER = run(cut(/ {2}const VADER = \[[\s\S]*?\n {2}\];/), 'VADER').filter((a) => !a.soon); // akt 3
+const VADER = [...run(cut(/ {2}const VADER = \[[\s\S]*?\n {2}\];/), 'VADER').filter((a) => !a.soon), run(cut(/ {2}const TORN = \{[\s\S]*?\};\n/), 'TORN')]; // akt 3
 
 let R = Math.random;
 const seed = (s) => { R = () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; };
