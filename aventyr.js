@@ -16,8 +16,15 @@
   // Akt 2: Morgonlandet sparas för sig i svantedex-p<id>-morgon (samma form som äventyret, plus land: 'morgon' och here).
   // here = true betyder att tränaren är i Morgonlandet just nu. Kanto-sparningen i KEY rörs inte under tiden.
   const MKEY = PR.key('morgon');
+  // Akt 3: Väderlandet sparas likadant i svantedex-p<id>-vader (land: 'vader').
+  const VKEY = PR.key('vader');
+  // Alla länder. LANDS[land].key är sparnyckeln. Kanto är hemma och har inget here.
+  const LANDS = { kanto: { key: KEY }, morgon: { key: MKEY }, vader: { key: VKEY } };
+  const landOf = (key) => Object.keys(LANDS).find((l) => LANDS[l].key === key);
   let LAND = 'kanto';
   const inMorgon = () => LAND === 'morgon';
+  const inVader = () => LAND === 'vader';
+  const away = () => LAND !== 'kanto'; // i något av de nya länderna
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
   const pick = (a) => a[Math.floor(Math.random() * a.length)];
@@ -243,19 +250,22 @@
     wild: [[198, 20], [228, 18], [200, 15], [93, 15], [215, 12], [229, 8], [94, 6], [197, 3]],
     trainers: [['Skuggvakten Mörk', [[198, 50], [228, 51], [93, 52]]], ['Skuggvakten Natt', [[215, 51], [200, 52], [229, 53]]]],
     leader: ['Nattskuggan', [[198, 52], [229, 53], [197, 54], [94, 55], [248, 57]]], badge: null };
-  const AREA = Object.fromEntries([...AREAS, DEEP, SAFARI, MASTER, ...MORGON, NATTBORG].map((a) => [a.id, a]));
-  const landAreas = () => inMorgon() ? MORGON : AREAS;
+  // Akt 3: områdena i Väderlandet (Plan 24 i PLAN.md). Tom tills det första området är byggt.
+  const VADER = [];
+  const AREA = Object.fromEntries([...AREAS, DEEP, SAFARI, MASTER, ...MORGON, NATTBORG, ...VADER].map((a) => [a.id, a]));
+  const listOf = (land) => land === 'morgon' ? MORGON : land === 'vader' ? VADER : AREAS;
+  const landAreas = () => listOf(LAND);
 
   // ---------- Sparat läge ----------
   const fresh = () => ({ v: 2, uid: 1, team: [], box: [], caught: [], balls: 5, potions: 1, badges: [], area: 'skog', areas: {} });
   // Sparskydd: skilj på en sparning som saknas (ny spelare) och en som finns men inte går att läsa
   // (trasig text, okänd version, eller att lagringen inte svarar). En oläsbar sparning skrivs ALDRIG över:
   // landet låses (LOCKED), inget sparas där, och äventyret visar en ruta för en vuxen (renderLocked i aventyr-karta.js).
-  const LOCKED = { kanto: false, morgon: false };
+  const LOCKED = { kanto: false, morgon: false, vader: false };
   const rawOf = (k) => { try { return localStorage.getItem(k); } catch (e) { return undefined; } };
   // Kom ihåg exakt det som den här fliken har läst eller själv sparat för tränaren.
   // En annan flik kan hinna spara medan den här sover, även före nästa storage-händelse.
-  const known = new Map([[KEY, rawOf(KEY)], [MKEY, rawOf(MKEY)]]);
+  const known = new Map(Object.values(LANDS).map(({ key }) => [key, rawOf(key)]));
   let paused = false;
   const pauseTab = (failedRead) => {
     if (paused) return;
@@ -297,9 +307,9 @@
     if (raw === null) return null;
     try {
       const s = JSON.parse(raw);
-      if (PR.validAdventure(s, key === MKEY)) return s;
+      if (PR.validAdventure(s, key !== KEY)) return s;
     } catch {}
-    LOCKED[key === MKEY ? 'morgon' : 'kanto'] = true;
+    LOCKED[landOf(key)] = true;
     return null;
   };
   let state = readLand(KEY);
@@ -312,12 +322,15 @@
   }
   if (!state) state = fresh();
   const freshMorgon = () => ({ v: 2, land: 'morgon', here: true, uid: 1, team: [], box: [], caught: [], balls: 5, potions: 2, badges: [], area: 'farje', areas: {}, extra: {} });
+  const freshVader = () => ({ v: 2, land: 'vader', here: true, uid: 1, team: [], box: [], caught: [], balls: 5, potions: 2, badges: [], area: 'pol', areas: {}, extra: {} });
+  const FRESH = { kanto: fresh, morgon: freshMorgon, vader: freshVader };
   const readMorgon = () => readLand(MKEY);
+  const readVader = () => readLand(VKEY);
   // Ett skrivfel (till exempel full lagring) visas en gång, så att en vuxen kan hjälpa till.
   let warned = false;
   const writeFail = () => { if (warned) return; warned = true; try { SD.toast('Det gick inte att spara äventyret. Be en vuxen om hjälp.'); } catch (e) {} };
   const write = (key, value) => {
-    if (LOCKED[key === MKEY ? 'morgon' : 'kanto'] || !isCurrent()) return false;
+    if (LOCKED[landOf(key)] || !isCurrent()) return false;
     try {
       const raw = JSON.stringify(value);
       if (raw !== known.get(key)) localStorage.setItem(key, raw);
@@ -325,49 +338,49 @@
       return true;
     } catch { writeFail(); return false; }
   };
-  const save = () => write(inMorgon() ? MKEY : KEY, state);
-  const locked = () => LOCKED[inMorgon() ? 'morgon' : 'kanto'];
-  { const m = readMorgon(); if (m && m.here) { save(); state = m; LAND = 'morgon'; } }
+  const landKey = () => LANDS[LAND].key;
+  const save = () => write(landKey(), state);
+  const locked = () => LOCKED[LAND];
+  for (const [land, m] of [['vader', readVader()], ['morgon', readMorgon()]]) if (m && m.here && !away()) { save(); state = m; LAND = land; }
   // Byt innehåll i samma objekt i stället för att byta objektet, så att alla äventyrsfiler ser samma läge.
   const replaceState = (o) => { for (const k of Object.keys(state)) delete state[k]; Object.assign(state, o); };
-  // Börja om: töm samma objekt. Bara i Kanto (i Morgonlandet finns ingen knapp för att börja om).
-  const resetState = () => replaceState(inMorgon() ? freshMorgon() : fresh());
-  // Resa mellan Kanto och Morgonlandet. Det land man lämnar sparas först.
+  const resetState = () => replaceState(FRESH[LAND]());
+  // Resa mellan länderna. Det land man lämnar sparas först, med here: false om det inte är Kanto.
   const goLand = (to) => {
     if (to === LAND) return true;
     if (!isCurrent()) return false;
-    if (to === 'morgon') {
-      if (!locked() && !save()) return false;
-      const m = readMorgon() || freshMorgon();
-      m.here = true;
-      if (!LOCKED.morgon && !write(MKEY, m)) return false;
-      LAND = 'morgon'; replaceState(m);
-    } else {
-      if (!locked() && !write(MKEY, { ...state, here: false })) return false;
-      const k = readLand(KEY);
-      LAND = 'kanto'; replaceState(k || fresh());
+    if (!LANDS[to]) return false;
+    if (!locked() && !write(landKey(), away() ? { ...state, here: false } : state)) return false;
+    const next = readLand(LANDS[to].key) || FRESH[to]();
+    if (to !== 'kanto') {
+      next.here = true;
+      if (!LOCKED[to] && !write(LANDS[to].key, next)) {
+        if (away()) write(landKey(), state); // resan blev inte av: tränaren är kvar där hen var
+        return false;
+      }
     }
+    LAND = to; replaceState(next);
     return true;
   };
-  // Byten och gåvor till Kanto kan också ske medan tränaren är i Morgonlandet.
+  // Byten och gåvor till Kanto kan också ske medan tränaren är i ett annat land.
   const editKanto = (fn) => {
     if (LOCKED.kanto || !isCurrent()) return;
-    const k = inMorgon() ? readLand(KEY) : state;
+    const k = away() ? readLand(KEY) : state;
     if (!k || k.v !== 2) return;
     const mk = (id, lvl) => { const m = { uid: k.uid++, id, lvl, xp: 0, hp: 0 }; m.hp = maxHp(m); return m; };
-    const result = fn(k, { make: inMorgon() ? mk : make, maxHp });
+    const result = fn(k, { make: away() ? mk : make, maxHp });
     if (write(KEY, k)) return result;
   };
   save();
-  const area = () => { const a = AREA[state.area]; return a && !a.soon && !!a.land === inMorgon() ? a : landAreas()[0]; };
+  const area = () => { const a = AREA[state.area]; return a && !a.soon && (a.land || 'kanto') === LAND ? a : landAreas()[0]; };
   const prog = () => (state.areas[state.area] = state.areas[state.area] || { pos: 0, beaten: [], opened: [] });
   // Drakfjället öppnas när pusslet är klart och alla sju vanliga märken är vunna.
   const puzzleDone = () => !!(state.extra && state.extra.puzzle && state.extra.puzzle.done);
   const secretOpen = () => puzzleDone() && MAIN.every((a) => state.badges.includes(a.id));
-  const badgeTotal = () => inMorgon() ? MORGON.length : MAIN.length + (secretOpen() || state.badges.includes('drak') ? 1 : 0);
+  const badgeTotal = () => away() ? landAreas().length : MAIN.length + (secretOpen() || state.badges.includes('drak') ? 1 : 0);
   const unlocked = (a) => {
     if (a.castle) return !!(state.extra && state.extra.beats && state.extra.beats.kartahel);
-    if (a.land) { const i = MORGON.indexOf(a); return !a.soon && (i === 0 || state.badges.includes(MORGON[i - 1].id)); }
+    if (a.land) { const l = listOf(a.land), i = l.indexOf(a); return !a.soon && (i === 0 || state.badges.includes(l[i - 1].id)); }
     if (a.secret) return secretOpen(); const i = AREAS.indexOf(a); return i === 0 || state.badges.includes(AREAS[i - 1].id);
   };
 
@@ -468,7 +481,7 @@
   const TYPE_ROWS = [['water', 'fire'], ['fire', 'grass'], ['grass', 'water'], ['electric', 'water'], ['flying', 'grass'], ['rock', 'fire'], ['ground', 'electric'], ['psychic', 'fighting'], ['ice', 'dragon']];
 
   Object.assign(AV, {
-    MASTER, MORGON, NATTBORG, KEY, MKEY, LOCKED, locked, rawOf, inMorgon, longNight, landAreas, goLand, readMorgon, editKanto,
+    MASTER, MORGON, NATTBORG, VADER, KEY, MKEY, VKEY, landKey, LOCKED, locked, rawOf, inMorgon, inVader, away, land: () => LAND, readVader, longNight, landAreas, goLand, readMorgon, editKanto,
     MAIN, puzzleDone, secretOpen, badgeTotal,
     SD, ME, PR, fmt, LV, BY_ID, TYPES, img, tint, esc, speak, stopSpeaking, I, wordsHtml, shuffle, markSeen,
     view, toast, heightText, heightCmp, $, wait, reduced, pick, SUPER, effect, movesFor, EVOLVE, RULES, maxHp, make,

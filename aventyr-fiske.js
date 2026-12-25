@@ -132,9 +132,9 @@
     stopSpeaking();
     const f = FISH();
     // Bara platserna i det land man är i, och även fiskar som bara nappar på kvällen.
-    const places = Object.keys(FISH_POOLS).filter((pl) => !!(AV.AREA[pl] && AV.AREA[pl].land) === AV.inMorgon());
+    const places = Object.keys(FISH_POOLS).filter((pl) => ((AV.AREA[pl] && AV.AREA[pl].land) || 'kanto') === AV.land());
     const poolOf = (pl) => { const day = FISH_POOLS[pl].map(([id]) => id), night = (NIGHT_FISH[pl] || []).map(([id]) => id).filter((id) => !day.includes(id)); return [...day.map((id) => [id, false]), ...night.map((id) => [id, true])]; };
-    const saveKey = AV.inMorgon() ? 'morgon' : 'adventure';
+    const saveKey = AV.away() ? AV.land() : 'adventure';
     let rivals = [];
     try {
       rivals = (JSON.parse(localStorage.getItem('svantedex-profiles') || '{}').list || []).map((pr) => {

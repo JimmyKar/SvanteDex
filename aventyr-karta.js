@@ -86,6 +86,7 @@
   // ---------- Områden ----------
   const renderWorld = () => {
     if (inMorgon()) return AV.renderMorgonWorld();
+    if (AV.inVader()) return AV.renderVaderWorld();
     stopSpeaking();
     view.innerHTML = `
       <div class="bar"><button type="button" class="btn" id="toMap">${I.back}Stigen</button>${stats()}</div>
@@ -139,7 +140,7 @@
   // Räkna varje nummer en gång, även om samma art finns i båda länderna.
   const party251 = () => {
     const reward = 'r-celebikrans';
-    if (PR.owns(reward)) return;
+    if (PR.owns(reward) || AV.inVader()) return;
     let other;
     if (inMorgon()) {
       try { other = JSON.parse(localStorage.getItem(KEY)); } catch { return; }
@@ -382,7 +383,7 @@
     const celebrate = async () => {
       if (!map.isConnected) return;
       if (view.querySelector('.adv-modal')) { setTimeout(celebrate, 300); return; }
-      if (!inMorgon() && caughtCount() >= 151 && !EX().all151) await party151();
+      if (!AV.away() && caughtCount() >= 151 && !EX().all151) await party151();
       if (map.isConnected) party251();
     };
     setTimeout(celebrate, 300);
@@ -497,12 +498,12 @@
   // Sparningen för landet finns men går inte att läsa. Inget skrivs över. En vuxen kan kopiera texten.
   const renderLocked = () => {
     AV.stopSpeaking();
-    const key = inMorgon() ? AV.MKEY : AV.KEY, raw = AV.rawOf(key);
+    const key = AV.landKey(), raw = AV.rawOf(key);
     const text = 'Äventyret går inte att öppna just nu. Inget har tagits bort. Be en vuxen om hjälp.';
     view.innerHTML = `<div class="bar"><a class="btn" href="#spel">${I.back}Spel</a><span></span></div>
       <section class="panel adv-locked"><h1>Äventyret vilar</h1>
         <p class="read-text">${esc(text)}</p>
-        ${inMorgon() && !AV.LOCKED.kanto ? '<button type="button" class="btn yellow big" id="lockHome">Åk hem till Kanto</button>' : ''}
+        ${AV.away() && !AV.LOCKED.kanto ? '<button type="button" class="btn yellow big" id="lockHome">Åk hem till Kanto</button>' : ''}
         <details><summary>För vuxna</summary>
           <p class="small">Sparningen <code>${esc(key)}</code> finns men kunde inte läsas (trasig text, okänd version eller lagringen svarar inte). Appen har inte ändrat den. Kopiera texten nedan och spara den någonstans innan något annat görs. Töm inte Safari.</p>
           <textarea readonly rows="6" class="adv-locked-raw">${esc(raw == null ? '' : String(raw))}</textarea>
@@ -517,7 +518,7 @@
     });
   };
   window.Aventyr = {
-    render: () => { if (AV.locked()) renderLocked(); else if (!state.team.length) { if (inMorgon()) AV.renderMorgonStart(); else renderStart(); } else renderMap(); },
+    render: () => { if (AV.locked()) renderLocked(); else if (!state.team.length) { if (inMorgon()) AV.renderMorgonStart(); else if (AV.inVader()) AV.renderVaderStart(); else renderStart(); } else renderMap(); },
     whereIs,
     // Används av syskon.js för byten: ändra sparat läge för tränaren som spelar nu.
     // I Morgonlandet ändras Kanto-sparningen direkt, så att julklappar, byten och trädgården hamnar i Kanto som förut.

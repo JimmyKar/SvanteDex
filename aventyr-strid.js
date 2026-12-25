@@ -300,7 +300,7 @@
     };
     // Ledarna i Morgonlandet tänker mer (v111): en dryck och ett byte per strid. Båda kostar ledarens tur.
     // Efter två förluster mot samma ledare gör hen inget av det (se AV.leaderLoss). Simulera med node tests/strider.js.
-    const clever = cfg.kind === 'leader' && AV.inMorgon() && !cfg.onWin && !(((state.extra || {}).forlust || {})[area().id] >= 2)
+    const clever = cfg.kind === 'leader' && AV.away() && !cfg.onWin && !(((state.extra || {}).forlust || {})[area().id] >= 2)
       ? { drink: 1, swap: 1 } : { drink: 0, swap: 0 };
     const leaderTrick = async () => {
       const foe = foes[fi], t = RULES.leaderTrick(clever, foes, fi, me);
@@ -333,7 +333,7 @@
     const gainXp = async (foe) => {
       // Glada Pokémon i Mitt hus får 25 % mer erfarenhet. Huset hör till Kanto, så bara där
       // (Morgonlandets Pokémon har egna nummer som kan vara samma som i Kanto).
-      const happy = window.Hus && !AV.inMorgon() ? window.Hus.happyUids() : [];
+      const happy = window.Hus && !AV.away() ? window.Hus.happyUids() : [];
       const msgs = [];
       for (const m of state.team) {
         const tired = m.hp <= 0;
@@ -475,7 +475,7 @@
       healAll();
       save();
       await modal({ title: 'Alla i laget är trötta.', text: wildFight ? 'Ni vilar en stund här. Sedan kan ni träna mer eller gå vidare!' : 'Ni går tillbaka två steg och vilar. Sedan får du försöka igen!', buttons: [['ok', 'Okej', 'yellow']] });
-      if (cfg.kind === 'leader' && AV.inMorgon() && AV.leaderLoss) await AV.leaderLoss(area()); // tips efter två förluster (aventyr-huvudvag.js)
+      if (cfg.kind === 'leader' && AV.away() && AV.leaderLoss) await AV.leaderLoss(area()); // tips efter två förluster (aventyr-huvudvag.js)
       renderMap();
     };
     draw(wildFight ? `${name(me)} vill kämpa mot ${name(foes[0])}!` : cfg.kind === 'mewtwo' ? 'Mewtwo svävar fram ur mörkret!' : `${cfg.who} skickar ut ${name(foes[0])}!`);
@@ -569,7 +569,7 @@
       <div class="bar"><button type="button" class="btn" id="toMap">${I.back}Stigen</button>${stats()}</div>
       <div class="adv-head"><h1>Mitt lag</h1><span>${state.team.length} av 6</span></div>
       <div class="team-grid">${state.team.map((m, i) => card(m, 'team', i)).join('')}</div>
-      <div class="adv-head"><h2>Vilar i lådan</h2><span>${inMorgon() ? `Fångade här: ${new Set(state.caught).size}` : `Fångade: ${caughtCount()} av 151`}</span></div>
+      <div class="adv-head"><h2>Vilar i lådan</h2><span>${AV.away() ? `Fångade här: ${new Set(state.caught).size}` : `Fångade: ${caughtCount()} av 151`}</span></div>
       ${state.box.length > 1 ? `<div class="box-sort" role="group" aria-label="Sortera lådan">${BOX_SORTS.map(([k, l]) => `<button type="button" class="btn${boxSort === k ? ' yellow' : ''}" data-sort="${k}" aria-pressed="${boxSort === k}">${l}</button>`).join('')}</div>` : ''}
       ${state.box.length ? `<div class="team-grid">${boxView.map((m, i) => card(m, 'box', i)).join('')}</div>` : '<p class="hint" style="font-size:18px">Här hamnar Pokémon när laget är fullt.</p>'}
       <div class="adv-head"><h2>Märken</h2><span>${state.badges.length} av ${badgeTotal()}</span></div>

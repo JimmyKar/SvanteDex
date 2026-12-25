@@ -119,11 +119,11 @@ if (window.Profiles) {
   let seen = new Set();
   try { seen = new Set(JSON.parse(localStorage.getItem(K('seen')) || '[]')); } catch (e) {}
   const saveSeen = () => { PR.saveJSON(K('seen'), [...seen]); };
-  // Fångade Pokémon (v107): läses från äventyrets båda länder (Kanto och Morgonlandet). Bara läsning, sparar aldrig.
+  // Fångade Pokémon (v107): läses från äventyrets alla länder. Bara läsning, sparar aldrig.
   // En nyckel som saknas eller inte går att läsa ger bara inga markeringar.
   const readCaught = () => {
     const s = new Set();
-    for (const k of ['adventure', 'morgon']) {
+    for (const k of ['adventure', 'morgon', 'vader']) {
       try { const o = JSON.parse(localStorage.getItem(K(k)) || 'null'); if (o && Array.isArray(o.caught)) o.caught.forEach((id) => { if (Number.isInteger(id)) s.add(id); }); } catch (e) {}
     }
     return s;

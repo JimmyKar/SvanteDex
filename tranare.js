@@ -92,8 +92,8 @@
       if (entry && !list.some((p) => p.id === entry[1])) throw Error();
       const kind = entry ? entry[2] : k.slice('svantedex-'.length);
       const v = JSON.parse(raw);
-      if (kind === 'adventure' || kind === 'morgon') {
-        if (!validAdventure(v, kind === 'morgon')) throw Error();
+      if (['adventure', 'morgon', 'vader'].includes(kind)) {
+        if (!validAdventure(v, kind !== 'adventure')) throw Error();
       } else if (kind === 'wallet') {
         if (!validWallet(v)) throw Error();
       } else if (['seen', 'fav', 'stories'].includes(kind)) {
@@ -168,19 +168,19 @@
   const copyDone = () => { if (!data.broken) try { localStorage.setItem(COPY_KEY, new Date().toISOString()); } catch (e) {} };
 
   // ---------- Börja om äventyret, med ångerkopia ----------
-  // Bara från föräldrarsidan. Tar bort Kanto och skickar hem tränaren från Morgonlandet, vars sparning finns kvar.
-  // Ångerkopian SvanteDex:angra-<id> = { saved, adventure, morgon } har råtexten från innan och ligger kvar tills man ångrar eller börjar om igen.
+  // Bara från föräldrarsidan. Tar bort Kanto och skickar hem tränaren från Morgonlandet eller Väderlandet, vars sparningar finns kvar.
+  // Ångerkopian SvanteDex:angra-<id> = { saved, adventure, morgon, vader } har råtexten från innan och ligger kvar tills man ångrar eller börjar om igen.
   const undoKey = (id) => `SvanteDex:angra-${id}`;
   const readUndo = (id) => { try { const u = JSON.parse(localStorage.getItem(undoKey(id))); return u && typeof u.adventure === 'string' ? u : null; } catch (e) { return null; } };
   const restartAdventure = (id) => {
-    const ak = `svantedex-p${id}-adventure`, mk = `svantedex-p${id}-morgon`;
-    const adventure = localStorage.getItem(ak), morgon = localStorage.getItem(mk);
+    const ak = `svantedex-p${id}-adventure`, adventure = localStorage.getItem(ak);
     if (adventure === null) return false;
-    let home = null;
-    if (morgon !== null) { try { const m = JSON.parse(morgon); if (m && m.here) home = JSON.stringify({ ...m, here: false }); } catch (e) {} }
+    const other = Object.fromEntries(['morgon', 'vader'].map((l) => [l, localStorage.getItem(`svantedex-p${id}-${l}`)]));
+    const home = [];
+    for (const [l, raw] of Object.entries(other)) if (raw !== null) { try { const m = JSON.parse(raw); if (m && m.here) home.push([`svantedex-p${id}-${l}`, JSON.stringify({ ...m, here: false })]); } catch (e) {} }
     try {
-      localStorage.setItem(undoKey(id), JSON.stringify({ saved: new Date().toISOString(), adventure, morgon })); // först kopian, sedan ändringen
-      if (home) localStorage.setItem(mk, home);
+      localStorage.setItem(undoKey(id), JSON.stringify({ saved: new Date().toISOString(), adventure, ...other })); // först kopian, sedan ändringen
+      for (const [k, raw] of home) localStorage.setItem(k, raw);
       localStorage.removeItem(ak);
       return true;
     } catch (e) { return false; }
@@ -190,9 +190,11 @@
     if (!u) return false;
     try {
       localStorage.setItem(`svantedex-p${id}-adventure`, u.adventure);
-      // Morgonlandet har inte kunnat ändras sedan dess utan en ny mästartitel. Sätt bara tillbaka det om det är orört.
-      const mk = `svantedex-p${id}-morgon`, now = localStorage.getItem(mk);
-      if (typeof u.morgon === 'string' && now !== null) { try { const a = JSON.parse(u.morgon), b = JSON.parse(now); if (JSON.stringify({ ...a, here: false }) === JSON.stringify(b)) localStorage.setItem(mk, u.morgon); } catch (e) {} }
+      // De andra länderna har inte kunnat ändras sedan dess utan en ny mästartitel. Sätt bara tillbaka dem om de är orörda.
+      for (const l of ['morgon', 'vader']) {
+        const k = `svantedex-p${id}-${l}`, now = localStorage.getItem(k);
+        if (typeof u[l] === 'string' && now !== null) { try { const a = JSON.parse(u[l]), b = JSON.parse(now); if (JSON.stringify({ ...a, here: false }) === JSON.stringify(b)) localStorage.setItem(k, u[l]); } catch (e) {} }
+      }
       localStorage.removeItem(undoKey(id));
       return true;
     } catch (e) { return false; }
@@ -214,7 +216,10 @@
   // Hur många Pokémon tränaren kan se i SvanteDex. Kanto (1–151) för alla. De nya (akt 2) syns först när man är Mästare.
   const KANTO = 151;
   const isChampion = (id) => { const adv = readJSON(keyFor(id, 'adventure'), null); return !!(adv && adv.extra && adv.extra.master && adv.extra.master.champ > 0); };
-  const dexMax = (id = activeId()) => id && isChampion(id) ? Math.max(KANTO, ...POKEMON.map((p) => p.id)) : KANTO;
+  // Akt 3 (252 och uppåt) syns först när AKT3 är true och tränaren har klarat akt 2 (beats.slut i Morgonlandet).
+  const MORGON_MAX = 251, AKT3 = false;
+  const vaderOpen = (id = activeId()) => { if (!AKT3 || !id || !isChampion(id)) return false; const m = readJSON(keyFor(id, 'morgon'), null); return !!(m && m.extra && m.extra.beats && m.extra.beats.slut); };
+  const dexMax = (id = activeId()) => !id || !isChampion(id) ? KANTO : vaderOpen(id) ? Math.max(...POKEMON.map((p) => p.id)) : MORGON_MAX;
   const dexList = (id) => { const m = dexMax(id); return POKEMON.filter((p) => p.id <= m); };
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const say = (t) => { if (window.SD) window.SD.speak(t); };
@@ -1063,7 +1068,7 @@
 
   window.Profiles = {
     canSave, saveJSON,
-    validAdventure, activeId, current, key, KANTO, dexMax, dexList, avatar, face, genitive, chooseAgain, LEVELS, step, textLevel, skillResult, readSkill,
+    validAdventure, activeId, current, key, KANTO, MORGON_MAX, vaderOpen, dexMax, dexList, avatar, face, genitive, chooseAgain, LEVELS, step, textLevel, skillResult, readSkill,
     ITEMS, ITEM, isOn, wear, wallet, saveWallet, earn, spend, owns, buy, buyAt, setLook, checkRewards, TOGGLE, DAILY_MINI,
     renderStart: (root) => { if (data.broken) renderBroken(root); else if (data.list.length) renderPicker(root); else renderCreate(root); }
   };

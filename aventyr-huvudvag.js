@@ -111,7 +111,7 @@
   // lock = false visar bara vad som skulle gälla nu (Professor Carls tips).
   const isObj = (o) => !!o && typeof o === 'object' && !Array.isArray(o);
   AV.matched = (a, i, s, lock) => {
-    if (a.land !== 'morgon' || !['trainer', 'leader'].includes(s.kind)) return { team: s.team, lift: 0, locked: true };
+    if (!a.land || !['trainer', 'leader'].includes(s.kind)) return { team: s.team, lift: 0, locked: true };
     const ex = MO(), all = isObj(ex.niva) ? ex.niva : {}, mine = isObj(all[a.id]) ? all[a.id] : {};
     const boss = s.kind === 'leader', losses = boss && isObj(ex.forlust) ? +ex.forlust[a.id] || 0 : 0;
     const locked = Number.isFinite(mine[i]);
