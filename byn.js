@@ -34,7 +34,7 @@
   const open = (v) => !v.need || badges().includes(v.need[0]);
 
   // Flikarna som finns i garderob.js. Där är man i sin egen garderob, inte i en by.
-  const OWN = { farga: 'Färgverkstaden', rita: 'Rita ett märke', outfits: 'Mina outfits' };
+  const OWN = { farga: 'Färgverkstaden', rita: 'Rita ett märke', outfits: 'Mina outfits', foto: 'Fotoautomaten', rosett: 'Rosetter' };
   const ui = { tab: 'shop', cat: 'klanning', pick: null, village: 'mode', back: '#spel' };
 
   const render = (back) => {
@@ -118,7 +118,7 @@
           <div class="bubble"><span class="keeper">${PR.face(v.look, 52)}<b>${esc(v.keeper)}</b></span><p>${esc(say)}</p><button type="button" class="btn round" id="sayB" aria-label="Läs högt">${I.speaker}</button></div>
           <div class="mirror" id="mirror" style="background:${v.bg}">
             ${PR.avatar(preview, 210)}
-            ${look.companion ? `<img class="mirror-pet" src="${img(look.companion)}" alt="">` : ''}
+            ${look.companion ? `<span class="mirror-pet"><img src="${img(look.companion)}" alt="">${window.Foto ? window.Foto.med(look.companion) : ''}</span>` : ''}
           </div>
           <span class="mirror-name display">${esc(ME.name)}</span>
         </div>
@@ -129,7 +129,7 @@
           <div class="tabs2">
             <button type="button" class="btn${ui.tab === 'shop' ? ' on' : ''}" data-tab="shop">Affären</button>
             <button type="button" class="btn${ui.tab === 'wardrobe' ? ' on' : ''}" data-tab="wardrobe">Min garderob</button>
-            ${window.Garderob ? [['farga', 'Färga'], ['rita', 'Rita'], ['outfits', 'Outfits']].map(([k, l]) => `<button type="button" class="btn${ui.tab === k ? ' on' : ''}" data-tab="${k}">${l}</button>`).join('') : ''}
+            ${window.Garderob ? [['farga', 'Färga'], ['rita', 'Rita'], ['outfits', 'Outfits'], ['foto', 'Foto'], ['rosett', 'Rosetter']].map(([k, l]) => `<button type="button" class="btn${ui.tab === k ? ' on' : ''}" data-tab="${k}">${l}</button>`).join('') : ''}
           </div>
           ${own ? own.html(ui.tab) : ''}
           <div class="chips by-cats" ${own ? 'hidden' : ''}>

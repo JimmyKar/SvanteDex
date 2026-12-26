@@ -305,7 +305,7 @@
             </button>`;
         }).join('')}
         ${a.land ? AV.moExtra(a, STOPS, mx, my) : ''}${sides}${gardenBtn}${palmBtn}${spotHtml(a.id, mx, my)}${berries}${doorBtn}${glitterBtn}
-        <span class="me" style="left:${mx(cur.x)}%;top:${my(cur.y)}%"><span class="me-name">${esc(ME.name)}</span><span class="me-row">${PR.avatar(ME.look, 44)}${ME.look.companion ? `<img class="me-pet" src="${img(ME.look.companion)}" alt="">` : ''}${inMorgon() ? AV.helperImgs() : AV.inVader() ? AV.plufsImg() : ''}</span></span>
+        <span class="me" style="left:${mx(cur.x)}%;top:${my(cur.y)}%"><span class="me-name">${esc(ME.name)}</span><span class="me-row">${PR.avatar(ME.look, 44)}${ME.look.companion ? `<span class="me-med"><img class="me-pet" src="${img(ME.look.companion)}" alt="">${window.Foto ? window.Foto.med(ME.look.companion) : ''}</span>` : ''}${inMorgon() ? AV.helperImgs() : AV.inVader() ? AV.plufsImg() : ''}</span></span>
       </div>
       <div class="adv-foot">
         ${leadTired ? `<p class="tired-note">${esc(name(state.team[0]))} är trött och står först i laget. ${STOPS.some((s, i) => s.kind === 'center' && i <= pos) ? 'Tryck på Center för att vila, eller' : 'Ge en dryck under Laget, eller'} sätt en pigg Pokémon först under Laget.</p>` : ''}

@@ -202,7 +202,7 @@
         const gift = edit && hv >= 3 && !gifts.got.includes(m.uid) && ([...(today() + m.uid)].reduce((a, c) => a + c.charCodeAt(0), 0) % 2 === 0);
         return `<button type="button" class="hus-pet${edit ? ' drag' : ''}" data-uid="${m.uid}" style="left:${pp[0]}%;top:${pp[1]}%" ${edit ? '' : 'disabled'}>
           ${santa ? SANTA : ''}${night ? '<span class="hus-zzz">Zzz</span>' : ''}
-          <img src="${img(m.id)}" alt="${esc(BY_ID.get(m.id).name)}"><span class="hus-hearts">${'♥'.repeat(hv)}${'♡'.repeat(5 - hv)}</span></button>
+          <img src="${img(m.id)}" alt="${esc(BY_ID.get(m.id).name)}">${h === house && window.Foto ? window.Foto.med(m.id) : ''}<span class="hus-hearts">${'♥'.repeat(hv)}${'♡'.repeat(5 - hv)}</span></button>
           ${gift ? `<button type="button" class="hus-gift" data-gift="${m.uid}" style="left:${pp[0] + 6}%;top:${pp[1] - 4}%" aria-label="En present">${sticker('stjarna', 30)}</button>` : ''}`;
       }).join('')}
     </div>`;

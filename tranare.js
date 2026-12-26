@@ -98,7 +98,7 @@
         if (!validWallet(v)) throw Error();
       } else if (['seen', 'fav', 'stories'].includes(kind)) {
         if (!Array.isArray(v)) throw Error();
-      } else if (v === null || (['skill', 'house', 'stuga', 'album', 'memory', 'chapters', 'matte', 'syskon', 'jul', 'tradgard', 'uppdrag', 'garderob'].includes(kind) && !object(v))) throw Error();
+      } else if (v === null || (['skill', 'house', 'stuga', 'album', 'memory', 'chapters', 'matte', 'syskon', 'jul', 'tradgard', 'uppdrag', 'garderob', 'foto'].includes(kind) && !object(v))) throw Error();
     }
     return list.map((p) => p.name).join(', ');
   };

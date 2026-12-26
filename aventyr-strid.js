@@ -544,7 +544,7 @@
   // ---------- Laget ----------
   const card = (m, where, i) => `
     <div class="tm${where === 'team' && i === 0 ? ' lead' : ''}">
-      <span class="tm-pic" style="background:${tint(BY_ID.get(m.id).types[0], 30)}"><img src="${img(m.id)}" alt=""></span>
+      <span class="tm-pic" style="background:${tint(BY_ID.get(m.id).types[0], 30)}"><img src="${img(m.id)}" alt="">${window.Foto ? window.Foto.med(m.id) : ''}</span>
       <span class="tm-info"><b class="display">${esc(name(m))}</b>
         <span>Nivå ${m.lvl}${where === 'box' && boxSort === 'typ' ? ` · ${TYPES[BY_ID.get(m.id).types[0]][0]}` : ''}${where === 'team' && i === 0 ? ' · Först i striden' : ''}${where === 'team' && m.hp <= 0 ? ' · Trött' : ''}</span>
         ${where === 'team' ? hpBar(m) : '<span class="tm-rest"></span>'}

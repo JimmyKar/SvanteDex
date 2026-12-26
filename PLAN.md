@@ -804,4 +804,5 @@ Selma tyckte att garderoben var tråkig när hon började på akt 3.
 
 1. [x] **Skapa själv** ✅ v125 (`garderob.js`): Färgverkstaden, Rita ett märke och Outfits. De kläder barnen redan har blir roliga igen.
 2. [x] **Mer att välja på** ✅ v126 (`klader.js`, Modehuset i Byn): klänningar, kjolar, hängselbyxor, åtta frisyrer, ögon, ansiktsmålning, skor, smycken, saker i handen, vingar, dräkter efter typ och fyra belöningar för märken i Väderlandet. Hår, skor och saker i handen går att färga.
-3. [ ] **Något att göra med kläderna:** modeshow med ett uppdrag om dagen, fotoautomat med album, och hatt eller rosett på följeslagaren.
+3. [x] **Fotoautomat och rosetter** ✅ v127 (`foto.js`). Föräldern strök modeshowen. Rosetten på en Pokémon ges bara när något särskilt har klarats av (sju olika). En rosett per Pokémon, och den går att flytta.
+   - Rättade också att en present från en hjälpare kunde dyka upp på en annan skärm än kartan i Morgonlandet.

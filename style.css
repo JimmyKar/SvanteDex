@@ -312,7 +312,7 @@ svg { flex: none; }
 .bubble p { margin: 0; font-size: 19px; font-weight: 700; line-height: 1.4; flex: 1; }
 .bubble .btn.round { width: 48px; min-height: 48px; }
 .mirror { position: relative; border-radius: 30px; background: #E9F3DE; min-height: 320px; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 12px; }
-.mirror-pet { position: absolute; right: 14px; bottom: 14px; width: 110px; height: 110px; object-fit: contain; }
+.mirror-pet { position: absolute; right: 14px; bottom: 14px; width: 110px; height: 110px; } .mirror-pet img { width: 100%; height: 100%; object-fit: contain; }
 .mirror-name { text-align: center; font-size: 30px; }
 @media (max-width: 899px) { .mirror { min-height: 0; } .mirror svg { width: 150px; height: auto; } }
 .village-right { display: flex; flex-direction: column; gap: 14px; }
@@ -773,3 +773,25 @@ svg { flex: none; }
 .tabs2 { flex-wrap: wrap; }
 .by-cats { flex-wrap: wrap; overflow: visible; }
 .by-nara { width: 120px; height: 100px; overflow: hidden; display: block; } .by-nara svg { display: block; margin-top: -14px; }
+
+/* Fotoautomaten och rosetterna (foto.js). Klasser börjar med fo-, rosetten på en Pokémon heter pk-med */
+.pk-med { position: absolute; right: 0; top: 0; width: 34%; max-width: 34px; min-width: 15px; aspect-ratio: 1; pointer-events: none; filter: drop-shadow(0 1px 1px rgba(0,0,0,.3)); } .pk-med svg { display: block; width: 100%; height: 100%; }
+.me-med, .tm-pic { position: relative; } .me .me-med { display: inline-flex; background: none; padding: 0; border-radius: 0; }
+.fo-kamera { position: relative; border: 10px solid #1D2342; border-radius: 26px; overflow: hidden; max-width: 460px; width: 100%; align-self: center; background: #1D2342; }
+.fo-ruta { display: block; width: 100%; height: auto; }
+.fo-kamera > span { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 110px; font-weight: 800; color: #fff; text-shadow: 0 4px 0 #1D2342, 0 0 16px #1D2342; pointer-events: none; }
+.fo-kamera.blixt::after { content: ''; position: absolute; inset: 0; background: #fff; animation: foBlixt .35s ease-out; }
+@keyframes foBlixt { from { opacity: 1; } to { opacity: 0; } }
+.fo-bgs { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 10px; }
+.fo-bg { border: 0; border-radius: 18px; background: #fff; box-shadow: 0 3px 0 var(--line); padding: 6px; font: inherit; color: inherit; display: flex; flex-direction: column; gap: 4px; align-items: center; } .fo-bg svg { width: 100%; border-radius: 12px; display: block; } .fo-bg b { font-size: 17px; }
+.fo-bg.on, .fo-rosett.on, .fo-pk.on { box-shadow: 0 0 0 4px var(--yellow); } .fo-bg.las svg, .fo-rosett.las .fo-rbild { filter: grayscale(1); opacity: .45; }
+.fo-val { display: grid; grid-template-columns: repeat(auto-fill, minmax(72px, 1fr)); gap: 8px; max-height: 330px; overflow-y: auto; padding: 5px; -webkit-overflow-scrolling: touch; }
+.fo-pk { position: relative; border: 0; border-radius: 16px; background: #fff; box-shadow: 0 2px 0 var(--line); height: 72px; padding: 4px; } .fo-pk img { width: 100%; height: 100%; object-fit: contain; }
+.fo-remsa { background: #fff; padding: 9px 9px 6px; border-radius: 8px; box-shadow: 0 4px 14px rgba(29,35,66,.22); display: flex; flex-direction: column; gap: 7px; align-items: center; } .fo-remsa svg.fo-ruta { border-radius: 4px; } .fo-remsa small { font-size: 14px; color: #6A7190; }
+.fo-klar { display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: center; } .fo-klar > .fo-remsa { width: min(236px, 100%); animation: foUt .7s ease-out; } .fo-klar > div:last-child { display: flex; flex-direction: column; gap: 10px; max-width: 250px; } .fo-klar .btn { width: 100%; }
+@keyframes foUt { from { transform: translateY(-60px); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .fo-klar > .fo-remsa, .fo-kamera.blixt::after { animation: none; } }
+.fo-album { display: grid; grid-template-columns: repeat(auto-fill, minmax(116px, 1fr)); gap: 14px; } .fo-album button { border: 0; background: none; padding: 0; font: inherit; } .fo-album button:nth-child(odd) { transform: rotate(-1.5deg); } .fo-album button:nth-child(even) { transform: rotate(1.5deg); }
+.fo-ros { display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 12px; }
+.fo-rosett { border: 0; border-radius: 22px; background: #fff; box-shadow: 0 3px 0 var(--line); padding: 14px 10px; font: inherit; color: inherit; display: flex; flex-direction: column; align-items: center; gap: 6px; } .fo-rosett b { font-size: 19px; } .fo-rosett small { font-size: 16px; font-weight: 600; line-height: 1.25; }
+.fo-rbild { display: flex; align-items: center; justify-content: center; height: 66px; } .fo-rbild img { width: 64px; height: 64px; object-fit: contain; margin-left: -8px; }

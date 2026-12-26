@@ -179,11 +179,11 @@
     $('#gdMixUndo', view).addEventListener('click', () => { if (st.mix) { PR.setLook(st.mix); st.mix = null; render(); } });
   };
 
-  const T = { farga: [fargaHtml, fargaBind, 'Välj vad du vill färga. Tryck sedan på en färg. Du kan ändra dig hur många gånger du vill!'], rita: [ritaHtml, ritaBind, 'Rita ett eget märke med fingret. Tryck på Spara, så sitter det på din tröja i hela spelet!'], outfits: [outfitsHtml, outfitsBind, 'Spara hela klädbyten med egna namn. Eller låt mig blanda fram något tokigt!'] };
+  const T = { farga: [fargaHtml, fargaBind, 'Välj vad du vill färga. Tryck sedan på en färg. Du kan ändra dig hur många gånger du vill!'], rita: [ritaHtml, ritaBind, 'Rita ett eget märke med fingret. Tryck på Spara, så sitter det på din tröja i hela spelet!'], outfits: [outfitsHtml, outfitsBind, 'Spara hela klädbyten med egna namn. Eller låt mig blanda fram något tokigt!'], ...(window.Foto ? window.Foto.T : {}) };
   window.Garderob = {
     html: (t) => `<div class="gd">${T[t][0]()}</div>`, bind: (t, r) => T[t][1](() => r()), say: (t) => T[t][2],
     preview: (look) => (st.tab === 'farga' && st.paint ? { ...look, [colorKey(st.del)]: `farg:${st.paint.slice(2)}` } : st.tab === 'rita' ? { ...look, print: ed().px } : look),
-    enter: (t) => { st.tab = t; st.paint = null; st.mix = null; st.sure = null; st.ed = null; st.name = null; },
+    enter: (t) => { st.tab = t; st.paint = null; st.mix = null; st.sure = null; st.ed = null; st.name = null; if (window.Foto) window.Foto.enter(); },
     MALLAR
   };
 })();

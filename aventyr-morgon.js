@@ -697,7 +697,7 @@
     const h = helpers();
     if (!h.length || MO().hgift === today()) return;
     setTimeout(async () => {
-      if (document.querySelector('.adv-modal') || !inMorgon() || MO().hgift === today()) return;
+      if (document.querySelector('.adv-modal') || !document.querySelector('.adv-map') || !inMorgon() || MO().hgift === today()) return;
       MO().hgift = today();
       const x = h[rnd(h.length)], nm = BY_ID.get(x.id).name, kind = rnd(3);
       if (kind === 0) state.balls += 3; else if (kind === 1) state.potions += 1;
