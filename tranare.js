@@ -268,22 +268,26 @@
     prickar: (id) => `<pattern id="${id}" width="11" height="11" patternUnits="userSpaceOnUse"><rect width="11" height="11" fill="#fff"/><circle cx="5.500" cy="5.500" r="3" fill="#E8483B"/></pattern>`
   };
   let paintId = 0;
+  // Fler plagg (klader.js). Vid dåligt nät kan en gammal index.html utan filen möta nya tranare.js. Då ritas figuren utan de nya plaggen den gången, men spelet startar.
+  const inget = () => '';
+  const KL = window.Klader || { ITEMS: [], HATTAR: [], HUVOR: [], FRAM: [], HEAD: {}, HAIR: {}, EYES: {}, SMINK: {}, SMYCKE: {}, SKOR: {}, HAND: {}, BACK: {}, legs: () => null, skirt: inget, top: () => undefined, bib: inget, behind: inget };
 
   // Tränarfiguren, ritad i SVG (egen design).
   // look: skin, hairStyle, hair, head (keps|mossa|solhatt|hjalm|krona|tomte|harband|null), headColor, headEmblem (blad|stjarna|null),
   //       shirt, shirtPattern (rand|stjarna|null), pants, pantsStyle (shorts|null), face (glasogon|null), back (färg|null)
   //       tall (true: lång och smal, för vuxna figurer i spelet). hairStyle 'rakt' är långt rakt hår ner till rumpan.
+  //       shirtStyle (klanning|prinsess|drakt|null), eyes, smink, smycke, feetColor, hand, handColor: se klader.js.
   //       mustache (färg: mustasch). hairStyle 'snagg' är kort hår, nästan inget.
   const avatar = (look, w = 120) => {
     const L = Object.assign({ skin: SKIN[1], hairStyle: 'kort', hair: HAIR[1], head: 'keps', headColor: '#E8483B', shirt: SHIRT[0], pants: PANTS[0] }, look || {});
     let defs = '';
-    for (const k of ['headColor', 'shirt', 'pants', 'neck', 'back']) if (typeof L[k] === 'string' && L[k].startsWith('farg:')) {
+    for (const k of ['headColor', 'hair', 'shirt', 'pants', 'neck', 'back', 'feetColor', 'handColor']) if (typeof L[k] === 'string' && L[k].startsWith('farg:')) {
       const make = PAINT[L[k].slice(5)], id = `fg${++paintId}`;
       if (make) { defs += make(id); L[k] = `url(#${id})`; } else L[k] = '#A9B0C3';
     }
     const print = printSvg(L.print);
     // Hår: hairBack ritas bakom ansiktet, hairFront framför. Mössor och kepsar ritas sist, ovanpå.
-    const hat = ['keps', 'mossa', 'hjalm', 'solhatt', 'tomte', 'banan', 'drake'].includes(L.head);
+    const hat = ['keps', 'mossa', 'hjalm', 'solhatt', 'tomte', 'banan', 'drake', ...KL.HATTAR].includes(L.head);
     const tie = '#E8483B';
     const fringe = `<path d="M32 50c0-18 12-28 28-28s28 10 28 28c-6-8-16-12-28-12s-22 4-28 12z" fill="${L.hair}"/>`;
     let hairBack = '', hairFront = fringe;
@@ -291,7 +295,7 @@
       case 'langt':
         hairBack = `<path d="M60 22c-20 0-32 14-32 34v42c0 5 4 8 9 8h9V64h28v42h9c5 0 9-3 9-8V56c0-20-12-34-32-34z" fill="${L.hair}"/>`;
         break;
-      case 'rakt':
+      case 'rakt': case 'superlangt':
         hairBack = `<path d="M60 22c-20 0-32 14-32 34v68c0 3 2 5 5 5h12V64h30v65h12c3 0 5-2 5-5V56c0-20-12-34-32-34z" fill="${L.hair}"/><path d="M36 70v54M84 70v54" stroke="#fff" stroke-width="1.5" opacity=".25"/>`;
         break;
       case 'flator':
@@ -338,8 +342,11 @@
       : L.headEmblem === 'glitter' ? '<path d="M50 30l1.5 3.5L55 35l-3.5 1.5L50 40l-1.5-3.5L45 35l3.5-1.5zM68 26l1 2.5 2.5 1-2.5 1-1 2.5-1-2.5-2.5-1 2.5-1z" fill="#fff"/><circle cx="62" cy="36" r="1.6" fill="#fff"/>'
       : L.headEmblem === 'krona' ? '<path d="M52 36l1.5-8 4 4 2.5-6 2.5 6 4-4 1.5 8z" fill="#FFE27A" stroke="#C9A227" stroke-width="1"/>'
       : '<circle cx="60" cy="32" r="5" fill="#fff"/>';
+    if (KL.HAIR[L.hairStyle]) [hairBack, hairFront] = KL.HAIR[L.hairStyle](L.hair, fringe, hat);
+    if (KL.HUVOR.includes(L.head)) { hairBack = ''; hairFront = fringe; }
     let head = '';
-    if (L.head === 'keps') head = `<path d="M32 44c0-16 12-24 28-24s28 8 28 24z" fill="${L.headColor}"/><path d="M60 40h42c0 6-6 8-14 8H60z" fill="${L.headColor}"/>${emblem}`;
+    if (KL.HEAD[L.head]) head = KL.HEAD[L.head](L.headColor || '#E8483B', L.headEmblem);
+    else if (L.head === 'keps') head = `<path d="M32 44c0-16 12-24 28-24s28 8 28 24z" fill="${L.headColor}"/><path d="M60 40h42c0 6-6 8-14 8H60z" fill="${L.headColor}"/>${emblem}`;
     else if (L.head === 'mossa') head = `<path d="M32 46c0-18 12-28 28-28s28 10 28 28z" fill="${L.headColor}"/><rect x="30" y="40" width="60" height="9" rx="4" fill="#fff" opacity=".85"/><circle cx="60" cy="16" r="7" fill="#fff"/>`;
     else if (L.head === 'nonla') head = `<path d="M12 46L60 6l48 40z" fill="${L.headColor}" stroke="#B08A3E" stroke-width="2" stroke-linejoin="round"/><path d="M28 33h64M42 21h36" stroke="#B08A3E" stroke-width="2"/>`;
     else if (L.head === 'solhatt') head = `<ellipse cx="60" cy="40" rx="44" ry="9" fill="${L.headColor}"/><path d="M38 40c0-14 9-22 22-22s22 8 22 22z" fill="${L.headColor}"/><rect x="38" y="34" width="44" height="5" fill="#E8483B"/>`;
@@ -361,7 +368,8 @@
     }
     else if (L.head === 'krona') head = `<path d="M36 42L40 18l10 12 10-16 10 16 10-12 4 24z" fill="${L.headColor}" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><circle cx="60" cy="34" r="4" fill="#E8679E"/><circle cx="46" cy="36" r="3" fill="#3D8BEA"/><circle cx="74" cy="36" r="3" fill="#5FAE48"/>`;
     else if (L.head === 'harband') head = `<path d="M35 42Q60 18 85 42" fill="none" stroke="${L.headColor}" stroke-width="7" stroke-linecap="round"/><circle cx="81" cy="33" r="5" fill="${L.headColor}"/><circle cx="88" cy="30" r="4" fill="${L.headColor}"/>`;
-    const pattern = L.shirtPattern === 'rand' ? '<rect x="35" y="88" width="50" height="5" fill="#fff" opacity=".75"/><rect x="35" y="100" width="50" height="5" fill="#fff" opacity=".75"/><rect x="36" y="112" width="48" height="5" fill="#fff" opacity=".75"/>'
+    const topp = KL.top(L);
+    const pattern = topp !== undefined ? topp : L.shirtPattern === 'rand' ? '<rect x="35" y="88" width="50" height="5" fill="#fff" opacity=".75"/><rect x="35" y="100" width="50" height="5" fill="#fff" opacity=".75"/><rect x="36" y="112" width="48" height="5" fill="#fff" opacity=".75"/>'
       : L.shirtPattern === 'randbla' ? '<rect x="35" y="88" width="50" height="5" fill="#1D3E7A"/><rect x="35" y="100" width="50" height="5" fill="#1D3E7A"/><rect x="36" y="112" width="48" height="5" fill="#1D3E7A"/>'
       : L.shirtPattern === 'zigzag' ? '<path d="M36 96l6-6 6 6 6-6 6 6 6-6 6 6 6-6 6 6" fill="none" stroke="#F2E2C4" stroke-width="3.5"/><path d="M36 108l6-6 6 6 6-6 6 6 6-6 6 6 6-6 6 6" fill="none" stroke="#F2E2C4" stroke-width="3.5"/>'
       : L.shirtPattern === 'flammor' ? '<path d="M36 122c2-10 6-14 8-20 2 6 4 9 6 4 2 6 5 10 6 2 3 7 5 12 6 4 3 6 5 10 6 4 3 5 4 10 6 6v6H36z" fill="#FFC93C"/>'
@@ -370,11 +378,12 @@
       : L.shirtPattern === 'labbrock' ? '<path d="M52 79l8 14 8-14" fill="none" stroke="#B9C1D9" stroke-width="2.5" stroke-linejoin="round"/><path d="M60 93v30" stroke="#B9C1D9" stroke-width="2"/><circle cx="64" cy="102" r="1.8" fill="#B9C1D9"/><circle cx="64" cy="112" r="1.8" fill="#B9C1D9"/><rect x="68" y="96" width="12" height="10" rx="2" fill="none" stroke="#B9C1D9" stroke-width="2"/><rect x="71" y="90" width="3" height="10" rx="1" fill="#3D8BEA"/>'
       : L.shirtPattern === 'stjarna' ? '<path d="M60 86l4 8.2 9 1.3-6.5 6.3 1.5 9L60 106.6l-8 4.2 1.5-9-6.5-6.3 9-1.3z" fill="#FFC93C"/>'
       : print ? '' : '<circle cx="60" cy="98" r="7" fill="#fff" opacity=".9"/>';
-    const legs = L.pantsStyle === 'shorts'
+    const legs = KL.legs(L) || (L.pantsStyle === 'shorts'
       ? `<rect x="44" y="128" width="11" height="20" rx="5" fill="${L.skin}"/><rect x="65" y="128" width="11" height="20" rx="5" fill="${L.skin}"/><rect x="42" y="116" width="15" height="17" rx="6" fill="${L.pants}"/><rect x="63" y="116" width="15" height="17" rx="6" fill="${L.pants}"/>`
-      : `<rect x="42" y="116" width="15" height="32" rx="6" fill="${L.pants}"/><rect x="63" y="116" width="15" height="32" rx="6" fill="${L.pants}"/>`;
+      : `<rect x="42" y="116" width="15" height="32" rx="6" fill="${L.pants}"/><rect x="63" y="116" width="15" height="32" rx="6" fill="${L.pants}"/>`);
     let pack = '', straps = '';
-    if (L.back && L.backType === 'cape') pack = `<path d="M38 80h44l14 62c-12 6-60 6-72 0z" fill="${L.back}"/>`;
+    if (L.back && KL.BACK[L.backType]) pack = KL.BACK[L.backType](L.back);
+    else if (L.back && L.backType === 'cape') pack = `<path d="M38 80h44l14 62c-12 6-60 6-72 0z" fill="${L.back}"/>`;
     else if (L.back && L.backType === 'lyscape') pack = `<path d="M36 78h48l16 66c-13 7-67 7-80 0z" fill="#FFF3A0" opacity=".45"/><path d="M38 80h44l14 62c-12 6-60 6-72 0z" fill="${L.back}" stroke="#FFF3A0" stroke-width="2.5"/><circle cx="30" cy="120" r="2" fill="#FFF3A0"/><circle cx="92" cy="104" r="2" fill="#FFF3A0"/>`;
     else if (L.back && L.backType === 'regnbage') pack = ['#E8483B', '#F28C28', '#F2C318', '#5FAE48', '#3D8BEA', '#8E5EA8'].map((c, i) => `<path d="M${38 + i * 44 / 6} 80h${44 / 6 + 0.4}l${(i - 2) * 4.67} ${i === 0 || i === 5 ? 62 : 65}h-12.4z" fill="${c}"/>`).join('');
     else if (L.back && L.backType === 'vingar') pack = `<path d="M38 84C18 66 4 80 8 112c8-10 18-14 30-16z" fill="${L.back}" stroke="#C9D6F0" stroke-width="2"/><path d="M82 84c20-18 34-4 30 28-8-10-18-14-30-16z" fill="${L.back}" stroke="#C9D6F0" stroke-width="2"/><path d="M14 98c6-6 14-8 22-8M106 98c-6-6-14-8-22-8" fill="none" stroke="#C9D6F0" stroke-width="2"/>`;
@@ -385,26 +394,33 @@
       : L.face === 'dykmask' ? '<rect x="37" y="47" width="46" height="18" rx="8" fill="#9FE0F5" stroke="#1D2342" stroke-width="3"/><path d="M60 48v16" stroke="#1D2342" stroke-width="2"/><path d="M37 53h-7M83 53h7" stroke="#1D2342" stroke-width="3"/><path d="M84 46v-14" stroke="#F2C318" stroke-width="5" stroke-linecap="round"/>'
       : L.face === 'solglas' ? '<rect x="41" y="50" width="16" height="11" rx="5" fill="#1D2342"/><rect x="63" y="50" width="16" height="11" rx="5" fill="#1D2342"/><path d="M57 54h6" stroke="#1D2342" stroke-width="2.5"/><path d="M44 53h5" stroke="#fff" stroke-width="1.5" opacity=".6"/>' : '';
     const scarf = L.neck ? `<rect x="42" y="73" width="36" height="10" rx="5" fill="${L.neck}"/><rect x="66" y="78" width="9" height="20" rx="3" fill="${L.neck}"/>` : '';
-    const shoes = L.feet === 'skridskor' ? '<ellipse cx="49" cy="146" rx="11" ry="5" fill="#FFFFFF" stroke="#1D2342" stroke-width="2"/><ellipse cx="71" cy="146" rx="11" ry="5" fill="#FFFFFF" stroke="#1D2342" stroke-width="2"/><path d="M37 153h24M59 153h24" stroke="#9A9AB8" stroke-width="3" stroke-linecap="round"/>'
+    const shoes = KL.SKOR[L.feet] ? KL.SKOR[L.feet](L.feetColor || '#E8483B') : L.feet === 'skridskor' ? '<ellipse cx="49" cy="146" rx="11" ry="5" fill="#FFFFFF" stroke="#1D2342" stroke-width="2"/><ellipse cx="71" cy="146" rx="11" ry="5" fill="#FFFFFF" stroke="#1D2342" stroke-width="2"/><path d="M37 153h24M59 153h24" stroke="#9A9AB8" stroke-width="3" stroke-linecap="round"/>'
       : L.feet === 'stovlar' ? '<path d="M40 130h17v20H36q0-8 4-9zM63 130h17v11q4 1 4 9H63z" fill="#FFC93C" stroke="#B8861B" stroke-width="1.5" stroke-linejoin="round"/>'
       : L.feet === 'simfotter' ? '<ellipse cx="47" cy="150" rx="15" ry="5" fill="#2EC4B6"/><ellipse cx="73" cy="150" rx="15" ry="5" fill="#2EC4B6"/>' : '<ellipse cx="49" cy="149" rx="11" ry="5" fill="#2B2B2B"/><ellipse cx="71" cy="149" rx="11" ry="5" fill="#2B2B2B"/>';
+    const hand = KL.HAND[L.hand] ? `${KL.HAND[L.hand](L.handColor || '#E8483B')}<circle cx="89" cy="118" r="5.5" fill="${L.skin}"/>` : '';
     return `<svg aria-hidden="true" width="${w}" height="${Math.round(w * 160 / 120)}" viewBox="0 0 120 160" class="avatar">${L.tall ? '<g transform="translate(60 158) scale(.86 1.1) translate(-60 -158)">' : ''}
       ${defs ? `<defs>${defs}</defs>` : ''}<ellipse cx="60" cy="154" rx="34" ry="5" fill="#000" opacity=".1"/>
-      ${pack}
+      ${KL.behind(L)}${pack}
       ${legs}
       ${shoes}
+      ${KL.skirt(L)}
       <rect x="24" y="82" width="14" height="34" rx="7" fill="${L.shirt}"/><rect x="82" y="82" width="14" height="34" rx="7" fill="${L.shirt}"/>
       <circle cx="31" cy="118" r="7" fill="${L.skin}"/><circle cx="89" cy="118" r="7" fill="${L.skin}"/>
       <rect x="34" y="78" width="52" height="46" rx="16" fill="${L.shirt}"/>
-      ${pattern}${print}${straps}
+      ${pattern}${KL.bib(L)}${print}${straps}
       <rect x="54" y="70" width="12" height="12" rx="4" fill="${L.skin}"/>
       ${scarf}
+      ${KL.FRAM.includes(L.hand) ? '' : hand}
+      ${/hangen/.test(L.smycke) ? '' : KL.SMYCKE[L.smycke] || ''}
       ${hairBack}
+      ${KL.FRAM.includes(L.hand) ? hand : ''}
       <circle cx="60" cy="54" r="27" fill="${L.skin}"/>
       ${hairFront}
-      <circle cx="50" cy="56" r="3.5" fill="#1D2342"/><circle cx="70" cy="56" r="3.5" fill="#1D2342"/>
+      ${/hangen/.test(L.smycke) ? KL.SMYCKE[L.smycke] || '' : ''}
+      ${KL.EYES[L.eyes] || '<circle cx="50" cy="56" r="3.5" fill="#1D2342"/><circle cx="70" cy="56" r="3.5" fill="#1D2342"/>'}
       <circle cx="44" cy="64" r="4" fill="#F49A9A" opacity=".6"/><circle cx="76" cy="64" r="4" fill="#F49A9A" opacity=".6"/>
       <path d="M52 66c4 4 12 4 16 0" fill="none" stroke="#1D2342" stroke-width="2.5" stroke-linecap="round"/>
+      ${KL.SMINK[L.smink] || ''}
       ${stache}
       ${glasses}
       ${head}
@@ -447,8 +463,8 @@
 
   // ---------- Kläder ----------
   // slot: head | shirt | pants | face | back | lyx. set: vad som ändras på figuren.
-  const SLOT_KEYS = { head: ['head', 'headColor', 'headEmblem'], hair: ['hairStyle'], hairColor: ['hair'], shirt: ['shirt', 'shirtPattern'], pants: ['pants', 'pantsStyle'], face: ['face'], back: ['back', 'backType'], neck: ['neck'], feet: ['feet'] };
-  const TOGGLE = ['face', 'back', 'neck', 'feet'];
+  const SLOT_KEYS = { head: ['head', 'headColor', 'headEmblem'], hair: ['hairStyle'], hairColor: ['hair'], shirt: ['shirt', 'shirtPattern', 'shirtStyle'], pants: ['pants', 'pantsStyle'], face: ['face'], back: ['back', 'backType'], neck: ['neck'], feet: ['feet', 'feetColor'], eyes: ['eyes'], smink: ['smink'], smycke: ['smycke'], hand: ['hand', 'handColor'] };
+  const TOGGLE = ['face', 'back', 'neck', 'feet', 'eyes', 'smink', 'smycke', 'hand'];
   const ITEMS = [
     // Gratis från början
     { id: 'h-rodkeps', name: 'Röd keps', slot: 'head', price: 0, set: { head: 'keps', headColor: '#E8483B' } },
@@ -702,7 +718,8 @@
     { id: 'g-drakfrukt', name: 'Drakfruktskaktus', slot: 'hem', price: 0, reward: 'Odla en drakfrukt hos Lillemor', set: {} },
     { id: 'm-nattlykta', name: 'Nattväktarens lykta', slot: 'hem', price: 0, reward: 'Läs sagan om nattväktaren', set: {} },
     { id: 'u-cykel', name: 'Cykel', slot: 'gear', price: 150, village: 'lykt', set: {} },
-    { id: 'm-ledarpokal', name: 'Ledarpokalen', slot: 'hem', price: 0, reward: 'Vinn mot alla åtta ledare i Morgonlandet igen', set: {} }
+    { id: 'm-ledarpokal', name: 'Ledarpokalen', slot: 'hem', price: 0, reward: 'Vinn mot alla åtta ledare i Morgonlandet igen', set: {} },
+    ...KL.ITEMS
   ];
   const ITEM = Object.fromEntries(ITEMS.map((i) => [i.id, i]));
   const FREE = ITEMS.filter((i) => i.price === 0 && !i.reward).map((i) => i.id);
@@ -712,7 +729,7 @@
     const g = readJSON(`svantedex-p${id}-garderob`, {}), o = g && typeof g === 'object' && !Array.isArray(g) ? g : {}, obj = (x) => !!x && typeof x === 'object' && !Array.isArray(x);
     return { ...o, farg: obj(o.farg) ? o.farg : {}, tryck: Array.isArray(o.tryck) ? o.tryck.filter((t) => obj(t) && okPrint(t.px)) : [], outfits: Array.isArray(o.outfits) ? o.outfits.filter((f) => obj(f) && obj(f.look) && typeof f.look.shirt === 'string' && typeof f.name === 'string') : [] };
   };
-  const COLOR_KEY = { head: 'headColor', shirt: 'shirt', pants: 'pants', neck: 'neck', back: 'back' };
+  const COLOR_KEY = { head: 'headColor', shirt: 'shirt', pants: 'pants', neck: 'neck', back: 'back', feet: 'feetColor', hand: 'handColor' };
   const okColor = (c) => typeof c === 'string' && (/^#[0-9a-f]{6}$/i.test(c) || (c.startsWith('farg:') && !!PAINT[c.slice(5)]));
   // Saken med den färg barnet har gett den. Använd den med wear och isOn när det gäller tränarens egna kläder.
   const dyed = (it, g = garderob()) => {
@@ -818,6 +835,8 @@
     const pk = (adv.extra && adv.extra.peaks) || {};
     if (pk.is && pk.ask && pk.eld) give('r-drakvingar');
     if (adv.extra && adv.extra.master && adv.extra.master.champ > 0) { give('r-mastarmantel'); give('m-mastarpokal'); }
+    const va = readJSON(key('vader'), null), vb = va && Array.isArray(va.badges) ? va.badges.length : 0;
+    for (const it of KL.ITEMS) if (it.vader && vb >= it.vader) give(it.id);
     if (got.length && !saveWallet(w)) return [];
     return got;
   };

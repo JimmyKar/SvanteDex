@@ -5,6 +5,8 @@
   const { ME, PR, BY_ID, img, esc, speak, stopSpeaking, view, $, I } = SD;
 
   const VILLAGES = [
+    { id: 'mode', name: 'Modehuset', keeper: 'Yvette', bg: '#FCEBF3', need: null,
+      look: { skin: '#B97C55', hairStyle: 'bullar', hair: '#2B2B2B', head: null, shirt: '#7B4FD6', shirtPattern: 'stjarnor', shirtStyle: 'klanning', pants: '#2B2B2B', face: 'glasogon', smycke: 'orhangen' } },
     { id: 'skog', name: 'Lövbyn', keeper: 'Bertil', bg: '#E9F3DE', need: null,
       look: { skin: '#E3B08B', hairStyle: 'kort', hair: '#2B2B2B', head: 'solhatt', headColor: '#F6E7B8', shirt: '#5FAE48', pants: '#6B4423' } },
     { id: 'strand', name: 'Strandbyn', keeper: 'Sally', bg: '#FFF1CF', need: ['skog', 'Lövmärket'],
@@ -20,9 +22,12 @@
     { id: 'spok', name: 'Spökbyn', keeper: 'Viskan', bg: '#ECE8F7', need: ['himmel', 'Molnmärket'],
       look: { skin: '#F4F2FA', hairStyle: 'langt', hair: '#2B2240', head: 'mossa', headColor: '#3B2A5C', face: 'glasogon', shirt: '#9B7FE6', pants: '#3B2A5C', back: '#3B2A5C', backType: 'cape' } }
   ];
-  const CATS = [['head', 'Huvud'], ['hair', 'Hår'], ['shirt', 'Tröjor'], ['pants', 'Byxor'], ['extra', 'Extra'], ['hem', 'Hem'], ['lyx', 'Lyxhyllan']];
+  const CATS = [['klanning', 'Klänningar'], ['head', 'Huvud'], ['hair', 'Hår'], ['ansikte', 'Ansikte'], ['shirt', 'Tröjor'], ['pants', 'Byxor, kjolar'], ['feet', 'Skor'], ['smycke', 'Halsdukar och smycken'], ['hand', 'I handen'], ['back', 'Ryggen'], ['drakt', 'Dräkter'], ['pet', 'Följeslagare'], ['hem', 'Hem'], ['lyx', 'Lyxhyllan']];
+  const CAT = { hairColor: 'hair', face: 'ansikte', eyes: 'ansikte', smink: 'ansikte', neck: 'smycke' };
   const isHome = (it) => ['hem', 'tapet', 'golv'].includes(it.slot);
-  const inCat = (it, cat) => cat === 'hem' ? isHome(it) : isHome(it) ? false : cat === 'extra' ? ['face', 'back', 'neck', 'feet'].includes(it.slot) : cat === 'hair' ? it.slot === 'hair' || it.slot === 'hairColor' : it.slot === cat;
+  const inCat = (it, cat) => cat === 'hem' ? isHome(it) : !isHome(it) && (it.cat || CAT[it.slot] || it.slot) === cat;
+  // Ögon, ansiktsmålning och smycken är små och visas på nära håll
+  const narbild = (it) => ['face', 'eyes', 'smink', 'smycke'].includes(it.slot);
   const coinIcon = (s = 24) => `<svg aria-hidden="true" width="${s}" height="${s}" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#F6C443" stroke="#B8861B" stroke-width="2"/><circle cx="12" cy="12" r="6" fill="none" stroke="#B8861B" stroke-width="1.5"/></svg>`;
   const adventure = () => { try { return JSON.parse(localStorage.getItem(PR.key('adventure')) || 'null') || {}; } catch (e) { return {}; } };
   const badges = () => adventure().badges || [];
@@ -30,7 +35,7 @@
 
   // Flikarna som finns i garderob.js. Där är man i sin egen garderob, inte i en by.
   const OWN = { farga: 'Färgverkstaden', rita: 'Rita ett märke', outfits: 'Mina outfits' };
-  const ui = { tab: 'shop', cat: 'head', pick: null, village: 'skog', back: '#spel' };
+  const ui = { tab: 'shop', cat: 'klanning', pick: null, village: 'mode', back: '#spel' };
 
   const render = (back) => {
     if (back) ui.back = back;
@@ -40,9 +45,13 @@
     const v = VILLAGES.find((x) => x.id === ui.village);
     const newRewards = PR.checkRewards();
     if (newRewards.length) { SD.toast(`Belöning: ${newRewards.join(' och ')}!`); speak(`Grattis! Du fick ${newRewards.join(' och ')}!`); }
-    const items = PR.ITEMS.filter((it) => ui.tab === 'shop'
-      ? it.village === ui.village && it.price > 0 && (ui.cat === 'lyx' ? it.lyx : !it.lyx && inCat(it, ui.cat))
-      : PR.owns(it.id) && it.set && it.slot !== 'farg' && inCat(it, ui.cat));
+    // Bara de flikar som har något i sig visas. Lyxhyllan visar också belöningarna och finns därför alltid i affären.
+    const listFor = (cat) => PR.ITEMS.filter((it) => ui.tab === 'shop'
+      ? it.village === ui.village && it.price > 0 && (cat === 'lyx' ? it.lyx : !it.lyx && inCat(it, cat))
+      : PR.owns(it.id) && it.set && it.slot !== 'farg' && inCat(it, cat));
+    const cats = CATS.filter(([k]) => ui.tab === 'shop' ? k === 'lyx' || listFor(k).length : k === 'pet' ? PR.owns('x-foljeslagare') : k !== 'lyx' && k !== 'hem' && listFor(k).length);
+    if (!cats.some(([k]) => k === ui.cat)) ui.cat = (cats.find(([k]) => k === 'head') || cats[0])[0];
+    const items = listFor(ui.cat);
     const rewards = PR.ITEMS.filter((it) => it.reward && !['hem', 'tapet', 'golv'].includes(it.slot));
     const gd = PR.garderob(), own = OWN[ui.tab] && window.Garderob ? window.Garderob : null, dy = (it) => PR.dyed(it, gd);
     const picked = ui.pick ? PR.ITEM[ui.pick] : null;
@@ -64,7 +73,7 @@
       const owned = PR.owns(it.id);
       const prev = it.id === 'x-foljeslagare'
         ? `<img src="${img(caught[0] || 25)}" alt="" class="shop-pet">`
-        : isHome(it) && window.Hus ? window.Hus.preview(it) : PR.avatar(PR.wear(on ? { ...look } : look, on ? { ...it, slot: '' } : dy(it)), 64);
+        : isHome(it) && window.Hus ? window.Hus.preview(it) : narbild(it) ? `<span class="by-nara">${PR.avatar(on ? look : PR.wear(look, dy(it)), 120)}</span>` : PR.avatar(on ? look : PR.wear(look, dy(it)), 68);
       return `<button type="button" class="shop-item${ui.pick === it.id ? ' picked' : ''}${on ? ' on' : ''}" data-id="${it.id}">
           <span class="shop-prev">${prev}</span>
           <span class="shop-name">${esc(it.name)}</span>
@@ -89,7 +98,7 @@
           <span class="shop-name">${esc(it.name)}</span>
           <span class="${PR.owns(it.id) ? 'shop-owned' : 'shop-wear'}">${PR.owns(it.id) ? 'Din!' : esc(it.reward)}</span></div>`).join('')}
       </div>` : '';
-    const petSection = ui.tab === 'wardrobe' && ui.cat === 'extra' && hasPet ? `
+    const petSection = ui.tab === 'wardrobe' && ui.cat === 'pet' && hasPet ? `
       <h2 class="shop-h2">Följeslagare</h2>
       <div class="shop-grid">
         <button type="button" class="shop-item${!look.companion ? ' on' : ''}" data-pet="0"><span class="shop-prev"><span class="nopet">Ingen</span></span><span class="shop-name">Ingen</span></button>
@@ -123,10 +132,12 @@
             ${window.Garderob ? [['farga', 'Färga'], ['rita', 'Rita'], ['outfits', 'Outfits']].map(([k, l]) => `<button type="button" class="btn${ui.tab === k ? ' on' : ''}" data-tab="${k}">${l}</button>`).join('') : ''}
           </div>
           ${own ? own.html(ui.tab) : ''}
-          <div class="chips" ${own ? 'hidden' : ''}>
-            ${CATS.filter(([k]) => ui.tab === 'shop' || (k !== 'lyx' && k !== 'hem')).map(([k, l]) => `<button type="button" class="chip${k === ui.cat ? ' on' : ''}" data-cat="${k}">${l}</button>`).join('')}
+          <div class="chips by-cats" ${own ? 'hidden' : ''}>
+            ${cats
+              .map(([k, l]) => [k, k !== 'smycke' ? l : listFor(k).every((it) => it.slot === 'smycke') ? 'Smycken' : listFor(k).every((it) => it.slot === 'neck') ? 'Halsdukar' : l])
+              .map(([k, l]) => `<button type="button" class="chip${k === ui.cat ? ' on' : ''}" data-cat="${k}">${l}</button>`).join('')}
           </div>
-          ${own ? '' : items.length ? `<div class="shop-grid">${cards}</div>` : `<p class="hint">${ui.tab === 'shop' ? (ui.village === 'skog' ? 'Här finns inget just nu.' : 'Affären öppnar snart!') : 'Här har du inget än. Köp något i affären!'}</p>`}
+          ${own || ui.cat === 'pet' || (ui.cat === 'lyx' && !items.length) ? '' : items.length ? `<div class="shop-grid">${cards}</div>` : `<p class="hint">${ui.tab === 'shop' ? ('Här finns inget just nu.') : 'Här har du inget än. Köp något i affären!'}</p>`}
           ${rewardSection}
           ${petSection}
           <div class="shop-action">${action}</div>
@@ -140,7 +151,7 @@
       if (!open(x)) { speak(`${x.name} öppnas när du har vunnit ${x.need[1]} i äventyret.`); SD.toast(`${x.name} öppnas med ${x.need[1]}`); return; }
       ui.village = x.id; ui.pick = null; render();
     }));
-    view.querySelectorAll('[data-tab]').forEach((b) => b.addEventListener('click', () => { ui.tab = b.dataset.tab; ui.pick = null; if (window.Garderob) window.Garderob.enter(ui.tab); if (ui.tab === 'wardrobe' && ui.cat === 'lyx') ui.cat = 'head'; render(); }));
+    view.querySelectorAll('[data-tab]').forEach((b) => b.addEventListener('click', () => { ui.tab = b.dataset.tab; ui.pick = null; if (window.Garderob) window.Garderob.enter(ui.tab); render(); }));
     view.querySelectorAll('[data-cat]').forEach((b) => b.addEventListener('click', () => { ui.cat = b.dataset.cat; ui.pick = null; render(); }));
     view.querySelectorAll('.shop-item[data-id]').forEach((b) => b.addEventListener('click', () => {
       const it = PR.ITEM[b.dataset.id];
@@ -161,13 +172,13 @@
       if (it.set) PR.setLook(PR.wear(ME.look, it));
       speak(`Tack! Nu är ${it.name} din.`);
       SD.toast(`Du köpte ${it.name}!`);
-      if (it.id === 'x-foljeslagare') { ui.tab = 'wardrobe'; ui.cat = 'extra'; }
+      if (it.id === 'x-foljeslagare') { ui.tab = 'wardrobe'; ui.cat = 'pet'; }
       ui.pick = null; render();
     });
     const wearBtn = $('#wearNow', view);
     if (wearBtn) wearBtn.addEventListener('click', () => {
       if (picked.set) PR.setLook(PR.wear(ME.look, dy(picked)));
-      else { ui.tab = 'wardrobe'; ui.cat = 'extra'; }
+      else { ui.tab = 'wardrobe'; ui.cat = 'pet'; }
       ui.pick = null; render();
     });
   };

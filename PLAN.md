@@ -803,5 +803,5 @@ Varje område släpps först när det går att spela från början till slut, ä
 Selma tyckte att garderoben var tråkig när hon började på akt 3.
 
 1. [x] **Skapa själv** ✅ v125 (`garderob.js`): Färgverkstaden, Rita ett märke och Outfits. De kläder barnen redan har blir roliga igen.
-2. [ ] **Mer att välja på:** klänningar, kjolar, overaller, fler frisyrer, ögon, skor, smycken, saker i handen (paraply, ballong, trollstav), dräkter efter typ och kläder från Väderlandet som belöning.
+2. [x] **Mer att välja på** ✅ v126 (`klader.js`, Modehuset i Byn): klänningar, kjolar, hängselbyxor, åtta frisyrer, ögon, ansiktsmålning, skor, smycken, saker i handen, vingar, dräkter efter typ och fyra belöningar för märken i Väderlandet. Hår, skor och saker i handen går att färga.
 3. [ ] **Något att göra med kläderna:** modeshow med ett uppdrag om dagen, fotoautomat med album, och hatt eller rosett på följeslagaren.

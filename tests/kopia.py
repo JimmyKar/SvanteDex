@@ -38,7 +38,7 @@ def route(request):
     if name == 'test':
         return request.fulfill(content_type='text/html', body='''
           <main id="home"></main><button id="exp">Spara</button><input type="file" id="imp">
-          <p id="bmsg"></p><script src="data.js"></script><script src="test.js"></script>''')
+          <p id="bmsg"></p><script src="data.js"></script><script src="klader.js"></script><script src="test.js"></script>''')
     if name == 'test.js':
         # Koppla bara kopieringsknapparna till testvyn. Ingen riktig iPad eller inloggning.
         src = (ROOT / 'tranare.js').read_text()

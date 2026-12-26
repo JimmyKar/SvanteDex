@@ -13,19 +13,22 @@
   // ---------- Färgverkstaden ----------
   const FARGER = [['Svart', '#2B2B2B'], ['Grå', '#9AA3B5'], ['Vit', '#FFFFFF'], ['Röd', '#E8483B'], ['Vinröd', '#8E2440'], ['Orange', '#F28C28'], ['Gul', '#FFC93C'], ['Limegrön', '#A6D13B'], ['Grön', '#3FA34D'], ['Mörkgrön', '#1F5F46'],
     ['Turkos', '#2EC4B6'], ['Ljusblå', '#9FD6F5'], ['Blå', '#3D8BEA'], ['Mörkblå', '#1D2F6F'], ['Lila', '#7B4FD6'], ['Ljuslila', '#C9B6FF'], ['Rosa', '#F08CB8'], ['Cerise', '#D9267A'], ['Beige', '#E6CFA8'], ['Brun', '#7A4E27']];
-  const DELAR = [['head', 'Huvudet'], ['shirt', 'Tröjan'], ['pants', 'Byxorna'], ['neck', 'Halsduken'], ['back', 'Ryggen']];
-  const canDye = (look, slot) => slot === 'head' ? !!look.head && !!look.headColor && look.head !== 'krans' : slot === 'back' ? !!look.back && look.backType !== 'regnbage' : slot === 'neck' ? !!look.neck : true;
+  const DELAR = [['head', 'Huvudet'], ['hair', 'Håret'], ['shirt', 'Tröjan'], ['pants', 'Byxorna'], ['feet', 'Skorna'], ['neck', 'Halsduken'], ['back', 'Ryggen'], ['hand', 'Det i handen']];
+  const canDye = (look, slot) => slot === 'head' ? !!look.head && !!look.headColor && !['krans', 'blomkrans'].includes(look.head) : slot === 'back' ? !!look.back && look.backType !== 'regnbage' : slot === 'neck' ? !!look.neck : slot === 'feet' ? !!look.feetColor : slot === 'hand' ? !!look.handColor : slot === 'pants' ? look.shirtStyle !== 'drakt' : true;
   // Saken man har på sig i en viss plats. En sak som redan är färgad går före en annan med samma utseende.
   const worn = (look, slot, g) => {
     const l = PR.ITEMS.filter((it) => it.slot === slot && PR.owns(it.id) && it.set && PR.isOn(look, PR.dyed(it, g)));
     return l.find((it) => g.farg[it.id]) || l[0] || null;
   };
+  // Hårfärgen hör till figuren och inte till en sak, så den sparas bara i utseendet.
+  const colorKey = (del) => (del === 'hair' ? 'hair' : PR.COLOR_KEY[del]);
+  const LABEL = (s, l) => (s === 'shirt' && ['klanning', 'prinsess'].includes(ME.look.shirtStyle) ? 'Klänningen' : s === 'shirt' && ME.look.shirtStyle === 'drakt' ? 'Dräkten' : s === 'pants' && /kjol|tutu/.test(ME.look.pantsStyle || '') ? 'Kjolen' : l);
   const st = { del: 'shirt', paint: null, mix: null, ed: null, sure: null };
   const fargaHtml = () => {
     const look = ME.look, delar = DELAR.filter(([s]) => canDye(look, s));
     if (!delar.some(([s]) => s === st.del)) st.del = 'shirt';
-    const k = PR.COLOR_KEY[st.del], now = look[k], p = st.paint ? PR.ITEM[st.paint] : null, g = PR.garderob(), it = worn(look, st.del, g), coins = PR.wallet().coins;
-    return `<div class="chips">${delar.map(([s, l]) => `<button type="button" class="chip${s === st.del ? ' on' : ''}" data-del="${s}">${l}</button>`).join('')}</div>
+    const k = colorKey(st.del), now = look[k], p = st.paint ? PR.ITEM[st.paint] : null, g = PR.garderob(), it = st.del === 'hair' ? null : worn(look, st.del, g), coins = PR.wallet().coins;
+    return `<div class="chips by-cats">${delar.map(([s, l]) => `<button type="button" class="chip${s === st.del ? ' on' : ''}" data-del="${s}">${LABEL(s, l)}</button>`).join('')}</div>
       <h2 class="shop-h2">Färger</h2>
       <div class="gd-farger">${FARGER.map(([n, c]) => `<button type="button" class="gd-farg${now === c ? ' on' : ''}" data-c="${c}" data-n="${n}" aria-label="${n}" style="background:${c}"></button>`).join('')}</div>
       <h2 class="shop-h2">Specialfärger</h2>
@@ -34,7 +37,7 @@
   };
   // Färgen sparas på saken (så att den är kvar nästa gång man tar på den) och på det man har på sig nu.
   const dye = (c) => {
-    const k = PR.COLOR_KEY[st.del], g = PR.garderob(), it = worn(ME.look, st.del, g);
+    const k = colorKey(st.del), g = PR.garderob(), it = st.del === 'hair' ? null : worn(ME.look, st.del, g);
     if (it) { g.farg = { ...g.farg, [it.id]: { ...g.farg[it.id], [k]: c } }; if (!save(g)) return false; }
     PR.setLook({ ...ME.look, [k]: c });
     return true;
@@ -126,7 +129,7 @@
   };
 
   // ---------- Outfits ----------
-  const SLOTS = ['head', 'hair', 'hairColor', 'shirt', 'pants', 'face', 'back', 'neck', 'feet'], KEYS = [...SLOTS.flatMap((s) => PR.SLOT_KEYS[s]), 'print'], OMAX = 12;
+  const SLOTS = ['head', 'hair', 'hairColor', 'shirt', 'pants', 'face', 'back', 'neck', 'feet', 'eyes', 'smink', 'smycke', 'hand'], KEYS = [...SLOTS.flatMap((s) => PR.SLOT_KEYS[s]), 'print'], OMAX = 12;
   const F1 = ['Storm', 'Glass', 'Månens ', 'Djungel', 'Hemliga ', 'Blixt', 'Söndags', 'Drak', 'Rymd', 'Godis'], F2 = ['piraten', 'detektiven', 'stjärnan', 'ninjan', 'prinsen', 'drottningen', 'roboten', 'dansaren', 'kungen', 'trollet'];
   const pick = (l) => l[Math.floor(Math.random() * l.length)];
   const idea = () => pick(F1) + pick(F2);
@@ -165,10 +168,10 @@
     }));
     $('#gdMix', view).addEventListener('click', () => {
       const g = PR.garderob(), before = st.mix || { ...ME.look }; let look = { ...ME.look };
-      for (const s of ['head', 'shirt', 'pants', 'face', 'back', 'neck', 'feet']) {
+      for (const s of SLOTS.filter((x) => !/hair/.test(x))) {
         const l = PR.ITEMS.filter((it) => it.slot === s && it.set && PR.owns(it.id)), off = PR.TOGGLE.includes(s);
         if (off) for (const k of PR.SLOT_KEYS[s]) look[k] = null; // ta av först, så att samma sak inte växlas bort
-        if (l.length && (!off || Math.random() < 0.6)) look = PR.wear(look, PR.dyed(pick(l), g));
+        if (l.length && (!off || Math.random() < 0.5)) look = PR.wear(look, PR.dyed(pick(l), g));
       }
       if (g.tryck.length && Math.random() < 0.5) look.print = pick(g.tryck).px;
       st.mix = before; st.name = idea(); PR.setLook(look); speak(st.name); render();
@@ -179,7 +182,7 @@
   const T = { farga: [fargaHtml, fargaBind, 'Välj vad du vill färga. Tryck sedan på en färg. Du kan ändra dig hur många gånger du vill!'], rita: [ritaHtml, ritaBind, 'Rita ett eget märke med fingret. Tryck på Spara, så sitter det på din tröja i hela spelet!'], outfits: [outfitsHtml, outfitsBind, 'Spara hela klädbyten med egna namn. Eller låt mig blanda fram något tokigt!'] };
   window.Garderob = {
     html: (t) => `<div class="gd">${T[t][0]()}</div>`, bind: (t, r) => T[t][1](() => r()), say: (t) => T[t][2],
-    preview: (look) => (st.tab === 'farga' && st.paint ? { ...look, [PR.COLOR_KEY[st.del]]: `farg:${st.paint.slice(2)}` } : st.tab === 'rita' ? { ...look, print: ed().px } : look),
+    preview: (look) => (st.tab === 'farga' && st.paint ? { ...look, [colorKey(st.del)]: `farg:${st.paint.slice(2)}` } : st.tab === 'rita' ? { ...look, print: ed().px } : look),
     enter: (t) => { st.tab = t; st.paint = null; st.mix = null; st.sure = null; st.ed = null; st.name = null; },
     MALLAR
   };
