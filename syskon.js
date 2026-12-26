@@ -68,8 +68,8 @@
   // ---------- Saker som går att ge bort ----------
   const giftable = (toId) => {
     const w = PR.wallet(), theirs = rd(keyOf(toId, 'wallet'), {}), tOwned = Array.isArray(theirs.owned) ? theirs.owned : [];
-    return w.owned.map((id) => PR.ITEM[id]).filter((it) => it && it.price > 0 && !it.reward && !['hem', 'tapet', 'golv'].includes(it.slot)
-      && !PR.isOn(ME.look || {}, it) && !tOwned.includes(it.id));
+    return w.owned.map((id) => PR.ITEM[id]).filter((it) => it && it.price > 0 && !it.reward && !['hem', 'tapet', 'golv', 'farg'].includes(it.slot)
+      && !PR.isOn(ME.look || {}, PR.dyed(it)) && !tOwned.includes(it.id));
   };
 
   // ---------- Hur mycket som väntar (för pricken på startsidan) ----------

@@ -797,3 +797,11 @@ Varje område släpps först när det går att spela från början till slut, ä
 - [x] Adde på fritids hette Abbe. Namnet är rättat överallt. ✅ v114
 - [x] Selma: Dagens uppdrag i Morgonlandet fanns bara i Färjestad. Nu finns knappen i alla områden, och det står var Pokémon finns. ✅ v117
 - [x] Stående iPad: den gula knappen hamnade under skärmkanten i Morgonlandet sedan knappen Dagens uppdrag kom i v117. Kartan blir nu lite lägre. ✅ v119
+
+## Plan 25: Roligare garderob (december 2026)
+
+Selma tyckte att garderoben var tråkig när hon började på akt 3.
+
+1. [x] **Skapa själv** ✅ v125 (`garderob.js`): Färgverkstaden, Rita ett märke och Outfits. De kläder barnen redan har blir roliga igen.
+2. [ ] **Mer att välja på:** klänningar, kjolar, overaller, fler frisyrer, ögon, skor, smycken, saker i handen (paraply, ballong, trollstav), dräkter efter typ och kläder från Väderlandet som belöning.
+3. [ ] **Något att göra med kläderna:** modeshow med ett uppdrag om dagen, fotoautomat med album, och hatt eller rosett på följeslagaren.

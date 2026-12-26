@@ -98,7 +98,7 @@
         if (!validWallet(v)) throw Error();
       } else if (['seen', 'fav', 'stories'].includes(kind)) {
         if (!Array.isArray(v)) throw Error();
-      } else if (v === null || (['skill', 'house', 'stuga', 'album', 'memory', 'chapters', 'matte', 'syskon', 'jul', 'tradgard', 'uppdrag'].includes(kind) && !object(v))) throw Error();
+      } else if (v === null || (['skill', 'house', 'stuga', 'album', 'memory', 'chapters', 'matte', 'syskon', 'jul', 'tradgard', 'uppdrag', 'garderob'].includes(kind) && !object(v))) throw Error();
     }
     return list.map((p) => p.name).join(', ');
   };
@@ -243,6 +243,32 @@
     return { skin: pick(SKIN), hairStyle: pick(STYLES)[0], hair: pick(HAIR), head: h[0], headColor: h[1], shirt: pick(SHIRT), pants: pick(PANTS), extra: null };
   };
 
+  // Eget märke på tröjan (look.print): 12 × 12 rutor som en text med 144 tecken. '.' är tomt, annars en plats i PIX.
+  // Ändra aldrig ordningen i PIX: barnens märken sparas som platser i listan.
+  const PIX = ['#1D2342', '#FFFFFF', '#E8483B', '#F28C28', '#FFC93C', '#5FAE48', '#2EC4B6', '#3D8BEA', '#7B4FD6', '#F08CB8', '#8E5A2B', '#A9B0C3'], PSIZE = 12;
+  const okPrint = (s) => typeof s === 'string' && /^[0-9ab.]{144}$/.test(s) && /[0-9ab]/.test(s);
+  const printSvg = (s, x = 46, y = 86, c = 2.35) => {
+    if (!okPrint(s)) return '';
+    let out = '';
+    for (let r = 0; r < PSIZE; r++) for (let i = 0; i < PSIZE;) { // rutor i rad med samma färg blir en rektangel
+      const ch = s[r * PSIZE + i]; let n = 1;
+      while (i + n < PSIZE && s[r * PSIZE + i + n] === ch) n++;
+      if (ch !== '.') out += `<rect x="${(x + i * c).toFixed(2)}" y="${(y + r * c).toFixed(2)}" width="${(n * c + 0.1).toFixed(2)}" height="${c + 0.1}" fill="${PIX[parseInt(ch, 12)]}"/>`;
+      i += n;
+    }
+    return out;
+  };
+  // Specialfärger från Färgverkstaden. I utseendet står de som 'farg:guld'. Varje figur får egna id:n till sina toningar.
+  const toning = (...s) => (id) => `<linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1">${s.map((c, i) => `<stop offset="${i / (s.length - 1)}" stop-color="${c}"/>`).join('')}</linearGradient>`;
+  const PAINT = {
+    guld: toning('#FFF1A8', '#E9B93A', '#B07F12', '#FFE27A'), silver: toning('#FFFFFF', '#B9C1D0', '#7F8AA0', '#E9EDF5'),
+    regnbage: toning('#E8483B', '#F28C28', '#F7D02C', '#5FAE48', '#3D8BEA', '#8E5EA8'), lava: toning('#FFC93C', '#F2602B', '#8E1B12'), hav: toning('#BFF3EE', '#2EC4B6', '#1F5FA8'),
+    enhorning: toning('#FFC2DE', '#D9B8FF', '#A9E3FF'),
+    natt: (id) => `<pattern id="${id}" width="16" height="16" patternUnits="userSpaceOnUse"><rect width="16" height="16" fill="#241E4E"/><circle cx="4" cy="5" r="1.300" fill="#FFE27A"/><circle cx="12" cy="11" r="1" fill="#fff"/><circle cx="11" cy="3" r=".7" fill="#fff"/></pattern>`,
+    prickar: (id) => `<pattern id="${id}" width="11" height="11" patternUnits="userSpaceOnUse"><rect width="11" height="11" fill="#fff"/><circle cx="5.500" cy="5.500" r="3" fill="#E8483B"/></pattern>`
+  };
+  let paintId = 0;
+
   // Tränarfiguren, ritad i SVG (egen design).
   // look: skin, hairStyle, hair, head (keps|mossa|solhatt|hjalm|krona|tomte|harband|null), headColor, headEmblem (blad|stjarna|null),
   //       shirt, shirtPattern (rand|stjarna|null), pants, pantsStyle (shorts|null), face (glasogon|null), back (färg|null)
@@ -250,6 +276,12 @@
   //       mustache (färg: mustasch). hairStyle 'snagg' är kort hår, nästan inget.
   const avatar = (look, w = 120) => {
     const L = Object.assign({ skin: SKIN[1], hairStyle: 'kort', hair: HAIR[1], head: 'keps', headColor: '#E8483B', shirt: SHIRT[0], pants: PANTS[0] }, look || {});
+    let defs = '';
+    for (const k of ['headColor', 'shirt', 'pants', 'neck', 'back']) if (typeof L[k] === 'string' && L[k].startsWith('farg:')) {
+      const make = PAINT[L[k].slice(5)], id = `fg${++paintId}`;
+      if (make) { defs += make(id); L[k] = `url(#${id})`; } else L[k] = '#A9B0C3';
+    }
+    const print = printSvg(L.print);
     // Hår: hairBack ritas bakom ansiktet, hairFront framför. Mössor och kepsar ritas sist, ovanpå.
     const hat = ['keps', 'mossa', 'hjalm', 'solhatt', 'tomte', 'banan', 'drake'].includes(L.head);
     const tie = '#E8483B';
@@ -337,7 +369,7 @@
       : L.shirtPattern === 'regnbage' ? '<rect x="35" y="86" width="50" height="6" fill="#E8483B"/><rect x="35" y="92" width="50" height="6" fill="#FF8C42"/><rect x="35" y="98" width="50" height="6" fill="#F7D02C"/><rect x="35" y="104" width="50" height="6" fill="#5FAE48"/><rect x="35" y="110" width="50" height="6" fill="#3D8BEA"/><rect x="36" y="116" width="48" height="5" fill="#7B4FD6"/>'
       : L.shirtPattern === 'labbrock' ? '<path d="M52 79l8 14 8-14" fill="none" stroke="#B9C1D9" stroke-width="2.5" stroke-linejoin="round"/><path d="M60 93v30" stroke="#B9C1D9" stroke-width="2"/><circle cx="64" cy="102" r="1.8" fill="#B9C1D9"/><circle cx="64" cy="112" r="1.8" fill="#B9C1D9"/><rect x="68" y="96" width="12" height="10" rx="2" fill="none" stroke="#B9C1D9" stroke-width="2"/><rect x="71" y="90" width="3" height="10" rx="1" fill="#3D8BEA"/>'
       : L.shirtPattern === 'stjarna' ? '<path d="M60 86l4 8.2 9 1.3-6.5 6.3 1.5 9L60 106.6l-8 4.2 1.5-9-6.5-6.3 9-1.3z" fill="#FFC93C"/>'
-      : '<circle cx="60" cy="98" r="7" fill="#fff" opacity=".9"/>';
+      : print ? '' : '<circle cx="60" cy="98" r="7" fill="#fff" opacity=".9"/>';
     const legs = L.pantsStyle === 'shorts'
       ? `<rect x="44" y="128" width="11" height="20" rx="5" fill="${L.skin}"/><rect x="65" y="128" width="11" height="20" rx="5" fill="${L.skin}"/><rect x="42" y="116" width="15" height="17" rx="6" fill="${L.pants}"/><rect x="63" y="116" width="15" height="17" rx="6" fill="${L.pants}"/>`
       : `<rect x="42" y="116" width="15" height="32" rx="6" fill="${L.pants}"/><rect x="63" y="116" width="15" height="32" rx="6" fill="${L.pants}"/>`;
@@ -357,14 +389,14 @@
       : L.feet === 'stovlar' ? '<path d="M40 130h17v20H36q0-8 4-9zM63 130h17v11q4 1 4 9H63z" fill="#FFC93C" stroke="#B8861B" stroke-width="1.5" stroke-linejoin="round"/>'
       : L.feet === 'simfotter' ? '<ellipse cx="47" cy="150" rx="15" ry="5" fill="#2EC4B6"/><ellipse cx="73" cy="150" rx="15" ry="5" fill="#2EC4B6"/>' : '<ellipse cx="49" cy="149" rx="11" ry="5" fill="#2B2B2B"/><ellipse cx="71" cy="149" rx="11" ry="5" fill="#2B2B2B"/>';
     return `<svg aria-hidden="true" width="${w}" height="${Math.round(w * 160 / 120)}" viewBox="0 0 120 160" class="avatar">${L.tall ? '<g transform="translate(60 158) scale(.86 1.1) translate(-60 -158)">' : ''}
-      <ellipse cx="60" cy="154" rx="34" ry="5" fill="#000" opacity=".1"/>
+      ${defs ? `<defs>${defs}</defs>` : ''}<ellipse cx="60" cy="154" rx="34" ry="5" fill="#000" opacity=".1"/>
       ${pack}
       ${legs}
       ${shoes}
       <rect x="24" y="82" width="14" height="34" rx="7" fill="${L.shirt}"/><rect x="82" y="82" width="14" height="34" rx="7" fill="${L.shirt}"/>
       <circle cx="31" cy="118" r="7" fill="${L.skin}"/><circle cx="89" cy="118" r="7" fill="${L.skin}"/>
       <rect x="34" y="78" width="52" height="46" rx="16" fill="${L.shirt}"/>
-      ${pattern}${straps}
+      ${pattern}${print}${straps}
       <rect x="54" y="70" width="12" height="12" rx="4" fill="${L.skin}"/>
       ${scarf}
       ${hairBack}
@@ -654,6 +686,15 @@
     { id: 'u-ficklampa', name: 'Ficklampa', slot: 'gear', price: 60, village: 'stal', set: {} },
     { id: 'b-ryggsack', name: 'Ryggsäck', slot: 'back', price: 50, village: 'stal', set: { back: '#E8483B', backType: 'pack' } },
     // Akt 2: belöning när morgonen är räddad (ges av aventyr-nattborgen.js)
+    // Specialfärger i Färgverkstaden (slot 'farg'). Säljs bara där. Id:t efter f- är namnet i PAINT.
+    { id: 'f-prickar', name: 'Prickigt', slot: 'farg', price: 40 },
+    { id: 'f-hav', name: 'Djupt hav', slot: 'farg', price: 60 },
+    { id: 'f-lava', name: 'Lava', slot: 'farg', price: 60 },
+    { id: 'f-silver', name: 'Silver', slot: 'farg', price: 80 },
+    { id: 'f-enhorning', name: 'Enhörning', slot: 'farg', price: 100 },
+    { id: 'f-natt', name: 'Natthimmel', slot: 'farg', price: 120 },
+    { id: 'f-regnbage', name: 'Regnbåge', slot: 'farg', price: 150 },
+    { id: 'f-guld', name: 'Äkta guld', slot: 'farg', price: 200 },
     { id: 'r-regnbagsmantel', name: 'Regnbågens mantel', slot: 'back', price: 0, reward: 'Rädda vädret i Väderlandet', set: { back: '#E8483B', backType: 'regnbage' } },
     { id: 'r-morgonmantel', name: 'Morgonsolens mantel', slot: 'back', price: 0, reward: 'Rädda morgonen i Morgonlandet', set: { back: '#F5B67A', backType: 'cape' } },
     // Kopplingar mellan akt 2 och akt 1
@@ -665,6 +706,19 @@
   ];
   const ITEM = Object.fromEntries(ITEMS.map((i) => [i.id, i]));
   const FREE = ITEMS.filter((i) => i.price === 0 && !i.reward).map((i) => i.id);
+  // ---------- Garderoben (garderob.js) ----------
+  // svantedex-p<id>-garderob = { farg: { <sak-id>: { <färgfält>: färg } }, tryck: [{ id, px }], outfits: [{ id, name, look, items }] }, standard {}.
+  const garderob = (id = activeId()) => {
+    const g = readJSON(`svantedex-p${id}-garderob`, {}), o = g && typeof g === 'object' && !Array.isArray(g) ? g : {}, obj = (x) => !!x && typeof x === 'object' && !Array.isArray(x);
+    return { ...o, farg: obj(o.farg) ? o.farg : {}, tryck: Array.isArray(o.tryck) ? o.tryck.filter((t) => obj(t) && okPrint(t.px)) : [], outfits: Array.isArray(o.outfits) ? o.outfits.filter((f) => obj(f) && obj(f.look) && typeof f.look.shirt === 'string' && typeof f.name === 'string') : [] };
+  };
+  const COLOR_KEY = { head: 'headColor', shirt: 'shirt', pants: 'pants', neck: 'neck', back: 'back' };
+  const okColor = (c) => typeof c === 'string' && (/^#[0-9a-f]{6}$/i.test(c) || (c.startsWith('farg:') && !!PAINT[c.slice(5)]));
+  // Saken med den färg barnet har gett den. Använd den med wear och isOn när det gäller tränarens egna kläder.
+  const dyed = (it, g = garderob()) => {
+    const k = COLOR_KEY[it.slot], c = k && g.farg[it.id] && g.farg[it.id][k];
+    return it.set && okColor(c) && it.set[k] ? { ...it, set: { ...it.set, [k]: c } } : it;
+  };
   const isOn = (look, it) => {
     if (!it.set) return false;
     const keys = SLOT_KEYS[it.slot] || Object.keys(it.set);
@@ -1077,7 +1131,7 @@
   window.Profiles = {
     canSave, saveJSON,
     validAdventure, activeId, current, key, KANTO, MORGON_MAX, vaderOpen, dexMax, dexList, avatar, face, genitive, chooseAgain, LEVELS, step, textLevel, skillResult, readSkill,
-    ITEMS, ITEM, isOn, wear, wallet, saveWallet, earn, spend, owns, buy, buyAt, setLook, checkRewards, TOGGLE, DAILY_MINI,
+    ITEMS, ITEM, SLOT_KEYS, COLOR_KEY, PIX, PSIZE, okPrint, printSvg, okColor, garderob, dyed, isOn, wear, wallet, saveWallet, earn, spend, owns, buy, buyAt, setLook, checkRewards, TOGGLE, DAILY_MINI,
     renderStart: (root) => { if (data.broken) renderBroken(root); else if (data.list.length) renderPicker(root); else renderCreate(root); }
   };
 })();

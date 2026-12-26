@@ -903,7 +903,7 @@ if (window.Profiles) {
   // ---------- Spelmeny ----------
   const GAMES = [
     ['aventyr', `${ME ? PR.genitive(ME.name) : 'Ditt'} äventyr`, 'Fånga Pokémon och kämpa!', 'map'],
-    ['byn', 'Byn', 'Köp kläder för dina mynt.', 'shop'],
+    ['byn', 'Byn', 'Köp, färga och rita dina egna kläder.', 'shop'],
     ['hus', 'Mitt hus', 'Inred och ta hand om Pokémon.', 'house'],
     ['berattelser', 'Sagor', 'Läs sagor om Pokémon.', 'book'],
     ['album', 'Klistermärken', 'Samla märken i ditt album.', 'sticker'],
