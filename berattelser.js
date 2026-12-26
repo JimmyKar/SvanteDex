@@ -247,7 +247,7 @@
   const MO_SAVE = () => { try { const m = JSON.parse(localStorage.getItem(PR.key('morgon')) || 'null'); return m && typeof m === 'object' ? m : null; } catch (e) { return null; } };
   const moBadges = (m) => (m && Array.isArray(m.badges) ? m.badges.length : 0);
   const moBeat = (m, b) => !!(m && m.extra && m.extra.beats && m.extra.beats[b]);
-  const MBOOK = { id: 'morgon', title: 'Resan till Morgonlandet', cover: 163, type: 'normal', open: () => { const m = MO_SAVE(); return !!(m && m.extra && m.extra.intro); }, chapters: [
+  const MBOOK = { id: 'morgon', land: 'Morgonlandet', save: () => MO_SAVE(), title: 'Resan till Morgonlandet', cover: 163, type: 'normal', open: () => { const m = MO_SAVE(); return !!(m && m.extra && m.extra.intro); }, chapters: [
     { title: "Båten till Morgonlandet", need: () => true, pages: [
       [131, "{namn} åker båt.", "{namn} åker båt med Kapten Sara. Havet är stort och blått.", "{namn} står längst fram i Kapten Saras båt. Vågorna glittrar, och långt borta syns ett nytt land."],
       [131, "Där är Morgonlandet!", "Där är Morgonlandet! Farmor Lotta och Farfar Stefan vinkar.", "Båten lägger till i Färjestad. På bryggan står Farmor Lotta och Farfar Stefan och vinkar med båda armarna."],
@@ -306,6 +306,75 @@
     ], questions: [["Vem var Nattskuggan?", "Nattväktaren", "Kapten Dimma", "Sam"], ["Vem flög i solljuset?", "Ho-Oh", "Pidgey", "Zubat"]] }
   ] };
 
+  // Kapitelbok nummer tre: Resan till Väderlandet (akt 3). Kapitlen öppnas av händelserna i slutet på varje område.
+  // Sparas som vader: { n, day } i samma nyckel. {plufs} byts mot namnet barnet har valt.
+  const VA_SAVE = () => { try { const m = JSON.parse(localStorage.getItem(PR.key('vader')) || 'null'); return m && typeof m === 'object' ? m : null; } catch (e) { return null; } };
+  const VBOOK = { id: 'vader', land: 'Väderlandet', title: 'Resan till Väderlandet', cover: 333, type: 'flying', save: VA_SAVE, open: () => { const m = VA_SAVE(); return !!(m && m.extra && m.extra.plufs && m.extra.plufs.namn); }, chapters: [
+    { title: "Vykortet", need: () => true, pages: [
+      [278, "Ett vykort kommer.", "Ett vykort kommer med posten. Det står: Hjälp! Här regnar det uppåt!", "En morgon ligger ett vykort på mattan. Halva är genomblött och halva är blekt av solen. Hjälp, står det. Här regnar det uppåt!"],
+      [278, "{namn} flyger iväg.", "{namn} och Sam flyger dit med Piloten Kim. Planet skakar.", "Piloten Kim startar planet. {namn} och Sam håller i sig hårt, för molnen byter plats hela tiden och kompassen snurrar."],
+      [270, "Malte har fel.", "Moln-Malte läser vädret i radion. Sol i dag! säger han. PLASK!", "I Pölbyn står Moln-Malte och pratar i radion. Strålande sol hela dagen, lovar han. I samma stund får han en hel hink regn över sig."],
+      [351, "Något rör sig i mössan.", "Något rör sig i mössan. Där sitter en liten grå Castform.", "Plötsligt rör sig mössan. {namn} lyfter försiktigt på den. Där sitter en liten grå Castform och darrar, inte större än ett äpple."],
+      [351, "Den heter {plufs}.", "Den får heta {plufs}. Den vill bo i mössan.", "Den får namnet {plufs} och kryper genast ner i mössan igen. Varför är den så ensam, undrar {namn}. Och vad är den rädd för?"]
+    ], questions: [["Vad stod det på vykortet?", "Att det regnade uppåt", "Att det var fest", "Att någon fyllde år"], ["Var ville {plufs} bo?", "I mössan", "I en låda", "I planet"]] },
+    { title: "Lappen på ryggen", need: (m) => moBeat(m, 'tora'), pages: [
+      [263, "Zigzagoon springer.", "En Zigzagoon springer förbi. Den har en lapp på ryggen.", "En Zigzagoon springer i sicksack över gräset. Något vitt fladdrar på dess rygg."],
+      [263, "Det står något på lappen.", "På lappen står det: bråka med dig. Vem har skrivit det?", "Det är en blöt lapp som har rivits av från ett större papper. Bråka med dig, står det med blå penna. Vem vill bråka?"],
+      [351, "{plufs} blir tyst.", "{plufs} drar mössan över ögonen och blir helt tyst.", "När {namn} håller upp lappen drar {plufs} mössan över ögonen. Den säger inte ett ljud på hela dagen."],
+      [283, "Två gäng bråkar.", "På torget bråkar två gäng. SOL! ropar det ena. REGN! ropar det andra.", "På torget står två gäng och skriker. Kapten Solbritt vill ha sol dygnet runt. Kapten Regnar vill ha regn dygnet runt."],
+      [283, "Regnet åker uppåt.", "De drar i varsin spak. Då börjar regnet falla uppåt!", "De drar i spakarna på varsin stor maskin. KLONK! Regnet stannar i luften, tänker efter och börjar sedan falla uppåt."]
+    ], questions: [["Var satt lappen?", "På ryggen på Zigzagoon", "På ett träd", "I en brevlåda"], ["Vad ville Kapten Solbritt ha?", "Sol hela tiden", "Snö hela tiden", "Lugn och ro"]] },
+    { title: "Kojan i eken", need: (m) => moBeat(m, 'frans'), pages: [
+      [285, "Det snöar svampar.", "I Svampskogen snöar det svampar. PLOFF på mössan!", "I Svampskogen faller det svampar från himlen. PLOFF! En röd landar på mössan, och {plufs} äter genast upp den."],
+      [286, "{namn} klättrar upp.", "Två gäng drar i en ek. {namn} klättrar upp för svamparna.", "Gängen drar i var sin sida av en jättestor ek. {namn} klättrar på svamparna som växer längs stammen, högre och högre."],
+      [286, "Där finns en koja!", "Högst upp finns en gammal koja. På dörren står det S + R.", "Högst upp bland grenarna sitter en gammal koja. Någon har ristat på dörren: S + R. Bästa kojan i världen."],
+      [287, "De lagar kojan.", "{namn} och Sam lagar taket. En Slakoth tittar på och gäspar.", "{namn} och Sam spikar och sopar hela eftermiddagen. En Slakoth hjälper till genom att ligga helt stilla."],
+      [285, "Solbritt gråter.", "Under eken sitter Solbritt ensam. Riv inte kojan, säger hon tyst.", "Under eken sitter Kapten Solbritt alldeles ensam och torkar ögonen. Riv den inte, viskar hon. Snälla. Sedan springer hon iväg."]
+    ], questions: [["Vad snöade det i skogen?", "Svampar", "Löv", "Pengar"], ["Vad stod det på dörren?", "S + R", "STOPP", "HEJ"]] },
+    { title: "Havet som försvann", need: (m) => moBeat(m, 'ylva'), pages: [
+      [341, "Havet är borta!", "{namn} vill bada. Men havet är borta! Där finns bara sand.", "{namn} springer ut på bryggan för att bada. Men det finns inget hav, bara sand så långt man kan se och en mycket förvånad krabba."],
+      [320, "Wailmer sitter fast.", "En stor Wailmer ligger på sanden. Den kan inte komma hem.", "Mitt i sanden ligger en Wailmer, rund som en boll och tung som en bil. Den tittar längtansfullt mot den sista poolen."],
+      [320, "Wailmer rullar!", "Sam bygger en bana av plankor. Wailmer rullar ner. PLASK!", "Sam bygger en bana av gamla plankor. Wailmer rullar fortare och fortare, studsar en gång och landar i poolen med ett jättelikt plask."],
+      [320, "En lapp till!", "Wailmer sprutar ut en lapp. Det står: du är min bästa vän.", "Ut med vattnet flyger en lapp som Wailmer har svalt. Du är min bästa vän, står det. Det är samma blå penna!"],
+      [278, "Regnar väntar på brev.", "Regnar tittar i sin brevlåda. Den är tom.", "Längst ut på bryggan sitter Kapten Regnar och tittar ner i en gammal brevlåda. Han skrev ett brev för länge sedan, säger han. Svaret kom aldrig."]
+    ], questions: [["Vem satt fast i sanden?", "Wailmer", "Sam", "Slakoth"], ["Vad väntade Regnar på?", "Ett svar på sitt brev", "En buss", "Att det skulle snöa"]] },
+    { title: "Blixt varje kvart", need: (m) => moBeat(m, 'volta'), pages: [
+      [309, "Molnet är jättestort.", "Över Åskstaden hänger hela havet i ett moln. KRASCH!", "Över Åskstaden hänger ett moln så stort att det täcker himlen. Det är havet som hänger där uppe! Blixten slår ner precis varje kvart."],
+      [309, "{namn} gömmer sig.", "{namn} springer in genom en dörr. Någon gråter där inne.", "{namn} räknar minuterna och hinner precis in genom en liten dörr. Där är det mörkt och fullt av kostymer. Och någon snyftar."],
+      [351, "Solbritt har ett papper.", "Solbritt läser: Jag vill aldrig mer. Du är inte min vän.", "Kapten Solbritt läser högt ur ett gammalt papper. Jag vill aldrig mer. Du är inte min vän. Kom inte till tornet. Så står det."],
+      [351, "Papperet är halvt.", "Papperet är rivet på mitten. Det passar ihop med lapparna!", "Men kanten är riven från topp till tå! {namn} tar fram sina lappar. Jag vill aldrig mer bråka med dig. Du är inte min vän, du är min bästa vän."],
+      [310, "Molnet spricker!", "En blixt träffar molnet. Hela havet åker hem igen!", "Då träffar en blixt det stora molnet. Det spricker, och hela havet forsar hem genom gatorna. En glad Wailmer åker förbi på en våg."]
+    ], questions: [["Vad var fel med Solbritts papper?", "Det var bara en halva", "Det var tomt", "Det var för litet att läsa"], ["Vart tog havet vägen till slut?", "Hem igen", "Upp i rymden", "Ner i en brunn"]] },
+    { title: "En enda skidlift", need: (m) => moBeat(m, 'ingeborg'), pages: [
+      [322, "Vulkanen har snö.", "Snövulkanen är varm högst upp och kall längst ner.", "Snövulkanen bubblar av lava högst upp, men längst ner ligger djup snö. {plufs} blir varm på ryggen och kall om nosen."],
+      [325, "Det finns bara en lift.", "Det finns bara en lift. Solbritt och Regnar måste dela korg!", "Till toppen går bara en enda skidlift. Solbritt och Regnar måste dela korg, och ingen av dem säger ett ord."],
+      [325, "Regnar ger bort vantarna.", "Liften stannar. Ta mina vantar, säger Regnar. Du fryser ju.", "Mitt i luften stannar liften. Ta mina vantar, muttrar Regnar till slut. Du fryser ju alltid om tummarna. Solbritt stirrar på honom."],
+      [324, "En lapp i isen.", "I en istapp sitter den sista lappen. Nu är brevet helt.", "I en jättestor istapp sitter något vitt. {plufs} pekar direkt på rätt istapp. Hur kunde den veta det? Nu är hela brevet hittat."],
+      [351, "{plufs} vill säga något.", "{plufs} vill säga något. Men den vågar inte.", "Den kvällen öppnar {plufs} munnen flera gånger, som om den ville berätta något viktigt. Men varje gång stänger den munnen igen."]
+    ], questions: [["Vad gav Regnar till Solbritt?", "Sina vantar", "Sin glass", "En karta"], ["Vem visste var den sista lappen fanns?", "{plufs}", "Sam", "Malte"]] },
+    { title: "Fotot i öknen", need: (m) => moBeat(m, 'mira'), pages: [
+      [331, "Öknen har blommor.", "Öknen är full av blommor. AATCHO! Alla nyser.", "Det har inte regnat i öknen på hundra år. Men så kom ett moln på besök, och nu är allt fullt av blommor. AATCHO!"],
+      [331, "Cacnea har ett foto.", "Cacnea har hittat ett gammalt foto. Det är i många bitar.", "Cacnea samlar på gamla saker. I sin låda har den en sko, en gaffel och ett foto som har gått i många bitar."],
+      [331, "Två barn på fotot.", "På fotot står två barn med en flöjt. Det är Solbritt och Regnar!", "{namn} lägger pusslet. Två barn håller i en lång flöjt. Flickan har solhatt och pojken har gula stövlar. De är syskon!"],
+      [351, "Någon i hörnet.", "I hörnet syns ett litet grått moln. Det har två ögon.", "Titta noga, säger Drömledaren Mira. I hörnet svävar ett litet grått moln med två ögon. {namn} lyfter sakta på mössan."],
+      [351, "Det är {plufs}!", "Det är {plufs}! Den var syskonens lilla brevbärare.", "Det är {plufs} på fotot! För länge sedan bodde den hos syskonen och bar deras brev. Men vad hände sedan? {plufs} tittar ner i marken."]
+    ], questions: [["Vilka var barnen på fotot?", "Solbritt och Regnar", "Sam och Malte", "Kim och Mira"], ["Vad gjorde {plufs} förr?", "Bar brev", "Bakade bröd", "Körde tåg"]] },
+    { title: "Förlåt. Det var jag.", need: (m) => moBeat(m, 'marina'), pages: [
+      [370, "Staden är under vattnet.", "Korallstaden ligger i en bubbla på havets botten.", "Korallstaden ligger i en enorm luftbubbla på havets botten. Fiskarna simmar förbi utanför fönstren och tittar nyfiket in."],
+      [351, "Mössan är tom.", "Mössan är tom! Där ligger en lapp: Förlåt. Det var jag.", "En kväll är mössan tom. Där ligger bara en blöt liten lapp med sneda bokstäver. Förlåt. Det var jag."],
+      [351, "{namn} letar.", "{namn} följer små pölar genom staden och hittar {plufs}.", "{plufs} droppar när den är ledsen. {namn} följer pölarna från gata till gata, ända till den minsta luckan på posten."],
+      [351, "Det var en olycka.", "Det åskade, och {plufs} blev rädd. Då gick brevet sönder.", "{plufs} berättar. Den skulle lämna ett jättestort brev i stormen. När det small kramade den brevet så hårt att det gick itu. Sedan vågade den aldrig berätta."],
+      [351, "Alla gör fel.", "{namn} är inte arg. Alla gör fel ibland, och det går att laga.", "{namn} lyfter upp {plufs} i famnen. Alla gör fel ibland, och det här går att laga. Då blir {plufs} varm och gul som en liten sol."]
+    ], questions: [["Varför gick brevet sönder?", "{plufs} blev rädd för åskan", "{plufs} ville vara elak", "Brevet blev uppätet"], ["Hur blev {plufs} när den fick berätta?", "Varm och gul", "Arg och röd", "Osynlig"]] },
+    { title: "Den första regnbågen", need: (m) => moBeat(m, 'slut'), pages: [
+      [383, "Två jättar vaknar.", "Maskinerna väcker två jättar. Groudon och Kyogre är arga.", "På Molntoppen går maskinerna för fort. Marken spricker och havet reser sig. Groudon och Kyogre har vaknat, och de är inte glada."],
+      [351, "{namn} läser brevet.", "{namn} läser hela brevet högt i stormen. {plufs} lämnar det.", "I Himmelstornet läser {namn} hela brevet, högt genom stormen. Sedan flyger {plufs} rakt ut i åskan och lämnar det. Hela vägen fram."],
+      [384, "Syskonen spelar.", "Syskonen kramas och spelar på flöjten. Då vaknar Rayquaza.", "Syskonen kramas länge. Sedan sätter de ihop flöjten och spelar den gamla melodin. Högst upp på taket öppnar Rayquaza ett öga."],
+      [384, "Vädret blir snällt.", "Rayquaza ryter en gång. Jättarna gäspar och somnar igen.", "{namn} är modig, och Rayquaza bugar. Den ryter en enda gång över himlen. De två jättarna gäspar och går hem och lägger sig."],
+      [351, "En regnbåge!", "Sol och regn möts. Där blir en regnbåge. {plufs} ler.", "Precis där solen och regnet möts börjar något lysa. Det är Väderlandets första regnbåge. Man behöver båda, säger syskonen. Och {plufs} ler i mössan."]
+    ], questions: [["Vem väcktes av flöjten?", "Rayquaza", "Wailmer", "Snorlax"], ["Vad behövs för att det ska bli en regnbåge?", "Både sol och regn", "Bara sol", "Snö och vind"]], reward: 'm-brevtavla' }
+  ] };
+
   const book = '<svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h7"/></svg>';
 
   const renderList = () => {
@@ -314,11 +383,11 @@
     const chOpen = ch.n < total && (ch.n === 0 || ch.day !== today());
     const chText = ch.n >= total ? 'Hela boken är läst!' : chOpen ? `Kapitel ${ch.n + 1} av ${total} väntar!` : 'Nästa kapitel kommer i morgon';
     const list = STORIES.filter(inSeason);
-    // Morgonlandets bok
-    const mOpen = MBOOK.open(), mc = readCh('morgon'), mTotal = MBOOK.chapters.length;
-    const mReady = mc.n < mTotal && MBOOK.chapters[mc.n].need(MO_SAVE());
-    const mNow = mReady && (mc.n === 0 || mc.day !== today());
-    const mText = mc.n >= mTotal ? 'Hela boken är läst!' : mNow ? `Kapitel ${mc.n + 1} av ${mTotal} väntar!` : mReady ? 'Nästa kapitel kommer i morgon' : 'Nästa kapitel kommer när du har rest vidare';
+    // Böckerna om Morgonlandet och Väderlandet
+    const books = [MBOOK, VBOOK].filter((b) => b.open()).map((b) => {
+      const c = readCh(b.id), all = b.chapters.length, ready = c.n < all && b.chapters[c.n].need(b.save()), now = ready && (c.n === 0 || c.day !== today());
+      return { b, c, all, ready, now, text: c.n >= all ? 'Hela boken är läst!' : now ? `Kapitel ${c.n + 1} av ${all} väntar!` : ready ? 'Nästa kapitel kommer i morgon' : 'Nästa kapitel kommer när du har rest vidare' };
+    });
     view.innerHTML = `
       <div class="bar"><a class="btn" href="#spel">${I.back}Spel</a></div>
       <div class="quiz">
@@ -330,11 +399,11 @@
             <span class="display">${esc(PR.genitive(SD.ME.name))} stora resa</span><span class="hint">Kapitelbok · ${chText}</span>
             ${ch.n >= total ? '<span class="story-done">Läst</span>' : chOpen ? '<span class="story-new">Nytt!</span>' : ''}
           </button>
-          ${mOpen ? `<button type="button" class="story-card story-book" id="mbookBtn">
-            <span class="story-pic" style="background:${tint(MBOOK.type, 30)}"><img src="${img(MBOOK.cover)}" alt=""></span>
-            <span class="display">${esc(MBOOK.title)}</span><span class="hint">Kapitelbok · ${mText}</span>
-            ${mc.n >= mTotal ? '<span class="story-done">Läst</span>' : mNow ? '<span class="story-new">Nytt!</span>' : ''}
-          </button>` : ''}
+          ${books.map((k) => `<button type="button" class="story-card story-book" data-book="${k.b.id}">
+            <span class="story-pic" style="background:${tint(k.b.type, 30)}"><img src="${img(k.b.cover)}" alt=""></span>
+            <span class="display">${esc(k.b.title)}</span><span class="hint">Kapitelbok · ${k.text}</span>
+            ${k.c.n >= k.all ? '<span class="story-done">Läst</span>' : k.now ? '<span class="story-new">Nytt!</span>' : ''}
+          </button>`).join('')}
           ${list.map((s) => `<button type="button" class="story-card" data-s="${s.id}">
             <span class="story-pic" style="background:${tint(BY_ID.get(s.cover).types[0], 30)}"><img src="${img(s.cover)}" alt=""></span>
             <span class="display">${esc(NM(s.title))}</span>
@@ -342,12 +411,13 @@
           </button>`).join('')}
         </div>
       </div>`;
-    $('#sayS', view).addEventListener('click', () => speak(`Sagor. ${PR.genitive(SD.ME.name)} stora resa. ${chText}. ${mOpen ? `${MBOOK.title}. ${mText}. ` : ''}${list.map((s) => NM(s.title)).join('. ')}`));
-    if ($('#mbookBtn', view)) $('#mbookBtn', view).addEventListener('click', () => {
-      if (mc.n < mTotal && !mNow) { const t = mReady ? 'Nästa kapitel kommer i morgon. Då får du veta vad som händer!' : 'Nästa kapitel kommer när du har rest vidare i Morgonlandet.'; speak(t); SD.toast(t); return; }
-      const k = mc.n >= mTotal ? 0 : mc.n, c = MBOOK.chapters[k];
-      renderStory({ id: `morgon-${k + 1}`, title: `Kapitel ${k + 1}: ${c.title}`, cover: MBOOK.cover, pages: c.pages, questions: c.questions, chapter: k + 1, book: 'morgon' }, 0);
-    });
+    $('#sayS', view).addEventListener('click', () => speak(`Sagor. ${PR.genitive(SD.ME.name)} stora resa. ${chText}. ${books.map((k) => `${k.b.title}. ${k.text}. `).join('')}${list.map((s) => NM(s.title)).join('. ')}`));
+    view.querySelectorAll('[data-book]').forEach((el) => el.addEventListener('click', () => {
+      const { b, c, all, ready, now } = books.find((k) => k.b.id === el.dataset.book);
+      if (c.n < all && !now) { const s = ready ? 'Nästa kapitel kommer i morgon. Då får du veta vad som händer!' : `Nästa kapitel kommer när du har rest vidare i ${b.land}.`; speak(s); SD.toast(s); return; }
+      const k = c.n >= all ? 0 : c.n, x = b.chapters[k];
+      renderStory({ id: `${b.id}-${k + 1}`, title: `Kapitel ${k + 1}: ${x.title}`, cover: b.cover, pages: x.pages, questions: x.questions, chapter: k + 1, book: b.id, reward: x.reward }, 0);
+    }));
     view.querySelectorAll('[data-s]').forEach((b) => b.addEventListener('click', () => renderStory(STORIES.find((s) => s.id === b.dataset.s), 0)));
     $('#bookBtn', view).addEventListener('click', () => {
       if (!chOpen && ch.n < total) { speak('Nästa kapitel kommer i morgon. Då får du veta vad som händer!'); SD.toast('Nästa kapitel kommer i morgon!'); return; }
@@ -356,7 +426,7 @@
     });
   };
 
-  const NM = (t) => String(t).replace(/\{namn\}/g, SD.ME.name);
+  const NM = (t) => String(t).replace(/\{namn\}/g, SD.ME.name).replace(/\{plufs\}/g, () => { const m = VA_SAVE(); return (m && m.extra && m.extra.plufs && typeof m.extra.plufs.namn === 'string' && m.extra.plufs.namn) || 'Plufs'; });
   const textOf = (pg) => NM(pg[LV() === 'latt' ? 1 : LV() === 'svar' ? 3 : 2]);
 
   const renderStory = (st, i) => {

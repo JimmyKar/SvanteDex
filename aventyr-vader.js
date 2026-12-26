@@ -178,6 +178,32 @@
   const brevHtml = () => `<div class="va-hela">${HALVA.map(([l, id]) => `<span class="va-left">${esc(l)}</span><span class="va-bit${VA().bitar.includes(id) ? '' : ' va-none'}">${VA().bitar.includes(id) ? esc(BITAR[id]) : '?'}</span>`).join('')}</div>`;
   const bitHtml = (ids = VA().bitar) => `<div class="va-brev">${ids.map((id) => `<span class="va-bit">${esc(BITAR[id])}</span>`).join('') || '<span class="va-bit va-none">Inga lappar än</span>'}</div>`;
 
+  // ---------- Gissa hur brevet slutar (det hemliga klistermärket) ----------
+  // Sparas i gissa: { day: dagen för senaste gissningen, ok }. Innan sista biten är hittad gissar man slutet, en gång om dagen.
+  // Den som redan har hela brevet får i stället visa att hon eller han kan det utantill, hur många gånger som helst.
+  const GI = () => { const e = VA(); if (!isObj(e.gissa)) e.gissa = {}; return e.gissa; };
+  const gissaBtn = () => !VA().beats.halva || GI().ok ? '' : `<button type="button" class="btn yellow va-gissa" id="vaGissa">${VA().bitar.includes('b3') ? 'Kan du brevet utantill?' : 'Gissa hur brevet slutar'}</button>`;
+  const gissa = async () => {
+    const g = GI(), hela = VA().bitar.includes('b3'), klar = async (text) => { g.ok = true; save(); const coins = AV.SD.earn(30, 'adv'); await modal({ title: 'Mästerdetektiven!', big: true, text: `${text} Du får ${coins} mynt och ett hemligt klistermärke i albumet.`, buttons: [['ok', 'Jag visste det!', 'yellow']] }); };
+    if (hela) {
+      for (const [l, id] of HALVA) {
+        const ans = await modal({ title: 'Brevet utantill', html: `<div class="va-brev"><span class="va-half">${esc(l)}</span></div>`, text: 'Hur fortsätter raden?', buttons: [...shuffle(HALVA.map(([, b]) => b)).map((b) => [b, esc(BITAR[b]), 'yellow']), ['nej', 'Sluta']] });
+        if (ans === 'nej') { renderBook(); return; }
+        if (ans !== id) { await modal({ title: 'Inte riktigt', text: 'Läs brevet en gång till i Detektivboken och försök igen.' }); renderBook(); return; }
+      }
+      await klar('Du kan hela brevet utantill! Det är viktiga ord att komma ihåg.');
+    } else {
+      if (g.day === today()) { await modal({ title: 'En gissning om dagen', text: 'En riktig detektiv tänker en natt till. Gissa igen i morgon!' }); return; }
+      const ans = await modal({ title: 'Hur slutar brevet?', html: `<div class="va-brev"><span class="va-half">Kom inte till tornet</span></div>`, text: 'Den sista lappen fattas. Tänk på hur de andra raderna blev när de fick sin andra halva. Och tänk på vad folk har berättat om tornet.',
+        buttons: [...shuffle(['utan vår flöjt.', 'för jag är arg.', 'när det regnar.', 'någonsin mer.']).map((x) => [x, x, 'yellow']), ['nej', 'Jag tänker mer']] });
+      if (ans === 'nej') return;
+      g.day = today();
+      if (ans === 'utan vår flöjt.') await klar('Kom inte till tornet utan vår flöjt. Det låter precis som resten av brevet! Nu gäller det bara att hitta lappen och se om du har rätt.');
+      else { save(); await modal({ title: 'Hmm …', text: `Kom inte till tornet ${ans} Nej, det låter inte snällt. Och de andra raderna blev ju snälla! Gissa igen i morgon.` }); }
+    }
+    renderBook();
+  };
+
   // ---------- Detektivboken ----------
   // html: en funktion som ger en bild över texterna (till exempel ett foto).
   // CASES: { id, after: händelsen (beats) som öppnar fallet, title, intro, texts: [[vem, lätt text, längre text]], qs: [{ q, right, wrong, why }], clue }
@@ -195,7 +221,7 @@
     view.innerHTML = `<div class="bar"><button type="button" class="btn" id="vaBack">${I.back}Stigen</button>${stats()}</div>
       <section class="panel mo-box va-book"><h1>Detektivboken</h1>
         <div class="mo-say"><p class="read-text">${esc(lead)}</p><button type="button" class="btn round" id="vaRead" aria-label="Läs upp">${I.speaker}</button></div>
-        ${e.bitar.length ? `<h2>${e.beats.halva ? 'Brevet' : 'Lappar'}</h2>${e.beats.halva ? brevHtml() : bitHtml()}` : ''}
+        ${e.bitar.length ? `<h2>${e.beats.halva ? 'Brevet' : 'Lappar'}</h2>${e.beats.halva ? brevHtml() : bitHtml()}${gissaBtn()}` : ''}
         ${list.length ? `<h2>Fall</h2><div class="va-cases">${list.map((c) => `<button type="button" class="btn va-case${solved(c) ? ' done' : ' yellow'}" data-c="${c.id}"><b>${esc(c.title)}</b><span>${solved(c) ? 'Löst!' : 'Lös fallet'}</span></button>`).join('')}</div>` : ''}
         ${list.some(solved) ? `<h2>Ledtrådar</h2><ul class="mo-quests">${list.filter(solved).map((c) => `<li class="ok"><span class="mo-q-mark">${ICON.check}</span><span>${esc(c.clue)}</span></li>`).join('')}</ul>` : ''}
         ${miss.length ? `<h2>Misstänkta</h2><div class="va-miss">${miss.map(([n, pic, t, , cleared]) => [n, pic, t, 0, () => cleared() || (e.bok.solved.includes('korall') && n !== 'Lilla Molnet')]).map(([n, pic, t, , out]) => `<div class="${out() ? 'out' : ''}">${typeof pic === 'number' ? `<img src="${img(pic)}" alt="">` : PR.avatar(pic, 64)}<b>${esc(n)}</b><small>${out() ? 'Struken' : esc(t)}</small></div>`).join('')}</div>` : ''}
@@ -203,6 +229,7 @@
     speak(lead);
     $('#vaBack', view).addEventListener('click', renderMap);
     $('#vaRead', view).addEventListener('click', () => speak(lead));
+    if ($('#vaGissa', view)) $('#vaGissa', view).addEventListener('click', gissa);
     view.querySelectorAll('[data-c]').forEach((b) => b.addEventListener('click', () => { const c = CASES.find((x) => x.id === b.dataset.c); if (solved(c)) speak(c.clue); else playCase(c); }));
   };
   const playCase = (c) => {
@@ -421,7 +448,7 @@
     const a = AV.area();
     if (a.castle) { await AV.vaFinal.run(); return; } // Himmelstornet: finalen ritar egna skärmar
     await modal({ title: `Du fick ${cfg.badge}!`, big: true, fig: PR.avatar(TRAINER_LOOK[cfg.who] || {}, 120),
-      text: `Du vann mot ${cfg.who} och fick 4 stjärnbollar och ${coins} mynt.`, buttons: [['ok', 'Hurra!', 'yellow']] });
+      text: `Du vann mot ${cfg.who} och fick 4 stjärnbollar och ${coins} mynt. Rolle har också fått nya varor i Väderboden i Byn!`, buttons: [['ok', 'Hurra!', 'yellow']] });
     if (STORY[a.id] && !VA().beats[STORY[a.id].winBeat]) await STORY[a.id].win();
     const next = VADER[VADER.indexOf(a) + 1];
     if (next && next.soon) await modal({ title: `Vägen till ${next.name}`, text: `Vägen till ${next.name} lagas just nu. Den blir klar snart! Under tiden finns det mycket kvar att göra här.` });

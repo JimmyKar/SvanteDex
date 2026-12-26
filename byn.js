@@ -22,6 +22,10 @@
     { id: 'spok', name: 'Spökbyn', keeper: 'Viskan', bg: '#ECE8F7', need: ['himmel', 'Molnmärket'],
       look: { skin: '#F4F2FA', hairStyle: 'langt', hair: '#2B2240', head: 'mossa', headColor: '#3B2A5C', face: 'glasogon', shirt: '#9B7FE6', pants: '#3B2A5C', back: '#3B2A5C', backType: 'cape' } }
   ];
+  // Väderboden syns bara för den som har kommit till Väderlandet (PR.vaderOpen). Varorna öppnas av märkena där.
+  if (PR.vaderOpen()) VILLAGES.push({ id: 'vader', name: 'Väderboden', keeper: 'Rolle', bg: 'linear-gradient(100deg,#CFE3F5 50%,#FFE9B0 50%)', need: null,
+    look: { skin: '#F1C7A8', hairStyle: 'kort', hair: '#2B2B2B', mustache: '#2B2B2B', head: 'solhatt', headColor: '#FFC93C', shirt: '#FFC93C', pants: '#3D5A8A', tall: true } });
+  const markOk = (it) => { if (!it.mark) return true; try { return ((JSON.parse(localStorage.getItem(PR.key('vader')) || 'null') || {}).badges || []).includes(it.mark); } catch (e) { return false; } };
   const CATS = [['klanning', 'Klänningar'], ['head', 'Huvud'], ['hair', 'Hår'], ['ansikte', 'Ansikte'], ['shirt', 'Tröjor'], ['pants', 'Byxor, kjolar'], ['feet', 'Skor'], ['smycke', 'Halsdukar och smycken'], ['hand', 'I handen'], ['back', 'Ryggen'], ['drakt', 'Dräkter'], ['pet', 'Följeslagare'], ['hem', 'Hem'], ['lyx', 'Lyxhyllan']];
   const CAT = { hairColor: 'hair', face: 'ansikte', eyes: 'ansikte', smink: 'ansikte', neck: 'smycke' };
   const isHome = (it) => ['hem', 'tapet', 'golv'].includes(it.slot);
@@ -47,12 +51,12 @@
     if (newRewards.length) { SD.toast(`Belöning: ${newRewards.join(' och ')}!`); speak(`Grattis! Du fick ${newRewards.join(' och ')}!`); }
     // Bara de flikar som har något i sig visas. Lyxhyllan visar också belöningarna och finns därför alltid i affären.
     const listFor = (cat) => PR.ITEMS.filter((it) => ui.tab === 'shop'
-      ? it.village === ui.village && it.price > 0 && (cat === 'lyx' ? it.lyx : !it.lyx && inCat(it, cat))
+      ? it.village === ui.village && it.price > 0 && markOk(it) && (cat === 'lyx' ? it.lyx : !it.lyx && inCat(it, cat))
       : PR.owns(it.id) && it.set && it.slot !== 'farg' && inCat(it, cat));
     const cats = CATS.filter(([k]) => ui.tab === 'shop' ? k === 'lyx' || listFor(k).length : k === 'pet' ? PR.owns('x-foljeslagare') : k !== 'lyx' && k !== 'hem' && listFor(k).length);
     if (!cats.some(([k]) => k === ui.cat)) ui.cat = (cats.find(([k]) => k === 'head') || cats[0])[0];
     const items = listFor(ui.cat);
-    const rewards = PR.ITEMS.filter((it) => it.reward && !['hem', 'tapet', 'golv'].includes(it.slot));
+    const rewards = PR.ITEMS.filter((it) => it.reward && (!it.sen || PR.vaderOpen()) && !['hem', 'tapet', 'golv'].includes(it.slot));
     const gd = PR.garderob(), own = OWN[ui.tab] && window.Garderob ? window.Garderob : null, dy = (it) => PR.dyed(it, gd);
     const picked = ui.pick ? PR.ITEM[ui.pick] : null;
     const preview = own ? own.preview(look) : picked && picked.set ? PR.wear(look, dy(picked)) : look;
@@ -60,6 +64,7 @@
     const caught = (adventure().caught || []).filter((id) => BY_ID.has(id));
 
     let say = `Hej ${ME.name}! Jag heter ${v.keeper}. Välkommen till ${v.name}! Tryck på något för att prova.`;
+    if (v.id === 'vader') { const n = PR.ITEMS.filter((it) => it.village === 'vader' && !markOk(it)).length; say = `Hej ${ME.name}! Här säljer jag saker från hela Väderlandet.${n ? ' Varje märke du vinner där ger nya varor!' : ' Nu har du alla märken, så allt är framme!'}`; }
     if (ui.tab === 'wardrobe') say = 'Tryck på det du vill ha på dig.';
     if (own) say = own.say(ui.tab);
     if (picked && ui.tab === 'shop') {

@@ -69,7 +69,7 @@ def main():
               if (Object.keys(it.set).some((k) => !P.SLOT_KEYS[it.slot].includes(k))) return 'nyckel ' + it.id;
               const a = P.avatar({ ...P.wear({ ...L, eyes: null, print: null }, it) }); if (/undefined|NaN|null/.test(a)) return 'rita ' + it.id;
               ut.add(a.replace(/fg\\d+/g, ''));
-              if (!it.reward && it.price > 0 && it.village !== 'mode') return 'by ' + it.id;
+              if (!it.reward && it.price > 0 && !['mode', 'vader'].includes(it.village)) return 'by ' + it.id;
             }
             return ut.size === Klader.ITEMS.length ? 'ok' : 'lika ' + ut.size; }''') == 'ok'
         p.click('[data-tab=shop]'); assert 'Modehuset' in p.inner_text('.adv-head h1') and p.locator('[data-cat=hem]').count() == 0

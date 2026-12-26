@@ -887,3 +887,4 @@ button.va-plats:has(b) { border: 3px dashed rgba(29,35,66,.45); border-radius: 2
 .va-prickar { font-size: 26px; line-height: 1.2; text-align: center; color: #FFE27A; }
 @media (max-width: 899px) { .va-legend { grid-template-columns: repeat(4, 1fr); } .va-legend img { width: 72px; height: 72px; } }
 .mo-dark-card .btn { color: #1D2342; }
+.va-gissa { display: block; margin: 10px auto 0; }

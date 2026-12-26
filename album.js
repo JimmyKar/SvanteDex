@@ -45,6 +45,8 @@
       bananFound: !!(obj(ex.palm).done || fish.bottle),
       ms: obj(ex.master), teamMax: arr(a.team).concat(arr(a.box)).reduce((m, x) => Math.max(m, +obj(x).lvl || 0), 0), teamSize: arr(a.team).length,
       mo: (() => { const m = obj(rd(PR.key('morgon'), {})), e = obj(m.extra); return { here: !!e.intro, badges: arr(m.badges).length, caught: new Set(arr(m.caught)), beats: obj(e.beats), agg: arr(obj(e.agg).hatched).length, unown: arr(obj(e.unown).got).length, lykt: +obj(e.lykt).n || 0 }; })(),
+      va: (() => { const m = obj(rd(PR.key('vader'), {})), e = obj(m.extra); return { here: !!e.intro, badges: arr(m.badges).length, beats: obj(e.beats), bitar: arr(e.bitar).length, kecleon: arr(e.kecleon).length, band: arr(obj(e.show).band).length, fula: !!obj(e.fula).klar, gissa: !!obj(e.gissa).ok, kap: +obj(obj(rd(PR.key('chapters'), {})).vader).n || 0 }; })(),
+      ...(() => { const s = window.Foto ? window.Foto.caughtSet() : new Set(); return { alla: s, nya: [...s].filter((id) => id >= 252).length, foto: window.Foto ? window.Foto.count() : 0, ros: window.Foto ? window.Foto.ros() : 0 }; })(),
       dfro: arr(obj(rd(PR.key('tradgard'), {})).kinds).includes('drakfrukt'),
       pz: obj(ex.puzzle), drakMet: !!obj(ex.drak).met, egg: !!obj(ex.egg).hatched, amber: !!obj(ex.trail)['drak-klippa'], peaks: obj(ex.peaks), drakBadge: arr(a.badges).includes('drak')
     };
@@ -157,10 +159,34 @@
       ['mo-legend', 'Tre legendarer', 'Fånga Ho-Oh, Lugia och Celebi.', 249, (c) => [249, 250, 251].every((id) => c.mo.caught.has(id))]
     ] }
   ];
+  PAGES.push(
+    // Akt 3 (vader: true): syns för den som har klarat akt 2. Texterna avslöjar inte historien.
+    { id: 'vader', name: 'Väderlandet', vader: true, shape: 'drop', color: '#6FA3D8', stickers: [
+      ['v-resa', 'Vykortet', 'Flyg med Piloten Kim till Väderlandet.', 278, (c) => c.va.here],
+      ['v-lapp', 'Första lappen', 'Hitta en lapp med något skrivet på.', 263, (c) => c.va.bitar >= 1],
+      ['v-koja', 'Min koja', 'Laga en gammal koja i Svampskogen.', 286, (c) => !!c.va.beats.ek],
+      ['v-kecleon', 'Osynlig?', 'Hitta Kecleon på alla åtta kartor i Väderlandet.', 352, (c) => c.va.kecleon >= 8],
+      ['v-show', 'Fem band', 'Vinn alla fem banden i Pokémon-showen.', 311, (c) => c.va.band >= 5],
+      ['v-fula', 'Den fula fisken', 'Ta hand om fisken som ingen vill ha.', 349, (c) => c.va.fula],
+      ['v-marken', 'Åtta väder', 'Vinn alla åtta märken i Väderlandet.', 351, (c) => c.va.badges >= 8],
+      ['v-slut', 'Regnbågen', 'Rädda vädret i Väderlandet.', 333, (c) => !!c.va.beats.slut],
+      ['v-bok', 'Boken om vädret', 'Läs alla nio kapitel i boken om Väderlandet.', 293, (c) => c.va.kap >= 9],
+      ['v-hemlig', 'Mästerdetektiven', 'Ett hemligt märke! Titta noga på brevet i Detektivboken. Där finns något att göra.', 280, (c) => c.va.gissa]
+    ] },
+    { id: 'samlaren', name: 'Storsamlaren', vader: true, shape: 'star', color: '#E5B53A', stickers: [
+      ['k-foto', 'Le mot kameran', 'Spara en bild i fotoautomaten i Byn.', 327, (c) => c.foto >= 1],
+      ['k-rosett', 'Rosetten', 'Ge en rosett till en Pokémon.', 300, (c) => c.ros >= 1],
+      ['k-start', 'Tre från början', 'Skaffa både Treecko, Torchic och Mudkip.', 255, (c) => [252, 255, 258].every((id) => c.alla.has(id))],
+      ['k-fossil', 'Urtiden', 'Väck båda fossilen i Fossilverkstaden.', 345, (c) => c.alla.has(345) && c.alla.has(347)],
+      ['k-50', 'Femtio nya', 'Fånga femtio av dem med nummer 252 till 386.', 263, (c) => c.nya >= 50],
+      ['k-100', 'Hundra nya', 'Fånga hundra av dem med nummer 252 till 386.', 304, (c) => c.nya >= 100],
+      ['k-tio', 'Tio legendariska', 'Fånga alla med nummer 377 till 386.', 385, (c) => [377, 378, 379, 380, 381, 382, 383, 384, 385, 386].every((id) => c.alla.has(id))],
+      ['k-386', 'Hela boken full', 'Fånga alla 386 Pokémon.', 151, (c) => { for (let i = 1; i <= 386; i++) if (!c.alla.has(i)) return false; return true; }]
+    ] });
   const pageName = (p) => { if (!p.secretName) return p.name; const a = obj(rd(PR.key('adventure'), {})); return obj(obj(a.extra).puzzle).done ? p.name : p.secretName; };
   const ALL = PAGES.flatMap((p) => p.stickers.map((s) => ({ id: s[0], name: s[1], how: s[2], pk: s[3], test: s[4], page: p })));
   // Sidor som syns just nu (sidor med master: true bara för den som är Mästare).
-  const SHOWN = () => PAGES.filter((p) => !p.master || PR.dexMax() > 151);
+  const SHOWN = () => PAGES.filter((p) => (!p.master || PR.dexMax() > 151) && (!p.vader || PR.vaderOpen()));
   const shownCount = () => SHOWN().reduce((s, p) => s + p.stickers.length, 0);
   const BYID = Object.fromEntries(ALL.map((s) => [s.id, s]));
 

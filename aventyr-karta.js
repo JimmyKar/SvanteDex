@@ -155,6 +155,20 @@
       text: `Hurra, ${ME.name}! Alla jublar. Det regnar blommor! Du får Celebi-kransen. Den finns i din garderob i byn.`,
       buttons: [['ok', 'Hurra!', 'yellow']] });
   };
+  // Alla 386, i vilket land som helst. Belöningen sparas först, sedan visas festen. Stjärnkappan är beviset.
+  const party386 = async () => {
+    if (PR.owns('r-stjarnkappa') || !PR.vaderOpen() || !window.Foto) return;
+    const all = window.Foto.caughtSet(); state.caught.forEach((id) => all.add(id));
+    for (let id = 1; id <= 386; id++) if (!all.has(id)) return;
+    const w = PR.wallet();
+    w.coins += 386; w.owned.push('r-stjarnkappa', ...(w.owned.includes('m-dexpokal') ? [] : ['m-dexpokal']));
+    if (!PR.saveWallet(w)) return;
+    if (window.Sfx) window.Sfx.play('catch');
+    await modal({ title: 'ALLA 386!', big: true, pic: 385, text: `${ME.name}! Du har fångat varenda Pokémon. I Kanto, i Morgonlandet och i Väderlandet. Alla tre hundra åttiosex!`, buttons: [['ok', 'Jag klarade det!', 'yellow']] });
+    await modal({ title: 'Professor Carl', fig: PR.avatar(CARL_LOOK, 120), text: 'Vänta … jag bläddrar … sista sidan. Boken är full! Jag har drömt om det här sedan jag var liten. Och det var du som gjorde det.' });
+    await modal({ title: 'Morfar Anders', fig: PR.avatar(ANDERS_LOOK, 120), text: `Minns du din allra första, ${ME.name}? Då var bollen nästan större än du. Titta på dig nu!` });
+    await modal({ title: 'Stjärnkappan', big: true, fig: PR.avatar({ ...ME.look, ...PR.ITEM['r-stjarnkappa'].set }, 150), text: 'Du får Stjärnkappan, Den stora bokpokalen till Mitt hus och 386 mynt. Guldrosetten väntar också på dig, under Rosetter i Byn.', buttons: [['ok', 'Hurra!', 'yellow']] });
+  };
   // iPad (v109, även stående sedan v119): gör kartan lägre om den gula knappen annars hamnar under skärmkanten.
   const fitMap = () => {
     const map = $('.adv-map', view), go = $('#go', view);
@@ -387,6 +401,7 @@
       if (!map.isConnected) return;
       if (view.querySelector('.adv-modal')) { setTimeout(celebrate, 300); return; }
       if (!AV.away() && caughtCount() >= 151 && !EX().all151) await party151();
+      if (map.isConnected) await party386();
       if (map.isConnected) party251();
     };
     setTimeout(celebrate, 300);

@@ -4,7 +4,7 @@ En Pokédex med spel för Svante (6 år) och Selma (9 år) på iPad. Allt är p�
 
 **Appen:** https://jimmykar.github.io/SvanteDex/. Öppna den i Safari och välj Dela → Lägg till på hemskärmen.
 
-> **Senast uppdaterad den 26 december 2026** (v127). **Nytt i v127:** fotoautomat och rosetter till Pokémon. **Nytt i v126:** Modehuset med 99 nya plagg, och hår, skor och saker i handen går att färga. **Nytt i v125:** garderoben har Färgverkstad, Rita ett märke och Outfits, för att Selma tyckte att den var tråkig. Föräldern ville inte ha någon modeshow (PLAN.md, Plan 25). **Akt 3, Väderlandet, är hel:** åtta områden, Himmelstornet, slutet och Stjärnkikaren med de tio legendariska. Öppen för den som har klarat akt 2. Alla Pokémon 252–386 går att få. **Nästa:** låt barnen spela och berätta vad som är roligt, för svårt eller för lätt. Sedan album, kläder, möbler, kapitelbok och en granskning av akt 3 (PLAN.md, Plan 24, steg 9). Senaste granskningen: [GRANSKNING-HELA-SPELET-V108.md](GRANSKNING-HELA-SPELET-V108.md).
+> **Senast uppdaterad den 26 december 2026** (v128). **Nytt i v128:** akt 3 är helt klar, med album, bok, möbler, kläder och belöning för alla 386. Granskningen finns i `GRANSKNING-AKT-3.md`. **Nytt i v127:** fotoautomat och rosetter till Pokémon. **Nytt i v126:** Modehuset med 99 nya plagg, och hår, skor och saker i handen går att färga. **Nytt i v125:** garderoben har Färgverkstad, Rita ett märke och Outfits, för att Selma tyckte att den var tråkig. Föräldern ville inte ha någon modeshow (PLAN.md, Plan 25). **Akt 3, Väderlandet, är hel:** åtta områden, Himmelstornet, slutet och Stjärnkikaren med de tio legendariska. Öppen för den som har klarat akt 2. Alla Pokémon 252–386 går att få. **Nästa:** låt barnen spela och berätta vad som är roligt, för svårt eller för lätt. Sedan album, kläder, möbler, kapitelbok och en granskning av akt 3 (PLAN.md, Plan 24, steg 9). Senaste granskningen: [GRANSKNING-HELA-SPELET-V108.md](GRANSKNING-HELA-SPELET-V108.md).
 
 ---
 
@@ -34,6 +34,9 @@ En Pokédex med spel för Svante (6 år) och Selma (9 år) på iPad. Allt är p�
 - **Modehuset** (första fliken i affären, öppet från början, `klader.js`): 99 plagg att köpa: klänningar, kjolar, hängselbyxor, frisyrer, ögon, ansiktsmålning, skor, smycken, saker i handen, vingar och dräkter (pirat, riddare, rymd och åtta efter Pokémon-typ). Fem ögon och fräknar är gratis för alla. Fyra belöningar ges för 1, 3, 5 och 8 märken i Väderlandet.
 - **Fotoautomaten** (`foto.js`, fliken Foto i Byn): en remsa med tre bilder och olika miner. Barnet väljer bakgrund, en fångad Pokémon och om syskonet är med. Några bakgrunder låses upp i äventyret. 20 remsor får plats i albumet.
 - **Rosetter** (fliken Rosetter): en liten sak på en Pokémon, bara för den som har klarat något särskilt: alla sju märken, alla sorter hos Lillemor, Mästare, alla 151, morgonen räddad, vädret räddat och alla 386. Syns på kartan, i laget, i Mitt hus, i spegeln och på fotona.
+- **Väderboden** i Byn (syns när Väderlandet är öppet): nio plagg och åtta möbler därifrån. Varje märke i Väderlandet ger nya varor.
+- **Boken Resan till Väderlandet** (`berattelser.js`): nio kapitel, ett om dagen och bara så långt som barnet har kommit. Sista kapitlet ger Brevet i ram.
+- **Alla 386:** Stjärnkappan, Den stora bokpokalen och 386 mynt, en gång (`party386` i `aventyr-karta.js`).
 - **Sju byar** med kläder, frisyrer, hårfärger, möbler och en lyxsak var: Lövbyn, Strandbyn, Grottbyn, Eldbyn, Snöbyn, Molnbyn och Spökbyn.
 - I **garderoben** byter man kläder, frisyr och hårfärg, och väljer en följeslagare.
 - **Hemliga belöningar:** Mästarkeps, Pikachu-gul tröja, Skuggcape, Glödhatt, Fiskehatt, Stjärnmästarkeps, Mew-kronan, Celebi-kransen, Tomteluvan (julklapp), Trädgårdshatten, Carls labbrock, Bananhatten, Drakhuvan, Drakvingarna och Mästarmanteln.
@@ -382,6 +385,7 @@ Alla ligger i `tests/` och använder påhittade sparningar. De med Python kräve
 | Test | Provar | När |
 |---|---|---|
 | `gamla.py` | Äldre sparningar (även `v: 1`): inget som barnen har samlat försvinner | Alltid |
+| `akt3.py` | Boken om Väderlandet, gissningen om brevet, albumet, Väderboden och alla 386 | Sagor, albumet, affären, Detektivboken |
 | `foto.py` | Fotoautomaten och rosetterna, villkor och skadade nycklar | Fotoautomaten, rosetterna |
 | `garderob.py` | Färga, rita och outfits, saker som getts bort och skadade nycklar | Garderoben, figuren |
 | `trygg.py` | Skadade nycklar, börja om och ångra, påminnelsen om kopia, skadad tränarlista, julklappen | Sparningar |

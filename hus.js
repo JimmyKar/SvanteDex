@@ -109,6 +109,19 @@
     'u-slott': [30, '<rect x="14" y="40" width="72" height="56" fill="#F4C7B0"/><rect x="6" y="26" width="20" height="70" fill="#F4A6C8"/><rect x="74" y="26" width="20" height="70" fill="#F4A6C8"/><path d="M6 26l10-16 10 16zM74 26l10-16 10 16z" fill="#7B4FD6"/><path d="M14 40h72v-8h-8v6h-10v-6h-8v6H50v-6h-8v6H32v-6h-8v6h-10z" fill="#F4A6C8"/><path d="M40 96V74a10 10 0 0 1 20 0v22z" fill="#8E6C4A"/><path d="M16 10V2l8 3-8 3" fill="#F7D02C"/><path d="M84 10V2l8 3-8 3" fill="#F7D02C"/>'],
     'u-damm': [30, '<ellipse cx="50" cy="80" rx="48" ry="16" fill="#8E8A80"/><ellipse cx="50" cy="80" rx="42" ry="12" fill="#5BA8D9"/><ellipse cx="34" cy="78" rx="8" ry="3" fill="#5FAE48"/><path d="M68 76c4-6 10-6 14 0" stroke="#fff" stroke-width="2" fill="none"/>']
   });
+  // Väderboden och belöningarna i akt 3
+  Object.assign(F, {
+    'm-regnmoln': [16, '<path d="M20 42a15 15 0 0 1 4-29 20 20 0 0 1 38-3 17 17 0 0 1 18 32z" fill="#9FB4CC"/><circle cx="42" cy="28" r="2.5" fill="#1D2342"/><circle cx="58" cy="28" r="2.5" fill="#1D2342"/><path d="M45 34q5 4 10 0" stroke="#1D2342" stroke-width="2" fill="none"/><path d="M26 50l-4 12M44 50l-4 12M62 50l-4 12M78 50l-4 12M34 68l-4 12M52 68l-4 12M70 68l-4 12" stroke="#3D8BEA" stroke-width="4" stroke-linecap="round"/><ellipse cx="50" cy="92" rx="36" ry="6" fill="#7FC1D6"/>'],
+    'm-svampbord': [16, '<path d="M4 54Q6 24 50 24t46 30q-46 14-92 0z" fill="#E8483B"/><g fill="#fff"><circle cx="30" cy="42" r="6"/><circle cx="54" cy="34" r="6"/><circle cx="76" cy="46" r="6"/></g><path d="M40 58h20l6 36H34z" fill="#FFF3DC"/>'],
+    'm-snackfatolj': [17, '<path d="M50 6C22 8 10 34 12 66h76C90 34 78 8 50 6z" fill="#F9C6DC"/><path d="M50 8v58M50 8L28 66M50 8l22 58M50 8L16 52M50 8l34 44" stroke="#E8679E" stroke-width="3"/><rect x="8" y="60" width="84" height="22" rx="11" fill="#E8679E"/><rect x="18" y="82" width="10" height="13" rx="3" fill="#C98BA8"/><rect x="72" y="82" width="10" height="13" rx="3" fill="#C98BA8"/>'],
+    'm-blixtlampa': [10, '<path d="M60 4L24 50h22L36 84l40-48H52z" fill="#FFD23F" stroke="#E08A00" stroke-width="3" stroke-linejoin="round"/><ellipse cx="50" cy="92" rx="24" ry="6" fill="#4A3FA0"/>'],
+    'm-lavalampa': [9, '<path d="M34 12h32l8 58H26z" fill="#FFB057" opacity=".55"/><circle cx="46" cy="58" r="10" fill="#E8483B"/><circle cx="56" cy="38" r="7" fill="#E8483B"/><circle cx="46" cy="24" r="4.5" fill="#E8483B"/><path d="M36 4h28l3 10H33zM24 70h52l6 24H18z" fill="#5C6478"/>'],
+    'm-kaktus': [11, '<path d="M32 72h36l-5 24H37z" fill="#C8693A"/><rect x="40" y="18" width="20" height="58" rx="10" fill="#4E9A3B"/><path d="M42 54H28V38M58 46h14V30" stroke="#4E9A3B" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" fill="none"/><g fill="#F08CB8"><circle cx="50" cy="16" r="8"/><circle cx="28" cy="33" r="6"/><circle cx="72" cy="25" r="6"/></g><circle cx="50" cy="16" r="3" fill="#FFD23F"/>'],
+    'm-korallvarium': [22, '<rect x="5" y="18" width="90" height="68" rx="8" fill="#2E86B8" stroke="#1D3E5C" stroke-width="4"/><path d="M22 80V52M22 62l-8-9M22 58l9-10M74 80V46M74 60l-10-9M74 54l9-9" stroke="#F08CB8" stroke-width="6" stroke-linecap="round"/><path d="M7 74q43-8 86 0v10H7z" fill="#F0DDA6"/><ellipse cx="48" cy="42" rx="10" ry="6.5" fill="#FFC93C"/><path d="M57 42l9-6v12z" fill="#FFC93C"/><circle cx="43" cy="40" r="1.5" fill="#1D2342"/><circle cx="38" cy="28" r="3" fill="none" stroke="#fff" stroke-width="1.5"/>'],
+    'm-flojel': [12, '<path d="M50 40v54" stroke="#5C6478" stroke-width="5"/><path d="M14 40h64l-8-9M78 40l-8 9M14 40l8-9M14 40l8 9" stroke="#5C6478" stroke-width="4" fill="none"/><path d="M34 36q-4-18 8-22l4 7q12-4 18 2 10-2 10-12 8 14-4 25z" fill="#E8483B"/><path d="M40 14l-3-6 6 2 3-6 3 7z" fill="#FFC93C"/><path d="M36 20l-8 3 7 3z" fill="#FFC93C"/><ellipse cx="50" cy="94" rx="18" ry="4" fill="#5C6478"/>'],
+    'm-brevtavla': [16, '<rect x="6" y="16" width="88" height="70" rx="4" fill="#C89B3C"/><rect x="13" y="23" width="74" height="56" fill="#FFFDF2"/><path d="M50 23l-3 9 5 8-5 9 5 9-4 10 3 11" stroke="#C9CFDF" stroke-width="2.5" fill="none"/><path d="M20 36h22M20 48h20M20 60h22" stroke="#A34A1E" stroke-width="3.5" stroke-linecap="round"/><path d="M58 36h20M57 48h22M58 60h16" stroke="#23418A" stroke-width="3.5" stroke-linecap="round"/><path d="M50 74c-6-5-5-9-2-9 1 0 2 1 2 2 0-1 1-2 2-2 3 0 4 4-2 9z" fill="#E8483B"/>'],
+    'm-dexpokal': [13, '<path d="M28 8h44v22c0 18-12 28-22 28S28 48 28 30z" fill="#FFD84D" stroke="#B07F12" stroke-width="3"/><path d="M28 16H14c0 16 8 22 16 24M72 16h14c0 16-8 22-16 24" fill="none" stroke="#B07F12" stroke-width="5"/><path d="M50 16l4 8 9 1-6.5 6 1.5 9-8-4-8 4 1.5-9-6.5-6 9-1z" fill="#E8483B"/><path d="M44 58h12v12H44z" fill="#B07F12"/><path d="M20 72q15-6 30 2 15-8 30-2v20q-15-6-30 2-15-8-30-2z" fill="#fff" stroke="#3D8BEA" stroke-width="3"/><path d="M50 74v20" stroke="#3D8BEA" stroke-width="2"/>']
+  });
   const TAVLA = (pk) => `<svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><rect x="8" y="14" width="84" height="80" rx="4" fill="#C89B3C"/><rect x="15" y="21" width="70" height="66" fill="#FFF6DC"/><image href="${img(pk)}" x="17" y="23" width="66" height="62" preserveAspectRatio="xMidYMid meet"/></svg>`;
   const SANTA = '<svg class="hus-santa" viewBox="0 0 60 50" aria-hidden="true"><path d="M6 40c4-22 18-34 36-30 8 2 12 10 10 18-4-6-8-8-12-6z" fill="#E8483B"/><rect x="2" y="36" width="44" height="10" rx="5" fill="#fff"/><circle cx="52" cy="30" r="6" fill="#fff"/></svg>';
   const STICKERS = { hjarta: ['Ett hjärta', '#E8483B', '<path d="M12 21l-8-8a5 5 0 0 1 8-6 5 5 0 0 1 8 6z"/>'], stjarna: ['En stjärna', '#F2C318', '<path d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21l1.4-7L2 9.3l7-.8z"/>'], blomma: ['En blomma', '#E8679E', '<circle cx="12" cy="6" r="4"/><circle cx="18" cy="12" r="4"/><circle cx="12" cy="18" r="4"/><circle cx="6" cy="12" r="4"/><circle cx="12" cy="12" r="3" fill="#F7D02C"/>'], boll: ['En Pokéboll', '#E8483B', '<path d="M2 12a10 10 0 0 1 20 0z"/><path d="M2 12a10 10 0 0 0 20 0z" fill="#fff" stroke="#1D2342"/><circle cx="12" cy="12" r="3" fill="#fff" stroke="#1D2342" stroke-width="1.5"/>'] };
@@ -152,7 +165,8 @@
   const SETS = [
     ['kok', 'Köket', ['m-kylskap', 'm-koksspis', 'm-matbord', 'm-fruktskal'], 30, 'Alla Pokémon äter middag tillsammans i det nya köket!'],
     ['lek', 'Lekplatsen', ['m-trampolin', 'm-rutschkana', 'u-gunga', 'u-sandlada'], 40, 'Vilken lekplats! Pokémon leker hela dagen.'],
-    ['fest', 'Festen', ['m-discokula', 'm-godisautomat', 'm-piano', 'm-trumma'], 50, 'Nu blir det fest i huset! Alla dansar.']
+    ['fest', 'Festen', ['m-discokula', 'm-godisautomat', 'm-piano', 'm-trumma'], 50, 'Nu blir det fest i huset! Alla dansar.'],
+    ['vader', 'Vädret', ['m-regnmoln', 'm-blixtlampa', 'm-lavalampa', 'm-flojel'], 60, 'Regn, blixt, värme och vind i samma hus. Bäst att ta med paraply!']
   ];
   const MAXCOPY = 2;
 
@@ -232,8 +246,9 @@
     house.sets = Array.isArray(house.sets) ? house.sets : [];
     const setDone = SETS.find(([sid, , parts]) => !house.sets.includes(sid) && parts.every((pid) => count[pid]));
     if (setDone) {
-      house.sets.push(setDone[0]); save();
-      setTimeout(() => { const c = SD.earn(setDone[3], 'adv'); const t = `${setDone[1]} är klar! ${setDone[4]} Du fick ${c} mynt.`; toast(t); speak(t); }, 400);
+      house.sets.push(setDone[0]);
+      const c = PR.saveJSON(KEY, house) ? SD.earn(setDone[3], 'adv') : 0; // mynten sparas direkt, rutan visas strax efteråt
+      if (c) setTimeout(() => { const t = `${setDone[1]} är klar! ${setDone[4]} Du fick ${c} mynt.`; toast(t); speak(t); }, 400);
     }
     const caught = (adv.caught || []).filter((id) => BY_ID.has(id));
     const selIt = sel !== null ? R.items[sel] : null;
@@ -253,7 +268,7 @@
       <div class="hus-tools">
         ${selIt ? `<div class="hus-row"><span>Vald sak</span><div class="hus-inv"><button type="button" class="btn" id="flip">Vänd</button><button type="button" class="btn" id="putAway">Lägg undan</button><button type="button" class="btn" id="unsel">Klar</button></div></div>` : ''}
         <div class="hus-row"><span>Möbler</span><div class="hus-inv">${free.length ? free.map((it) => `<button type="button" class="hus-inv-btn" data-add="${it.id}">${svgOf(it.id)}<b>${esc(it.name)}</b>${count[it.id] ? '<i>en till</i>' : ''}</button>`).join('') : '<p class="hint">Alla dina möbler står ute. Köp fler under Hem i byarna!</p>'}</div></div>
-        <div class="hus-row"><span>Möbelset</span><div class="hus-inv">${SETS.map(([sid, nm, parts, coins]) => { const n = parts.filter((pid) => count[pid]).length; return `<span class="hus-set${house.sets.includes(sid) ? ' done' : ''}"><b>${nm}</b> ${house.sets.includes(sid) ? 'Klar!' : `${n} av ${parts.length} · ${coins} mynt`}</span>`; }).join('')}</div></div>
+        <div class="hus-row"><span>Möbelset</span><div class="hus-inv">${SETS.filter(([sid]) => sid !== 'vader' || PR.vaderOpen()).map(([sid, nm, parts, coins]) => { const n = parts.filter((pid) => count[pid]).length; return `<span class="hus-set${house.sets.includes(sid) ? ' done' : ''}"><b>${nm}</b> ${house.sets.includes(sid) ? 'Klar!' : `${n} av ${parts.length} · ${coins} mynt`}</span>`; }).join('')}</div></div>
         <div class="hus-row"><span>Tavlor</span><div class="hus-inv">${caught.length ? `<button type="button" class="btn" id="addTavla">Sätt upp en tavla</button><p class="hint">En tavla med en Pokémon du har fångat.</p>` : '<p class="hint">Fånga Pokémon i äventyret, så kan du sätta upp tavlor.</p>'}</div></div>
         ${which !== 'ute' && (walls.length || floors.length) ? `<div class="hus-row"><span>Tapet och golv</span><div class="hus-inv">
           <button type="button" class="hus-col" data-wall="${ROOM[which] ? ROOM[which].wall : DEF.wall}" style="background:${ROOM[which] ? ROOM[which].wall : DEF.wall}" aria-label="Vanlig tapet"></button>

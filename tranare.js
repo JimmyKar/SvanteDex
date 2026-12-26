@@ -711,7 +711,7 @@
     { id: 'f-natt', name: 'Natthimmel', slot: 'farg', price: 120 },
     { id: 'f-regnbage', name: 'Regnbåge', slot: 'farg', price: 150 },
     { id: 'f-guld', name: 'Äkta guld', slot: 'farg', price: 200 },
-    { id: 'r-regnbagsmantel', name: 'Regnbågens mantel', slot: 'back', price: 0, reward: 'Rädda vädret i Väderlandet', set: { back: '#E8483B', backType: 'regnbage' } },
+    { id: 'r-regnbagsmantel', name: 'Regnbågens mantel', slot: 'back', price: 0, sen: true, reward: 'Rädda vädret i Väderlandet', set: { back: '#E8483B', backType: 'regnbage' } },
     { id: 'r-morgonmantel', name: 'Morgonsolens mantel', slot: 'back', price: 0, reward: 'Rädda morgonen i Morgonlandet', set: { back: '#F5B67A', backType: 'cape' } },
     // Kopplingar mellan akt 2 och akt 1
     { id: 'm-rismatta', name: 'Rismatta', slot: 'hem', price: 35, village: 'lykt', set: {} },
@@ -719,6 +719,17 @@
     { id: 'm-nattlykta', name: 'Nattväktarens lykta', slot: 'hem', price: 0, reward: 'Läs sagan om nattväktaren', set: {} },
     { id: 'u-cykel', name: 'Cykel', slot: 'gear', price: 150, village: 'lykt', set: {} },
     { id: 'm-ledarpokal', name: 'Ledarpokalen', slot: 'hem', price: 0, reward: 'Vinn mot alla åtta ledare i Morgonlandet igen', set: {} },
+    // Väderboden (akt 3). mark = området vars märke behövs. sen: true döljer en belöning tills Väderlandet är öppet.
+    { id: 'm-regnmoln', name: 'Eget regnmoln', slot: 'hem', price: 50, village: 'vader', mark: 'pol', set: {} },
+    { id: 'm-svampbord', name: 'Svampbord', slot: 'hem', price: 45, village: 'vader', mark: 'svamp', set: {} },
+    { id: 'm-snackfatolj', name: 'Snäckfåtölj', slot: 'hem', price: 70, village: 'vader', mark: 'torr', set: {} },
+    { id: 'm-blixtlampa', name: 'Blixtlampa', slot: 'hem', price: 60, village: 'vader', mark: 'ask', set: {} },
+    { id: 'm-lavalampa', name: 'Lavalampa', slot: 'hem', price: 60, village: 'vader', mark: 'snovul', set: {} },
+    { id: 'm-kaktus', name: 'Blommande kaktus', slot: 'hem', price: 35, village: 'vader', mark: 'blom', set: {} },
+    { id: 'm-korallvarium', name: 'Korallakvarium', slot: 'hem', price: 95, village: 'vader', mark: 'korall', set: {} },
+    { id: 'm-flojel', name: 'Väderflöjel', slot: 'hem', price: 50, village: 'vader', mark: 'moln', set: {} },
+    { id: 'm-brevtavla', name: 'Brevet i ram', slot: 'hem', price: 0, reward: 'Läs ut boken om Väderlandet', sen: true, set: {} },
+    { id: 'm-dexpokal', name: 'Den stora bokpokalen', slot: 'hem', price: 0, reward: 'Fånga alla 386 Pokémon', sen: true, set: {} },
     ...KL.ITEMS
   ];
   const ITEM = Object.fromEntries(ITEMS.map((i) => [i.id, i]));
@@ -739,7 +750,7 @@
   const isOn = (look, it) => {
     if (!it.set) return false;
     const keys = SLOT_KEYS[it.slot] || Object.keys(it.set);
-    return keys.every((k) => (look[k] ?? null) === (it.set[k] ?? null));
+    return keys.length > 0 && keys.every((k) => (look[k] ?? null) === (it.set[k] ?? null));
   };
   const wear = (look, it) => {
     const L = { ...look };

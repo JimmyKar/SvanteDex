@@ -26,8 +26,8 @@
   // Namnen på huvan och dräkten (Eldräkt och Elddräkt är för lika, så El heter Blixt)
   const NAMN = { eld: ['Eldhuva', 'Elddräkt'], vatten: ['Vattenhuva', 'Vattendräkt'], gras: ['Gräshuva', 'Gräsdräkt'], el: ['Blixthuva', 'Blixtdräkt'], is: ['Ishuva', 'Isdräkt'], spoke: ['Spökhuva', 'Spökdräkt'], drake: ['Grön drakhuva', 'Drakdräkt'], psykisk: ['Psykisk huva', 'Psykisk dräkt'] };
   // Huvor som håret får plats i, och saker i handen som ska synas framför långt hår
-  const HUVOR = ['typhuva', 'ninja', 'riddar'], FRAM = ['trollstav', 'blommor', 'glass', 'hav', 'gitarr', 'mikrofon', 'nalle', 'lykta'];
-  const HATTAR = ['pirat', 'trollkarl', 'typhuva', 'ninja', 'riddar'];
+  const HUVOR = ['typhuva', 'ninja', 'riddar', 'dykare'], FRAM = ['trollstav', 'blommor', 'glass', 'hav', 'gitarr', 'mikrofon', 'nalle', 'lykta'];
+  const HATTAR = ['pirat', 'trollkarl', 'typhuva', 'ninja', 'riddar', 'svamp', 'krabba', 'dykare'];
   // Huvud: L.headColor är färgen (kan vara en toning)
   const HEAD = {
     pirat: (c) => `<path d="M18 42Q24 14 60 12q36 2 42 30-20-10-42-10T18 42z" fill="${c}"/><path d="M20 41q18-9 40-9t40 9" fill="none" stroke="#FFE27A" stroke-width="3"/><circle cx="60" cy="21" r="5.5" fill="#fff"/><rect x="56.5" y="24" width="7" height="4.5" rx="1.5" fill="#fff"/><circle cx="58" cy="21" r="1.4" fill="${INK}"/><circle cx="62" cy="21" r="1.4" fill="${INK}"/>`,
@@ -42,6 +42,9 @@
     tiara: (c) => `<path d="M34 40q26-16 52 0l-3-11-10 4-5-12-8-7-8 7-5 12-10-4z" fill="${c}" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/><circle cx="60" cy="24" r="3.5" fill="#E8679E"/><circle cx="46" cy="33" r="2.2" fill="#9FE3F5"/><circle cx="74" cy="33" r="2.2" fill="#9FE3F5"/>`,
     horlurar: (c) => `<path d="M32 54Q30 20 60 20t28 34" fill="none" stroke="${c}" stroke-width="6"/><rect x="24" y="46" width="12" height="20" rx="6" fill="${c}"/><rect x="84" y="46" width="12" height="20" rx="6" fill="${c}"/><circle cx="30" cy="56" r="3" fill="#fff"/><circle cx="90" cy="56" r="3" fill="#fff"/>`,
     rymd: (c) => `<circle cx="60" cy="52" r="35" fill="#BFE9FF" opacity=".35"/><circle cx="60" cy="52" r="35" fill="none" stroke="${c}" stroke-width="5"/><path d="M36 40q6-14 18-17" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M90 26l8-12" stroke="${c}" stroke-width="3"/><circle cx="99" cy="12" r="4" fill="#E8483B"/>`,
+    svamp: (c) => `<path d="M20 44Q20 6 60 6t40 38q-40 12-80 0z" fill="${c}"/><g fill="#fff"><circle cx="44" cy="26" r="6"/><circle cx="68" cy="18" r="5"/><circle cx="82" cy="35" r="5.5"/><circle cx="60" cy="37" r="4"/><circle cx="33" cy="39" r="3.5"/></g>`,
+    krabba: (c) => `<path d="M34 34L22 22M86 34l12-12" stroke="${c}" stroke-width="6" stroke-linecap="round"/><path d="M22 24Q10 20 14 6q4 6 8 6 2-6 8-7 4 14-8 19zM98 24q12-4 8-18-4 6-8 6-2-6-8-7-4 14 8 19z" fill="${c}"/><ellipse cx="60" cy="34" rx="33" ry="13" fill="${c}"/><path d="M50 24v-10M70 24v-10" stroke="${c}" stroke-width="4"/><circle cx="50" cy="12" r="5" fill="#fff"/><circle cx="70" cy="12" r="5" fill="#fff"/><circle cx="51" cy="12" r="2.4" fill="${INK}"/><circle cx="69" cy="12" r="2.4" fill="${INK}"/>`,
+    dykare: (c) => `<circle cx="60" cy="50" r="37" fill="#9FE0F5" opacity=".3"/><path fill-rule="evenodd" d="M60 12a39 39 0 1 0 0 78 39 39 0 0 0 0-78zM60 34a24 24 0 1 1 0 48 24 24 0 0 1 0-48z" fill="${c}"/><circle cx="60" cy="58" r="24" fill="none" stroke="#8A5F08" stroke-width="3"/><g fill="#8A5F08"><circle cx="60" cy="22" r="2.5"/><circle cx="30" cy="40" r="2.5"/><circle cx="90" cy="40" r="2.5"/><circle cx="27" cy="62" r="2.5"/><circle cx="93" cy="62" r="2.5"/></g><path d="M50 13h20" stroke="#8A5F08" stroke-width="5" stroke-linecap="round"/>`,
     sol: (c) => `<g fill="${c}">${[-70, -47, -24, 0, 24, 47, 70].map((a) => `<path transform="rotate(${a} 60 50)" d="M54 24l6-20 6 20z"/>`).join('')}</g><path d="M33 42q27-20 54 0" fill="none" stroke="#FFF1A8" stroke-width="6" stroke-linecap="round"/><circle cx="60" cy="31" r="5" fill="#F2602B" stroke="#fff" stroke-width="1.5"/>`
   };
 
@@ -81,6 +84,7 @@
   };
   const chain = '<path d="M45 80q15 13 30 0" fill="none" stroke="#D9A520" stroke-width="2"/>';
   const SMYCKE = {
+    droppar: drop(33, 68, 0.75, '#3D8BEA') + drop(87, 68, 0.75, '#3D8BEA'),
     orhangen: '<circle cx="33.5" cy="63" r="3" fill="#F2B21B"/><circle cx="86.5" cy="63" r="3" fill="#F2B21B"/><path d="M33.5 66l-3 7h6zM86.5 66l-3 7h6z" fill="#E8679E"/>',
     stjarnhangen: star(33, 67, 5.5, '#F2B21B') + star(87, 67, 5.5, '#F2B21B'),
     hjarta: chain + heart(60, 89, 1.4, '#E8483B'),
@@ -154,6 +158,8 @@
     rymd: () => '<rect x="45" y="91" width="30" height="18" rx="4" fill="#C9D3E3"/><circle cx="52" cy="97" r="2.8" fill="#E8483B"/><circle cx="60" cy="97" r="2.8" fill="#FFC93C"/><circle cx="68" cy="97" r="2.8" fill="#3FA34D"/><rect x="50" y="103" width="20" height="3" rx="1.5" fill="#3D8BEA"/>',
     pirat: () => '<path d="M35 92h50M35 102h50M36 112h48" stroke="#fff" stroke-width="5" opacity=".85"/><path d="M34 90q0-12 14-12l6 46H42q-8-2-8-10zM86 90q0-12-14-12l-6 46h12q8-2 8-10z" fill="#1D2342"/>',
     huva: () => '<path d="M46 80q14 12 28 0" fill="none" stroke="#000" stroke-width="5" opacity=".18"/><path d="M53 85v12M67 85v12" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M45 122l4-13h22l4 13z" fill="#000" opacity=".13"/>',
+    blixtar: () => bolt(46, 95, 0.9) + bolt(62, 106, 0.9) + bolt(76, 94, 0.9),
+    moln: () => [[47, 94, 1], [71, 90, 0.8], [62, 110, 1.1]].map(([x, y, s]) => `<path transform="translate(${x} ${y}) scale(${s})" d="M-9 4a5 5 0 0 1 2-9 7 7 0 0 1 13-1 5 5 0 0 1 4 10z" fill="#fff"/>`).join(''),
     ingen: () => ''
   };
   const top = (L) => {
@@ -170,6 +176,7 @@
   const BACK = {
     moln: (c) => `<g fill="${c}" stroke="#A9C4E6" stroke-width="1.5"><path d="M38 80h44q16 6 10 20 14 6 6 20 10 10-2 20-10 10-22 3-12 8-26 0-14 6-22-4-12-10-2-20-8-14 6-20-6-14 8-19z"/></g><path d="M28 112q6-6 12-2M84 124q6-6 12-1" stroke="#A9C4E6" stroke-width="2" fill="none"/>`,
     fjaril: (c) => `<g fill="${c}" stroke="#1D2342" stroke-width="2"><path d="M52 98C40 62 4 62 6 86c1 16 22 20 46 14zM68 98c12-36 48-36 46-12-1 16-22 20-46 14z"/><path d="M52 100C30 100 14 118 24 132c10 10 26-6 28-28zM68 100c22 0 38 18 28 32-10 10-26-6-28-28z"/></g><g fill="#fff" opacity=".7"><circle cx="20" cy="84" r="5"/><circle cx="100" cy="84" r="5"/><circle cx="30" cy="124" r="4"/><circle cx="90" cy="124" r="4"/></g>`,
+    stjarnkappa: (c) => `<path d="M38 80h44l17 63c-14 7-64 7-78 0z" fill="${c}" stroke="#FFE27A" stroke-width="2.5"/>${[[30, 132, 4], [90, 128, 5], [34, 112, 3], [87, 106, 3.5], [27, 146, 0]].filter(([, , r]) => r).map(([x, y, r]) => star(x, y, r, '#FFE27A')).join('')}<circle cx="14" cy="112" r="2" fill="#FFE27A"/><circle cx="107" cy="100" r="2" fill="#FFE27A"/><circle cx="110" cy="126" r="1.5" fill="#FFE27A"/>`,
     jetpack: (c) => `<path d="M86 128l5 18 5-18zM24 128l5 18 5-18z" fill="#F2602B"/><path d="M88 128l3 10 3-10zM26 128l3 10 3-10z" fill="#FFD23F"/><rect x="20" y="78" width="18" height="50" rx="9" fill="${c}"/><rect x="82" y="78" width="18" height="50" rx="9" fill="${c}"/>`
   };
 
@@ -277,11 +284,24 @@
       I(`dr-${k}-huva`, NAMN[k][0], 'head', 70, { head: 'typhuva', headColor: t[1], headEmblem: k }, { cat: 'drakt' }),
       I(`dr-${k}`, NAMN[k][1], 'shirt', 120, { shirt: t[1], shirtPattern: k, shirtStyle: 'drakt' }, { cat: 'drakt' })]),
 
+    // Väderboden (village: 'vader' i byn.js). mark = området vars märke man behöver för att saken ska säljas.
+    ...[
+      ['v-droppar', 'Droppörhängen', 'smycke', 35, { smycke: 'droppar' }, 'pol'],
+      ['v-svamphatt', 'Svamphatt', 'head', 60, { head: 'svamp', headColor: '#E8483B' }, 'svamp'],
+      ['v-krabbhatt', 'Krabbhatt', 'head', 70, { head: 'krabba', headColor: '#F2602B' }, 'torr'],
+      ['v-blixttroja', 'Blixttröja', 'shirt', 55, { shirt: '#4A3FA0', shirtPattern: 'blixtar' }, 'ask'],
+      ['v-lavaskor', 'Lavaskor', 'feet', 70, { feet: 'sneakers', feetColor: 'farg:lava' }, 'snovul'],
+      ['v-okenkl', 'Ökenklänning', 'shirt', 75, { shirt: '#F2A65A', shirtPattern: 'blommor', shirtStyle: 'klanning' }, 'blom', 'klanning'],
+      ['v-okensk', 'Ökenskjorta', 'shirt', 50, { shirt: '#F2A65A', shirtPattern: 'blommor' }, 'blom'],
+      ['v-dykarhjalm', 'Gammal dykarhjälm', 'head', 95, { head: 'dykare', headColor: '#D9A520' }, 'korall'],
+      ['v-molntroja', 'Molntröja', 'shirt', 60, { shirt: '#7FB6E8', shirtPattern: 'moln' }, 'moln']
+    ].map(([id, name, slot, price, set, mark, cat]) => ({ id: `k-${id}`, name, slot, price, village: 'vader', mark, set, ...(cat ? { cat } : {}) })),
+    { id: 'r-stjarnkappa', name: 'Stjärnkappan', slot: 'back', price: 0, reward: 'Fånga alla 386 Pokémon', sen: true, set: { back: '#241E4E', backType: 'stjarnkappa' } },
     // Belöningar i Väderlandet: ett visst antal märken där (vader)
-    { id: 'r-regnparaply', name: 'Regnbågsparaply', slot: 'hand', price: 0, reward: 'Vinn ett märke i Väderlandet', vader: 1, set: { hand: 'paraply', handColor: 'farg:regnbage' } },
-    { id: 'r-molnmantel', name: 'Molnmantel', slot: 'back', price: 0, reward: 'Vinn tre märken i Väderlandet', vader: 3, set: { back: '#FFFFFF', backType: 'moln' } },
-    { id: 'r-blixtstovlar', name: 'Blixtstövlar', slot: 'feet', price: 0, reward: 'Vinn fem märken i Väderlandet', vader: 5, set: { feet: 'blixtstovlar', feetColor: '#3B2A8C' } },
-    { id: 'r-solkrona', name: 'Solkrona', slot: 'head', price: 0, reward: 'Vinn alla åtta märken i Väderlandet', vader: 8, set: { head: 'sol', headColor: '#FFC93C' } }
+    { id: 'r-regnparaply', name: 'Regnbågsparaply', slot: 'hand', price: 0, reward: 'Vinn ett märke i Väderlandet', vader: 1, sen: true, set: { hand: 'paraply', handColor: 'farg:regnbage' } },
+    { id: 'r-molnmantel', name: 'Molnmantel', slot: 'back', price: 0, reward: 'Vinn tre märken i Väderlandet', vader: 3, sen: true, set: { back: '#FFFFFF', backType: 'moln' } },
+    { id: 'r-blixtstovlar', name: 'Blixtstövlar', slot: 'feet', price: 0, reward: 'Vinn fem märken i Väderlandet', vader: 5, sen: true, set: { feet: 'blixtstovlar', feetColor: '#3B2A8C' } },
+    { id: 'r-solkrona', name: 'Solkrona', slot: 'head', price: 0, reward: 'Vinn alla åtta märken i Väderlandet', vader: 8, sen: true, set: { head: 'sol', headColor: '#FFC93C' } }
   ];
 
   window.Klader = { ITEMS, HATTAR, HUVOR, FRAM, HEAD, HAIR, EYES, SMINK, SMYCKE, SKOR, HAND, BACK, legs, skirt, top, bib, behind };
